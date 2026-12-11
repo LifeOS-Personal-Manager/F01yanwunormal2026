@@ -1,11 +1,11 @@
 // 云学堂特攻队 · 前端主程序：路由、各页面、使用时长守护。
 
-import { api, ApiError } from "./api.js?v=20261211c";
-import { mechaSVG } from "./mecha.js?v=20261211c";
-import { speak, stopSpeak, canSpeak, setSpeechErrorHandler } from "./speech.js?v=20261211c";
-import { runPractice, runBattle, esc } from "./games.js?v=20261211c";
-import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js?v=20261211c";
-import { mountEnglishQuest } from "./english_quest.js?v=20261211c";
+import { api, ApiError } from "./api.js?v=20261211d";
+import { mechaSVG } from "./mecha.js?v=20261211d";
+import { speak, stopSpeak, canSpeak, setSpeechErrorHandler } from "./speech.js?v=20261211d";
+import { runPractice, runBattle, esc } from "./games.js?v=20261211d";
+import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js?v=20261211d";
+import { mountEnglishQuest } from "./english_quest.js?v=20261211d";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");

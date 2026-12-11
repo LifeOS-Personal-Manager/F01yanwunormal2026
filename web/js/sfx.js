@@ -53,13 +53,13 @@ function tone(c, freq, start, dur, type = "sine", vol = 0.08) {
 function scheduleNotes(c, kind) {
   const t = c.currentTime + 0.01;
   if (kind === "ok") {
-    tone(c, 587.3, t, 0.11, "triangle", 0.09);
-    tone(c, 880, t + 0.09, 0.16, "triangle", 0.09);
+    tone(c, 587.3, t, 0.12, "triangle", 0.24);
+    tone(c, 880, t + 0.09, 0.18, "triangle", 0.24);
   } else if (kind === "bad") {
-    tone(c, 260, t, 0.14, "sine", 0.08);
-    tone(c, 210, t + 0.1, 0.18, "sine", 0.07);
+    tone(c, 260, t, 0.15, "sine", 0.22);
+    tone(c, 210, t + 0.1, 0.19, "sine", 0.20);
   } else if (kind === "win") {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(c, f, t + i * 0.09, 0.22, "triangle", 0.09));
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(c, f, t + i * 0.09, 0.24, "triangle", 0.24));
   }
 }
 
