@@ -31,7 +31,9 @@
     {"id": "EN6", "name": "家人与伙伴（Family）"},
     {"id": "EN7", "name": "玩具与物品（Toys & Things）"},
     {"id": "EN8", "name": "常用动作（Actions）"},
-    {"id": "EN9", "name": "天气与自然（Nature）"}
+    {"id": "EN9", "name": "天气与自然（Nature）"},
+    {"id": "EN10", "name": "日常短语：礼貌魔法词与课堂口语"},
+    {"id": "EN11", "name": "日常短语：早晚作息与伙伴互动口语"}
   ]},
   {"sector": "general", "subject": "科学", "basis": "小学科学课标第一学段", "skills": [
     {"id": "SC1", "name": "四季与天气"},

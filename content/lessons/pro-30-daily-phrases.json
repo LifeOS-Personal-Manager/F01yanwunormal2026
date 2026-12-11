@@ -1,0 +1,40 @@
+{
+  "id": "pro-30",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "日常短语②：生活作息与伙伴互动口语",
+  "order": 30,
+  "skills": ["EN11"],
+  "intro": "从起床刷牙、餐桌分享到操场给小伙伴加油击掌，把地道英语短语用进每一天！",
+  "learn": [
+    {"emoji": "🌅", "title": "早晚好习惯：Brush my teeth / Time for bed", "text": "早上起床 “Wake up!”，刷牙洗脸 “Brush my teeth, wash my face”；晚上睡觉时间到 “Time for bed. Sweet dreams!”！", "speak": "Wake up! Brush my teeth. Time for bed. Sweet dreams!"},
+    {"emoji": "🍽️", "title": "餐桌小口语：Some water, please / So yummy", "text": "饭前洗手 “Wash your hands”，口渴想喝水说 “Some water, please”，夸饭菜香喷喷说 “So yummy! I'm full!”！", "speak": "Wash your hands. Some water, please. So yummy!"},
+    {"emoji": "🙌", "title": "一起玩与鼓励：Watch out / High five / Don't worry", "text": "提醒伙伴小心说 “Watch out!”，轮流玩说 “My turn / Your turn”，赢了比赛击掌 “High five!”，安慰朋友说 “Don't worry!”！", "speak": "Watch out! Your turn! High five! Don't worry!"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听生活英语短语，选出正确的场景意思！",
+    "questions": [
+      {"q": "听一听，这句短语是每天早晚都要做的哪件事？", "say": "Brush my teeth", "options": ["刷牙", "穿鞋子", "打开书", "举手"], "answer": 0, "explain": "teeth 是牙齿，Brush my teeth 就是“刷牙”。", "skill": "EN11"},
+      {"q": "听一听，和队友配合成功时做什么动作？", "say": "High five!", "options": ["深呼吸", "击个掌！", "该睡觉了", "我饿了"], "answer": 1, "explain": "伸出五指拍一拍：High five（击个掌）！", "skill": "EN11"},
+      {"q": "听一听，口渴时怎样礼貌请求喝水？", "say": "Some water, please", "options": ["请给我一点水", "我吃饱了", "洗洗脸", "等等我"], "answer": 0, "explain": "Some water, please 表示“请给我一点水”。", "skill": "EN11"},
+      {"q": "听一听，前面有危险或水坑时怎么提醒伙伴？", "say": "Watch out!", "options": ["小心 / 当心！", "做个好梦！", "不客气！", "好主意！"], "answer": 0, "explain": "Watch out! 是紧急提醒“小心、当心”！", "skill": "EN11"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "晚上九点该上床睡觉了，用英语怎么说？", "options": ["Time for bed", "Eat breakfast", "Open your book", "Raise my hand"], "answer": 0, "explain": "bed 是床，Time for bed 就是“该上床睡觉啦”。", "skill": "EN11"},
+      {"q": "排队玩滑梯，你玩完一次请后面的小伙伴上场，应该说？", "options": ["Your turn!", "I'm thirsty", "Brush my teeth", "I'm sorry"], "answer": 0, "explain": "Your turn! 表示“轮到你啦”！", "skill": "EN11"},
+      {"q": "好朋友没考好有点难过，你想安慰他“别担心”，可以说？", "options": ["Don't worry!", "Watch out!", "I'm hungry", "Wake up!"], "answer": 0, "explain": "Don't worry! 是温暖的安慰语“别担心”。", "skill": "EN11"},
+      {"q": "吃到妈妈做的美味晚餐，竖起大拇指夸“太好吃了”怎么说？", "options": ["So yummy!", "Excuse me", "Time for bed", "Wait for me!"], "answer": 0, "explain": "So yummy! 表示“太好吃了”！", "skill": "EN11"}
+    ]
+  },
+  "reward": {
+    "part": "part_dialogue_antenna",
+    "part_name": "双语星联天线",
+    "card": "card_daily_talker",
+    "card_name": "日常口语小达人卡",
+    "card_text": "起床刷牙到操场击掌，48 句日常英语张口就来！"
+  }
+}

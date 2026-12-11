@@ -1,0 +1,40 @@
+{
+  "id": "pro-29",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "日常短语①：礼貌魔法词与校园口语",
+  "order": 29,
+  "skills": ["EN10"],
+  "intro": "每天见面、道谢、道歉和上课发言最常用的英语魔法短语，听一听、开口说出来！",
+  "learn": [
+    {"emoji": "🙏", "title": "感谢与回应：Thank you / You're welcome", "text": "别人帮助了你，微笑着说 “Thank you so much!”（非常感谢）；别人感谢你时，礼貌回答 “You're welcome!”（不客气）！", "speak": "Thank you so much! You're welcome!"},
+    {"emoji": "🙇", "title": "道歉与借过：I'm sorry / Excuse me", "text": "不小心碰到了别人说 “I'm sorry”（对不起），对方回答 “That's okay!”（没关系）；想请别人让路或打扰一下说 “Excuse me”！", "speak": "I'm sorry. That's okay! Excuse me."},
+    {"emoji": "🏫", "title": "课堂小达人：Raise my hand / Let me try", "text": "上课发言先举手 “Raise my hand”，打开书本是 “Open your book”，想勇敢试一试大声说 “Let me try!”！", "speak": "Raise my hand. Open your book. Let me try!"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语短语发音，选出它对应的中文意思！",
+    "questions": [
+      {"q": "听一听，这句英语短语是什么意思？", "say": "Thank you so much!", "options": ["非常感谢！", "对不起", "明天见！", "打开你的书"], "answer": 0, "explain": "Thank you so much 表示“非常感谢”！", "skill": "EN10"},
+      {"q": "听一听，老师让你做什么动作？", "say": "Open your book", "options": ["举手发言", "打开你的书", "洗洗手", "闭上眼睛"], "answer": 1, "explain": "Open your book 是课堂常用语“打开你的书”。", "skill": "EN10"},
+      {"q": "听一听，想请别人让一让或打扰一下时说的是？", "say": "Excuse me", "options": ["不客气", "打扰一下 / 借过", "太好吃了", "做个好梦"], "answer": 1, "explain": "Excuse me 常用于礼貌借过或请教别人之前。", "skill": "EN10"},
+      {"q": "听一听，勇敢举手想试一试时怎么说？", "say": "Let me try!", "options": ["让我试一试！", "我饿了", "别担心", "明天见"], "answer": 0, "explain": "Let me try 表示“让我试一试”！", "skill": "EN10"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "别人对你说 Thank you，你应该礼貌回答？", "options": ["You're welcome!", "I'm sorry", "Wake up!", "I'm hungry"], "answer": 0, "explain": "You're welcome! 是“不客气”的意思。", "skill": "EN10"},
+      {"q": "不小心碰掉同桌的铅笔盒，应该马上说？", "options": ["I'm sorry", "Good idea!", "So yummy!", "High five!"], "answer": 0, "explain": "I'm sorry 表示“对不起”。", "skill": "EN10"},
+      {"q": "放学跟老师和同学挥手约好明天见，用英语怎么说？", "options": ["See you tomorrow!", "Brush my teeth", "Open your book", "Time for bed"], "answer": 0, "explain": "tomorrow 是明天，See you tomorrow 就是“明天见”！", "skill": "EN10"},
+      {"q": "需要请大人或老师帮忙时，最有礼貌的说法是？", "options": ["Help me, please", "Watch out!", "I'm full", "My turn!"], "answer": 0, "explain": "加上魔法词 please：Help me, please（请帮帮我）。", "skill": "EN10"}
+    ]
+  },
+  "reward": {
+    "part": "part_polite_mic",
+    "part_name": "礼貌声波扩音器",
+    "card": "card_polite_phrases",
+    "card_name": "礼貌魔法口语卡",
+    "card_text": "Thank you、Excuse me 常挂嘴边，走到哪都是受欢迎的小绅士！"
+  }
+}

@@ -150,7 +150,7 @@ class GenerateDraftIn(BaseModel):
 class QuestRewardIn(BaseModel):
     """英语卡牌大冒险通关奖励同步。"""
 
-    mode: str = Field(pattern=r"^(battle|chase|talk|speak|chest)$")
+    mode: str = Field(pattern=r"^(battle|chase|talk|speak|phrases|chest)$")
     energy: int = Field(ge=1, le=15)
     label: str = Field(default="", max_length=40)
 

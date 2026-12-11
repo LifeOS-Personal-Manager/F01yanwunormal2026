@@ -1,13 +1,13 @@
-// 安迪英语卡牌大冒险（移植自 card-quest-english，100% CSP 合规原生模块）
-// 包含：9 大词组 111 词卡牌对战、36 句奶酪大追逐、7 大情景世界 38 场对话、跟我说、111 张卡牌收藏册。
+// 安迪英语卡牌大冒险（移植自 card-quest-english 并扩充日常短语特训，100% CSP 合规原生模块）
+// 包含：9 大词组 111 词卡牌对战、6 大主题 48 条日常短语互动、36 句奶酪大追逐、7 大情景世界 38 场对话、跟我说、111 张词卡册。
 
-import { api } from "./api.js?v=20261211f";
-import { speak, stopSpeak, prefetchSpeech } from "./speech.js?v=20261211f";
-import { playSfx } from "./sfx.js?v=20261211f";
-import { esc } from "./games.js?v=20261211f";
+import { api } from "./api.js?v=20261211g";
+import { speak, stopSpeak, prefetchSpeech } from "./speech.js?v=20261211g";
+import { playSfx } from "./sfx.js?v=20261211g";
+import { esc } from "./games.js?v=20261211g";
 
 const STORE_KEY = "ys_english_quest_v1";
-const DEF_SAVE = { cards: {}, wrongMap: {}, scenes: {}, daily: {}, zh: true, spoken: 0, chase: 0 };
+const DEF_SAVE = { cards: {}, wrongMap: {}, scenes: {}, phrases: {}, daily: {}, zh: true, spoken: 0, chase: 0 };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 const shuffle = (a) => {
@@ -27,7 +27,9 @@ const todayKey = () => {
 function loadSave() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY));
-    if (raw && typeof raw === "object") return { ...structuredClone(DEF_SAVE), ...raw };
+    if (raw && typeof raw === "object") {
+      return { ...structuredClone(DEF_SAVE), ...raw, phrases: { ...(raw.phrases || {}) } };
+    }
   } catch { /* 忽略损坏存档 */ }
   return structuredClone(DEF_SAVE);
 }
@@ -75,6 +77,8 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
   const WORDS = CATS.flatMap((c) => c.words.map((w) => ({ ...w, cat: c.id })));
   const SENTS = data.sentences || [];
   const WORLDS = data.worlds || [];
+  const PHRASE_PACKS = data.phrase_packs || [];
+  const ALL_PHRASES = PHRASE_PACKS.flatMap((p) => p.items.map((it) => ({ ...it, packId: p.id, packName: p.name })));
   const MONSTERS = data.monsters || [{ n: "Space Bug", e: "👾" }];
   const totalScenes = WORLDS.reduce((acc, w) => acc + w.scenes.length, 0);
 
@@ -107,10 +111,11 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
 
   const daily = () => {
     const t = todayKey();
-    if (S.daily.date !== t) S.daily = { date: t, battle: 0, chase: 0, talk: 0, speak: 0, chest: false };
+    if (S.daily.date !== t) S.daily = { date: t, battle: 0, chase: 0, talk: 0, speak: 0, phrases: 0, chest: false };
     return S.daily;
   };
   const cardCount = () => Object.keys(S.cards).length;
+  const phraseCount = () => Object.keys(S.phrases || {}).length;
   const grantCard = (wordObj) => {
     const c = S.cards[wordObj.w];
     if (c) { c.lv = Math.min(3, c.lv + 1); persist(S); return false; }
@@ -264,12 +269,17 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
     const allDone = missions.every(([k]) => d[k] > 0);
     root.innerHTML = `<div class="panel" style="border-color:var(--pro)">
       ${header("安迪英语卡牌大冒险 · Card Quest", null)}
-      <p class="muted">👋 Hello, <b>${esc(name)}</b>! 111 个英语词卡、36 句拼句追逐、${WORLDS.length} 大情景世界 ${totalScenes} 场英语对话，通关直接赚取机甲基地能量 ⚡！</p>
+      <p class="muted">👋 Hello, <b>${esc(name)}</b>! 111 个英语词卡、<b>${ALL_PHRASES.length} 条日常高频短语互动</b>、36 句拼句追逐、${WORLDS.length} 大情景世界 ${totalScenes} 场英语对话，通关直接赚取机甲基地能量 ⚡！</p>
       <div class="eq-missions">
         ${missions.map(([k, t]) => `<span class="chip" style="${d[k] > 0 ? "border-color:var(--good);color:var(--good)" : ""}">${d[k] > 0 ? "✅" : "⬜"} ${t}</span>`).join("")}
+        <span class="chip" style="${(d.phrases || 0) > 0 ? "border-color:var(--good);color:var(--good)" : ""}">${(d.phrases || 0) > 0 ? "✅" : "⬜"} 💬 练1组日常短语</span>
         <button type="button" class="btn small ${allDone && !d.chest ? "orange" : "ghost"}" data-chest>${d.chest ? "🎉 今日宝箱已领" : "🎁 领今日宝箱"}</button>
       </div>
       <div class="grid2" style="margin-top:12px">
+        <button type="button" class="card eq-tile" style="--c:#38e1ff" data-mode="phrases">
+          <div class="row spread"><span class="big">💬</span><span class="chip" style="border-color:var(--cyan);color:var(--cyan)">已掌握 ${phraseCount()}/${ALL_PHRASES.length}</span></div>
+          <div class="t" style="color:var(--cyan)">日常短语互动特训</div>
+          <div class="muted">${PHRASE_PACKS.length} 大生活主题 · 听音辨义 + 真实情景应答 + 积木拼词跟读</div></button>
         <button type="button" class="card eq-tile" style="--c:#ff5a4e" data-mode="battle">
           <div class="big">⚔️</div><div class="t">单词卡牌对战</div>
           <div class="muted">9 大卡组 · ${WORDS.length} 个词卡 · 错题加权复习</div></button>
@@ -282,9 +292,9 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
         <button type="button" class="card eq-tile" style="--c:#3aa0ff" data-mode="speak">
           <div class="big">🎤</div><div class="t">跟我说 Say It!</div>
           <div class="muted">听音跟读 · 支持语音识别 / 录音回放对比</div></button>
-      </div>
-      <div style="margin-top:12px">
-        <button type="button" class="btn ghost block" data-mode="album">📒 打开英语卡牌收藏册（已收集 ${cardCount()} / ${WORDS.length}）</button>
+        <button type="button" class="card eq-tile" style="--c:#a86bff" data-mode="album">
+          <div class="big">📒</div><div class="t">111 张词卡收藏册</div>
+          <div class="muted">点击词卡点读发音 · 已收集 ${cardCount()} / ${WORDS.length}</div></button>
       </div>
     </div>`;
     bindHeader(null, showHub);
@@ -671,8 +681,287 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
     root.querySelectorAll("[data-card]").forEach((b) => (b.onclick = () => { playSfx("ok"); speak(b.dataset.card); }));
   };
 
+  // ---------- 6.5 日常短语互动特训（听音辨义 + 真实情景应答 + 积木拼词跟读 + 点读图鉴） ----------
+  const showPhrasesMenu = (activePackId = "routine") => {
+    stopAudioAll();
+    if (!PHRASE_PACKS.length) { showHub(); return; }
+    const pack = PHRASE_PACKS.find((p) => p.id === activePackId) || PHRASE_PACKS[0];
+    prefetchSpeech(pack.items.slice(0, 3).map((x) => x.en));
+
+    root.innerHTML = `<div class="panel" style="border-color:var(--cyan)">
+      ${header(`💬 日常短语互动特训（已点亮 ${phraseCount()}/${ALL_PHRASES.length}）`, showHub)}
+      <p class="muted">每天在家和学校都能开口说的 48 条地道短语！先选一个主题点读热身，或直接开始三种互动闯关：</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(155px,1fr));margin:10px 0">
+        ${PHRASE_PACKS.map((p) => {
+          const got = p.items.filter((it) => S.phrases[it.en]).length;
+          const isCur = p.id === pack.id;
+          return `<div class="card" style="--c:${p.color};${isCur ? `outline:2px solid ${p.color}` : ""}" data-sel-pack="${esc(p.id)}">
+            <div class="row spread"><span style="font-size:28px">${esc(p.icon)}</span><span class="chip">${got}/${p.items.length}</span></div>
+            <div class="t" style="font-size:16.5px;color:${p.color}">${esc(p.name)}</div>
+            <div class="muted" style="font-size:12.5px">${esc(p.en)}</div>
+            <button type="button" class="btn small orange block" style="margin-top:8px" data-go-pack="${esc(p.id)}">开始互动 ▶</button>
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="row spread" style="margin-top:12px">
+        <h3 style="margin:0;color:${pack.color}">${esc(pack.icon)} ${esc(pack.name)} · 点读预习卡（点击即可发音）</h3>
+        <button type="button" class="btn small" data-go-mix>🎲 全主题综合随机闯关</button>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        ${pack.items.map((it) => {
+          const starsCnt = Math.min(3, S.phrases[it.en] || 0);
+          return `<button type="button" class="card eq-tile" style="--c:${pack.color};padding:12px" data-say-ph="${esc(it.en)}">
+            <div class="row spread">
+              <span style="font-size:24px">${esc(it.e)} <b style="font-size:18px;color:#fff">${esc(it.en)}</b></span>
+              <span class="stars" style="font-size:13px">${starsCnt ? "★".repeat(starsCnt) : "🔊"}</span>
+            </div>
+            <div style="color:${pack.color};font-weight:700;margin-top:3px">${esc(it.zh)}</div>
+            <div class="muted" style="font-size:12.5px;margin-top:2px">情境：${esc(it.sit.replace(/[:：]$/, ""))}</div>
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+
+    bindHeader(showHub, () => showPhrasesMenu(pack.id));
+    root.querySelectorAll("[data-sel-pack]").forEach((el) => {
+      el.onclick = (ev) => {
+        if (ev.target.closest("[data-go-pack]")) return;
+        showPhrasesMenu(el.dataset.selPack);
+      };
+    });
+    root.querySelectorAll("[data-go-pack]").forEach((b) => {
+      b.onclick = (ev) => { ev.stopPropagation(); startPhrases(b.dataset.goPack, "mix"); };
+    });
+    root.querySelector("[data-go-mix]").onclick = () => startPhrases("ALL", "mix");
+    root.querySelectorAll("[data-say-ph]").forEach((b) => {
+      b.onclick = () => { playSfx("ok"); speak(b.dataset.sayPh); };
+    });
+  };
+
+  const startPhrases = (packId = "ALL", drill = "mix") => {
+    stopAudioAll();
+    const pack = PHRASE_PACKS.find((p) => p.id === packId);
+    const sourcePool = pack ? pack.items : ALL_PHRASES;
+    if (!sourcePool.length) { showPhrasesMenu(); return; }
+    const titleLabel = pack ? `${pack.icon} ${pack.name}` : "🎲 全主题日常短语";
+    const color = pack ? pack.color : "var(--cyan)";
+
+    // 优先抽取掌握次数少的短语，每轮 6 题
+    const sorted = [...shuffle(sourcePool)].sort((a, b) => (S.phrases[a.en] || 0) - (S.phrases[b.en] || 0));
+    const queue = sorted.slice(0, Math.min(6, sorted.length));
+    let idx = 0;
+    let score = 0;
+
+    const nextStep = (ok, phraseEn) => {
+      if (ok) {
+        score++;
+        S.phrases[phraseEn] = (S.phrases[phraseEn] || 0) + 1;
+        persist(S);
+      }
+      idx++;
+      showQ();
+    };
+
+    const showQ = () => {
+      if (disposed) return;
+      stopAudioAll();
+      if (idx >= queue.length) {
+        const d = daily();
+        d.phrases = (d.phrases || 0) + 1;
+        persist(S);
+        playSfx("win");
+        speak("Awesome! You mastered daily phrases!");
+        syncEnergy("phrases", 9, `日常短语 ${pack ? pack.name : "综合特训"}`);
+        root.innerHTML = `<div class="panel" style="border-color:var(--good);text-align:center">
+          ${header("🏆 日常短语特训完成！", () => showPhrasesMenu(pack ? pack.id : "routine"))}
+          <div style="font-size:58px">💬🌟</div>
+          <h3>本轮答对 ${score} / ${queue.length} 题 · 已累计掌握 ${phraseCount()} / ${ALL_PHRASES.length} 条日常短语！</h3>
+          <div class="row" style="justify-content:center;margin-top:12px">
+            <button type="button" class="btn orange" data-again>🔄 再练一轮</button>
+            <button type="button" class="btn ghost" data-menu>📚 换其他主题</button>
+          </div>
+        </div>`;
+        bindHeader(() => showPhrasesMenu(pack ? pack.id : "routine"), () => showPhrasesMenu(pack ? pack.id : "routine"));
+        root.querySelector("[data-again]").onclick = () => startPhrases(packId, drill);
+        root.querySelector("[data-menu]").onclick = () => showPhrasesMenu(pack ? pack.id : "routine");
+        return;
+      }
+
+      const item = queue[idx];
+      const nextItem = queue[idx + 1];
+      prefetchSpeech([item.en, nextItem?.en].filter(Boolean));
+      const others = shuffle(ALL_PHRASES.filter((x) => x.en !== item.en)).slice(0, 3);
+      const qType = drill === "mix" ? ["listen", "situation", "build"][idx % 3] : drill;
+
+      const drillBar = `<div class="chips-wrap" style="margin-bottom:8px">
+        ${[
+          ["mix", "🎯 三合一闯关"],
+          ["listen", "👂 专练听音辨义"],
+          ["situation", "🎭 专练情景应答"],
+          ["build", "🧩 专练拼词+跟读"],
+        ].map(([k, lb]) => `<button type="button" class="chip-btn" data-drill="${k}" style="${drill === k ? `border-color:${color};color:${color}` : ""}">${lb}</button>`).join("")}
+        <span class="chip">进度 ${idx + 1} / ${queue.length}</span>
+      </div>`;
+
+      // -------- 玩法 A：听音选中文与情景图标 --------
+      if (qType === "listen") {
+        const opts = shuffle([item, ...others]);
+        let locked = false;
+        root.innerHTML = `<div class="panel" style="border-color:${color}">
+          ${header(`💬 ${titleLabel}`, () => showPhrasesMenu(pack ? pack.id : "routine"))}
+          ${drillBar}
+          <div class="learn-card" style="min-height:150px">
+            <p class="muted">👂 仔细听英语短语，选出它对应的意思！</p>
+            <div><button type="button" class="speak" data-say title="再听一遍">🔊</button></div>
+            ${S.zh ? `<div class="muted" style="font-size:13px;margin-top:6px">提示图标：${esc(item.e)}</div>` : ""}
+          </div>
+          <div class="opts">
+            ${opts.map((o, k) => `<button type="button" class="opt" data-k="${k}">${esc(o.e)} ${esc(o.zh)}</button>`).join("")}
+          </div>
+          <div class="fb"></div>
+        </div>`;
+        bindHeader(() => showPhrasesMenu(pack ? pack.id : "routine"), showQ);
+        root.querySelectorAll("[data-drill]").forEach((b) => (b.onclick = () => startPhrases(packId, b.dataset.drill)));
+        root.querySelector("[data-say]").onclick = () => speak(item.en);
+        speak(item.en);
+
+        root.querySelectorAll(".opt").forEach((b) => {
+          b.onclick = () => {
+            if (locked) return;
+            locked = true;
+            const picked = opts[+b.dataset.k];
+            const ok = picked.en === item.en;
+            playSfx(ok ? "ok" : "bad");
+            b.classList.add(ok ? "right" : "wrong");
+            if (!ok) opts.forEach((o, j) => { if (o.en === item.en) root.querySelectorAll(".opt")[j].classList.add("right"); });
+            speak(item.en);
+            root.querySelector(".fb").innerHTML = `
+              <div class="feedback ${ok ? "" : "bad"}">${ok ? "✅ 听得真准！" : "💡 记住这句："} <b>${esc(item.en)}</b> = ${esc(item.zh)}</div>
+              <button type="button" class="btn block" data-next>下一题 ▶</button>`;
+            root.querySelector("[data-next]").onclick = () => nextStep(ok, item.en);
+          };
+        });
+        return;
+      }
+
+      // -------- 玩法 B：真实生活情境应答 --------
+      if (qType === "situation") {
+        const opts = shuffle([item, ...others]);
+        let locked = false;
+        root.innerHTML = `<div class="panel" style="border-color:${color}">
+          ${header(`💬 ${titleLabel}`, () => showPhrasesMenu(pack ? pack.id : "routine"))}
+          ${drillBar}
+          <div class="learn-card" style="min-height:150px">
+            <div class="emoji" style="font-size:50px">${esc(item.e)}</div>
+            <p style="font-size:19px">${esc(item.sit)}</p>
+            <div><button type="button" class="speak" data-read-sit title="朗读情境">🔊</button></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${opts.map((o, k) => `<div class="eq-ropt" data-row="${k}">
+              <button type="button" class="hud-btn" data-hear="${k}" title="试听发音">🔊</button>
+              <button type="button" class="eq-rpick" data-pick="${k}">
+                <div style="font-weight:700;font-size:18px">${esc(o.en)}</div>
+                ${S.zh ? `<div class="muted">${esc(o.zh)}</div>` : ""}
+              </button>
+            </div>`).join("")}
+          </div>
+          <div class="fb"></div>
+        </div>`;
+        bindHeader(() => showPhrasesMenu(pack ? pack.id : "routine"), showQ);
+        root.querySelectorAll("[data-drill]").forEach((b) => (b.onclick = () => startPhrases(packId, b.dataset.drill)));
+        root.querySelector("[data-read-sit]").onclick = () => speak(item.sit);
+        root.querySelectorAll("[data-hear]").forEach((b) => (b.onclick = () => speak(opts[+b.dataset.hear].en)));
+
+        root.querySelectorAll("[data-pick]").forEach((b) => {
+          b.onclick = () => {
+            if (locked) return;
+            locked = true;
+            const k = +b.dataset.pick;
+            const picked = opts[k];
+            const ok = picked.en === item.en;
+            playSfx(ok ? "ok" : "bad");
+            root.querySelector(`[data-row="${k}"]`)?.classList.add(ok ? "right" : "wrong");
+            if (!ok) {
+              opts.forEach((o, j) => { if (o.en === item.en) root.querySelector(`[data-row="${j}"]`)?.classList.add("right"); });
+            }
+            speak(item.en);
+            root.querySelector(".fb").innerHTML = `
+              <div class="feedback ${ok ? "" : "bad"}">${ok ? "🎭 情境对答满分！" : "💡 这时最地道的是："} <b>${esc(item.en)}</b>（${esc(item.zh)}）</div>
+              <button type="button" class="btn block" data-next>下一题 ▶</button>`;
+            root.querySelector("[data-next]").onclick = () => nextStep(ok, item.en);
+          };
+        });
+        return;
+      }
+
+      // -------- 玩法 C：短语单词积木拼装 + 开口跟读 --------
+      const words = item.en.split(/\s+/);
+      const extraWords = others.flatMap((o) => o.en.split(/\s+/)).filter((w) => !words.includes(w));
+      const tileList = shuffle([
+        ...words.map((w, i) => ({ w, idx: i, real: true })),
+        ...(extraWords.length ? [{ w: extraWords[0], idx: -1, real: false }] : []),
+      ]);
+      let step = 0;
+      let mistakes = 0;
+
+      root.innerHTML = `<div class="panel" style="border-color:${color}">
+        ${header(`💬 ${titleLabel}`, () => showPhrasesMenu(pack ? pack.id : "routine"))}
+        ${drillBar}
+        <div class="learn-card" style="min-height:130px">
+          <div style="font-size:46px">${esc(item.e)}</div>
+          <div class="t" style="font-size:21px">${esc(item.zh)}</div>
+          <div class="muted">${esc(item.sit)}</div>
+          <div style="margin-top:6px"><button type="button" class="speak" data-say title="听示范发音">🔊</button></div>
+        </div>
+        <div class="slots" style="justify-content:center">
+          ${words.map((_, i) => `<div class="slot" data-pslot="${i}">第 ${i + 1} 词</div>`).join("")}
+        </div>
+        <div class="chips-wrap" style="justify-content:center" data-ptiles>
+          ${tileList.map((t, k) => `<button type="button" class="btn small ghost" data-pt="${k}" style="text-transform:none;font-size:18px">${esc(t.w)}</button>`).join("")}
+        </div>
+        <div data-pmic></div>
+      </div>`;
+
+      bindHeader(() => showPhrasesMenu(pack ? pack.id : "routine"), showQ);
+      root.querySelectorAll("[data-drill]").forEach((b) => (b.onclick = () => startPhrases(packId, b.dataset.drill)));
+      root.querySelector("[data-say]").onclick = () => speak(item.en);
+      speak(item.en);
+
+      root.querySelectorAll("[data-pt]").forEach((btn) => {
+        btn.onclick = () => {
+          if (step >= words.length) return;
+          const tile = tileList[+btn.dataset.pt];
+          if (tile.w.toLowerCase() === words[step].toLowerCase()) {
+            playSfx("ok");
+            speak(words[step].replace(/[!?,]/g, ""));
+            const sl = root.querySelector(`[data-pslot="${step}"]`);
+            if (sl) { sl.textContent = words[step]; sl.classList.add("fill"); }
+            btn.disabled = true;
+            btn.style.opacity = "0.28";
+            step++;
+            if (step === words.length) {
+              after(() => speak(item.en), 280);
+              const tilesWrap = root.querySelector("[data-ptiles]");
+              if (tilesWrap) tilesWrap.innerHTML = "";
+              renderMicBox(root.querySelector("[data-pmic]"), item.en, () => nextStep(mistakes <= 1, item.en), "下一题 ▶");
+            }
+          } else {
+            mistakes++;
+            playSfx("bad");
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+          }
+        };
+      });
+    };
+
+    showQ();
+  };
+
   const openMode = (mode) => {
     if (mode === "battle") showBattleMenu();
+    else if (mode === "phrases") showPhrasesMenu();
     else if (mode === "chase") startChase();
     else if (mode === "talk") showWorlds();
     else if (mode === "speak") startSpeak();

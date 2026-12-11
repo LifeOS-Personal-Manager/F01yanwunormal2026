@@ -2,10 +2,10 @@
 // 每个模板签名：run(el, data, done)，返回清理函数 cleanup()，结束时调用 done(results)；
 // results 每项 {qkey, correct}，qkey 为 p<i>（练习题）、b<i>（战斗题）或 "practice"（整体判定的游戏）。
 
-import { speak, stopSpeak, prefetchSpeech } from "./speech.js?v=20261211f";
-import { mechaSVG, virusSVG } from "./mecha.js?v=20261211f";
-import { playSfx } from "./sfx.js?v=20261211f";
-import { renderQuestionVisual } from "./visuals.js?v=20261211f";
+import { speak, stopSpeak, prefetchSpeech } from "./speech.js?v=20261211g";
+import { mechaSVG, virusSVG } from "./mecha.js?v=20261211g";
+import { playSfx } from "./sfx.js?v=20261211g";
+import { renderQuestionVisual } from "./visuals.js?v=20261211g";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };

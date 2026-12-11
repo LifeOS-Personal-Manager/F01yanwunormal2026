@@ -52,6 +52,9 @@ def collect_phrases(content_dir: Path) -> list[tuple[str, str]]:
             add(w["w"], "en-US")
     for s in eq.get("sentences", []):  # type: ignore[union-attr]
         add(s["en"], "en-US")
+    for pack in eq.get("phrase_packs", []):  # type: ignore[union-attr]
+        for it in pack.get("items", []):
+            add(it["en"], "en-US")
 
     add("太厉害了，三星通关！", "zh-CN")
     add("任务完成，继续加油！", "zh-CN")

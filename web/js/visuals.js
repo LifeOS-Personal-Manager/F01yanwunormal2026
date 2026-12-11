@@ -1,7 +1,7 @@
 // 一年级可视化交互教具、星际闯关航线图、荣誉勋章墙与家长六维能力雷达（纯原生 SVG + Web Audio，100% CSP 合规）。
 
-import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261211f";
-import { speak } from "./speech.js?v=20261211f";
+import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261211g";
+import { speak } from "./speech.js?v=20261211g";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -436,6 +436,21 @@ export function renderLessonVisual(lesson, cardIndex = 0) {
       return pinyinTonesWidget();
     }
     return tianzigeWidget(extractChineseChars(c.title || lesson.title, c.text || ""));
+  }
+
+  if (sub === "英语启蒙") {
+    const quotes = [...String(c.text || "").matchAll(/[“"]([^”"A-Za-z]*[A-Za-z][^”"]*)[”"]/g)].map((m) => m[1].trim());
+    if (quotes.length) {
+      return `<div class="vis-box">
+        <div class="row spread" style="margin-bottom:6px">
+          <span class="vis-tag">英语口语点读卡 · 点击气泡听地道发音</span>
+          <a class="chip-btn" href="#/english-quest/phrases" style="text-decoration:none">💬 48句短语特训 ▶</a>
+        </div>
+        <div class="chips-wrap" style="justify-content:center">
+          ${quotes.slice(0, 5).map((ph) => `<button type="button" class="btn small ghost" data-say-inline="${esc(ph)}" style="text-transform:none">🔊 ${esc(ph)}</button>`).join("")}
+        </div>
+      </div>`;
+    }
   }
 
   if (sub === "科学" && /水循环|蒸发|变成雨/.test(text)) return waterCycleSVG();

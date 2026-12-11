@@ -1,19 +1,19 @@
 // 云学堂特攻队 · 前端主程序：路由、各页面、使用时长守护。
 
-import { api, ApiError } from "./api.js?v=20261211f";
-import { mechaSVG } from "./mecha.js?v=20261211f";
-import { speak, stopSpeak, canSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261211f";
-import { runPractice, runBattle, esc } from "./games.js?v=20261211f";
-import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js?v=20261211f";
-import { mountEnglishQuest } from "./english_quest.js?v=20261211f";
-import { mountMathGym } from "./math_gym.js?v=20261211f";
+import { api, ApiError } from "./api.js?v=20261211g";
+import { mechaSVG } from "./mecha.js?v=20261211g";
+import { speak, stopSpeak, canSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261211g";
+import { runPractice, runBattle, esc } from "./games.js?v=20261211g";
+import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js?v=20261211g";
+import { mountEnglishQuest } from "./english_quest.js?v=20261211g";
+import { mountMathGym } from "./math_gym.js?v=20261211g";
 import {
   renderLessonVisual,
   bindVisualInteractions,
   renderStarRouteMap,
   renderAchievementBadges,
   renderParentRadarSVG,
-} from "./visuals.js?v=20261211f";
+} from "./visuals.js?v=20261211g";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");
@@ -384,11 +384,12 @@ async function sectorView(key, initSub = "ALL") {
     const englishQuestCard = `
       <div class="panel" style="border-color:var(--gold);margin:8px 0 12px">
         <div class="row spread">
-          <div><h3 style="margin:0;color:var(--gold)">🃏 安迪英语卡牌大冒险</h3>
-            <p class="muted" style="margin:4px 0 0">9 大词组 111 个单词卡对战 · 36 句奶酪大追逐 · 7 大情景世界 38 场对话 · 语音跟读</p></div>
+          <div><h3 style="margin:0;color:var(--gold)">🃏 安迪英语卡牌大冒险 & 日常短语特训</h3>
+            <p class="muted" style="margin:4px 0 0">6 大主题 48 条日常短语互动 · 9 大词组 111 个单词卡对战 · 36 句拼句追逐 · 38 场情景对话</p></div>
           <a class="btn orange small" href="#/english-quest">开始冒险 ▶</a>
         </div>
         <div class="chips-wrap" style="margin-top:8px">
+          <a class="chip-btn" href="#/english-quest/phrases" style="text-decoration:none;border-color:var(--cyan);color:var(--cyan)">💬 日常短语互动(48句)</a>
           <a class="chip-btn" href="#/english-quest/battle" style="text-decoration:none">⚔️ 单词卡牌对战</a>
           <a class="chip-btn" href="#/english-quest/chase" style="text-decoration:none">🐭🧀 奶酪大追逐</a>
           <a class="chip-btn" href="#/english-quest/talk" style="text-decoration:none">🌍🎭 情景世界(38场景)</a>

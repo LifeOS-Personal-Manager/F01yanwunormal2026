@@ -1,10 +1,10 @@
 // 言午数学思维特训营（6 大真互动益智挑战舱，纯原生 SVG/DOM + Web Audio，100% CSP 合规）
 // 包含：1.舒尔特专注方格  2.七巧板空间工坊  3.数感算式配对翻牌  4.星际数字迷宫  5.找规律侦探社  6.能量汉诺塔
 
-import { api } from "./api.js?v=20261211f";
-import { speak, stopSpeak } from "./speech.js?v=20261211f";
-import { playSfx, playPianoNote } from "./sfx.js?v=20261211f";
-import { esc } from "./games.js?v=20261211f";
+import { api } from "./api.js?v=20261211g";
+import { speak, stopSpeak } from "./speech.js?v=20261211g";
+import { playSfx, playPianoNote } from "./sfx.js?v=20261211g";
+import { esc } from "./games.js?v=20261211g";
 
 const STORE_KEY = "ys_math_gym_v1";
 const DEF_SAVE = {
