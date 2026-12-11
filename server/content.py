@@ -10,10 +10,10 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 
 Sector = Literal["general", "exp", "pro", "quality"]
 SECTORS: dict[str, dict[str, str]] = {
-    "general": {"name": "通识教育", "mecha": "星图号", "color": "#3aa0ff"},
-    "exp": {"name": "经验教育", "mecha": "守护号", "color": "#38d97a"},
-    "pro": {"name": "专业课程", "mecha": "雷霆号", "color": "#ff5a4e"},
-    "quality": {"name": "素质教育", "mecha": "彩虹号", "color": "#ffc83d"},
+    "pro": {"name": "语数英学院", "mecha": "雷霆号", "color": "#ff5a4e", "desc": "数学 · 语文 · 英语核心能力"},
+    "general": {"name": "科学百科舱", "mecha": "星图号", "color": "#3aa0ff", "desc": "自然 · 太空 · 身体 · 中华文化"},
+    "exp": {"name": "安全与自我营", "mecha": "守护号", "color": "#38d97a", "desc": "安全自护 · 情绪管理 · 文明礼仪"},
+    "quality": {"name": "艺体创造馆", "mecha": "彩虹号", "color": "#ffc83d", "desc": "音乐 · 美术 · 运动体能"},
 }
 
 

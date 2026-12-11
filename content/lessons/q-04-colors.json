@@ -1,5 +1,5 @@
 {
-  "id": "q-04", "sector": "quality", "subject": "美术", "order": 4, "skills": ["AR2"],
+  "id": "q-04", "sector": "quality", "subject": "美术", "order": 3, "skills": ["AR2"],
   "title": "彩虹画笔：三原色魔法",
   "intro": "只用三种颜色，就能调出好多颜色！彩虹号的画笔开始调色。",
   "learn": [

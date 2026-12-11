@@ -1,5 +1,5 @@
 {
-  "id": "q-05", "sector": "quality", "subject": "品格", "order": 5, "skills": ["MO1"],
+  "id": "q-05", "sector": "exp", "subject": "自我成长", "order": 7, "skills": ["MO1"],
   "title": "礼仪勋章：文明礼貌用语",
   "intro": "有礼貌的驾驶员最受欢迎！收集礼貌用语，赢得礼仪勋章。",
   "learn": [

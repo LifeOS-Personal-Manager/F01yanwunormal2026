@@ -30,11 +30,17 @@
     {"id": "SA4", "name": "用火用电安全"},
     {"id": "SA5", "name": "防溺水"}
   ]},
-  {"sector": "quality", "subject": "品格与艺体", "basis": "艺术、体育与健康、道德与法治课标", "skills": [
+  {"sector": "exp", "subject": "自我成长", "basis": "道德与法治课标第一学段", "skills": [
     {"id": "EQ1", "name": "情绪管理：生气了怎么办"},
-    {"id": "AR1", "name": "认识乐器"},
-    {"id": "PE1", "name": "运动前热身"},
-    {"id": "AR2", "name": "三原色与混色"},
     {"id": "MO1", "name": "文明礼貌用语"}
+  ]},
+  {"sector": "quality", "subject": "音乐与美术", "basis": "艺术课标第一学段", "skills": [
+    {"id": "AR1", "name": "认识乐器"},
+    {"id": "AR2", "name": "三原色与混色"},
+    {"id": "AR3", "name": "节奏快慢与声音高低"}
+  ]},
+  {"sector": "quality", "subject": "运动与健康", "basis": "体育与健康课标第一学段", "skills": [
+    {"id": "PE1", "name": "运动前热身"},
+    {"id": "PE2", "name": "护眼坐姿与日常体能"}
   ]}
 ]

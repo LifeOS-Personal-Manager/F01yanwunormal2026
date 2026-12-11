@@ -245,29 +245,50 @@ async function homeView() {
         ${offline ? `<a class="card ${offline.status === "approved" ? "done" : ""}" style="--c:var(--good)" href="#/offline"><div class="big">${esc(offline.emoji)}</div>
           <div class="t">${esc(offline.title)}</div><div class="muted">线下任务 · ⚡${offline.energy}${offline.status === "pending" ? " · 等家长确认" : ""}</div></a>` : ""}
       </div></div>
-    <div class="panel"><h2>四大基地</h2><div class="grid2">
+    <div class="panel"><h2>四大成长基地</h2><div class="grid2">
       ${d.sectors.map((s) => `<a class="card sector-card" style="--c:${s.color}" href="#/sector/${s.key}">
         ${mechaSVG({ variant: s.key, color: s.color })}
         <div><div class="t">${esc(s.name)}</div><div class="muted">${esc(s.mecha)} · ${s.done}/${s.total} 关</div>
+        ${s.desc ? `<div class="muted" style="font-size:13px">${esc(s.desc)}</div>` : ""}
         <div class="bar" style="margin-top:6px"><i style="width:${(s.done / Math.max(1, s.total)) * 100}%"></i></div></div></a>`).join("")}
     </div></div>
     ${canSpeak() ? "" : `<p class="muted">提示：当前浏览器不支持语音朗读，文字内容不受影响。</p>`}`, "#/");
   if (S.role === "child" && !d.screen.allowed) lockScreen(d.screen.reason);
 }
 
-// ---------- 板块地图 ----------
+// ---------- 板块地图（多学科基地自动按学科分组与并行解锁） ----------
 async function sectorView(key) {
   const d = await api(`/api/sectors/${key}`);
   const s = d.sector;
   const isParent = S.role === "parent";
-  render(`<div class="panel" style="border-color:${s.color}"><div class="row">
-      <div style="width:90px">${mechaSVG({ variant: key, color: s.color })}</div>
-      <div><h2 style="color:${s.color}">${esc(s.name)}</h2><div class="muted">${esc(s.mecha)} 带队 · ${isParent ? "家长模式下全部关卡可直接预览" : "完成上一关解锁下一关"}</div></div></div></div>
-    <div class="grid">${d.lessons.map((l, i) => (l.unlocked || isParent)
-      ? `<a class="card" style="--c:${s.color}" href="#/lesson/${l.id}"><div class="row spread"><span class="chip">第 ${i + 1} 关</span><span class="stars">${stars(l.stars)}</span></div>
-          <div class="t">${esc(l.title)}</div><div class="muted">${esc(l.subject)} · ${GAME_NAME[l.game] || ""}</div><p class="muted">${esc(l.intro)}</p></a>`
-      : `<div class="card locked"><div class="row spread"><span class="chip">第 ${i + 1} 关</span><span>🔒</span></div><div class="t">${esc(l.title)}</div><div class="muted">完成上一关解锁</div></div>`).join("")}
-    </div><a class="btn ghost" href="#/">◀ 返回基地</a>`, "#/");
+  const subjects = d.subjects && d.subjects.length ? d.subjects : [...new Set(d.lessons.map((l) => l.subject))];
+  let activeSubj = "ALL";
+  const cardHtml = (l, idx) => (l.unlocked || isParent)
+    ? `<a class="card" style="--c:${s.color}" href="#/lesson/${l.id}"><div class="row spread"><span class="chip">第 ${idx + 1} 关</span><span class="stars">${stars(l.stars)}</span></div>
+        <div class="t">${esc(l.title)}</div><div class="muted">${esc(l.subject)} · ${GAME_NAME[l.game] || ""}</div><p class="muted">${esc(l.intro)}</p></a>`
+    : `<div class="card locked"><div class="row spread"><span class="chip">第 ${idx + 1} 关</span><span>🔒</span></div><div class="t">${esc(l.title)}</div><div class="muted">完成本学科上一关解锁</div></div>`;
+
+  const paint = () => {
+    const groups = activeSubj === "ALL" ? subjects : [activeSubj];
+    const body = groups.map((sub) => {
+      const list = d.lessons.filter((l) => l.subject === sub);
+      return `${subjects.length > 1 ? `<h3 style="margin:14px 0 8px;color:${s.color}">${esc(sub)}（${list.length} 关）</h3>` : ""}
+        <div class="grid">${list.map((l, i) => cardHtml(l, i)).join("")}</div>`;
+    }).join("");
+    render(`<div class="panel" style="border-color:${s.color}"><div class="row">
+        <div style="width:90px">${mechaSVG({ variant: key, color: s.color })}</div>
+        <div><h2 style="color:${s.color}">${esc(s.name)}</h2>
+          <div class="muted">${esc(s.mecha)} 带队${s.desc ? ` · ${esc(s.desc)}` : ""}</div>
+          <div class="muted" style="font-size:13px">${isParent ? "家长模式下全部关卡可直接预览" : "每个学科第 1 关已开启，完成上一关解锁下一关"}</div></div></div>
+        ${subjects.length > 1 ? `<div class="chips-wrap" style="margin-top:10px">
+          <button type="button" class="chip-btn" data-sub="ALL" style="${activeSubj === "ALL" ? `border-color:${s.color};color:${s.color}` : ""}">全部（${d.lessons.length}）</button>
+          ${subjects.map((sub) => `<button type="button" class="chip-btn" data-sub="${esc(sub)}" style="${activeSubj === sub ? `border-color:${s.color};color:${s.color}` : ""}">${esc(sub)}</button>`).join("")}
+        </div>` : ""}</div>
+      ${body}
+      <div style="margin-top:12px"><a class="btn ghost" href="#/">◀ 返回基地</a></div>`, "#/");
+    $app.querySelectorAll("[data-sub]").forEach((b) => (b.onclick = () => { activeSubj = b.dataset.sub; paint(); }));
+  };
+  paint();
 }
 
 // ---------- 课程：学 → 练 → 战 → 得 ----------

@@ -1,5 +1,5 @@
 {
-  "id": "q-02", "sector": "quality", "subject": "音乐", "order": 2, "skills": ["AR1"],
+  "id": "q-02", "sector": "quality", "subject": "音乐", "order": 1, "skills": ["AR1"],
   "title": "旋律音箱：认识乐器",
   "intro": "彩虹号的音箱要升级！认识不同的乐器和它们怎么发声。",
   "learn": [

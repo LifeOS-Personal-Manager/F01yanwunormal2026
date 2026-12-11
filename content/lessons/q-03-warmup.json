@@ -1,5 +1,5 @@
 {
-  "id": "q-03", "sector": "quality", "subject": "运动", "order": 3, "skills": ["PE1"],
+  "id": "q-03", "sector": "quality", "subject": "运动", "order": 2, "skills": ["PE1"],
   "title": "动力关节：运动前热身",
   "intro": "机甲出动前要先预热关节！运动前热身，可以避免受伤。",
   "learn": [

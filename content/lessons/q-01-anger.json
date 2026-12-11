@@ -1,5 +1,5 @@
 {
-  "id": "q-01", "sector": "quality", "subject": "品格", "order": 1, "skills": ["EQ1"],
+  "id": "q-01", "sector": "exp", "subject": "自我成长", "order": 6, "skills": ["EQ1"],
   "title": "情绪稳定器：生气了怎么办",
   "intro": "每个人都会生气，机甲驾驶员要学会冷静下来。",
   "learn": [

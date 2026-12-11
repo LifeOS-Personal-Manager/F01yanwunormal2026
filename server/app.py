@@ -256,13 +256,20 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             raise HTTPException(404, "没有这个板块")
         progress = learning.lesson_progress(st.db)
         items = sorted((x for x in st.lessons.values() if x.sector == sector), key=lambda x: x.order)
-        out, unlocked = [], True
+        # 按学科各自形成解锁链：例如语数英学院里数学/语文/英语的第 1 关可并行开启，同科完成上一关解锁下一关
+        subj_unlocked: dict[str, bool] = {}
+        subjects: list[str] = []
+        out = []
         for x in items:
+            if x.subject not in subj_unlocked:
+                subj_unlocked[x.subject] = True
+                subjects.append(x.subject)
             p = progress.get(x.id)
             out.append({"id": x.id, "title": x.title, "subject": x.subject, "intro": x.intro,
-                        "game": x.practice.type, "stars": p["best_stars"] if p else 0, "unlocked": unlocked})
-            unlocked = bool(p)  # 完成上一关才解锁下一关
-        return {"sector": {"key": sector, **SECTORS[sector]}, "lessons": out}
+                        "game": x.practice.type, "stars": p["best_stars"] if p else 0,
+                        "unlocked": subj_unlocked[x.subject]})
+            subj_unlocked[x.subject] = bool(p)
+        return {"sector": {"key": sector, **SECTORS[sector]}, "subjects": subjects, "lessons": out}
 
     @app.get("/api/lessons/{lesson_id}")
     def api_lesson(lesson_id: str, _: str = Depends(need_open)) -> dict[str, Any]:
