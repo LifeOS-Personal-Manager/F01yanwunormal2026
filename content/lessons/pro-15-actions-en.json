@@ -1,0 +1,42 @@
+{
+  "id": "pro-15",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "Action Boost：常用动作英语",
+  "order": 15,
+  "skills": ["EN8"],
+  "intro": "用英语发出动作指令：run, swim, jump, sing, dance, read, draw, clap！",
+  "learn": [
+    {"emoji": "🏃", "title": "run / jump / swim / climb", "text": "run 跑，jump 跳，swim 游泳，climb 爬。I can run and jump!", "speak": "run, jump, swim, climb"},
+    {"emoji": "🎤", "title": "sing / dance / clap / wave", "text": "sing 唱歌，dance 跳舞，clap 拍手，wave 挥手。", "speak": "sing, dance, clap, wave"},
+    {"emoji": "🍽️", "title": "eat / drink / sleep", "text": "eat 吃，drink 喝，sleep 睡觉。", "speak": "eat, drink, sleep"},
+    {"emoji": "📚", "title": "read / draw", "text": "read 阅读，draw 画画。I like to draw!", "speak": "read, draw"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听动作英语指令，选出对应的动作！",
+    "questions": [
+      {"q": "你听到的动作是？", "say": "swim", "options": ["🏊 游泳", "🏃 跑", "🤸 跳", "😴 睡觉"], "answer": 0, "explain": "swim 是游泳。", "skill": "EN8"},
+      {"q": "你听到的动作是？", "say": "dance", "options": ["🎤 唱歌", "💃 跳舞", "👏 拍手", "👋 挥手"], "answer": 1, "explain": "dance 是跳舞。", "skill": "EN8"},
+      {"q": "你听到的动作是？", "say": "draw", "options": ["📚 阅读", "🍽️ 吃", "🎨 画画", "🥤 喝"], "answer": 2, "explain": "draw 是画画。", "skill": "EN8"},
+      {"q": "你听到的动作是？", "say": "climb", "options": ["🏃 跑", "😴 睡觉", "👏 拍手", "🧗 爬"], "answer": 3, "explain": "climb 是爬。", "skill": "EN8"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "I can jump high. 这里的 jump 是？", "options": ["跳", "跑", "游泳", "睡觉"], "answer": 0, "explain": "jump 是跳。", "skill": "EN8"},
+      {"q": "“唱歌”用英语怎么说？", "options": ["dance", "sing", "clap", "wave"], "answer": 1, "explain": "sing 是唱歌。", "skill": "EN8"},
+      {"q": "“阅读”的英语是？", "options": ["draw", "eat", "read", "drink"], "answer": 2, "explain": "read 是阅读。", "skill": "EN8"},
+      {"q": "clap 是哪个动作？", "options": ["挥手", "睡觉", "跑步", "拍手"], "answer": 3, "explain": "clap 是拍手。", "skill": "EN8"},
+      {"q": "“喝水”里的“喝”用英语怎么说？", "options": ["drink", "eat", "sleep", "run"], "answer": 0, "explain": "drink 是喝。", "skill": "EN8"}
+    ]
+  },
+  "reward": {
+    "part": "part_en_actions",
+    "part_name": "疾速动力腿",
+    "card": "card_en_actions",
+    "card_name": "动作指令卡",
+    "card_text": "Run, jump, swim, sing——机甲动作全能响应！"
+  }
+}

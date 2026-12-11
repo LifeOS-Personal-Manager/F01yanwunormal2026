@@ -1,0 +1,42 @@
+{
+  "id": "pro-16",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "Sky & Nature：天气自然英语",
+  "order": 16,
+  "skills": ["EN9"],
+  "intro": "仰望星空和大自然：sun, moon, star, rain, snow, tree, flower, rainbow, cloud, wind！",
+  "learn": [
+    {"emoji": "☀️", "title": "sun / moon / star", "text": "sun 太阳，moon 月亮，star 星星。I see a star!", "speak": "sun, moon, star"},
+    {"emoji": "🌧️", "title": "rain / snow / cloud / wind", "text": "rain 下雨，snow 雪，cloud 云，wind 风。", "speak": "rain, snow, cloud, wind"},
+    {"emoji": "🌳", "title": "tree / flower", "text": "tree 树，flower 花。", "speak": "tree, flower"},
+    {"emoji": "🌈", "title": "rainbow", "text": "rainbow 彩虹！雨后天晴常常能看见漂亮的 rainbow！", "speak": "rainbow"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听天气与自然英语单词，选出对应的画面！",
+    "questions": [
+      {"q": "你听到的词是？", "say": "rainbow", "options": ["🌈 彩虹", "☀️ 太阳", "🌙 月亮", "☁️ 云"], "answer": 0, "explain": "rainbow 是彩虹。", "skill": "EN9"},
+      {"q": "你听到的词是？", "say": "flower", "options": ["🌳 树", "🌸 花", "🌧️ 下雨", "❄️ 雪"], "answer": 1, "explain": "flower 是花。", "skill": "EN9"},
+      {"q": "你听到的词是？", "say": "star", "options": ["☀️ 太阳", "🌬️ 风", "⭐ 星星", "🌙 月亮"], "answer": 2, "explain": "star 是星星。", "skill": "EN9"},
+      {"q": "你听到的词是？", "say": "snow", "options": ["🌧️ 下雨", "☁️ 云", "🌳 树", "❄️ 雪"], "answer": 3, "explain": "snow 是雪。", "skill": "EN9"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "“太阳”用英语怎么说？", "options": ["sun", "moon", "star", "wind"], "answer": 0, "explain": "sun 是太阳。", "skill": "EN9"},
+      {"q": "cloud 是什么？", "options": ["雨", "云", "雪", "花"], "answer": 1, "explain": "cloud 是云。", "skill": "EN9"},
+      {"q": "“树”的英语是？", "options": ["flower", "wind", "tree", "rain"], "answer": 2, "explain": "tree 是树。", "skill": "EN9"},
+      {"q": "moon 代表什么？", "options": ["彩虹", "太阳", "星星", "月亮"], "answer": 3, "explain": "moon 是月亮。", "skill": "EN9"},
+      {"q": "“风”用英语怎么说？", "options": ["wind", "snow", "cloud", "sun"], "answer": 0, "explain": "wind 是风。", "skill": "EN9"}
+    ]
+  },
+  "reward": {
+    "part": "part_en_nature",
+    "part_name": "星穹气象罩",
+    "card": "card_en_nature",
+    "card_name": "自然观察卡",
+    "card_text": "Sun, moon, star, rainbow——用英语描绘大自然！"
+  }
+}

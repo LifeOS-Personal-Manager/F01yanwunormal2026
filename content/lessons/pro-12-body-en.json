@@ -1,0 +1,45 @@
+{
+  "id": "pro-12",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "Mecha Body：身体部位英语",
+  "order": 12,
+  "skills": ["EN5"],
+  "intro": "认识身体各部位的英语名字：eye, ear, nose, mouth, hand, foot, leg, arm！",
+  "learn": [
+    {"emoji": "👁️", "title": "eye / ear / nose / mouth", "text": "eye 眼睛，ear 耳朵，nose 鼻子，mouth 嘴巴。", "speak": "eye, ear, nose, mouth"},
+    {"emoji": "✋", "title": "hand / arm", "text": "hand 手，arm 胳膊。I have two hands!", "speak": "hand, arm"},
+    {"emoji": "🦶", "title": "foot / leg", "text": "foot 脚，leg 腿。Wash your hands!", "speak": "foot, leg"},
+    {"emoji": "🦷", "title": "tooth / hair", "text": "tooth 牙齿，hair 头发。Brush your teeth!", "speak": "tooth, hair"}
+  ],
+  "practice": {
+    "type": "match",
+    "prompt": "把身体部位英语单词和中文配成一对！",
+    "pairs": [
+      ["eye", "👁️ 眼睛"],
+      ["ear", "👂 耳朵"],
+      ["nose", "👃 鼻子"],
+      ["mouth", "👄 嘴巴"],
+      ["hand", "✋ 手"],
+      ["foot", "🦶 脚"]
+    ],
+    "skill": "EN5"
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "“眼睛”用英语怎么说？", "options": ["eye", "ear", "nose", "hair"], "answer": 0, "explain": "eye 是眼睛。", "skill": "EN5"},
+      {"q": "mouth 是哪个部位？", "options": ["鼻子", "嘴巴", "牙齿", "耳朵"], "answer": 1, "explain": "mouth 是嘴巴。", "skill": "EN5"},
+      {"q": "“胳膊”的英语是？", "options": ["leg", "foot", "arm", "hand"], "answer": 2, "explain": "arm 是胳膊。", "skill": "EN5"},
+      {"q": "tooth 是什么？", "options": ["头发", "手", "腿", "牙齿"], "answer": 3, "explain": "tooth 是牙齿。", "skill": "EN5"},
+      {"q": "I have two hands. 这里的 hand 是？", "options": ["手", "脚", "耳朵", "眼睛"], "answer": 0, "explain": "hand 是手。", "skill": "EN5"}
+    ]
+  },
+  "reward": {
+    "part": "part_en_body",
+    "part_name": "传感神经甲",
+    "card": "card_en_body",
+    "card_name": "身体英语卡",
+    "card_text": "Eyes, ears, hands and feet——从头到脚全认识！"
+  }
+}

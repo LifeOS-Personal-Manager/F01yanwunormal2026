@@ -36,6 +36,7 @@ class State:
         self.lessons: dict[str, Lesson] = load_lessons(content_dir)
         self.offline = load_offline_tasks(content_dir)
         self.offline_map = {t.id: t for t in self.offline}
+        self.english_quest = load_json(content_dir, "english_quest.json")
         skills_data = load_json(content_dir, "skills.json")
         self.skills: dict[str, str] = {s["id"]: s["name"] for g in skills_data for s in g["skills"]}  # type: ignore[union-attr]
         self.skill_meta: dict[str, dict[str, str]] = {
@@ -143,6 +144,14 @@ class GenerateDraftIn(BaseModel):
     skill_id: str = Field(min_length=1, max_length=20)
     game_type: str = Field(default="choice", max_length=20)
     topic_hint: str = Field(default="", max_length=100)
+
+
+class QuestRewardIn(BaseModel):
+    """英语卡牌大冒险通关奖励同步。"""
+
+    mode: str = Field(pattern=r"^(battle|chase|talk|speak|chest)$")
+    energy: int = Field(ge=1, le=15)
+    label: str = Field(default="", max_length=40)
 
 
 def create_app(data_dir: Path | None = None, content_dir: Path | None = None) -> FastAPI:
@@ -341,6 +350,19 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             raise HTTPException(429, str(e)) from e
         except llm.LLMError as e:
             raise bad(e) from e
+
+    @app.get("/api/english-quest")
+    def api_english_quest(_: str = Depends(need_open)) -> dict[str, Any]:
+        p = learning.profile(st.db)
+        return {"en_name": p.get("en_name") or p.get("nickname") or "Andy", **(st.english_quest if isinstance(st.english_quest, dict) else {})}
+
+    @app.post("/api/english-quest/reward")
+    def api_english_quest_reward(body: QuestRewardIn, role: str = Depends(need_login)) -> dict[str, Any]:
+        if role == "parent":
+            return {"preview": True, "energy_gained": 0, "status": learning.status(st.db)}
+        reason = f"英语卡牌大冒险 · {body.label or body.mode}"
+        st.db.execute("INSERT INTO energy_log(amount, reason, at) VALUES(?,?,?)", (body.energy, reason, learning.time.time()))
+        return {"preview": False, "energy_gained": body.energy, "status": learning.status(st.db)}
 
     # ---------- 家长端 ----------
     @app.get("/api/parent/overview")

@@ -1,0 +1,42 @@
+{
+  "id": "pro-11",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "Yummy Energy：食物英语单词",
+  "order": 11,
+  "skills": ["EN4"],
+  "intro": "给机甲补充美味能量：apple, banana, milk, bread, cake, cheese, pizza！",
+  "learn": [
+    {"emoji": "🍎", "title": "apple / banana / orange / grapes", "text": "apple 苹果，banana 香蕉，orange 橙子，grapes 葡萄，watermelon 西瓜。", "speak": "apple, banana, orange, grapes, watermelon"},
+    {"emoji": "🥛", "title": "milk / water / juice", "text": "milk 牛奶，water 水，juice 果汁。I want some milk!", "speak": "milk, water, juice"},
+    {"emoji": "🍞", "title": "bread / egg / cake / cheese", "text": "bread 面包，egg 鸡蛋，cake 蛋糕，cheese 奶酪。", "speak": "bread, egg, cake, cheese"},
+    {"emoji": "🍕", "title": "rice / noodles / cookie / pizza", "text": "rice 米饭，noodles 面条，cookie 饼干，pizza 披萨，ice cream 冰淇淋。", "speak": "rice, noodles, cookie, pizza, ice cream"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听食物英语单词，选出对应的美食！",
+    "questions": [
+      {"q": "你听到的食物是？", "say": "watermelon", "options": ["🍉 西瓜", "🍎 苹果", "🍌 香蕉", "🍊 橙子"], "answer": 0, "explain": "watermelon 是西瓜。", "skill": "EN4"},
+      {"q": "你听到的食物是？", "say": "cheese", "options": ["🍞 面包", "🧀 奶酪", "🍰 蛋糕", "🥚 鸡蛋"], "answer": 1, "explain": "cheese 是奶酪。", "skill": "EN4"},
+      {"q": "你听到的食物是？", "say": "noodles", "options": ["🍚 米饭", "🍕 披萨", "🍜 面条", "🍪 饼干"], "answer": 2, "explain": "noodles 是面条。", "skill": "EN4"},
+      {"q": "你听到的饮品是？", "say": "juice", "options": ["🥛 牛奶", "💧 水", "🍦 冰淇淋", "🧃 果汁"], "answer": 3, "explain": "juice 是果汁。", "skill": "EN4"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "“牛奶”用英语怎么说？", "options": ["milk", "water", "juice", "bread"], "answer": 0, "explain": "milk 是牛奶。", "skill": "EN4"},
+      {"q": "cookie 是什么食物？", "options": ["蛋糕", "饼干", "披萨", "胡萝卜"], "answer": 1, "explain": "cookie 是饼干。", "skill": "EN4"},
+      {"q": "“鸡蛋”的英语是？", "options": ["rice", "cake", "egg", "cheese"], "answer": 2, "explain": "egg 是鸡蛋。", "skill": "EN4"},
+      {"q": "I like bananas. 我喜欢吃什么？", "options": ["苹果", "葡萄", "橙子", "香蕉"], "answer": 3, "explain": "banana 是香蕉。", "skill": "EN4"},
+      {"q": "“胡萝卜”用英语怎么说？", "options": ["carrot", "apple", "bread", "pizza"], "answer": 0, "explain": "carrot 是胡萝卜。", "skill": "EN4"}
+    ]
+  },
+  "reward": {
+    "part": "part_en_food",
+    "part_name": "能量补给舱",
+    "card": "card_en_food",
+    "card_name": "美食词霸卡",
+    "card_text": "Milk, bread, noodles, fruit——点餐英语张口就来！"
+  }
+}

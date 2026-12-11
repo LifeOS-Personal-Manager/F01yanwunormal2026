@@ -1,0 +1,45 @@
+{
+  "id": "pro-14",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "Toy Hangar：玩具与物品英语",
+  "order": 14,
+  "skills": ["EN7"],
+  "intro": "清点玩具机库：ball, car, robot, train, kite, bike, plane, card, bag！",
+  "learn": [
+    {"emoji": "🤖", "title": "robot / card / teddy bear", "text": "robot 机器人，card 卡牌，teddy bear 泰迪熊。Let's play cards!", "speak": "robot, card, teddy bear"},
+    {"emoji": "🚗", "title": "car / train / bike / plane / boat", "text": "car 小汽车，train 火车，bike 自行车，plane 飞机，boat 小船。", "speak": "car, train, bike, plane, boat"},
+    {"emoji": "⚽", "title": "ball / kite / book", "text": "ball 球，kite 风筝，book 书。I have a red kite!", "speak": "ball, kite, book"},
+    {"emoji": "🎒", "title": "bag / hat / shoes", "text": "bag 书包，hat 帽子，shoes 鞋子。", "speak": "bag, hat, shoes"}
+  ],
+  "practice": {
+    "type": "match",
+    "prompt": "把玩具物品英语单词和中文配成一对！",
+    "pairs": [
+      ["robot", "🤖 机器人"],
+      ["train", "🚂 火车"],
+      ["kite", "🪁 风筝"],
+      ["plane", "✈️ 飞机"],
+      ["bag", "🎒 书包"],
+      ["card", "🃏 卡牌"]
+    ],
+    "skill": "EN7"
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "“机器人”用英语怎么说？", "options": ["robot", "plane", "train", "boat"], "answer": 0, "explain": "robot 是机器人。", "skill": "EN7"},
+      {"q": "bike 是什么？", "options": ["小汽车", "自行车", "小船", "风筝"], "answer": 1, "explain": "bike 是自行车。", "skill": "EN7"},
+      {"q": "“帽子”的英语是？", "options": ["bag", "shoes", "hat", "book"], "answer": 2, "explain": "hat 是帽子。", "skill": "EN7"},
+      {"q": "Where is my car? 我在找什么？", "options": ["球", "卡牌", "泰迪熊", "小汽车"], "answer": 3, "explain": "car 是小汽车。", "skill": "EN7"},
+      {"q": "“鞋子”用英语怎么说？", "options": ["shoes", "hat", "kite", "ball"], "answer": 0, "explain": "shoes 是鞋子。", "skill": "EN7"}
+    ]
+  },
+  "reward": {
+    "part": "part_en_toys",
+    "part_name": "装备收纳箱",
+    "card": "card_en_toys",
+    "card_name": "玩具达人卡",
+    "card_text": "Robot, train, plane, card——最爱玩具全会说！"
+  }
+}

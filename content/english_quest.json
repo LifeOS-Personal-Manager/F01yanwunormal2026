@@ -1,0 +1,4953 @@
+{
+  "categories": [
+    {
+      "id": "animals",
+      "name": "动物",
+      "en": "Animals",
+      "icon": "🦁",
+      "color": "#f76707",
+      "words": [
+        {
+          "w": "cat",
+          "e": "🐱",
+          "z": "猫"
+        },
+        {
+          "w": "dog",
+          "e": "🐶",
+          "z": "狗"
+        },
+        {
+          "w": "mouse",
+          "e": "🐭",
+          "z": "老鼠"
+        },
+        {
+          "w": "lion",
+          "e": "🦁",
+          "z": "狮子"
+        },
+        {
+          "w": "tiger",
+          "e": "🐯",
+          "z": "老虎"
+        },
+        {
+          "w": "elephant",
+          "e": "🐘",
+          "z": "大象"
+        },
+        {
+          "w": "monkey",
+          "e": "🐵",
+          "z": "猴子"
+        },
+        {
+          "w": "rabbit",
+          "e": "🐰",
+          "z": "兔子"
+        },
+        {
+          "w": "bird",
+          "e": "🐦",
+          "z": "小鸟"
+        },
+        {
+          "w": "fish",
+          "e": "🐟",
+          "z": "鱼"
+        },
+        {
+          "w": "pig",
+          "e": "🐷",
+          "z": "猪"
+        },
+        {
+          "w": "cow",
+          "e": "🐮",
+          "z": "奶牛"
+        },
+        {
+          "w": "duck",
+          "e": "🦆",
+          "z": "鸭子"
+        },
+        {
+          "w": "horse",
+          "e": "🐴",
+          "z": "马"
+        },
+        {
+          "w": "bear",
+          "e": "🐻",
+          "z": "熊"
+        },
+        {
+          "w": "frog",
+          "e": "🐸",
+          "z": "青蛙"
+        },
+        {
+          "w": "panda",
+          "e": "🐼",
+          "z": "熊猫"
+        },
+        {
+          "w": "dragon",
+          "e": "🐉",
+          "z": "龙"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "name": "食物",
+      "en": "Food",
+      "icon": "🍎",
+      "color": "#e03131",
+      "words": [
+        {
+          "w": "apple",
+          "e": "🍎",
+          "z": "苹果"
+        },
+        {
+          "w": "banana",
+          "e": "🍌",
+          "z": "香蕉"
+        },
+        {
+          "w": "orange",
+          "e": "🍊",
+          "z": "橙子"
+        },
+        {
+          "w": "grapes",
+          "e": "🍇",
+          "z": "葡萄"
+        },
+        {
+          "w": "watermelon",
+          "e": "🍉",
+          "z": "西瓜"
+        },
+        {
+          "w": "milk",
+          "e": "🥛",
+          "z": "牛奶"
+        },
+        {
+          "w": "bread",
+          "e": "🍞",
+          "z": "面包"
+        },
+        {
+          "w": "egg",
+          "e": "🥚",
+          "z": "鸡蛋"
+        },
+        {
+          "w": "cake",
+          "e": "🍰",
+          "z": "蛋糕"
+        },
+        {
+          "w": "cheese",
+          "e": "🧀",
+          "z": "奶酪"
+        },
+        {
+          "w": "rice",
+          "e": "🍚",
+          "z": "米饭"
+        },
+        {
+          "w": "noodles",
+          "e": "🍜",
+          "z": "面条"
+        },
+        {
+          "w": "cookie",
+          "e": "🍪",
+          "z": "饼干"
+        },
+        {
+          "w": "pizza",
+          "e": "🍕",
+          "z": "披萨"
+        },
+        {
+          "w": "ice cream",
+          "e": "🍦",
+          "z": "冰淇淋"
+        },
+        {
+          "w": "carrot",
+          "e": "🥕",
+          "z": "胡萝卜"
+        },
+        {
+          "w": "water",
+          "e": "💧",
+          "z": "水"
+        },
+        {
+          "w": "juice",
+          "e": "🧃",
+          "z": "果汁"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "name": "颜色",
+      "en": "Colors",
+      "icon": "🎨",
+      "color": "#7048e8",
+      "words": [
+        {
+          "w": "red",
+          "e": "🟥",
+          "z": "红色"
+        },
+        {
+          "w": "blue",
+          "e": "🟦",
+          "z": "蓝色"
+        },
+        {
+          "w": "green",
+          "e": "🟩",
+          "z": "绿色"
+        },
+        {
+          "w": "yellow",
+          "e": "🟨",
+          "z": "黄色"
+        },
+        {
+          "w": "purple",
+          "e": "🟪",
+          "z": "紫色"
+        },
+        {
+          "w": "black",
+          "e": "⬛",
+          "z": "黑色"
+        },
+        {
+          "w": "white",
+          "e": "⬜",
+          "z": "白色"
+        },
+        {
+          "w": "brown",
+          "e": "🟫",
+          "z": "棕色"
+        },
+        {
+          "w": "pink",
+          "e": "🌸",
+          "z": "粉色"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "name": "数字",
+      "en": "Numbers",
+      "icon": "🔢",
+      "color": "#1c7ed6",
+      "words": [
+        {
+          "w": "one",
+          "e": "1️⃣",
+          "z": "一"
+        },
+        {
+          "w": "two",
+          "e": "2️⃣",
+          "z": "二"
+        },
+        {
+          "w": "three",
+          "e": "3️⃣",
+          "z": "三"
+        },
+        {
+          "w": "four",
+          "e": "4️⃣",
+          "z": "四"
+        },
+        {
+          "w": "five",
+          "e": "5️⃣",
+          "z": "五"
+        },
+        {
+          "w": "six",
+          "e": "6️⃣",
+          "z": "六"
+        },
+        {
+          "w": "seven",
+          "e": "7️⃣",
+          "z": "七"
+        },
+        {
+          "w": "eight",
+          "e": "8️⃣",
+          "z": "八"
+        },
+        {
+          "w": "nine",
+          "e": "9️⃣",
+          "z": "九"
+        },
+        {
+          "w": "ten",
+          "e": "🔟",
+          "z": "十"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "name": "身体",
+      "en": "Body",
+      "icon": "✋",
+      "color": "#d6336c",
+      "words": [
+        {
+          "w": "eye",
+          "e": "👁️",
+          "z": "眼睛"
+        },
+        {
+          "w": "ear",
+          "e": "👂",
+          "z": "耳朵"
+        },
+        {
+          "w": "nose",
+          "e": "👃",
+          "z": "鼻子"
+        },
+        {
+          "w": "mouth",
+          "e": "👄",
+          "z": "嘴巴"
+        },
+        {
+          "w": "hand",
+          "e": "✋",
+          "z": "手"
+        },
+        {
+          "w": "foot",
+          "e": "🦶",
+          "z": "脚"
+        },
+        {
+          "w": "leg",
+          "e": "🦵",
+          "z": "腿"
+        },
+        {
+          "w": "tooth",
+          "e": "🦷",
+          "z": "牙齿"
+        },
+        {
+          "w": "arm",
+          "e": "💪",
+          "z": "胳膊"
+        },
+        {
+          "w": "hair",
+          "e": "💇",
+          "z": "头发"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "name": "家人",
+      "en": "Family",
+      "icon": "👨‍👩‍👦",
+      "color": "#0ca678",
+      "words": [
+        {
+          "w": "mom",
+          "e": "👩",
+          "z": "妈妈"
+        },
+        {
+          "w": "dad",
+          "e": "👨",
+          "z": "爸爸"
+        },
+        {
+          "w": "baby",
+          "e": "👶",
+          "z": "宝宝"
+        },
+        {
+          "w": "grandma",
+          "e": "👵",
+          "z": "奶奶/外婆"
+        },
+        {
+          "w": "grandpa",
+          "e": "👴",
+          "z": "爷爷/外公"
+        },
+        {
+          "w": "brother",
+          "e": "👦",
+          "z": "哥哥/弟弟"
+        },
+        {
+          "w": "sister",
+          "e": "👧",
+          "z": "姐姐/妹妹"
+        },
+        {
+          "w": "friend",
+          "e": "🧑‍🤝‍🧑",
+          "z": "朋友"
+        },
+        {
+          "w": "teacher",
+          "e": "🧑‍🏫",
+          "z": "老师"
+        }
+      ]
+    },
+    {
+      "id": "toys",
+      "name": "玩具",
+      "en": "Toys & Things",
+      "icon": "🧸",
+      "color": "#f59f00",
+      "words": [
+        {
+          "w": "ball",
+          "e": "⚽",
+          "z": "球"
+        },
+        {
+          "w": "car",
+          "e": "🚗",
+          "z": "小汽车"
+        },
+        {
+          "w": "robot",
+          "e": "🤖",
+          "z": "机器人"
+        },
+        {
+          "w": "train",
+          "e": "🚂",
+          "z": "火车"
+        },
+        {
+          "w": "kite",
+          "e": "🪁",
+          "z": "风筝"
+        },
+        {
+          "w": "book",
+          "e": "📖",
+          "z": "书"
+        },
+        {
+          "w": "bike",
+          "e": "🚲",
+          "z": "自行车"
+        },
+        {
+          "w": "teddy bear",
+          "e": "🧸",
+          "z": "泰迪熊"
+        },
+        {
+          "w": "plane",
+          "e": "✈️",
+          "z": "飞机"
+        },
+        {
+          "w": "boat",
+          "e": "⛵",
+          "z": "小船"
+        },
+        {
+          "w": "card",
+          "e": "🃏",
+          "z": "卡牌"
+        },
+        {
+          "w": "bag",
+          "e": "🎒",
+          "z": "书包"
+        },
+        {
+          "w": "hat",
+          "e": "🧢",
+          "z": "帽子"
+        },
+        {
+          "w": "shoes",
+          "e": "👟",
+          "z": "鞋子"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "name": "动作",
+      "en": "Actions",
+      "icon": "🏃",
+      "color": "#2f9e44",
+      "words": [
+        {
+          "w": "run",
+          "e": "🏃",
+          "z": "跑"
+        },
+        {
+          "w": "swim",
+          "e": "🏊",
+          "z": "游泳"
+        },
+        {
+          "w": "sing",
+          "e": "🎤",
+          "z": "唱歌"
+        },
+        {
+          "w": "dance",
+          "e": "💃",
+          "z": "跳舞"
+        },
+        {
+          "w": "sleep",
+          "e": "😴",
+          "z": "睡觉"
+        },
+        {
+          "w": "eat",
+          "e": "🍽️",
+          "z": "吃"
+        },
+        {
+          "w": "drink",
+          "e": "🥤",
+          "z": "喝"
+        },
+        {
+          "w": "read",
+          "e": "📚",
+          "z": "阅读"
+        },
+        {
+          "w": "draw",
+          "e": "🎨",
+          "z": "画画"
+        },
+        {
+          "w": "jump",
+          "e": "🤸",
+          "z": "跳"
+        },
+        {
+          "w": "climb",
+          "e": "🧗",
+          "z": "爬"
+        },
+        {
+          "w": "clap",
+          "e": "👏",
+          "z": "拍手"
+        },
+        {
+          "w": "wave",
+          "e": "👋",
+          "z": "挥手"
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "天气自然",
+      "en": "Nature",
+      "icon": "🌈",
+      "color": "#15aabf",
+      "words": [
+        {
+          "w": "sun",
+          "e": "☀️",
+          "z": "太阳"
+        },
+        {
+          "w": "moon",
+          "e": "🌙",
+          "z": "月亮"
+        },
+        {
+          "w": "star",
+          "e": "⭐",
+          "z": "星星"
+        },
+        {
+          "w": "rain",
+          "e": "🌧️",
+          "z": "下雨"
+        },
+        {
+          "w": "snow",
+          "e": "❄️",
+          "z": "雪"
+        },
+        {
+          "w": "tree",
+          "e": "🌳",
+          "z": "树"
+        },
+        {
+          "w": "flower",
+          "e": "🌸",
+          "z": "花"
+        },
+        {
+          "w": "rainbow",
+          "e": "🌈",
+          "z": "彩虹"
+        },
+        {
+          "w": "cloud",
+          "e": "☁️",
+          "z": "云"
+        },
+        {
+          "w": "wind",
+          "e": "🌬️",
+          "z": "风"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "en": "I like apples.",
+      "zh": "我喜欢苹果。",
+      "e": "🍎"
+    },
+    {
+      "en": "I like bananas.",
+      "zh": "我喜欢香蕉。",
+      "e": "🍌"
+    },
+    {
+      "en": "This is a cat.",
+      "zh": "这是一只猫。",
+      "e": "🐱"
+    },
+    {
+      "en": "This is my dog.",
+      "zh": "这是我的狗。",
+      "e": "🐶"
+    },
+    {
+      "en": "I can run.",
+      "zh": "我会跑。",
+      "e": "🏃"
+    },
+    {
+      "en": "I can swim.",
+      "zh": "我会游泳。",
+      "e": "🏊"
+    },
+    {
+      "en": "It is red.",
+      "zh": "它是红色的。",
+      "e": "🟥"
+    },
+    {
+      "en": "The sky is blue.",
+      "zh": "天空是蓝色的。",
+      "e": "🟦"
+    },
+    {
+      "en": "I have a ball.",
+      "zh": "我有一个球。",
+      "e": "⚽"
+    },
+    {
+      "en": "I have two hands.",
+      "zh": "我有两只手。",
+      "e": "🙌"
+    },
+    {
+      "en": "I am six.",
+      "zh": "我六岁了。",
+      "e": "6️⃣"
+    },
+    {
+      "en": "I am happy.",
+      "zh": "我很开心。",
+      "e": "😄"
+    },
+    {
+      "en": "Good morning, Mom.",
+      "zh": "早上好，妈妈。",
+      "e": "🌅"
+    },
+    {
+      "en": "Good night, Dad.",
+      "zh": "晚安，爸爸。",
+      "e": "🌙"
+    },
+    {
+      "en": "Look at the bird.",
+      "zh": "看那只小鸟。",
+      "e": "🐦"
+    },
+    {
+      "en": "The elephant is big.",
+      "zh": "大象很大。",
+      "e": "🐘"
+    },
+    {
+      "en": "The mouse is small.",
+      "zh": "老鼠很小。",
+      "e": "🐭"
+    },
+    {
+      "en": "I see a star.",
+      "zh": "我看见一颗星星。",
+      "e": "⭐"
+    },
+    {
+      "en": "I love my family.",
+      "zh": "我爱我的家人。",
+      "e": "👨‍👩‍👦"
+    },
+    {
+      "en": "Let's play cards.",
+      "zh": "我们来玩卡牌吧。",
+      "e": "🃏"
+    },
+    {
+      "en": "My card is strong.",
+      "zh": "我的卡牌很强。",
+      "e": "💪"
+    },
+    {
+      "en": "The cat runs fast.",
+      "zh": "猫跑得很快。",
+      "e": "🐈"
+    },
+    {
+      "en": "The mouse eats cheese.",
+      "zh": "老鼠吃奶酪。",
+      "e": "🧀"
+    },
+    {
+      "en": "I want some milk.",
+      "zh": "我想要一些牛奶。",
+      "e": "🥛"
+    },
+    {
+      "en": "Thank you very much.",
+      "zh": "非常感谢你。",
+      "e": "🙏"
+    },
+    {
+      "en": "Where is my car?",
+      "zh": "我的小汽车在哪里？",
+      "e": "🚗"
+    },
+    {
+      "en": "It is a sunny day.",
+      "zh": "今天是晴天。",
+      "e": "☀️"
+    },
+    {
+      "en": "I like to draw.",
+      "zh": "我喜欢画画。",
+      "e": "🎨"
+    },
+    {
+      "en": "Open the door.",
+      "zh": "请打开门。",
+      "e": "🚪"
+    },
+    {
+      "en": "Wash your hands.",
+      "zh": "洗洗手。",
+      "e": "🧼"
+    },
+    {
+      "en": "I can jump high.",
+      "zh": "我能跳得很高。",
+      "e": "🤸"
+    },
+    {
+      "en": "The fish can swim.",
+      "zh": "鱼会游泳。",
+      "e": "🐟"
+    },
+    {
+      "en": "I have a red kite.",
+      "zh": "我有一个红色的风筝。",
+      "e": "🪁"
+    },
+    {
+      "en": "Pip is a little mouse.",
+      "zh": "皮普是一只小老鼠。",
+      "e": "🐭"
+    },
+    {
+      "en": "Max is a big cat.",
+      "zh": "麦克斯是一只大猫。",
+      "e": "😼"
+    },
+    {
+      "en": "Go, go, go!",
+      "zh": "冲冲冲！",
+      "e": "🔥"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "home",
+      "name": "家庭生活",
+      "en": "Home Life",
+      "icon": "🏠",
+      "color": "#f08c00",
+      "desc": "起床、吃饭、洗澡、做家务、看奶奶",
+      "scenes": [
+        {
+          "id": "morning",
+          "title": "Good Morning",
+          "zh": "早上起床",
+          "bg": "🌅🛏️🪥",
+          "who": "👩",
+          "whoName": "Mom",
+          "lines": [
+            {
+              "en": "Good morning, {N}!",
+              "zh": "早上好，{N}！",
+              "options": [
+                {
+                  "en": "Good morning, Mom!",
+                  "zh": "早上好，妈妈！",
+                  "good": true
+                },
+                {
+                  "en": "Good night, Mom!",
+                  "zh": "晚安，妈妈！",
+                  "good": false
+                },
+                {
+                  "en": "Goodbye!",
+                  "zh": "再见！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "How are you today?",
+              "zh": "你今天好吗？",
+              "options": [
+                {
+                  "en": "I'm fine, thank you!",
+                  "zh": "我很好，谢谢！",
+                  "good": true
+                },
+                {
+                  "en": "I'm great!",
+                  "zh": "我好极了！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a cat.",
+                  "zh": "我是一只猫。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Time to brush your teeth.",
+              "zh": "该刷牙啦。",
+              "options": [
+                {
+                  "en": "OK, Mom!",
+                  "zh": "好的，妈妈！",
+                  "good": true
+                },
+                {
+                  "en": "I like pizza.",
+                  "zh": "我喜欢披萨。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Breakfast is ready!",
+              "zh": "早餐做好啦！",
+              "options": [
+                {
+                  "en": "Yummy! I'm hungry!",
+                  "zh": "好吃！我饿了！",
+                  "good": true
+                },
+                {
+                  "en": "I'm sleepy. Good night.",
+                  "zh": "我困了，晚安。",
+                  "good": false
+                },
+                {
+                  "en": "It is a ball.",
+                  "zh": "这是一个球。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "breakfast",
+          "title": "Breakfast Time",
+          "zh": "吃早餐",
+          "bg": "🍳🥛🍞",
+          "who": "👨",
+          "whoName": "Dad",
+          "lines": [
+            {
+              "en": "What do you want for breakfast?",
+              "zh": "早餐你想吃什么？",
+              "options": [
+                {
+                  "en": "Eggs and milk, please.",
+                  "zh": "请给我鸡蛋和牛奶。",
+                  "good": true
+                },
+                {
+                  "en": "Bread and juice, please.",
+                  "zh": "请给我面包和果汁。",
+                  "good": true
+                },
+                {
+                  "en": "I want a robot.",
+                  "zh": "我想要一个机器人。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Here you are.",
+              "zh": "给你。",
+              "options": [
+                {
+                  "en": "Thank you, Dad!",
+                  "zh": "谢谢爸爸！",
+                  "good": true
+                },
+                {
+                  "en": "Hello!",
+                  "zh": "你好！",
+                  "good": false
+                },
+                {
+                  "en": "I'm a dog.",
+                  "zh": "我是一只狗。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is it good?",
+              "zh": "好吃吗？",
+              "options": [
+                {
+                  "en": "Yes, it's yummy!",
+                  "zh": "嗯，真好吃！",
+                  "good": true
+                },
+                {
+                  "en": "It's Monday.",
+                  "zh": "今天是星期一。",
+                  "good": false
+                },
+                {
+                  "en": "I can swim.",
+                  "zh": "我会游泳。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you want more?",
+              "zh": "还要再吃一点吗？",
+              "options": [
+                {
+                  "en": "No, thank you. I'm full.",
+                  "zh": "不用了，谢谢。我吃饱了。",
+                  "good": true
+                },
+                {
+                  "en": "Yes, please!",
+                  "zh": "要，谢谢！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a tiger.",
+                  "zh": "我是一只老虎。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "dinner",
+          "title": "Dinner Time",
+          "zh": "晚餐吃什么",
+          "bg": "🍽️🍚🥦",
+          "who": "👨",
+          "whoName": "Dad",
+          "lines": [
+            {
+              "en": "What do you want for dinner?",
+              "zh": "晚饭你想吃什么？",
+              "options": [
+                {
+                  "en": "I want noodles, please.",
+                  "zh": "我想吃面条。",
+                  "good": true
+                },
+                {
+                  "en": "I want rice and chicken.",
+                  "zh": "我想吃米饭和鸡肉。",
+                  "good": true
+                },
+                {
+                  "en": "I want to sleep on the moon.",
+                  "zh": "我想睡在月亮上。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you like vegetables?",
+              "zh": "你喜欢吃蔬菜吗？",
+              "options": [
+                {
+                  "en": "Yes, I like carrots.",
+                  "zh": "喜欢，我喜欢胡萝卜。",
+                  "good": true
+                },
+                {
+                  "en": "A little bit.",
+                  "zh": "有一点点喜欢。",
+                  "good": true
+                },
+                {
+                  "en": "It is a train.",
+                  "zh": "这是一列火车。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What do you want to drink?",
+              "zh": "你想喝什么？",
+              "options": [
+                {
+                  "en": "Water, please.",
+                  "zh": "请给我水。",
+                  "good": true
+                },
+                {
+                  "en": "Some juice, please.",
+                  "zh": "请给我一些果汁。",
+                  "good": true
+                },
+                {
+                  "en": "My shoes, please.",
+                  "zh": "请给我鞋子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is it yummy?",
+              "zh": "好吃吗？",
+              "options": [
+                {
+                  "en": "Yes! It's so yummy!",
+                  "zh": "好吃！太好吃了！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a little bird.",
+                  "zh": "我是一只小鸟。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning!",
+                  "zh": "早上好！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "bath",
+          "title": "Bath Time",
+          "zh": "洗澡时间",
+          "bg": "🛁🫧🦆",
+          "who": "👩",
+          "whoName": "Mom",
+          "lines": [
+            {
+              "en": "Time for a bath!",
+              "zh": "该洗澡啦！",
+              "options": [
+                {
+                  "en": "OK! Can I play with my duck?",
+                  "zh": "好的！我可以玩小鸭子吗？",
+                  "good": true
+                },
+                {
+                  "en": "Let's go to school.",
+                  "zh": "我们去上学吧。",
+                  "good": false
+                },
+                {
+                  "en": "I see a lion.",
+                  "zh": "我看见一只狮子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is the water too hot?",
+              "zh": "水太烫吗？",
+              "options": [
+                {
+                  "en": "No, it's just right.",
+                  "zh": "不烫，刚刚好。",
+                  "good": true
+                },
+                {
+                  "en": "Yes, it's a little hot.",
+                  "zh": "有点烫。",
+                  "good": true
+                },
+                {
+                  "en": "It is Tuesday.",
+                  "zh": "今天星期二。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Let's wash your hair.",
+              "zh": "我们洗头发吧。",
+              "options": [
+                {
+                  "en": "OK. I close my eyes!",
+                  "zh": "好的，我闭上眼睛！",
+                  "good": true
+                },
+                {
+                  "en": "I want ice cream.",
+                  "zh": "我想要冰淇淋。",
+                  "good": false
+                },
+                {
+                  "en": "Goodbye, teacher.",
+                  "zh": "老师再见。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You are so clean now!",
+              "zh": "你现在好干净啊！",
+              "options": [
+                {
+                  "en": "Thank you, Mom!",
+                  "zh": "谢谢妈妈！",
+                  "good": true
+                },
+                {
+                  "en": "I am a pizza.",
+                  "zh": "我是一块披萨。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning, Dad.",
+                  "zh": "早上好，爸爸。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "title": "Helping at Home",
+          "zh": "帮忙做家务",
+          "bg": "🧹🧺🪴",
+          "who": "👩",
+          "whoName": "Mom",
+          "lines": [
+            {
+              "en": "Can you help me, please?",
+              "zh": "你能帮帮我吗？",
+              "options": [
+                {
+                  "en": "Sure, Mom!",
+                  "zh": "当然可以，妈妈！",
+                  "good": true
+                },
+                {
+                  "en": "Yes, I can help!",
+                  "zh": "好的，我能帮忙！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a big tiger.",
+                  "zh": "我是一只大老虎。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Please put your toys away.",
+              "zh": "请把玩具收好。",
+              "options": [
+                {
+                  "en": "OK, I will!",
+                  "zh": "好的，我会的！",
+                  "good": true
+                },
+                {
+                  "en": "I like the rain.",
+                  "zh": "我喜欢下雨。",
+                  "good": false
+                },
+                {
+                  "en": "How old are you?",
+                  "zh": "你几岁了？",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Can you water the flowers?",
+              "zh": "你能给花浇水吗？",
+              "options": [
+                {
+                  "en": "Yes! Here we go!",
+                  "zh": "能！开始啦！",
+                  "good": true
+                },
+                {
+                  "en": "No, I am a fish.",
+                  "zh": "不，我是一条鱼。",
+                  "good": false
+                },
+                {
+                  "en": "It's a red car.",
+                  "zh": "这是一辆红色的车。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Thank you! You are a big helper!",
+              "zh": "谢谢！你是个小帮手！",
+              "options": [
+                {
+                  "en": "You're welcome, Mom!",
+                  "zh": "不客气，妈妈！",
+                  "good": true
+                },
+                {
+                  "en": "Good night, teacher.",
+                  "zh": "老师晚安。",
+                  "good": false
+                },
+                {
+                  "en": "I want a cookie.",
+                  "zh": "我想要一块饼干。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "grandma",
+          "title": "Visiting Grandma",
+          "zh": "去看奶奶",
+          "bg": "👵🏡🍪",
+          "who": "👵",
+          "whoName": "Grandma",
+          "lines": [
+            {
+              "en": "Hello, my dear! Come in!",
+              "zh": "你好，宝贝！快进来！",
+              "options": [
+                {
+                  "en": "Hello, Grandma! I miss you!",
+                  "zh": "奶奶好！我想你了！",
+                  "good": true
+                },
+                {
+                  "en": "Goodbye, Grandma!",
+                  "zh": "奶奶再见！",
+                  "good": false
+                },
+                {
+                  "en": "It is a red car.",
+                  "zh": "这是一辆红色的车。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you want some cookies?",
+              "zh": "想吃饼干吗？",
+              "options": [
+                {
+                  "en": "Yes, please!",
+                  "zh": "好的，谢谢！",
+                  "good": true
+                },
+                {
+                  "en": "No, thank you.",
+                  "zh": "不用了，谢谢。",
+                  "good": true
+                },
+                {
+                  "en": "I am a cookie.",
+                  "zh": "我是一块饼干。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What did you do at school?",
+              "zh": "你在学校做了什么？",
+              "options": [
+                {
+                  "en": "I played with my friends.",
+                  "zh": "我和朋友们一起玩。",
+                  "good": true
+                },
+                {
+                  "en": "I sang a song.",
+                  "zh": "我唱了一首歌。",
+                  "good": true
+                },
+                {
+                  "en": "I am a blue cloud.",
+                  "zh": "我是一朵蓝色的云。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You are so big now!",
+              "zh": "你长这么高啦！",
+              "options": [
+                {
+                  "en": "Yes! I'm six years old!",
+                  "zh": "是的！我六岁了！",
+                  "good": true
+                },
+                {
+                  "en": "No, I am a mouse.",
+                  "zh": "不，我是一只老鼠。",
+                  "good": false
+                },
+                {
+                  "en": "Good night, Leo.",
+                  "zh": "晚安，里奥。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "bedtime",
+          "title": "Bedtime",
+          "zh": "睡前晚安",
+          "bg": "🌙⭐🧸",
+          "who": "👩",
+          "whoName": "Mom",
+          "lines": [
+            {
+              "en": "It's time for bed.",
+              "zh": "该睡觉啦。",
+              "options": [
+                {
+                  "en": "OK, Mom. I'm sleepy.",
+                  "zh": "好的妈妈，我困了。",
+                  "good": true
+                },
+                {
+                  "en": "Let's play cards!",
+                  "zh": "我们玩卡牌吧！",
+                  "good": false
+                },
+                {
+                  "en": "Good morning!",
+                  "zh": "早上好！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Did you have fun today?",
+              "zh": "今天玩得开心吗？",
+              "options": [
+                {
+                  "en": "Yes! I had fun!",
+                  "zh": "开心！我玩得很开心！",
+                  "good": true
+                },
+                {
+                  "en": "It's a pizza.",
+                  "zh": "这是披萨。",
+                  "good": false
+                },
+                {
+                  "en": "Five apples.",
+                  "zh": "五个苹果。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "I love you, {N}.",
+              "zh": "我爱你，{N}。",
+              "options": [
+                {
+                  "en": "I love you too, Mom!",
+                  "zh": "我也爱你，妈妈！",
+                  "good": true
+                },
+                {
+                  "en": "You're welcome.",
+                  "zh": "不客气。",
+                  "good": false
+                },
+                {
+                  "en": "Here you are.",
+                  "zh": "给你。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Good night!",
+              "zh": "晚安！",
+              "options": [
+                {
+                  "en": "Good night, Mom!",
+                  "zh": "晚安，妈妈！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning, Mom!",
+                  "zh": "早上好，妈妈！",
+                  "good": false
+                },
+                {
+                  "en": "Run, run, run!",
+                  "zh": "跑，跑，跑！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "name": "学校生活",
+      "en": "School Life",
+      "icon": "🏫",
+      "color": "#1c7ed6",
+      "desc": "上课、交新朋友、午餐、美术课、体育课",
+      "scenes": [
+        {
+          "id": "school",
+          "title": "In Class",
+          "zh": "上课啦",
+          "bg": "🏫📚✏️",
+          "who": "🧑‍🏫",
+          "whoName": "Teacher",
+          "lines": [
+            {
+              "en": "Good morning, class!",
+              "zh": "同学们早上好！",
+              "options": [
+                {
+                  "en": "Good morning, teacher!",
+                  "zh": "老师早上好！",
+                  "good": true
+                },
+                {
+                  "en": "Good night, teacher!",
+                  "zh": "老师晚安！",
+                  "good": false
+                },
+                {
+                  "en": "I like cake.",
+                  "zh": "我喜欢蛋糕。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What color is this? 🟥",
+              "zh": "这是什么颜色？",
+              "options": [
+                {
+                  "en": "It's red.",
+                  "zh": "是红色。",
+                  "good": true
+                },
+                {
+                  "en": "It's a dog.",
+                  "zh": "是一只狗。",
+                  "good": false
+                },
+                {
+                  "en": "I'm fine.",
+                  "zh": "我很好。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "How many fingers? ✋",
+              "zh": "有几根手指？",
+              "options": [
+                {
+                  "en": "Five!",
+                  "zh": "五根！",
+                  "good": true
+                },
+                {
+                  "en": "Blue!",
+                  "zh": "蓝色！",
+                  "good": false
+                },
+                {
+                  "en": "Hello!",
+                  "zh": "你好！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Great job, {N}!",
+              "zh": "{N}，你真棒！",
+              "options": [
+                {
+                  "en": "Thank you, teacher!",
+                  "zh": "谢谢老师！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a fish.",
+                  "zh": "我是一条鱼。",
+                  "good": false
+                },
+                {
+                  "en": "Goodbye, Mom.",
+                  "zh": "再见，妈妈。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Time to go home. Goodbye!",
+              "zh": "放学啦，再见！",
+              "options": [
+                {
+                  "en": "Goodbye, teacher!",
+                  "zh": "老师再见！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning!",
+                  "zh": "早上好！",
+                  "good": false
+                },
+                {
+                  "en": "I want rice.",
+                  "zh": "我想要米饭。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "newfriend",
+          "title": "A New Classmate",
+          "zh": "认识新同学",
+          "bg": "🎒👋🏫",
+          "who": "👦",
+          "whoName": "Sam",
+          "lines": [
+            {
+              "en": "Hi! I'm Sam. Who are you?",
+              "zh": "嗨！我是山姆。你是谁？",
+              "options": [
+                {
+                  "en": "I'm {N}. Nice to meet you!",
+                  "zh": "我是{N}，很高兴认识你！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a banana.",
+                  "zh": "我是一根香蕉。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Where are you from?",
+              "zh": "你是哪里人？",
+              "options": [
+                {
+                  "en": "I'm from China.",
+                  "zh": "我来自中国。",
+                  "good": true
+                },
+                {
+                  "en": "It is yellow.",
+                  "zh": "它是黄色的。",
+                  "good": false
+                },
+                {
+                  "en": "I'm hungry.",
+                  "zh": "我饿了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What's your favorite color?",
+              "zh": "你最喜欢什么颜色？",
+              "options": [
+                {
+                  "en": "My favorite color is blue.",
+                  "zh": "我最喜欢蓝色。",
+                  "good": true
+                },
+                {
+                  "en": "I like red!",
+                  "zh": "我喜欢红色！",
+                  "good": true
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Can we be friends?",
+              "zh": "我们可以做朋友吗？",
+              "options": [
+                {
+                  "en": "Yes! Let's be friends!",
+                  "zh": "好呀！我们做朋友吧！",
+                  "good": true
+                },
+                {
+                  "en": "No, it is a cake.",
+                  "zh": "不，这是一个蛋糕。",
+                  "good": false
+                },
+                {
+                  "en": "I can swim.",
+                  "zh": "我会游泳。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "lunch",
+          "title": "Lunch Time",
+          "zh": "学校午餐",
+          "bg": "🍱🥛🍎",
+          "who": "🧑‍🍳",
+          "whoName": "Chef Amy",
+          "lines": [
+            {
+              "en": "What would you like for lunch?",
+              "zh": "午餐你想吃什么？",
+              "options": [
+                {
+                  "en": "Rice and fish, please.",
+                  "zh": "请给我米饭和鱼。",
+                  "good": true
+                },
+                {
+                  "en": "Noodles, please.",
+                  "zh": "请给我面条。",
+                  "good": true
+                },
+                {
+                  "en": "A robot, please.",
+                  "zh": "请给我一个机器人。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you want an apple or a banana?",
+              "zh": "你想要苹果还是香蕉？",
+              "options": [
+                {
+                  "en": "An apple, please.",
+                  "zh": "请给我苹果。",
+                  "good": true
+                },
+                {
+                  "en": "A banana, please.",
+                  "zh": "请给我香蕉。",
+                  "good": true
+                },
+                {
+                  "en": "A tiger, please.",
+                  "zh": "请给我一只老虎。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Are you full?",
+              "zh": "吃饱了吗？",
+              "options": [
+                {
+                  "en": "Yes, I'm full. Thank you!",
+                  "zh": "吃饱了，谢谢！",
+                  "good": true
+                },
+                {
+                  "en": "I'm blue.",
+                  "zh": "我是蓝色的。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning.",
+                  "zh": "早上好。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Please wash your hands after lunch.",
+              "zh": "饭后请洗手。",
+              "options": [
+                {
+                  "en": "OK! I will wash my hands.",
+                  "zh": "好的！我去洗手。",
+                  "good": true
+                },
+                {
+                  "en": "Let's eat my shoes.",
+                  "zh": "我们吃我的鞋吧。",
+                  "good": false
+                },
+                {
+                  "en": "I'm six.",
+                  "zh": "我六岁。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "art",
+          "title": "Art Class",
+          "zh": "美术课",
+          "bg": "🎨🖍️🖼️",
+          "who": "🧑‍🏫",
+          "whoName": "Teacher",
+          "lines": [
+            {
+              "en": "Today we will draw. What will you draw?",
+              "zh": "今天我们画画，你要画什么？",
+              "options": [
+                {
+                  "en": "I will draw a dragon!",
+                  "zh": "我要画一条龙！",
+                  "good": true
+                },
+                {
+                  "en": "I will draw my family.",
+                  "zh": "我要画我的家人。",
+                  "good": true
+                },
+                {
+                  "en": "I will eat a cake.",
+                  "zh": "我要吃一个蛋糕。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What color do you need?",
+              "zh": "你需要什么颜色？",
+              "options": [
+                {
+                  "en": "Green, please.",
+                  "zh": "请给我绿色。",
+                  "good": true
+                },
+                {
+                  "en": "Red and yellow, please.",
+                  "zh": "红色和黄色，谢谢。",
+                  "good": true
+                },
+                {
+                  "en": "I need a dog.",
+                  "zh": "我需要一只狗。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Wow! What is it?",
+              "zh": "哇！这是什么？",
+              "options": [
+                {
+                  "en": "It's a big dragon!",
+                  "zh": "这是一条大龙！",
+                  "good": true
+                },
+                {
+                  "en": "I'm fine, thank you.",
+                  "zh": "我很好，谢谢。",
+                  "good": false
+                },
+                {
+                  "en": "Good night.",
+                  "zh": "晚安。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "It's beautiful!",
+              "zh": "真漂亮！",
+              "options": [
+                {
+                  "en": "Thank you, teacher!",
+                  "zh": "谢谢老师！",
+                  "good": true
+                },
+                {
+                  "en": "Good night, Dad.",
+                  "zh": "晚安，爸爸。",
+                  "good": false
+                },
+                {
+                  "en": "How old are you?",
+                  "zh": "你几岁了？",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "pe",
+          "title": "PE Class",
+          "zh": "体育课",
+          "bg": "🏃⚽🏀",
+          "who": "🧑‍🏫",
+          "whoName": "Coach Ben",
+          "lines": [
+            {
+              "en": "Let's warm up! Can you jump?",
+              "zh": "热身啦！你会跳吗？",
+              "options": [
+                {
+                  "en": "Yes, I can jump!",
+                  "zh": "会，我会跳！",
+                  "good": true
+                },
+                {
+                  "en": "Yes, I can sleep.",
+                  "zh": "会，我会睡觉。",
+                  "good": false
+                },
+                {
+                  "en": "It's a cookie.",
+                  "zh": "这是一块饼干。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Let's run! Ready, go!",
+              "zh": "跑起来！预备，跑！",
+              "options": [
+                {
+                  "en": "Go, go, go!",
+                  "zh": "冲冲冲！",
+                  "good": true
+                },
+                {
+                  "en": "I want some milk.",
+                  "zh": "我想要一些牛奶。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Are you tired?",
+              "zh": "你累了吗？",
+              "options": [
+                {
+                  "en": "Yes, I'm a little tired.",
+                  "zh": "嗯，我有一点累。",
+                  "good": true
+                },
+                {
+                  "en": "No, I'm OK!",
+                  "zh": "不累，我没事！",
+                  "good": true
+                },
+                {
+                  "en": "It's a pencil.",
+                  "zh": "这是一支铅笔。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Let's drink some water.",
+              "zh": "我们喝点水吧。",
+              "options": [
+                {
+                  "en": "Good idea!",
+                  "zh": "好主意！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning, Grandma.",
+                  "zh": "奶奶早上好。",
+                  "good": false
+                },
+                {
+                  "en": "I'm a duck.",
+                  "zh": "我是一只鸭子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "pencil",
+          "title": "Can I Borrow?",
+          "zh": "借东西",
+          "bg": "✏️📏🧽",
+          "who": "👧",
+          "whoName": "Mia",
+          "lines": [
+            {
+              "en": "Oh no! I can't find my pencil.",
+              "zh": "糟糕！我找不到铅笔了。",
+              "options": [
+                {
+                  "en": "You can use my pencil.",
+                  "zh": "你可以用我的铅笔。",
+                  "good": true
+                },
+                {
+                  "en": "I like pizza.",
+                  "zh": "我喜欢披萨。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Thank you! You are kind.",
+              "zh": "谢谢！你真好。",
+              "options": [
+                {
+                  "en": "You're welcome!",
+                  "zh": "不客气！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning!",
+                  "zh": "早上好！",
+                  "good": false
+                },
+                {
+                  "en": "I'm a cat.",
+                  "zh": "我是一只猫。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Can I borrow your eraser, too?",
+              "zh": "我也可以借你的橡皮吗？",
+              "options": [
+                {
+                  "en": "Sure. Here you are.",
+                  "zh": "当然，给你。",
+                  "good": true
+                },
+                {
+                  "en": "I'm six years old.",
+                  "zh": "我六岁了。",
+                  "good": false
+                },
+                {
+                  "en": "It's sunny.",
+                  "zh": "是晴天。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Let's do our homework together.",
+              "zh": "我们一起写作业吧。",
+              "options": [
+                {
+                  "en": "OK! Let's do it!",
+                  "zh": "好呀！一起写！",
+                  "good": true
+                },
+                {
+                  "en": "Let's swim in the sky.",
+                  "zh": "我们去天上游泳吧。",
+                  "good": false
+                },
+                {
+                  "en": "Goodbye, Grandpa.",
+                  "zh": "爷爷再见。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "name": "一起玩",
+      "en": "Play Together",
+      "icon": "🎮",
+      "color": "#2f9e44",
+      "desc": "公园、捉迷藏、游乐场、生日派对、搭积木",
+      "scenes": [
+        {
+          "id": "park",
+          "title": "At the Park",
+          "zh": "公园交朋友",
+          "bg": "🌳🛝🌼",
+          "who": "👧",
+          "whoName": "Lily",
+          "lines": [
+            {
+              "en": "Hi! What's your name?",
+              "zh": "嗨！你叫什么名字？",
+              "options": [
+                {
+                  "en": "My name is {N}.",
+                  "zh": "我叫{N}。",
+                  "good": true
+                },
+                {
+                  "en": "I'm fine.",
+                  "zh": "我很好。",
+                  "good": false
+                },
+                {
+                  "en": "It's green.",
+                  "zh": "它是绿色的。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Nice to meet you, {N}!",
+              "zh": "很高兴认识你，{N}！",
+              "options": [
+                {
+                  "en": "Nice to meet you, too!",
+                  "zh": "我也很高兴认识你！",
+                  "good": true
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                },
+                {
+                  "en": "I want milk.",
+                  "zh": "我想要牛奶。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "How old are you?",
+              "zh": "你几岁了？",
+              "options": [
+                {
+                  "en": "I'm six years old.",
+                  "zh": "我六岁了。",
+                  "good": true
+                },
+                {
+                  "en": "I'm hungry.",
+                  "zh": "我饿了。",
+                  "good": false
+                },
+                {
+                  "en": "It's a cat.",
+                  "zh": "这是一只猫。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you want to play with me?",
+              "zh": "你想和我一起玩吗？",
+              "options": [
+                {
+                  "en": "Yes! Let's play!",
+                  "zh": "好呀！我们一起玩！",
+                  "good": true
+                },
+                {
+                  "en": "No, it is red.",
+                  "zh": "不，它是红色的。",
+                  "good": false
+                },
+                {
+                  "en": "Thank you, Dad.",
+                  "zh": "谢谢爸爸。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "I have to go home. Bye!",
+              "zh": "我要回家啦，拜拜！",
+              "options": [
+                {
+                  "en": "Bye, Lily! See you!",
+                  "zh": "拜拜，莉莉！再见！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning!",
+                  "zh": "早上好！",
+                  "good": false
+                },
+                {
+                  "en": "Here you are.",
+                  "zh": "给你。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "hide",
+          "title": "Hide and Seek",
+          "zh": "捉迷藏",
+          "bg": "🙈🌳🏠",
+          "who": "👦",
+          "whoName": "Sam",
+          "lines": [
+            {
+              "en": "Let's play hide and seek!",
+              "zh": "我们玩捉迷藏吧！",
+              "options": [
+                {
+                  "en": "OK! You count, I hide!",
+                  "zh": "好！你数数，我来藏！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a little cake.",
+                  "zh": "我是一个小蛋糕。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "One, two, three... Ready or not, here I come!",
+              "zh": "一、二、三……我来找啦！",
+              "options": [
+                {
+                  "en": "I'm ready!",
+                  "zh": "我准备好啦！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning, Mom.",
+                  "zh": "早上好，妈妈。",
+                  "good": false
+                },
+                {
+                  "en": "I want rice.",
+                  "zh": "我想要米饭。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Where are you?",
+              "zh": "你在哪里？",
+              "options": [
+                {
+                  "en": "I'm behind the tree!",
+                  "zh": "我在树后面！",
+                  "good": true
+                },
+                {
+                  "en": "I'm under the bed!",
+                  "zh": "我在床底下！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a pizza.",
+                  "zh": "我是一块披萨。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "I found you!",
+              "zh": "找到你啦！",
+              "options": [
+                {
+                  "en": "Oh no! My turn to count!",
+                  "zh": "哎呀！轮到我数数了！",
+                  "good": true
+                },
+                {
+                  "en": "Thank you, teacher.",
+                  "zh": "谢谢老师。",
+                  "good": false
+                },
+                {
+                  "en": "It's cold.",
+                  "zh": "好冷。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "playground",
+          "title": "On the Playground",
+          "zh": "游乐场",
+          "bg": "🛝🎠⛹️",
+          "who": "👧",
+          "whoName": "Lily",
+          "lines": [
+            {
+              "en": "Let's go on the slide!",
+              "zh": "我们去滑滑梯吧！",
+              "options": [
+                {
+                  "en": "Yay! Let's go!",
+                  "zh": "耶！走吧！",
+                  "good": true
+                },
+                {
+                  "en": "I want rice.",
+                  "zh": "我想要米饭。",
+                  "good": false
+                },
+                {
+                  "en": "I'm sleepy.",
+                  "zh": "我困了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Can you push me on the swing?",
+              "zh": "你可以推我荡秋千吗？",
+              "options": [
+                {
+                  "en": "Sure! Hold on tight!",
+                  "zh": "好呀！抓紧哦！",
+                  "good": true
+                },
+                {
+                  "en": "It's a cow.",
+                  "zh": "这是一头牛。",
+                  "good": false
+                },
+                {
+                  "en": "Good night.",
+                  "zh": "晚安。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is it fun?",
+              "zh": "好玩吗？",
+              "options": [
+                {
+                  "en": "Yes! It's so much fun!",
+                  "zh": "好玩！太好玩啦！",
+                  "good": true
+                },
+                {
+                  "en": "Wow! It's super fun!",
+                  "zh": "哇！超级好玩！",
+                  "good": true
+                },
+                {
+                  "en": "It is a green bag.",
+                  "zh": "这是一个绿色的书包。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "I'm thirsty. And you?",
+              "zh": "我渴了，你呢？",
+              "options": [
+                {
+                  "en": "Me too! Let's drink some water.",
+                  "zh": "我也是！我们去喝点水吧。",
+                  "good": true
+                },
+                {
+                  "en": "I'm a big bear.",
+                  "zh": "我是一只大熊。",
+                  "good": false
+                },
+                {
+                  "en": "Five apples.",
+                  "zh": "五个苹果。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "party",
+          "title": "Birthday Party",
+          "zh": "生日派对",
+          "bg": "🎂🎈🎁",
+          "who": "👦",
+          "whoName": "Leo",
+          "lines": [
+            {
+              "en": "Welcome to my birthday party!",
+              "zh": "欢迎来参加我的生日派对！",
+              "options": [
+                {
+                  "en": "Happy birthday, Leo! This is for you.",
+                  "zh": "生日快乐，里奥！这是送你的。",
+                  "good": true
+                },
+                {
+                  "en": "Good night, Leo!",
+                  "zh": "晚安，里奥！",
+                  "good": false
+                },
+                {
+                  "en": "It's raining.",
+                  "zh": "下雨了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Thank you! I love it!",
+              "zh": "谢谢！我好喜欢！",
+              "options": [
+                {
+                  "en": "You're welcome!",
+                  "zh": "不客气！",
+                  "good": true
+                },
+                {
+                  "en": "I'm a robot.",
+                  "zh": "我是一个机器人。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning.",
+                  "zh": "早上好。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you want some cake?",
+              "zh": "你想吃蛋糕吗？",
+              "options": [
+                {
+                  "en": "Yes, please! I love cake!",
+                  "zh": "好的！我超爱蛋糕！",
+                  "good": true
+                },
+                {
+                  "en": "Just a little, please.",
+                  "zh": "一点点就好，谢谢。",
+                  "good": true
+                },
+                {
+                  "en": "No, I want a cow.",
+                  "zh": "不，我想要一头牛。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Let's sing the birthday song!",
+              "zh": "我们来唱生日歌吧！",
+              "options": [
+                {
+                  "en": "Happy birthday to you!",
+                  "zh": "祝你生日快乐！",
+                  "good": true
+                },
+                {
+                  "en": "Goodbye, teacher!",
+                  "zh": "老师再见！",
+                  "good": false
+                },
+                {
+                  "en": "I'm full.",
+                  "zh": "我饱了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "blocks",
+          "title": "Building Blocks",
+          "zh": "搭积木",
+          "bg": "🧱🏰🚀",
+          "who": "👧",
+          "whoName": "Mia",
+          "lines": [
+            {
+              "en": "Let's build something!",
+              "zh": "我们来搭点东西吧！",
+              "options": [
+                {
+                  "en": "Let's build a big castle!",
+                  "zh": "我们搭一个大城堡吧！",
+                  "good": true
+                },
+                {
+                  "en": "Let's build a rocket!",
+                  "zh": "我们搭一个火箭吧！",
+                  "good": true
+                },
+                {
+                  "en": "Let's eat the blocks.",
+                  "zh": "我们吃积木吧。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Can you give me the red block?",
+              "zh": "你能给我那个红色积木吗？",
+              "options": [
+                {
+                  "en": "Here you are.",
+                  "zh": "给你。",
+                  "good": true
+                },
+                {
+                  "en": "I'm seven.",
+                  "zh": "我七岁。",
+                  "good": false
+                },
+                {
+                  "en": "Good night.",
+                  "zh": "晚安。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Oh no! It fell down!",
+              "zh": "哎呀！倒了！",
+              "options": [
+                {
+                  "en": "It's OK. Let's try again!",
+                  "zh": "没关系，我们再试一次！",
+                  "good": true
+                },
+                {
+                  "en": "Hooray! Good night!",
+                  "zh": "好耶！晚安！",
+                  "good": false
+                },
+                {
+                  "en": "I like milk.",
+                  "zh": "我喜欢牛奶。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "We did it! It's so tall!",
+              "zh": "我们成功啦！好高啊！",
+              "options": [
+                {
+                  "en": "High five!",
+                  "zh": "击个掌！",
+                  "good": true
+                },
+                {
+                  "en": "I'm sleepy. Bye, Mom.",
+                  "zh": "我困了，拜拜妈妈。",
+                  "good": false
+                },
+                {
+                  "en": "It's a fish.",
+                  "zh": "这是一条鱼。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "name": "日常聊天",
+      "en": "Daily Talk",
+      "icon": "💬",
+      "color": "#e64980",
+      "desc": "吃什么、喝什么、好不好玩、心情怎么样、喜欢什么、天气",
+      "scenes": [
+        {
+          "id": "eat",
+          "title": "What Do You Want to Eat?",
+          "zh": "想吃什么",
+          "bg": "🍜🍕🥟",
+          "who": "👩",
+          "whoName": "Mom",
+          "lines": [
+            {
+              "en": "I'm hungry. Are you hungry?",
+              "zh": "我饿了，你饿吗？",
+              "options": [
+                {
+                  "en": "Yes, I'm hungry!",
+                  "zh": "饿了，我饿了！",
+                  "good": true
+                },
+                {
+                  "en": "No, I'm not hungry.",
+                  "zh": "不饿，我不饿。",
+                  "good": true
+                },
+                {
+                  "en": "I'm a yellow car.",
+                  "zh": "我是一辆黄色的车。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What do you want to eat?",
+              "zh": "你想吃什么？",
+              "options": [
+                {
+                  "en": "I want pizza!",
+                  "zh": "我想吃披萨！",
+                  "good": true
+                },
+                {
+                  "en": "I want dumplings!",
+                  "zh": "我想吃饺子！",
+                  "good": true
+                },
+                {
+                  "en": "I want noodles!",
+                  "zh": "我想吃面条！",
+                  "good": true
+                },
+                {
+                  "en": "I want to eat my bed.",
+                  "zh": "我想吃我的床。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you like apples?",
+              "zh": "你喜欢苹果吗？",
+              "options": [
+                {
+                  "en": "Yes, I do!",
+                  "zh": "喜欢！",
+                  "good": true
+                },
+                {
+                  "en": "No, I don't.",
+                  "zh": "不喜欢。",
+                  "good": true
+                },
+                {
+                  "en": "It's Monday.",
+                  "zh": "今天星期一。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What's your favorite food?",
+              "zh": "你最喜欢什么食物？",
+              "options": [
+                {
+                  "en": "My favorite food is ice cream.",
+                  "zh": "我最喜欢冰淇淋。",
+                  "good": true
+                },
+                {
+                  "en": "I love dumplings!",
+                  "zh": "我最爱饺子！",
+                  "good": true
+                },
+                {
+                  "en": "My favorite food is a chair.",
+                  "zh": "我最喜欢的食物是椅子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "drink",
+          "title": "What Do You Want to Drink?",
+          "zh": "想喝什么",
+          "bg": "🥛🧃💧",
+          "who": "👨",
+          "whoName": "Dad",
+          "lines": [
+            {
+              "en": "Are you thirsty?",
+              "zh": "你渴吗？",
+              "options": [
+                {
+                  "en": "Yes, I'm thirsty.",
+                  "zh": "渴，我渴了。",
+                  "good": true
+                },
+                {
+                  "en": "No, I'm not thirsty.",
+                  "zh": "不渴。",
+                  "good": true
+                },
+                {
+                  "en": "I'm a frog.",
+                  "zh": "我是一只青蛙。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What do you want to drink?",
+              "zh": "你想喝什么？",
+              "options": [
+                {
+                  "en": "Milk, please.",
+                  "zh": "请给我牛奶。",
+                  "good": true
+                },
+                {
+                  "en": "Orange juice, please.",
+                  "zh": "请给我橙汁。",
+                  "good": true
+                },
+                {
+                  "en": "Some water, please.",
+                  "zh": "请给我一些水。",
+                  "good": true
+                },
+                {
+                  "en": "A rabbit, please.",
+                  "zh": "请给我一只兔子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is it cold or hot?",
+              "zh": "它是凉的还是热的？",
+              "options": [
+                {
+                  "en": "It's cold!",
+                  "zh": "是凉的！",
+                  "good": true
+                },
+                {
+                  "en": "It's warm.",
+                  "zh": "是温的。",
+                  "good": true
+                },
+                {
+                  "en": "It's a monkey.",
+                  "zh": "是一只猴子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you want more?",
+              "zh": "还要吗？",
+              "options": [
+                {
+                  "en": "Yes, a little more, please.",
+                  "zh": "要，再来一点，谢谢。",
+                  "good": true
+                },
+                {
+                  "en": "No, thank you.",
+                  "zh": "不用了，谢谢。",
+                  "good": true
+                },
+                {
+                  "en": "Good night, teacher.",
+                  "zh": "老师晚安。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "feel",
+          "title": "How Do You Feel?",
+          "zh": "心情怎么样",
+          "bg": "😊😢😡",
+          "who": "👩",
+          "whoName": "Mom",
+          "lines": [
+            {
+              "en": "How do you feel today?",
+              "zh": "你今天感觉怎么样？",
+              "options": [
+                {
+                  "en": "I feel happy!",
+                  "zh": "我很开心！",
+                  "good": true
+                },
+                {
+                  "en": "I feel tired.",
+                  "zh": "我有点累。",
+                  "good": true
+                },
+                {
+                  "en": "I feel a banana.",
+                  "zh": "我感觉一根香蕉。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Why are you happy?",
+              "zh": "你为什么开心呀？",
+              "options": [
+                {
+                  "en": "Because I played with my friends!",
+                  "zh": "因为我和朋友玩了！",
+                  "good": true
+                },
+                {
+                  "en": "Because I got a new card!",
+                  "zh": "因为我得到了一张新卡！",
+                  "good": true
+                },
+                {
+                  "en": "Because it is a chair.",
+                  "zh": "因为它是一把椅子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Are you sad sometimes?",
+              "zh": "你有时候会难过吗？",
+              "options": [
+                {
+                  "en": "Yes, sometimes I feel sad.",
+                  "zh": "会，有时候我会难过。",
+                  "good": true
+                },
+                {
+                  "en": "Yes, I am a car.",
+                  "zh": "是的，我是一辆车。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning.",
+                  "zh": "早上好。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What do you do when you are sad?",
+              "zh": "你难过的时候会做什么？",
+              "options": [
+                {
+                  "en": "I give Mom a big hug!",
+                  "zh": "我会给妈妈一个大大的拥抱！",
+                  "good": true
+                },
+                {
+                  "en": "I tell Dad.",
+                  "zh": "我会告诉爸爸。",
+                  "good": true
+                },
+                {
+                  "en": "I eat my shoes.",
+                  "zh": "我吃我的鞋。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "I love you. Hug!",
+              "zh": "我爱你，抱抱！",
+              "options": [
+                {
+                  "en": "I love you too! Hug!",
+                  "zh": "我也爱你！抱抱！",
+                  "good": true
+                },
+                {
+                  "en": "Goodbye, Leo.",
+                  "zh": "再见，里奥。",
+                  "good": false
+                },
+                {
+                  "en": "It's a duck.",
+                  "zh": "是一只鸭子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "fun",
+          "title": "Is It Fun?",
+          "zh": "好不好玩",
+          "bg": "🎢🎮🎈",
+          "who": "👦",
+          "whoName": "Sam",
+          "lines": [
+            {
+              "en": "What did you play today?",
+              "zh": "你今天玩了什么？",
+              "options": [
+                {
+                  "en": "I played card battles!",
+                  "zh": "我玩了卡牌对战！",
+                  "good": true
+                },
+                {
+                  "en": "I played with my ball.",
+                  "zh": "我玩了我的球。",
+                  "good": true
+                },
+                {
+                  "en": "I am a purple cow.",
+                  "zh": "我是一头紫色的牛。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Was it fun?",
+              "zh": "好玩吗？",
+              "options": [
+                {
+                  "en": "Yes! It was so much fun!",
+                  "zh": "好玩！太好玩了！",
+                  "good": true
+                },
+                {
+                  "en": "It was OK.",
+                  "zh": "还行吧。",
+                  "good": true
+                },
+                {
+                  "en": "It was a cow.",
+                  "zh": "它是一头牛。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is it boring?",
+              "zh": "无聊吗？",
+              "options": [
+                {
+                  "en": "No! It's not boring. It's cool!",
+                  "zh": "不！一点都不无聊，超酷的！",
+                  "good": true
+                },
+                {
+                  "en": "Yes, it's my milk.",
+                  "zh": "是的，这是我的牛奶。",
+                  "good": false
+                },
+                {
+                  "en": "Good night.",
+                  "zh": "晚安。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What do you like to play?",
+              "zh": "你喜欢玩什么？",
+              "options": [
+                {
+                  "en": "I like to play cards.",
+                  "zh": "我喜欢玩卡牌。",
+                  "good": true
+                },
+                {
+                  "en": "I like to play outside.",
+                  "zh": "我喜欢在外面玩。",
+                  "good": true
+                },
+                {
+                  "en": "It is a red apple.",
+                  "zh": "这是一个红苹果。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "like",
+          "title": "What Do You Like?",
+          "zh": "你喜欢什么",
+          "bg": "❤️🐶📺",
+          "who": "👧",
+          "whoName": "Lily",
+          "lines": [
+            {
+              "en": "What animal do you like?",
+              "zh": "你喜欢什么动物？",
+              "options": [
+                {
+                  "en": "I like dogs.",
+                  "zh": "我喜欢狗。",
+                  "good": true
+                },
+                {
+                  "en": "I like tigers!",
+                  "zh": "我喜欢老虎！",
+                  "good": true
+                },
+                {
+                  "en": "I like Tuesday.",
+                  "zh": "我喜欢星期二。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What cartoon do you like?",
+              "zh": "你喜欢什么动画片？",
+              "options": [
+                {
+                  "en": "I like cat and mouse cartoons!",
+                  "zh": "我喜欢猫和老鼠的动画片！",
+                  "good": true
+                },
+                {
+                  "en": "I like card battle cartoons!",
+                  "zh": "我喜欢卡牌对战的动画片！",
+                  "good": true
+                },
+                {
+                  "en": "I like rice and water.",
+                  "zh": "我喜欢米饭和水。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you like singing?",
+              "zh": "你喜欢唱歌吗？",
+              "options": [
+                {
+                  "en": "Yes, I do!",
+                  "zh": "喜欢！",
+                  "good": true
+                },
+                {
+                  "en": "No, I like dancing.",
+                  "zh": "不，我喜欢跳舞。",
+                  "good": true
+                },
+                {
+                  "en": "Yes, I am a tree.",
+                  "zh": "是的，我是一棵树。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Me too! We are the same!",
+              "zh": "我也是！我们一样！",
+              "options": [
+                {
+                  "en": "Cool! High five!",
+                  "zh": "太酷了！击掌！",
+                  "good": true
+                },
+                {
+                  "en": "Good night, Grandpa.",
+                  "zh": "晚安，爷爷。",
+                  "good": false
+                },
+                {
+                  "en": "I'm full.",
+                  "zh": "我饱了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "weather",
+          "title": "How's the Weather?",
+          "zh": "天气怎么样",
+          "bg": "☀️🌧️❄️",
+          "who": "👨",
+          "whoName": "Dad",
+          "lines": [
+            {
+              "en": "How's the weather today?",
+              "zh": "今天天气怎么样？",
+              "options": [
+                {
+                  "en": "It's sunny!",
+                  "zh": "是晴天！",
+                  "good": true
+                },
+                {
+                  "en": "It's rainy.",
+                  "zh": "下雨了。",
+                  "good": true
+                },
+                {
+                  "en": "It's cloudy.",
+                  "zh": "多云。",
+                  "good": true
+                },
+                {
+                  "en": "It's a duck.",
+                  "zh": "是一只鸭子。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is it hot or cold?",
+              "zh": "热还是冷？",
+              "options": [
+                {
+                  "en": "It's hot!",
+                  "zh": "好热！",
+                  "good": true
+                },
+                {
+                  "en": "It's cold!",
+                  "zh": "好冷！",
+                  "good": true
+                },
+                {
+                  "en": "It's my brother.",
+                  "zh": "是我的哥哥。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What should I take?",
+              "zh": "我该带什么？",
+              "options": [
+                {
+                  "en": "Take a hat!",
+                  "zh": "带顶帽子吧！",
+                  "good": true
+                },
+                {
+                  "en": "Take an umbrella!",
+                  "zh": "带把伞吧！",
+                  "good": true
+                },
+                {
+                  "en": "Take a cow!",
+                  "zh": "带一头牛吧！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Let's go out and play!",
+              "zh": "我们出去玩吧！",
+              "options": [
+                {
+                  "en": "Yay! Let's go!",
+                  "zh": "耶！走吧！",
+                  "good": true
+                },
+                {
+                  "en": "Good night, Mom.",
+                  "zh": "晚安，妈妈。",
+                  "good": false
+                },
+                {
+                  "en": "I'm a cake.",
+                  "zh": "我是一个蛋糕。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "name": "出门逛逛",
+      "en": "Out and About",
+      "icon": "🛍️",
+      "color": "#0ca678",
+      "desc": "超市、餐厅、动物园、看医生",
+      "scenes": [
+        {
+          "id": "shop",
+          "title": "At the Shop",
+          "zh": "超市买水果",
+          "bg": "🛒🍎🍌",
+          "who": "🧑‍💼",
+          "whoName": "Shopkeeper",
+          "lines": [
+            {
+              "en": "Hello! Can I help you?",
+              "zh": "你好！需要帮忙吗？",
+              "options": [
+                {
+                  "en": "Yes. I want some apples, please.",
+                  "zh": "是的，我想买一些苹果。",
+                  "good": true
+                },
+                {
+                  "en": "I'm six.",
+                  "zh": "我六岁。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "How many apples?",
+              "zh": "要几个苹果？",
+              "options": [
+                {
+                  "en": "Three apples, please.",
+                  "zh": "请给我三个。",
+                  "good": true
+                },
+                {
+                  "en": "Five apples, please.",
+                  "zh": "请给我五个。",
+                  "good": true
+                },
+                {
+                  "en": "Yellow, please.",
+                  "zh": "黄色，谢谢。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Here you are.",
+              "zh": "给你。",
+              "options": [
+                {
+                  "en": "Thank you! How much is it?",
+                  "zh": "谢谢！多少钱？",
+                  "good": true
+                },
+                {
+                  "en": "I like dogs.",
+                  "zh": "我喜欢狗。",
+                  "good": false
+                },
+                {
+                  "en": "Hello!",
+                  "zh": "你好！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "It's five yuan.",
+              "zh": "五块钱。",
+              "options": [
+                {
+                  "en": "Here you are.",
+                  "zh": "给你。",
+                  "good": true
+                },
+                {
+                  "en": "I can jump.",
+                  "zh": "我会跳。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning, Mom.",
+                  "zh": "早上好，妈妈。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Thank you! Goodbye!",
+              "zh": "谢谢！再见！",
+              "options": [
+                {
+                  "en": "Goodbye!",
+                  "zh": "再见！",
+                  "good": true
+                },
+                {
+                  "en": "I'm hungry.",
+                  "zh": "我饿了。",
+                  "good": false
+                },
+                {
+                  "en": "Yes, please.",
+                  "zh": "好的，请。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "restaurant",
+          "title": "At the Restaurant",
+          "zh": "在餐厅点餐",
+          "bg": "🍔🍟🥤",
+          "who": "🧑‍🍳",
+          "whoName": "Waiter",
+          "lines": [
+            {
+              "en": "Hello! What would you like?",
+              "zh": "你好！想吃点什么？",
+              "options": [
+                {
+                  "en": "A hamburger, please.",
+                  "zh": "请给我一个汉堡。",
+                  "good": true
+                },
+                {
+                  "en": "Some noodles, please.",
+                  "zh": "请给我一些面条。",
+                  "good": true
+                },
+                {
+                  "en": "A blue bike, please.",
+                  "zh": "请给我一辆蓝色自行车。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Anything to drink?",
+              "zh": "要喝点什么吗？",
+              "options": [
+                {
+                  "en": "Apple juice, please.",
+                  "zh": "苹果汁，谢谢。",
+                  "good": true
+                },
+                {
+                  "en": "Just water, please.",
+                  "zh": "就要水，谢谢。",
+                  "good": true
+                },
+                {
+                  "en": "I'm six.",
+                  "zh": "我六岁。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Here is your food. Enjoy!",
+              "zh": "这是你的食物，请慢用！",
+              "options": [
+                {
+                  "en": "Thank you!",
+                  "zh": "谢谢！",
+                  "good": true
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                },
+                {
+                  "en": "I'm a bird.",
+                  "zh": "我是一只鸟。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "How is the food?",
+              "zh": "味道怎么样？",
+              "options": [
+                {
+                  "en": "It's delicious!",
+                  "zh": "太美味了！",
+                  "good": true
+                },
+                {
+                  "en": "It's yummy!",
+                  "zh": "好吃！",
+                  "good": true
+                },
+                {
+                  "en": "It's a dog.",
+                  "zh": "是一只狗。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "zoo",
+          "title": "At the Zoo",
+          "zh": "动物园",
+          "bg": "🦁🐘🐼",
+          "who": "👨",
+          "whoName": "Dad",
+          "lines": [
+            {
+              "en": "Look! What animal is that? 🐼",
+              "zh": "看！那是什么动物？",
+              "options": [
+                {
+                  "en": "It's a panda!",
+                  "zh": "是熊猫！",
+                  "good": true
+                },
+                {
+                  "en": "It's a pizza!",
+                  "zh": "是披萨！",
+                  "good": false
+                },
+                {
+                  "en": "It's my teacher!",
+                  "zh": "是我的老师！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "What color is the panda?",
+              "zh": "熊猫是什么颜色的？",
+              "options": [
+                {
+                  "en": "Black and white!",
+                  "zh": "黑白色的！",
+                  "good": true
+                },
+                {
+                  "en": "Red and green!",
+                  "zh": "红色和绿色！",
+                  "good": false
+                },
+                {
+                  "en": "It's hot.",
+                  "zh": "好热。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Which animal do you like best?",
+              "zh": "你最喜欢哪种动物？",
+              "options": [
+                {
+                  "en": "I like the lion best!",
+                  "zh": "我最喜欢狮子！",
+                  "good": true
+                },
+                {
+                  "en": "I like the monkeys!",
+                  "zh": "我喜欢猴子！",
+                  "good": true
+                },
+                {
+                  "en": "I like the bread.",
+                  "zh": "我喜欢面包。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "The monkey is so funny!",
+              "zh": "猴子好搞笑！",
+              "options": [
+                {
+                  "en": "Ha ha! It's jumping!",
+                  "zh": "哈哈！它在跳！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning, Mom.",
+                  "zh": "早上好，妈妈。",
+                  "good": false
+                },
+                {
+                  "en": "I'm full.",
+                  "zh": "我饱了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "doctor",
+          "title": "At the Doctor",
+          "zh": "看医生",
+          "bg": "🏥🩺🤒",
+          "who": "🧑‍⚕️",
+          "whoName": "Doctor",
+          "lines": [
+            {
+              "en": "Hello! What's wrong?",
+              "zh": "你好！哪里不舒服？",
+              "options": [
+                {
+                  "en": "I have a headache.",
+                  "zh": "我头疼。",
+                  "good": true
+                },
+                {
+                  "en": "My tummy hurts.",
+                  "zh": "我肚子疼。",
+                  "good": true
+                },
+                {
+                  "en": "I have a dragon card.",
+                  "zh": "我有一张龙卡。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Open your mouth and say Ah.",
+              "zh": "张开嘴巴，说“啊”。",
+              "options": [
+                {
+                  "en": "Ah!",
+                  "zh": "啊！",
+                  "good": true
+                },
+                {
+                  "en": "Goodbye!",
+                  "zh": "再见！",
+                  "good": false
+                },
+                {
+                  "en": "I like cake.",
+                  "zh": "我喜欢蛋糕。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Drink some water and have a good rest.",
+              "zh": "多喝水，好好休息。",
+              "options": [
+                {
+                  "en": "OK. Thank you, doctor.",
+                  "zh": "好的，谢谢医生。",
+                  "good": true
+                },
+                {
+                  "en": "Let's play cards!",
+                  "zh": "我们玩卡牌吧！",
+                  "good": false
+                },
+                {
+                  "en": "It's red.",
+                  "zh": "是红色的。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You will feel better soon!",
+              "zh": "你很快就会好起来的！",
+              "options": [
+                {
+                  "en": "Thank you! Bye-bye!",
+                  "zh": "谢谢！拜拜！",
+                  "good": true
+                },
+                {
+                  "en": "I feel a pizza.",
+                  "zh": "我感觉一块披萨。",
+                  "good": false
+                },
+                {
+                  "en": "Good night, Lily.",
+                  "zh": "晚安，莉莉。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catmouse",
+      "name": "猫鼠世界",
+      "en": "Cat and Mouse World",
+      "icon": "🐭",
+      "color": "#f59f00",
+      "desc": "小老鼠 Pip 和大猫 Max 的冒险",
+      "scenes": [
+        {
+          "id": "catmouse",
+          "title": "Run, Pip, Run!",
+          "zh": "快跑皮普",
+          "bg": "🧀🐭😼",
+          "who": "🐭",
+          "whoName": "Pip",
+          "lines": [
+            {
+              "en": "Help! The cat is coming!",
+              "zh": "救命！大猫来了！",
+              "options": [
+                {
+                  "en": "Run, Pip, run!",
+                  "zh": "快跑，皮普，快跑！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning!",
+                  "zh": "早上好！",
+                  "good": false
+                },
+                {
+                  "en": "I like milk.",
+                  "zh": "我喜欢牛奶。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Where can I hide?",
+              "zh": "我能躲在哪里？",
+              "options": [
+                {
+                  "en": "Hide under the table!",
+                  "zh": "躲到桌子下面！",
+                  "good": true
+                },
+                {
+                  "en": "Hide in the box!",
+                  "zh": "躲进盒子里！",
+                  "good": true
+                },
+                {
+                  "en": "It's yellow.",
+                  "zh": "它是黄色的。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is the cat sleeping? 😴",
+              "zh": "大猫睡着了吗？",
+              "options": [
+                {
+                  "en": "Yes, he is sleeping. Shh!",
+                  "zh": "嗯，他睡着了。嘘！",
+                  "good": true
+                },
+                {
+                  "en": "Yes, he is eating cake.",
+                  "zh": "嗯，他在吃蛋糕。",
+                  "good": false
+                },
+                {
+                  "en": "Hello, cat!",
+                  "zh": "你好，猫！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "I'm hungry. Where is the cheese?",
+              "zh": "我饿了。奶酪在哪里？",
+              "options": [
+                {
+                  "en": "It's on the table!",
+                  "zh": "在桌子上！",
+                  "good": true
+                },
+                {
+                  "en": "It's a bird.",
+                  "zh": "是一只鸟。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Thank you, {N}! You are my friend!",
+              "zh": "谢谢你，{N}！你是我的好朋友！",
+              "options": [
+                {
+                  "en": "You're welcome, Pip!",
+                  "zh": "不客气，皮普！",
+                  "good": true
+                },
+                {
+                  "en": "I want a ball.",
+                  "zh": "我想要一个球。",
+                  "good": false
+                },
+                {
+                  "en": "How old are you?",
+                  "zh": "你几岁了？",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "cheesehunt",
+          "title": "Cheese Hunt",
+          "zh": "厨房找奶酪",
+          "bg": "🍳🧀🔦",
+          "who": "🐭",
+          "whoName": "Pip",
+          "lines": [
+            {
+              "en": "Shh! We are in the kitchen.",
+              "zh": "嘘！我们在厨房里。",
+              "options": [
+                {
+                  "en": "OK. I will be quiet.",
+                  "zh": "好的，我会安静的。",
+                  "good": true
+                },
+                {
+                  "en": "Let's sing very loud!",
+                  "zh": "我们大声唱歌吧！",
+                  "good": false
+                },
+                {
+                  "en": "Good morning, Max!",
+                  "zh": "早上好，麦克斯！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "I smell cheese! Where is it?",
+              "zh": "我闻到奶酪了！在哪儿？",
+              "options": [
+                {
+                  "en": "It's in the fridge!",
+                  "zh": "在冰箱里！",
+                  "good": true
+                },
+                {
+                  "en": "It's on the table!",
+                  "zh": "在桌子上！",
+                  "good": true
+                },
+                {
+                  "en": "It's in my nose.",
+                  "zh": "在我鼻子里。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Can you open the fridge?",
+              "zh": "你能打开冰箱吗？",
+              "options": [
+                {
+                  "en": "Yes! Here you are, Pip.",
+                  "zh": "能！给你，皮普。",
+                  "good": true
+                },
+                {
+                  "en": "No, it's purple.",
+                  "zh": "不，它是紫色的。",
+                  "good": false
+                },
+                {
+                  "en": "I'm six.",
+                  "zh": "我六岁。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Yummy! Do you want some?",
+              "zh": "好吃！你要来点吗？",
+              "options": [
+                {
+                  "en": "Yes, please!",
+                  "zh": "好的，谢谢！",
+                  "good": true
+                },
+                {
+                  "en": "No, thank you. It's for you.",
+                  "zh": "不用了，谢谢，给你吃。",
+                  "good": true
+                },
+                {
+                  "en": "I'm a big dog.",
+                  "zh": "我是一只大狗。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "maxfriend",
+          "title": "Max Wants to Play",
+          "zh": "大猫想交朋友",
+          "bg": "😼🤝🐭",
+          "who": "😼",
+          "whoName": "Max",
+          "lines": [
+            {
+              "en": "Hello! I'm Max. I'm a big cat.",
+              "zh": "你好！我是麦克斯，一只大猫。",
+              "options": [
+                {
+                  "en": "Hello, Max! I'm {N}.",
+                  "zh": "你好，麦克斯！我是{N}。",
+                  "good": true
+                },
+                {
+                  "en": "I'm a cheese.",
+                  "zh": "我是一块奶酪。",
+                  "good": false
+                },
+                {
+                  "en": "Good night, Max.",
+                  "zh": "晚安，麦克斯。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Are you Pip's friend?",
+              "zh": "你是皮普的朋友吗？",
+              "options": [
+                {
+                  "en": "Yes, I am.",
+                  "zh": "是的，我是。",
+                  "good": true
+                },
+                {
+                  "en": "No, I'm a cookie.",
+                  "zh": "不，我是一块饼干。",
+                  "good": false
+                },
+                {
+                  "en": "It's rainy.",
+                  "zh": "下雨了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "I want to be Pip's friend, too.",
+              "zh": "我也想做皮普的朋友。",
+              "options": [
+                {
+                  "en": "Say sorry to Pip first!",
+                  "zh": "先跟皮普说对不起吧！",
+                  "good": true
+                },
+                {
+                  "en": "Let's eat Pip!",
+                  "zh": "我们吃掉皮普吧！",
+                  "good": false
+                },
+                {
+                  "en": "I'm full.",
+                  "zh": "我饱了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Sorry, Pip! Let's be friends!",
+              "zh": "对不起，皮普！我们做朋友吧！",
+              "options": [
+                {
+                  "en": "Great! Now we are all friends!",
+                  "zh": "太好了！现在我们都是朋友了！",
+                  "good": true
+                },
+                {
+                  "en": "Good night, doctor.",
+                  "zh": "晚安，医生。",
+                  "good": false
+                },
+                {
+                  "en": "It's a hat.",
+                  "zh": "这是一顶帽子。",
+                  "good": false
+                }
+              ],
+              "who": "🐭😼",
+              "whoName": "Max & Pip"
+            }
+          ]
+        },
+        {
+          "id": "trap",
+          "title": "Trap Trouble",
+          "zh": "小心陷阱",
+          "bg": "🪤🐭😺",
+          "who": "🐭",
+          "whoName": "Pip",
+          "lines": [
+            {
+              "en": "Look! What is that? 🪤",
+              "zh": "看！那是什么？",
+              "options": [
+                {
+                  "en": "It's a trap! Be careful!",
+                  "zh": "是陷阱！小心！",
+                  "good": true
+                },
+                {
+                  "en": "It's a birthday cake for you!",
+                  "zh": "是给你的生日蛋糕！",
+                  "good": false
+                },
+                {
+                  "en": "It's sunny.",
+                  "zh": "是晴天。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Is the cat behind me?",
+              "zh": "猫在我后面吗？",
+              "options": [
+                {
+                  "en": "Yes! Run to the left!",
+                  "zh": "是的！往左跑！",
+                  "good": true
+                },
+                {
+                  "en": "No, he is far away.",
+                  "zh": "不，他离得很远。",
+                  "good": true
+                },
+                {
+                  "en": "Yes, he is a fish.",
+                  "zh": "是的，他是一条鱼。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Phew! I'm safe!",
+              "zh": "呼！我安全啦！",
+              "options": [
+                {
+                  "en": "Good job, Pip!",
+                  "zh": "干得好，皮普！",
+                  "good": true
+                },
+                {
+                  "en": "Bad cheese!",
+                  "zh": "坏奶酪！",
+                  "good": false
+                },
+                {
+                  "en": "Good morning.",
+                  "zh": "早上好。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You are my hero, {N}!",
+              "zh": "{N}，你是我的英雄！",
+              "options": [
+                {
+                  "en": "We are a good team!",
+                  "zh": "我们是好搭档！",
+                  "good": true
+                },
+                {
+                  "en": "I'm hungry. Good night.",
+                  "zh": "我饿了，晚安。",
+                  "good": false
+                },
+                {
+                  "en": "It's a bag.",
+                  "zh": "这是一个书包。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "pipparty",
+          "title": "Pip's Birthday",
+          "zh": "皮普的生日",
+          "bg": "🎂🐭🎈",
+          "who": "🐭",
+          "whoName": "Pip",
+          "lines": [
+            {
+              "en": "Today is my birthday!",
+              "zh": "今天是我的生日！",
+              "options": [
+                {
+                  "en": "Happy birthday, Pip!",
+                  "zh": "生日快乐，皮普！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning, Max.",
+                  "zh": "早上好，麦克斯。",
+                  "good": false
+                },
+                {
+                  "en": "I'm tired.",
+                  "zh": "我累了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "How old am I? Guess!",
+              "zh": "猜猜我几岁了？",
+              "options": [
+                {
+                  "en": "Are you three?",
+                  "zh": "你三岁吗？",
+                  "good": true
+                },
+                {
+                  "en": "Are you five?",
+                  "zh": "你五岁吗？",
+                  "good": true
+                },
+                {
+                  "en": "Are you blue?",
+                  "zh": "你是蓝色的吗？",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Yes! Look, my cheese cake!",
+              "zh": "对！看，我的奶酪蛋糕！",
+              "options": [
+                {
+                  "en": "Wow! It looks yummy!",
+                  "zh": "哇！看起来好好吃！",
+                  "good": true
+                },
+                {
+                  "en": "It's raining.",
+                  "zh": "下雨了。",
+                  "good": false
+                },
+                {
+                  "en": "I'm a teacher.",
+                  "zh": "我是老师。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Let's sing and dance!",
+              "zh": "我们唱歌跳舞吧！",
+              "options": [
+                {
+                  "en": "Yay! Let's dance!",
+                  "zh": "耶！一起跳舞！",
+                  "good": true
+                },
+                {
+                  "en": "Let's go to the doctor.",
+                  "zh": "我们去看医生吧。",
+                  "good": false
+                },
+                {
+                  "en": "No, thank you. I'm full.",
+                  "zh": "不了，谢谢，我饱了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "name": "卡牌斗士世界",
+      "en": "Card Fighter World",
+      "icon": "🃏",
+      "color": "#e03131",
+      "desc": "卡牌对战、卡牌店、特训、大赛、组队",
+      "scenes": [
+        {
+          "id": "battle",
+          "title": "Card Battle",
+          "zh": "和朋友对战",
+          "bg": "🃏⚡🐉",
+          "who": "👦",
+          "whoName": "Leo",
+          "lines": [
+            {
+              "en": "Do you like card battles?",
+              "zh": "你喜欢卡牌对战吗？",
+              "options": [
+                {
+                  "en": "Yes, I love card battles!",
+                  "zh": "喜欢，我超爱卡牌对战！",
+                  "good": true
+                },
+                {
+                  "en": "I like rice.",
+                  "zh": "我喜欢米饭。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Show me your card!",
+              "zh": "给我看看你的卡！",
+              "options": [
+                {
+                  "en": "Look! This is my dragon card!",
+                  "zh": "看！这是我的龙卡！",
+                  "good": true
+                },
+                {
+                  "en": "I'm hungry.",
+                  "zh": "我饿了。",
+                  "good": false
+                },
+                {
+                  "en": "Wash your hands.",
+                  "zh": "洗洗手。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Wow! It's so cool!",
+              "zh": "哇！好酷啊！",
+              "options": [
+                {
+                  "en": "Thank you!",
+                  "zh": "谢谢！",
+                  "good": true
+                },
+                {
+                  "en": "Goodbye!",
+                  "zh": "再见！",
+                  "good": false
+                },
+                {
+                  "en": "It's raining.",
+                  "zh": "下雨了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Are you ready?",
+              "zh": "准备好了吗？",
+              "options": [
+                {
+                  "en": "I'm ready! Let's go!",
+                  "zh": "我准备好了！开始吧！",
+                  "good": true
+                },
+                {
+                  "en": "I'm sleepy.",
+                  "zh": "我困了。",
+                  "good": false
+                },
+                {
+                  "en": "Three apples, please.",
+                  "zh": "请给我三个苹果。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You win! Good game!",
+              "zh": "你赢了！打得好！",
+              "options": [
+                {
+                  "en": "Good game! Let's play again!",
+                  "zh": "打得好！我们再玩一次！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning, teacher.",
+                  "zh": "老师早上好。",
+                  "good": false
+                },
+                {
+                  "en": "I am a cow.",
+                  "zh": "我是一头牛。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "cardshop",
+          "title": "At the Card Shop",
+          "zh": "卡牌店",
+          "bg": "🏪🃏✨",
+          "who": "🧑‍💼",
+          "whoName": "Mr. Kay",
+          "lines": [
+            {
+              "en": "Welcome to the card shop!",
+              "zh": "欢迎来到卡牌店！",
+              "options": [
+                {
+                  "en": "Hello! Can I see the new cards?",
+                  "zh": "你好！我能看看新卡吗？",
+                  "good": true
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                },
+                {
+                  "en": "I'm a fish.",
+                  "zh": "我是一条鱼。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Which card pack do you want?",
+              "zh": "你想要哪个卡包？",
+              "options": [
+                {
+                  "en": "The fire pack, please.",
+                  "zh": "请给我火焰卡包。",
+                  "good": true
+                },
+                {
+                  "en": "The thunder pack, please.",
+                  "zh": "请给我雷电卡包。",
+                  "good": true
+                },
+                {
+                  "en": "A red sofa, please.",
+                  "zh": "请给我一张红沙发。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "It's ten yuan.",
+              "zh": "十块钱。",
+              "options": [
+                {
+                  "en": "Here you are.",
+                  "zh": "给你。",
+                  "good": true
+                },
+                {
+                  "en": "I'm ten.",
+                  "zh": "我十岁。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning.",
+                  "zh": "早上好。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Open it! What did you get?",
+              "zh": "打开看看！你抽到了什么？",
+              "options": [
+                {
+                  "en": "Wow! A legend card!",
+                  "zh": "哇！一张传说卡！",
+                  "good": true
+                },
+                {
+                  "en": "I got a water card!",
+                  "zh": "我抽到一张水系卡！",
+                  "good": true
+                },
+                {
+                  "en": "I got a cold.",
+                  "zh": "我感冒了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "training",
+          "title": "Training Time",
+          "zh": "特训时间",
+          "bg": "🥋🃏🔥",
+          "who": "🧔",
+          "whoName": "Coach Ray",
+          "lines": [
+            {
+              "en": "Are you ready to train?",
+              "zh": "准备好特训了吗？",
+              "options": [
+                {
+                  "en": "Yes, coach! I'm ready!",
+                  "zh": "是的教练！我准备好了！",
+                  "good": true
+                },
+                {
+                  "en": "No, I'm a pancake.",
+                  "zh": "不，我是一张煎饼。",
+                  "good": false
+                },
+                {
+                  "en": "Good night.",
+                  "zh": "晚安。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Hold your card up high!",
+              "zh": "把卡高高举起来！",
+              "options": [
+                {
+                  "en": "Like this?",
+                  "zh": "像这样吗？",
+                  "good": true
+                },
+                {
+                  "en": "I'm hungry.",
+                  "zh": "我饿了。",
+                  "good": false
+                },
+                {
+                  "en": "It's cloudy.",
+                  "zh": "多云。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Great! Now shout your card's name!",
+              "zh": "很好！现在喊出你的卡牌名字！",
+              "options": [
+                {
+                  "en": "Fire Dragon, go!",
+                  "zh": "火龙，出击！",
+                  "good": true
+                },
+                {
+                  "en": "Good night, dragon.",
+                  "zh": "晚安，龙。",
+                  "good": false
+                },
+                {
+                  "en": "I want juice.",
+                  "zh": "我想要果汁。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You are getting stronger!",
+              "zh": "你越来越强了！",
+              "options": [
+                {
+                  "en": "Thank you, coach! I will try my best!",
+                  "zh": "谢谢教练！我会全力以赴！",
+                  "good": true
+                },
+                {
+                  "en": "I'm getting a cookie.",
+                  "zh": "我要拿块饼干。",
+                  "good": false
+                },
+                {
+                  "en": "Here you are.",
+                  "zh": "给你。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "tournament",
+          "title": "Tournament Day",
+          "zh": "卡牌大赛",
+          "bg": "🏆🃏🎤",
+          "who": "🎙️",
+          "whoName": "Host",
+          "lines": [
+            {
+              "en": "Welcome to the Card Tournament! What's your name?",
+              "zh": "欢迎来到卡牌大赛！你叫什么名字？",
+              "options": [
+                {
+                  "en": "My name is {N}!",
+                  "zh": "我叫{N}！",
+                  "good": true
+                },
+                {
+                  "en": "My name is Pizza.",
+                  "zh": "我叫披萨。",
+                  "good": false
+                },
+                {
+                  "en": "I'm fine.",
+                  "zh": "我很好。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Which card will you use first?",
+              "zh": "你第一张出什么卡？",
+              "options": [
+                {
+                  "en": "I will use my dragon card!",
+                  "zh": "我出龙卡！",
+                  "good": true
+                },
+                {
+                  "en": "I will use my shield card!",
+                  "zh": "我出盾牌卡！",
+                  "good": true
+                },
+                {
+                  "en": "I will use my bed.",
+                  "zh": "我出我的床。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Your rival is strong. Are you scared?",
+              "zh": "对手很强，你害怕吗？",
+              "options": [
+                {
+                  "en": "No! I'm brave!",
+                  "zh": "不怕！我很勇敢！",
+                  "good": true
+                },
+                {
+                  "en": "A little, but I can do it!",
+                  "zh": "有一点，但是我能行！",
+                  "good": true
+                },
+                {
+                  "en": "Yes, I'm a banana.",
+                  "zh": "是的，我是一根香蕉。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You are the champion!",
+              "zh": "你是冠军！",
+              "options": [
+                {
+                  "en": "Yay! Thank you, everyone!",
+                  "zh": "耶！谢谢大家！",
+                  "good": true
+                },
+                {
+                  "en": "Oh no, it's raining.",
+                  "zh": "哦不，下雨了。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning, Mom.",
+                  "zh": "早上好，妈妈。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "teamup",
+          "title": "Team Up!",
+          "zh": "组队作战",
+          "bg": "🤝🃏⚡",
+          "who": "👦",
+          "whoName": "Leo",
+          "lines": [
+            {
+              "en": "The monster is too strong!",
+              "zh": "怪兽太强了！",
+              "options": [
+                {
+                  "en": "Let's team up!",
+                  "zh": "我们组队吧！",
+                  "good": true
+                },
+                {
+                  "en": "Let's go to sleep.",
+                  "zh": "我们去睡觉吧。",
+                  "good": false
+                },
+                {
+                  "en": "I like apples.",
+                  "zh": "我喜欢苹果。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You use water. I use fire. OK?",
+              "zh": "你用水，我用火，好吗？",
+              "options": [
+                {
+                  "en": "OK! Good plan!",
+                  "zh": "好！好计划！",
+                  "good": true
+                },
+                {
+                  "en": "No, I want noodles.",
+                  "zh": "不，我想吃面条。",
+                  "good": false
+                },
+                {
+                  "en": "It's sunny.",
+                  "zh": "是晴天。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Now! Attack together!",
+              "zh": "就是现在！一起攻击！",
+              "options": [
+                {
+                  "en": "Double attack, go!",
+                  "zh": "双重攻击，出击！",
+                  "good": true
+                },
+                {
+                  "en": "Good morning, teacher!",
+                  "zh": "老师早上好！",
+                  "good": false
+                },
+                {
+                  "en": "I'm full.",
+                  "zh": "我饱了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "We won! Good teamwork!",
+              "zh": "我们赢了！配合得真好！",
+              "options": [
+                {
+                  "en": "High five, Leo!",
+                  "zh": "击掌，里奥！",
+                  "good": true
+                },
+                {
+                  "en": "I feel sleepy, Mom.",
+                  "zh": "我困了，妈妈。",
+                  "good": false
+                },
+                {
+                  "en": "It's a bag.",
+                  "zh": "这是一个书包。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "monsters": [
+    {
+      "n": "Grumble Goblin",
+      "e": "👺"
+    },
+    {
+      "n": "Space Bug",
+      "e": "👾"
+    },
+    {
+      "n": "Rex King",
+      "e": "🦖"
+    },
+    {
+      "n": "Boo Ghost",
+      "e": "👻"
+    },
+    {
+      "n": "Inky Octo",
+      "e": "🐙"
+    },
+    {
+      "n": "Shadow Dragon",
+      "e": "🐲"
+    },
+    {
+      "n": "Thunder Bat",
+      "e": "🦇"
+    }
+  ]
+}

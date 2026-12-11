@@ -1,0 +1,42 @@
+{
+  "id": "pro-10",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "Animal Squad：动物英语单词",
+  "order": 10,
+  "skills": ["EN3"],
+  "intro": "认识动物战队的英语名字：cat, dog, lion, tiger, elephant, panda, dragon！",
+  "learn": [
+    {"emoji": "🐱", "title": "cat / dog / mouse", "text": "cat 是猫，dog 是狗，mouse 是老鼠。This is a cat!", "speak": "cat, dog, mouse"},
+    {"emoji": "🦁", "title": "lion / tiger / bear", "text": "lion 是狮子，tiger 是老虎，bear 是熊。", "speak": "lion, tiger, bear"},
+    {"emoji": "🐘", "title": "elephant / monkey / rabbit", "text": "elephant 是大象，monkey 是猴子，rabbit 是兔子。", "speak": "elephant, monkey, rabbit"},
+    {"emoji": "🐉", "title": "panda / bird / fish / dragon", "text": "panda 是熊猫，bird 是小鸟，fish 是鱼，dragon 是龙！", "speak": "panda, bird, fish, dragon"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听动物英语单词，选出对应的动物卡片！",
+    "questions": [
+      {"q": "你听到的动物是？", "say": "elephant", "options": ["🐘 大象", "🦁 狮子", "🐵 猴子", "🐻 熊"], "answer": 0, "explain": "elephant 是大象。", "skill": "EN3"},
+      {"q": "你听到的动物是？", "say": "tiger", "options": ["🐱 猫", "🐯 老虎", "🐶 狗", "🐸 青蛙"], "answer": 1, "explain": "tiger 是老虎。", "skill": "EN3"},
+      {"q": "你听到的动物是？", "say": "rabbit", "options": ["🐦 小鸟", "🐟 鱼", "🐰 兔子", "🦆 鸭子"], "answer": 2, "explain": "rabbit 是兔子。", "skill": "EN3"},
+      {"q": "你听到的动物是？", "say": "dragon", "options": ["🐼 熊猫", "🐴 马", "🐷 猪", "🐉 龙"], "answer": 3, "explain": "dragon 是龙。", "skill": "EN3"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "“狮子”用英语怎么说？", "options": ["lion", "tiger", "bear", "frog"], "answer": 0, "explain": "lion 是狮子。", "skill": "EN3"},
+      {"q": "panda 是哪种动物？", "options": ["猴子", "熊猫", "兔子", "小鸟"], "answer": 1, "explain": "panda 是熊猫。", "skill": "EN3"},
+      {"q": "The mouse is small. 这里的 mouse 是？", "options": ["大象", "老虎", "老鼠", "奶牛"], "answer": 2, "explain": "mouse 是老鼠。", "skill": "EN3"},
+      {"q": "“小鸟”的英语是？", "options": ["fish", "duck", "bird", "pig"], "answer": 2, "explain": "bird 是小鸟。", "skill": "EN3"},
+      {"q": "“猴子”用英语怎么说？", "options": ["horse", "monkey", "cow", "dog"], "answer": 1, "explain": "monkey 是猴子。", "skill": "EN3"}
+    ]
+  },
+  "reward": {
+    "part": "part_en_animals",
+    "part_name": "兽魂推进翼",
+    "card": "card_en_animals",
+    "card_name": "动物词霸卡",
+    "card_text": "Cat, dog, lion, dragon——动物战队全员听懂！"
+  }
+}

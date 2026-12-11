@@ -5,6 +5,7 @@ import { mechaSVG } from "./mecha.js";
 import { speak, stopSpeak, canSpeak } from "./speech.js";
 import { runPractice, runBattle, esc } from "./games.js";
 import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js";
+import { mountEnglishQuest } from "./english_quest.js";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");
@@ -270,9 +271,25 @@ async function sectorView(key) {
 
   const paint = () => {
     const groups = activeSubj === "ALL" ? subjects : [activeSubj];
+    const englishQuestBanner = (key === "pro" && (activeSubj === "ALL" || activeSubj === "英语启蒙")) ? `
+      <div class="panel" style="border-color:var(--gold)">
+        <div class="row spread">
+          <div><h3 style="margin:0;color:var(--gold)">🃏 安迪英语卡牌大冒险 · 专属互动乐园</h3>
+            <p class="muted" style="margin:4px 0 0">完整内置 9 大词组 111 个单词卡对战 · 36 句奶酪大追逐 · 7 大情景世界 38 场对话 · 语音跟读！</p></div>
+          <a class="btn orange small" href="#/english-quest">进入英语乐园 ▶</a>
+        </div>
+        <div class="chips-wrap" style="margin-top:8px">
+          <a class="chip-btn" href="#/english-quest/battle" style="text-decoration:none">⚔️ 单词卡牌对战</a>
+          <a class="chip-btn" href="#/english-quest/chase" style="text-decoration:none">🐭🧀 奶酪大追逐</a>
+          <a class="chip-btn" href="#/english-quest/talk" style="text-decoration:none">🌍🎭 情景世界(38场景)</a>
+          <a class="chip-btn" href="#/english-quest/speak" style="text-decoration:none">🎤 跟我说</a>
+          <a class="chip-btn" href="#/english-quest/album" style="text-decoration:none">📒 111张词卡册</a>
+        </div>
+      </div>` : "";
     const body = groups.map((sub) => {
       const list = d.lessons.filter((l) => l.subject === sub);
-      return `${subjects.length > 1 ? `<h3 style="margin:14px 0 8px;color:${s.color}">${esc(sub)}（${list.length} 关）</h3>` : ""}
+      return `${sub === "英语启蒙" ? englishQuestBanner : ""}
+        ${subjects.length > 1 ? `<h3 style="margin:14px 0 8px;color:${s.color}">${esc(sub)}（${list.length} 关）</h3>` : ""}
         <div class="grid">${list.map((l, i) => cardHtml(l, i)).join("")}</div>`;
     }).join("");
     render(`<div class="panel" style="border-color:${s.color}"><div class="row">
@@ -438,6 +455,23 @@ async function offlineView() {
     try { await api(`/api/offline/${b.dataset.t}`, {}); playSfx("ok"); toast("已提交，等爸爸妈妈确认！"); offlineView(); }
     catch (e) { errorView(e); }
   }));
+}
+
+// ---------- 安迪英语卡牌大冒险 ----------
+async function englishQuestView(mode = "hub") {
+  const data = await api("/api/english-quest");
+  render(`<div data-eq-root></div>`, "#/");
+  S.cleanup = mountEnglishQuest($app.querySelector("[data-eq-root]"), data, {
+    initialMode: mode,
+    onReward: (r) => {
+      if (r.status) {
+        S.status = r.status;
+        const el = $app.querySelector(".hud .energy");
+        if (el) el.textContent = `⚡ ${r.status.energy}`;
+      }
+    },
+    onToast: (msg) => toast(msg, 2600),
+  });
 }
 
 // ---------- AI 机甲教官 ----------
@@ -739,6 +773,7 @@ async function route() {
     if (h === "#/" || h === "#") await homeView();
     else if ((m = h.match(/^#\/sector\/(\w+)$/))) await sectorView(m[1]);
     else if ((m = h.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1]);
+    else if ((m = h.match(/^#\/english-quest(?:\/(\w+))?$/))) await englishQuestView(m[1] || "hub");
     else if (h === "#/review") await reviewView();
     else if (h === "#/coach") await coachView();
     else if (h === "#/hangar") await hangarView();

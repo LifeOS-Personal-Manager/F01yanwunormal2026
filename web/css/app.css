@@ -136,6 +136,26 @@ h3 { font-size: 17px; color: var(--orange); }
 .draft-json { max-height: 260px; overflow: auto; background: #08101e; border: 1px solid var(--edge); padding: 10px; font-size: 13px; white-space: pre-wrap; word-break: break-all; margin: 8px 0; }
 .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; cursor: pointer; color: var(--text); }
 .check-row input[type="checkbox"] { width: 20px; height: 20px; margin: 0; }
+
+/* 英语卡牌大冒险 */
+.eq-tile { text-align: left; border: 0; width: 100%; }
+.eq-missions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; background: #0a1322; border: 1px solid var(--edge); border-radius: 8px; }
+.eq-track { position: relative; height: 68px; border-radius: 10px; background: #0a1322; border: 1px solid var(--edge); overflow: hidden; margin: 8px 0; }
+.eq-run { position: absolute; bottom: 8px; font-size: 34px; transition: left .4s; transform: scaleX(-1); }
+.eq-cheese { position: absolute; right: 12px; bottom: 8px; font-size: 34px; }
+.eq-ropt { display: flex; gap: 8px; align-items: center; padding: 10px; background: var(--panel2); border-left: 4px solid var(--edge); border-radius: 6px; }
+.eq-ropt.right { background: #11402a; border-left-color: var(--good); }
+.eq-ropt.wrong { background: #4a1a1a; border-left-color: var(--bad); }
+.eq-rpick { flex: 1; text-align: left; background: none; border: 0; cursor: pointer; padding: 2px 4px; }
+.eq-mic { margin-top: 10px; padding: 12px; background: #0a1322; border: 1px solid var(--edge); border-radius: 10px; }
+.eq-mic-t { text-align: center; font-size: 20px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+.eq-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 10px; border: 2px solid var(--edge); background: var(--panel2); cursor: pointer; width: 100%; }
+.eq-card.locked { opacity: .45; filter: grayscale(1); cursor: default; }
+.eq-card.r-rare { border-color: #38e1ff; }
+.eq-card.r-legend { border-color: var(--gold); box-shadow: 0 0 10px rgba(255,200,61,.35); }
+.eq-emo { font-size: 38px; line-height: 1.1; }
+.eq-w { font-size: 18px; font-weight: 800; }
+.eq-r { font-size: 12px; color: var(--gold); }
 .learn-card { text-align: center; min-height: 260px; display: flex; flex-direction: column; justify-content: center; }
 .learn-card .emoji { font-size: 72px; line-height: 1.2; }
 .learn-card .t { font-size: 24px; font-weight: 800; color: var(--cyan); margin: 6px 0; }

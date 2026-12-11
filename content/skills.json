@@ -10,9 +10,16 @@
     {"id": "CN2", "name": "象形字识字"},
     {"id": "CN3", "name": "古诗诵读启蒙"}
   ]},
-  {"sector": "pro", "subject": "英语启蒙", "basis": "兴趣启蒙（课标三年级起开设）", "skills": [
-    {"id": "EN1", "name": "颜色单词"},
-    {"id": "EN2", "name": "数字单词 1–10"}
+  {"sector": "pro", "subject": "英语启蒙", "basis": "兴趣启蒙 + 卡牌英语大冒险词库（课标三年级起开设）", "skills": [
+    {"id": "EN1", "name": "颜色单词（Colors）"},
+    {"id": "EN2", "name": "数字单词 1–10（Numbers）"},
+    {"id": "EN3", "name": "动物单词（Animals）"},
+    {"id": "EN4", "name": "食物单词（Food）"},
+    {"id": "EN5", "name": "身体部位（Body）"},
+    {"id": "EN6", "name": "家人与伙伴（Family）"},
+    {"id": "EN7", "name": "玩具与物品（Toys & Things）"},
+    {"id": "EN8", "name": "常用动作（Actions）"},
+    {"id": "EN9", "name": "天气与自然（Nature）"}
   ]},
   {"sector": "general", "subject": "科学", "basis": "小学科学课标第一学段", "skills": [
     {"id": "SC1", "name": "四季与天气"},

@@ -1,0 +1,42 @@
+{
+  "id": "pro-13",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "My Family：家人与伙伴英语",
+  "order": 13,
+  "skills": ["EN6"],
+  "intro": "用英语介绍最爱的家人、朋友和老师：mom, dad, grandma, grandpa, friend, teacher！",
+  "learn": [
+    {"emoji": "👨‍👩‍👦", "title": "mom / dad / baby", "text": "mom 妈妈，dad 爸爸，baby 宝宝。Good morning, Mom!", "speak": "mom, dad, baby"},
+    {"emoji": "👵", "title": "grandma / grandpa", "text": "grandma 奶奶/外婆，grandpa 爷爷/外公。", "speak": "grandma, grandpa"},
+    {"emoji": "👧", "title": "brother / sister", "text": "brother 哥哥/弟弟，sister 姐姐/妹妹。", "speak": "brother, sister"},
+    {"emoji": "🧑‍🏫", "title": "friend / teacher", "text": "friend 朋友，teacher 老师。I love my family!", "speak": "friend, teacher"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听家人和伙伴的英语称呼，选出正确卡片！",
+    "questions": [
+      {"q": "你听到的称呼是？", "say": "grandma", "options": ["👵 奶奶/外婆", "👴 爷爷/外公", "👩 妈妈", "👶 宝宝"], "answer": 0, "explain": "grandma 是奶奶/外婆。", "skill": "EN6"},
+      {"q": "你听到的称呼是？", "say": "teacher", "options": ["👦 哥哥/弟弟", "🧑‍🏫 老师", "👨 爸爸", "👧 姐姐/妹妹"], "answer": 1, "explain": "teacher 是老师。", "skill": "EN6"},
+      {"q": "你听到的称呼是？", "say": "brother", "options": ["🧑‍🤝‍🧑 朋友", "👩 妈妈", "👦 哥哥/弟弟", "👶 宝宝"], "answer": 2, "explain": "brother 是哥哥/弟弟。", "skill": "EN6"},
+      {"q": "你听到的称呼是？", "say": "friend", "options": ["👴 爷爷/外公", "👧 姐姐/妹妹", "👨 爸爸", "🧑‍🤝‍🧑 朋友"], "answer": 3, "explain": "friend 是朋友。", "skill": "EN6"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "“爸爸”用英语怎么说？", "options": ["dad", "mom", "baby", "sister"], "answer": 0, "explain": "dad 是爸爸。", "skill": "EN6"},
+      {"q": "grandpa 是谁？", "options": ["奶奶/外婆", "爷爷/外公", "老师", "朋友"], "answer": 1, "explain": "grandpa 是爷爷/外公。", "skill": "EN6"},
+      {"q": "“姐姐/妹妹”的英语是？", "options": ["brother", "baby", "sister", "mom"], "answer": 2, "explain": "sister 是姐姐/妹妹。", "skill": "EN6"},
+      {"q": "Good morning, teacher! 是向谁问好？", "options": ["妈妈", "爸爸", "朋友", "老师"], "answer": 3, "explain": "teacher 是老师。", "skill": "EN6"},
+      {"q": "“宝宝”用英语怎么说？", "options": ["baby", "friend", "grandma", "dad"], "answer": 0, "explain": "baby 是宝宝。", "skill": "EN6"}
+    ]
+  },
+  "reward": {
+    "part": "part_en_family",
+    "part_name": "羁绊核心环",
+    "card": "card_en_family",
+    "card_name": "温暖家庭卡",
+    "card_text": "I love my family! 用英语向家人和朋友打招呼吧！"
+  }
+}
