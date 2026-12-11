@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import auth, learning, llm
+from . import auth, learning, llm, tts
 from .content import SECTORS, ContentError, Lesson, load_json, load_lessons, load_offline_tasks
 from .db import Database
 
@@ -176,9 +176,9 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         resp.headers["Referrer-Policy"] = "no-referrer"
         resp.headers["Content-Security-Policy"] = (
             "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
-            "media-src 'self' https:; frame-src https:; connect-src 'self'"
+            "media-src 'self' https: blob: data:; frame-src https:; connect-src 'self'"
         )
-        if request.url.path.startswith("/api/"):
+        if request.url.path.startswith("/api/") and not request.url.path.startswith("/api/tts"):
             resp.headers["Cache-Control"] = "no-store"
         elif request.url.path.startswith("/static/"):
             resp.headers["Cache-Control"] = "no-cache"
@@ -505,9 +505,24 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
                 "lessons_done": len(progress), "lessons_total": len(st.lessons),
                 "stars": sum(r["best_stars"] for r in progress.values())}
 
+    @app.get("/api/tts")
+    def api_tts(text: str, lang: str = "auto", _: str = Depends(need_login)) -> FileResponse:
+        try:
+            wav = tts.synthesize_wav(st.data_dir, text, lang)
+        except tts.TTSError as e:
+            raise bad(e) from e
+        except tts.TTSUnavailableError as e:
+            raise HTTPException(503, str(e)) from e
+        return FileResponse(wav, media_type="audio/wav", headers={"Cache-Control": "private, max-age=604800"})
+
     @app.get("/api/health")
     def api_health() -> dict[str, Any]:
-        return {"ok": True, "version": VERSION, "lessons": len(st.lessons)}
+        return {
+            "ok": True,
+            "version": VERSION,
+            "lessons": len(st.lessons),
+            "tts_backend": bool(tts.backend_engine()),
+        }
 
     # ---------- 前端 ----------
     app.mount("/static", StaticFiles(directory=WEB), name="static")

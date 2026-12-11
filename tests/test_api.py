@@ -612,3 +612,42 @@ def test_english_quest_content_and_energy_sync(child, parent) -> None:
     assert child.get("/api/home").json()["status"]["energy"] == before + 8
     assert child.post("/api/english-quest/reward", json={"mode": "invalid", "energy": 5}).status_code == 422
     assert child.post("/api/english-quest/reward", json={"mode": "battle", "energy": 99}).status_code == 422
+
+
+def test_tts_endpoint_cache_auth_and_csp(client, child, monkeypatch) -> None:
+    """后端 /api/tts 鉴权、语言识别、磁盘缓存与 CSP blob 音频放行。"""
+    from server import tts
+
+    assert tts.resolve_lang("你好，云学堂！") == "zh-CN"
+    assert tts.resolve_lang("Don’t worry, Andy!") == "en-US"
+    assert tts.clean_text("🔊 Hello   world! 🎉") == "Hello world!"
+
+    # 未登录禁止调用，防止公网滥用
+    assert client.get("/api/tts", params={"text": "hello"}).status_code == 401
+    # 空文本/纯表情返回 400
+    assert child.get("/api/tts", params={"text": "🔊🎉"}).status_code == 400
+
+    calls = {"n": 0}
+    fake_wav = b"RIFF" + b"\x00" * 60
+
+    def fake_synth(text: str, lang: str, out_path) -> None:
+        calls["n"] += 1
+        assert text == "Good job!" and lang == "en-US"
+        out_path.write_bytes(fake_wav)
+
+    monkeypatch.setattr(tts, "_synthesize_to_file", fake_synth)
+
+    r1 = child.get("/api/tts", params={"text": "🎉 Good job!"})
+    assert r1.status_code == 200
+    assert r1.headers["content-type"].startswith("audio/wav")
+    assert "max-age=" in r1.headers.get("cache-control", "")
+    assert "blob:" in r1.headers.get("content-security-policy", "")
+    assert r1.content == fake_wav
+
+    # 第二次命中磁盘缓存，不再重复合成
+    r2 = child.get("/api/tts", params={"text": "Good job!", "lang": "en-US"})
+    assert r2.status_code == 200 and r2.content == fake_wav
+    assert calls["n"] == 1
+
+    health = client.get("/api/health").json()
+    assert health["ok"] is True and isinstance(health["tts_backend"], bool)
