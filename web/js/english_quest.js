@@ -240,7 +240,7 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
   const header = (title, backFn) => `
     <div class="row spread" style="margin-bottom:10px">
       <div class="row">
-        ${backFn ? `<button type="button" class="btn small ghost" data-eq-back>◀ 返回</button>` : `<a class="btn small ghost" href="#/sector/pro">◀ 回语数英学院</a>`}
+        ${backFn ? `<button type="button" class="btn small ghost" data-eq-back>◀ 返回</button>` : `<a class="btn small ghost" href="#/sector/pro?sub=${encodeURIComponent("英语启蒙")}">◀ 回英语板块</a>`}
         <h2 style="margin:0">${esc(title)}</h2>
       </div>
       <div class="row">

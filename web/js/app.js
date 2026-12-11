@@ -258,12 +258,12 @@ async function homeView() {
 }
 
 // ---------- 板块地图（多学科基地自动按学科分组与并行解锁） ----------
-async function sectorView(key) {
+async function sectorView(key, initSub = "ALL") {
   const d = await api(`/api/sectors/${key}`);
   const s = d.sector;
   const isParent = S.role === "parent";
   const subjects = d.subjects && d.subjects.length ? d.subjects : [...new Set(d.lessons.map((l) => l.subject))];
-  let activeSubj = "ALL";
+  let activeSubj = subjects.includes(initSub) ? initSub : "ALL";
   const cardHtml = (l, idx) => (l.unlocked || isParent)
     ? `<a class="card" style="--c:${s.color}" href="#/lesson/${l.id}"><div class="row spread"><span class="chip">第 ${idx + 1} 关</span><span class="stars">${stars(l.stars)}</span></div>
         <div class="t">${esc(l.title)}</div><div class="muted">${esc(l.subject)} · ${GAME_NAME[l.game] || ""}</div><p class="muted">${esc(l.intro)}</p></a>`
@@ -271,12 +271,12 @@ async function sectorView(key) {
 
   const paint = () => {
     const groups = activeSubj === "ALL" ? subjects : [activeSubj];
-    const englishQuestBanner = (key === "pro" && (activeSubj === "ALL" || activeSubj === "英语启蒙")) ? `
-      <div class="panel" style="border-color:var(--gold)">
+    const englishQuestCard = `
+      <div class="panel" style="border-color:var(--gold);margin:8px 0 12px">
         <div class="row spread">
-          <div><h3 style="margin:0;color:var(--gold)">🃏 安迪英语卡牌大冒险 · 专属互动乐园</h3>
-            <p class="muted" style="margin:4px 0 0">完整内置 9 大词组 111 个单词卡对战 · 36 句奶酪大追逐 · 7 大情景世界 38 场对话 · 语音跟读！</p></div>
-          <a class="btn orange small" href="#/english-quest">进入英语乐园 ▶</a>
+          <div><h3 style="margin:0;color:var(--gold)">🃏 安迪英语卡牌大冒险</h3>
+            <p class="muted" style="margin:4px 0 0">9 大词组 111 个单词卡对战 · 36 句奶酪大追逐 · 7 大情景世界 38 场对话 · 语音跟读</p></div>
+          <a class="btn orange small" href="#/english-quest">开始冒险 ▶</a>
         </div>
         <div class="chips-wrap" style="margin-top:8px">
           <a class="chip-btn" href="#/english-quest/battle" style="text-decoration:none">⚔️ 单词卡牌对战</a>
@@ -285,11 +285,11 @@ async function sectorView(key) {
           <a class="chip-btn" href="#/english-quest/speak" style="text-decoration:none">🎤 跟我说</a>
           <a class="chip-btn" href="#/english-quest/album" style="text-decoration:none">📒 111张词卡册</a>
         </div>
-      </div>` : "";
+      </div>`;
     const body = groups.map((sub) => {
       const list = d.lessons.filter((l) => l.subject === sub);
-      return `${sub === "英语启蒙" ? englishQuestBanner : ""}
-        ${subjects.length > 1 ? `<h3 style="margin:14px 0 8px;color:${s.color}">${esc(sub)}（${list.length} 关）</h3>` : ""}
+      return `${subjects.length > 1 ? `<h3 style="margin:14px 0 8px;color:${s.color}">${esc(sub)}（${list.length} 关${sub === "英语启蒙" ? " + 卡牌大冒险" : ""}）</h3>` : ""}
+        ${key === "pro" && sub === "英语启蒙" ? englishQuestCard : ""}
         <div class="grid">${list.map((l, i) => cardHtml(l, i)).join("")}</div>`;
     }).join("");
     render(`<div class="panel" style="border-color:${s.color}"><div class="row">
@@ -771,7 +771,7 @@ async function route() {
   try {
     let m;
     if (h === "#/" || h === "#") await homeView();
-    else if ((m = h.match(/^#\/sector\/(\w+)$/))) await sectorView(m[1]);
+    else if ((m = h.match(/^#\/sector\/(\w+)(?:\?sub=(.+))?$/))) await sectorView(m[1], m[2] ? decodeURIComponent(m[2]) : "ALL");
     else if ((m = h.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1]);
     else if ((m = h.match(/^#\/english-quest(?:\/(\w+))?$/))) await englishQuestView(m[1] || "hub");
     else if (h === "#/review") await reviewView();
