@@ -1,4 +1,4 @@
-// 轻量化机甲音效（纯 Web Audio API 合成，零外部素材、完全符合 CSP）。
+// 轻量化机甲音效 + 音乐课彩虹钢琴/节拍鼓（纯 Web Audio API 合成，零外部素材、100% CSP 合规）。
 
 const KEY = "ys_sfx";
 let ctx = null;
@@ -36,7 +36,7 @@ if (typeof window !== "undefined") {
   window.addEventListener("keydown", unlockCtx, { passive: true, once: true });
 }
 
-function tone(c, freq, start, dur, type = "sine", vol = 0.08) {
+function tone(c, freq, start, dur, type = "sine", vol = 0.22) {
   const osc = c.createOscillator();
   const g = c.createGain();
   osc.type = type;
@@ -59,7 +59,7 @@ function scheduleNotes(c, kind) {
     tone(c, 260, t, 0.15, "sine", 0.22);
     tone(c, 210, t + 0.1, 0.19, "sine", 0.20);
   } else if (kind === "win") {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(c, f, t + i * 0.09, 0.24, "triangle", 0.24));
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(c, f, t + i * 0.09, 0.26, "triangle", 0.25));
   }
 }
 
@@ -78,4 +78,48 @@ export function playSfx(kind) {
     }
     scheduleNotes(c, kind);
   } catch { /* 音频上下文受限时静默降级 */ }
+}
+
+/**
+ * 音乐课彩虹钢琴键真实发声（不受 HUD 提示音静音影响，点琴键必响）。
+ * @param {number} freq 赫兹（如 C4 = 261.63）
+ * @param {number} dur 时长（秒）
+ */
+export function playPianoNote(freq, dur = 0.55) {
+  try {
+    const c = getCtx();
+    if (!c) return;
+    const fire = () => {
+      const t = c.currentTime + 0.005;
+      // 主音（温暖三角波）+ 泛音（正弦八度）模拟清亮童趣木琴/钢琴音色
+      tone(c, freq, t, dur, "triangle", 0.30);
+      tone(c, freq * 2, t, dur * 0.55, "sine", 0.09);
+    };
+    if (c.state === "suspended") c.resume().then(fire).catch(() => {});
+    else fire();
+  } catch { /* 忽略 */ }
+}
+
+/** 音乐课节拍鼓点：strong=true 为强拍“咚”，false 为弱拍“哒”。 */
+export function playDrumBeat(strong = true) {
+  try {
+    const c = getCtx();
+    if (!c) return;
+    const fire = () => {
+      const t = c.currentTime + 0.005;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = strong ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(strong ? 165 : 420, t);
+      osc.frequency.exponentialRampToValueAtTime(strong ? 52 : 190, t + (strong ? 0.16 : 0.09));
+      g.gain.setValueAtTime(strong ? 0.36 : 0.20, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + (strong ? 0.18 : 0.10));
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t);
+      osc.stop(t + 0.2);
+    };
+    if (c.state === "suspended") c.resume().then(fire).catch(() => {});
+    else fire();
+  } catch { /* 忽略 */ }
 }

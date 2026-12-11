@@ -2,9 +2,10 @@
 // 每个模板签名：run(el, data, done)，返回清理函数 cleanup()，结束时调用 done(results)；
 // results 每项 {qkey, correct}，qkey 为 p<i>（练习题）、b<i>（战斗题）或 "practice"（整体判定的游戏）。
 
-import { speak, stopSpeak } from "./speech.js?v=20261211d";
-import { mechaSVG, virusSVG } from "./mecha.js?v=20261211d";
-import { playSfx } from "./sfx.js?v=20261211d";
+import { speak, stopSpeak, prefetchSpeech } from "./speech.js?v=20261211e";
+import { mechaSVG, virusSVG } from "./mecha.js?v=20261211e";
+import { playSfx } from "./sfx.js?v=20261211e";
+import { renderQuestionVisual } from "./visuals.js?v=20261211e";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -64,12 +65,16 @@ function runChoice(el, data, done, { listen = false, prefix = "p" } = {}) {
     const m = meta[i];
     const shouldListen = listen || Boolean(q.say);
     const { options, answer } = shuffledOptions(q);
+    if (shouldListen) {
+      prefetchSpeech([q.say, qs[i + 1]?.say].filter(Boolean));
+    }
     el.innerHTML = `
       <div class="row spread">
         <span class="chip">第 ${i + 1} / ${qs.length} 题${m ? ` · ${esc(m.lesson_title)} · 第 ${m.stage + 1}/5 轮` : ""}</span>
         ${shouldListen ? `<button class="speak" data-say title="再听一遍" aria-label="再听一遍">🔊</button>` : ""}
       </div>
       ${shouldListen ? `<div class="q">👂 ${esc(q.q)}</div>` : `<div class="q">${esc(q.q)}</div>`}
+      ${renderQuestionVisual(q.q)}
       <div class="opts">${options.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
       <div class="fb"></div>`;
     if (shouldListen && q.say) {
@@ -318,12 +323,13 @@ export function runBattle(el, battle, hero, done) {
     const { options, answer } = shuffledOptions(q);
     el.innerHTML = `
       <div class="row spread" style="margin-bottom:6px"><span class="chip">⚔️ 第 ${i + 1} / ${qs.length} 题</span><span class="muted">阅读解析时自动暂停计时</span></div>
-      <div class="battle-top">
+      <div class="battle-top" data-arena>
         <div class="fighter">${mechaSVG({ color: hero.color, level: hero.level })}<div>护盾 ${"🛡️".repeat(shield) || "已破损"}</div></div>
         <div class="timer">${left}</div>
         <div class="fighter"><div class="virus">${virusSVG(hp)}</div><div class="bar red"><i style="width:${hp}%"></i></div><div>错题病毒</div></div>
       </div>
       <div class="q">${esc(q.q)}</div>
+      ${renderQuestionVisual(q.q)}
       <div class="opts">${options.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb"></div>`;
     let answered = false;
     el.querySelectorAll(".opt").forEach((b) => (b.onclick = () => {
@@ -334,8 +340,19 @@ export function runBattle(el, battle, hero, done) {
       playSfx(ok ? "ok" : "bad");
       results.push({ qkey: q.key, correct: ok });
       b.classList.add(ok ? "right" : "wrong");
-      if (ok) { hp = Math.max(0, hp - dmg); el.querySelector(".virus").classList.add("hit-fx"); }
-      else { shield = Math.max(0, shield - 1); el.querySelectorAll(".opt")[answer].classList.add("right"); }
+      if (ok) {
+        hp = Math.max(0, hp - dmg);
+        el.querySelector(".virus").classList.add("hit-fx");
+        const barFill = el.querySelector(".bar.red > i");
+        if (barFill) barFill.style.width = `${hp}%`;
+        const arena = el.querySelector("[data-arena]");
+        if (arena) {
+          arena.insertAdjacentHTML("beforeend", `<div class="laser-beam"></div><div class="dmg-pop">−${dmg} ⚡</div>`);
+        }
+      } else {
+        shield = Math.max(0, shield - 1);
+        el.querySelectorAll(".opt")[answer].classList.add("right");
+      }
       const hitMsg = ok ? "⚡ 攻击命中！" : (shield === 0 ? "护盾破损了，继续反击！" : "护盾受损！");
       el.querySelector(".fb").innerHTML = `<div class="feedback ${ok ? "" : "bad"}">${hitMsg} ${esc(q.explain)}</div>`;
       pool.after(() => { i++; show(); }, ok ? 900 : 2200);

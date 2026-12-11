@@ -657,3 +657,31 @@ def test_tts_endpoint_cache_auth_and_csp(client, child, monkeypatch) -> None:
     assert "SpeechAudioFormatInfo(" not in tts._WIN_PS_SCRIPT
     js_resp = client.get("/static/js/speech.js")
     assert js_resp.status_code == 200 and "no-store" in js_resp.headers.get("cache-control", "")
+
+
+def test_bootstrap_gzip_immutable_cache_and_prewarm(client, child) -> None:
+    """一站式 /api/bootstrap、版本化静态强缓存、GZip 压缩与语音预热清单校验。"""
+    from pathlib import Path
+    from scripts.prewarm_tts import collect_phrases
+    from server import tts
+
+    assert client.get("/api/bootstrap").status_code == 401
+    b = child.get("/api/bootstrap", headers={"Accept-Encoding": "gzip"})
+    assert b.status_code == 200
+    assert b.headers.get("content-encoding") == "gzip"
+    payload = b.json()
+    assert "home" in payload and set(payload["sectors_map"].keys()) == {"pro", "general", "exp", "quality"}
+    assert sum(len(v["lessons"]) for v in payload["sectors_map"].values()) == 53
+    assert all("stars" in s and "max_stars" in s for s in payload["home"]["sectors"])
+
+    # 带 ?v= 的静态模块启用 immutable 强缓存，首页与无版本号请求保持 no-store
+    v_js = client.get("/static/js/visuals.js?v=20261211e")
+    assert v_js.status_code == 200 and "immutable" in v_js.headers.get("cache-control", "")
+    assert "no-store" in client.get("/").headers.get("cache-control", "")
+
+    # 常驻工作进程脚本 PS5.1 语法防回归 + 预热词条提取
+    assert "-ArgumentList" in tts._WIN_DAEMON_SCRIPT
+    assert "SpeechAudioFormatInfo(" not in tts._WIN_DAEMON_SCRIPT
+    phrases = collect_phrases(Path(__file__).resolve().parent.parent / "content")
+    assert len(phrases) >= 250
+    tts.shutdown_worker()
