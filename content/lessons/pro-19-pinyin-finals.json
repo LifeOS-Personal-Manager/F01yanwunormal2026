@@ -1,0 +1,42 @@
+{
+  "id": "pro-19",
+  "sector": "pro",
+  "subject": "语文",
+  "title": "声调雷达：单韵母与四声调",
+  "order": 19,
+  "skills": ["CN4"],
+  "intro": "读准 a o e i u ü 和四个声调，小汽车开上山坡不迷路！",
+  "learn": [
+    {"emoji": "🚗", "title": "四个声调口诀", "text": "一声平（ā），二声扬（á），三声拐弯（ǎ），四声降（à）。像小汽车走平路、上坡、拐弯再下坡！", "speak": "一声平，二声扬，三声拐弯，四声降。"},
+    {"emoji": "📢", "title": "6 个单韵母", "text": "张大嘴巴 a a a，圆圆嘴巴 o o o，扁扁嘴巴 e e e，牙齿对齐 i i i，嘴巴突出 u u u，嘴吹口哨 ü ü ü。", "speak": "a, o, e, i, u, ü"},
+    {"emoji": "🎩", "title": "声调帽子戴给谁", "text": "有 a 不放过，没 a 找 o e，i u 并列标在后！记住标调歌，戴帽不出错。"},
+    {"emoji": "🐟", "title": "ü 见 j q x 的秘密", "text": "小 ü 很有礼貌，见到 j、q、x 就会摘下墨镜（去掉两点），比如 ju、qu、xu，但读音还是 ü！"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听清声调和读音，选出对应的正确拼音！",
+    "questions": [
+      {"q": "“妈”的拼音是第几声？", "say": "妈妈的妈，mā", "options": ["mā（一声）", "má（二声）", "mǎ（三声）", "mà（四声）"], "answer": 0, "explain": "妈 mā 是一声，平平的。", "skill": "CN4"},
+      {"q": "“马”的拼音是？", "say": "小马的马，mǎ", "options": ["mā", "má", "mǎ", "mà"], "answer": 2, "explain": "马 mǎ 是三声，先降后扬像小钩。", "skill": "CN4"},
+      {"q": "“鹅”的拼音是？", "say": "白鹅的鹅，é", "options": ["ē", "é", "ě", "è"], "answer": 1, "explain": "鹅 é 是二声，往上扬。", "skill": "CN4"},
+      {"q": "“大”的拼音是？", "say": "大象的大，dà", "options": ["dā", "dá", "dǎ", "dà"], "answer": 3, "explain": "大 dà 是四声，往下落。", "skill": "CN4"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "哪个声调是“拐弯”的？", "options": ["一声", "二声", "三声", "四声"], "answer": 2, "explain": "一声平、二声扬、三声拐弯、四声降。", "skill": "CN4"},
+      {"q": "j 和 ü 拼在一起应该写成？", "options": ["ju", "jü", "ji", "jo"], "answer": 0, "explain": "小 ü 见了 j q x，去掉两点还读 ü，写作 ju。", "skill": "CN4"},
+      {"q": "标调歌“有 a 不放过”，那么 hǎo 的声调标在谁头上？", "options": ["h", "a", "o", "都可以"], "answer": 1, "explain": "有 a 就标在 a 上，写作 hǎo。", "skill": "CN4"},
+      {"q": "“鱼”的韵母是？", "options": ["a", "o", "ü", "e"], "answer": 2, "explain": "yú 去掉 y 其实是 ü，大 y 领着小 ü 擦眼泪。", "skill": "CN4"},
+      {"q": "四声（à）读起来像？", "options": ["走平路", "爬上坡", "拐弯", "滑下坡"], "answer": 3, "explain": "四声降，干脆利落往下落。", "skill": "CN4"}
+    ]
+  },
+  "reward": {
+    "part": "part_tone_radar",
+    "part_name": "四声波天线",
+    "card": "card_pinyin_tones",
+    "card_name": "声调小能手卡",
+    "card_text": "一声平二声扬，三声拐弯四声降，标调规则记牢！"
+  }
+}
