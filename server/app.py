@@ -23,7 +23,7 @@ from .db import Database
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 COOKIE = "ys_session"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 class State:
@@ -40,7 +40,12 @@ class State:
         self.skills: dict[str, str] = {s["id"]: s["name"] for g in skills_data for s in g["skills"]}  # type: ignore[union-attr]
         self.skill_groups = skills_data
         for lesson in self.lessons.values():
-            for sk in lesson.skills:
+            used_skills = list(lesson.skills)
+            if lesson.practice.skill:
+                used_skills.append(lesson.practice.skill)
+            used_skills.extend(q.skill for q in lesson.practice.questions)
+            used_skills.extend(q.skill for q in lesson.battle.questions)
+            for sk in used_skills:
                 if sk not in self.skills:
                     raise ContentError(f"课程 {lesson.id} 引用了能力图谱中不存在的能力点 {sk}")
         self.db = Database(data_dir / "yanwustudy.db")
@@ -133,6 +138,8 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         )
         if request.url.path.startswith("/api/"):
             resp.headers["Cache-Control"] = "no-store"
+        elif request.url.path.startswith("/static/"):
+            resp.headers["Cache-Control"] = "no-cache"
         return resp
 
     # ---------- 权限依赖 ----------
@@ -183,7 +190,8 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     @app.post("/api/logout")
     def api_logout(request: Request, response: Response) -> dict[str, bool]:
         auth.logout(st.db, request.cookies.get(COOKIE))
-        response.delete_cookie(COOKIE)
+        secure = request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
+        response.delete_cookie(COOKIE, httponly=True, samesite="lax", secure=secure)
         return {"ok": True}
 
     @app.get("/api/me")
@@ -228,9 +236,12 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         return get_lesson(lesson_id).model_dump()
 
     @app.post("/api/lessons/{lesson_id}/complete")
-    def api_complete(lesson_id: str, body: ResultsIn, _: str = Depends(need_login)) -> dict[str, Any]:
+    def api_complete(lesson_id: str, body: ResultsIn, role: str = Depends(need_login)) -> dict[str, Any]:
+        lesson = get_lesson(lesson_id)
         try:
-            return learning.complete_lesson(st.db, get_lesson(lesson_id), body.results)
+            if role == "parent":
+                return learning.preview_lesson(st.db, lesson, body.results)
+            return learning.complete_lesson(st.db, lesson, body.results)
         except learning.LearningError as e:
             raise bad(e) from e
 
@@ -239,8 +250,10 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         return {"items": learning.due_reviews(st.db, st.lessons)}
 
     @app.post("/api/review")
-    def api_review_submit(body: ResultsIn, _: str = Depends(need_login)) -> dict[str, Any]:
+    def api_review_submit(body: ResultsIn, role: str = Depends(need_login)) -> dict[str, Any]:
         try:
+            if role == "parent":
+                return learning.preview_reviews(body.results)
             return learning.submit_reviews(st.db, body.results)
         except learning.LearningError as e:
             raise bad(e) from e
@@ -253,9 +266,11 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             "profile": learning.profile(st.db),
             "status": learning.status(st.db),
             "parts": [{"id": x.reward.part, "name": x.reward.part_name, "sector": x.sector,
+                       "lesson_id": x.id, "lesson_title": x.title,
                        "owned": ("part", x.reward.part) in owned} for x in items],
             "cards": [{"id": x.reward.card, "name": x.reward.card_name, "text": x.reward.card_text,
-                       "sector": x.sector, "owned": ("card", x.reward.card) in owned} for x in items],
+                       "sector": x.sector, "lesson_id": x.id, "lesson_title": x.title,
+                       "owned": ("card", x.reward.card) in owned} for x in items],
         }
 
     @app.post("/api/heartbeat")
@@ -283,6 +298,9 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     def api_parent(_: str = Depends(need_parent)) -> dict[str, Any]:
         data = learning.parent_overview(st.db, st.lessons, st.skills, st.offline_map)
         data["skill_groups"] = st.skill_groups
+        data["covered_skills"] = sorted({sk for x in st.lessons.values() for sk in x.skills})
+        data["active_shares"] = auth.active_share_count(st.db)
+        data["has_initial_password_file"] = auth.initial_password_exists(st.data_dir)
         data["lessons"] = [{"id": x.id, "title": x.title, "sector": x.sector, "subject": x.subject,
                             "game": x.practice.type} for x in sorted(st.lessons.values(), key=lambda x: (x.sector, x.order))]
         return data
@@ -301,11 +319,19 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         return learning.profile(st.db)
 
     @app.post("/api/parent/growth")
-    def api_growth(body: GrowthIn, _: str = Depends(need_parent)) -> dict[str, bool]:
+    def api_growth(body: GrowthIn, _: str = Depends(need_parent)) -> dict[str, Any]:
         if body.height_cm is None and body.weight_kg is None and not body.note:
             raise HTTPException(400, "至少填写一项")
-        st.db.execute("INSERT INTO growth_records(day, height_cm, weight_kg, note) VALUES(?,?,?,?)",
-                      (learning.today_str(), body.height_cm, body.weight_kg, body.note))
+        rid = st.db.execute("INSERT INTO growth_records(day, height_cm, weight_kg, note) VALUES(?,?,?,?)",
+                            (learning.today_str(), body.height_cm, body.weight_kg, body.note))
+        return {"ok": True, "id": rid}
+
+    @app.delete("/api/parent/growth/{record_id}")
+    def api_growth_delete(record_id: int, _: str = Depends(need_parent)) -> dict[str, bool]:
+        try:
+            learning.delete_growth_record(st.db, record_id)
+        except learning.LearningError as e:
+            raise HTTPException(404, str(e)) from e
         return {"ok": True}
 
     @app.post("/api/parent/offline/{log_id}")
@@ -316,9 +342,10 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             raise bad(e) from e
 
     @app.post("/api/parent/secret")
-    def api_secret(body: SecretIn, _: str = Depends(need_parent)) -> dict[str, bool]:
+    def api_secret(body: SecretIn, request: Request, _: str = Depends(need_parent)) -> dict[str, bool]:
         try:
-            auth.set_secret(st.db, body.role, body.secret)
+            keep = request.cookies.get(COOKIE) if body.role == "parent" else None
+            auth.set_secret(st.db, body.role, body.secret, keep_token=keep)
         except auth.AuthError as e:
             raise bad(e) from e
         return {"ok": True}
@@ -326,6 +353,10 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     @app.post("/api/parent/share")
     def api_share(_: str = Depends(need_parent)) -> dict[str, str]:
         return {"token": auth.create_share_token(st.db)}
+
+    @app.post("/api/parent/share/revoke")
+    def api_share_revoke(_: str = Depends(need_parent)) -> dict[str, int]:
+        return {"revoked": auth.revoke_all_shares(st.db)}
 
     # ---------- 只读分享 ----------
     @app.get("/api/share/{token}")

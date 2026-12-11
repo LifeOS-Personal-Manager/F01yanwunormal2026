@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 import sqlite3
 import threading
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS settings (
@@ -27,7 +28,8 @@ CREATE TABLE IF NOT EXISTS lesson_progress (
     lesson_id TEXT PRIMARY KEY,
     best_stars INTEGER NOT NULL DEFAULT 0,
     times INTEGER NOT NULL DEFAULT 0,
-    last_at REAL NOT NULL
+    last_at REAL NOT NULL,
+    first_day TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS answers (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -79,6 +81,11 @@ CREATE TABLE IF NOT EXISTS share_tokens (
     token TEXT PRIMARY KEY,
     expires_at REAL NOT NULL
 );
+CREATE INDEX IF NOT EXISTS idx_answers_day ON answers(day);
+CREATE INDEX IF NOT EXISTS idx_answers_lq ON answers(lesson_id, qkey);
+CREATE INDEX IF NOT EXISTS idx_answers_skill ON answers(skill);
+CREATE INDEX IF NOT EXISTS idx_offline_day_status ON offline_log(day, status);
+CREATE INDEX IF NOT EXISTS idx_sessions_exp ON sessions(expires_at);
 """
 
 
@@ -86,22 +93,58 @@ class Database:
     """线程安全的 SQLite 封装（单连接 + 锁，家庭规模足够）。"""
 
     def __init__(self, path: Path | str) -> None:
-        """打开（必要时创建）数据库文件并建表。"""
-        if str(path) != ":memory:":
+        """打开（必要时创建）数据库文件、启用 WAL 并执行建表与兼容迁移。"""
+        is_mem = str(path) == ":memory:"
+        if not is_mem:
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(str(path), check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()
+        self._tx_depth = 0
         with self._lock:
+            self._conn.execute("PRAGMA busy_timeout=5000")
+            if not is_mem:
+                self._conn.execute("PRAGMA journal_mode=WAL")
+                self._conn.execute("PRAGMA synchronous=NORMAL")
             self._conn.executescript(SCHEMA)
+            cols = {r["name"] for r in self._conn.execute("PRAGMA table_info(lesson_progress)").fetchall()}
+            if "first_day" not in cols:
+                self._conn.execute("ALTER TABLE lesson_progress ADD COLUMN first_day TEXT NOT NULL DEFAULT ''")
             self._conn.commit()
 
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        """将多条写操作包裹在同一个原子事务中，异常时自动回滚。"""
+        with self._lock:
+            self._tx_depth += 1
+            try:
+                if self._tx_depth == 1:
+                    self._conn.execute("BEGIN")
+                yield
+                if self._tx_depth == 1:
+                    self._conn.commit()
+            except Exception:
+                if self._tx_depth == 1:
+                    self._conn.rollback()
+                raise
+            finally:
+                self._tx_depth -= 1
+
     def execute(self, sql: str, params: tuple[Any, ...] = ()) -> int:
-        """执行写语句并提交，返回 lastrowid。"""
+        """执行写语句（非事务内自动提交），返回 lastrowid。"""
         with self._lock:
             cur = self._conn.execute(sql, params)
-            self._conn.commit()
+            if self._tx_depth == 0:
+                self._conn.commit()
             return int(cur.lastrowid or 0)
+
+    def execute_rowcount(self, sql: str, params: tuple[Any, ...] = ()) -> int:
+        """执行写语句并返回受影响行数（非事务内自动提交）。"""
+        with self._lock:
+            cur = self._conn.execute(sql, params)
+            if self._tx_depth == 0:
+                self._conn.commit()
+            return int(cur.rowcount or 0)
 
     def all(self, sql: str, params: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
         """执行查询，返回字典列表。"""
@@ -125,6 +168,16 @@ class Database:
             "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
             (key, json.dumps(value, ensure_ascii=False)),
         )
+
+    def backup_to(self, dest: Path) -> None:
+        """使用 SQLite 在线备份 API 将当前数据库热备份到目标路径。"""
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with self._lock:
+            dst = sqlite3.connect(str(dest))
+            try:
+                self._conn.backup(dst)
+            finally:
+                dst.close()
 
     def close(self) -> None:
         """关闭连接。"""

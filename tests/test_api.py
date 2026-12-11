@@ -238,3 +238,156 @@ def test_all_real_content_loads() -> None:
     lessons = load_lessons(ROOT / "content")
     assert len(lessons) == 20
     assert {x.practice.type for x in lessons.values()} == {"choice", "listen", "match", "sort", "speed", "scenario"}
+
+
+# ---------- 安全性、原子性与新功能测试 ----------
+
+def test_parent_preview_does_not_pollute_child_data(app, parent, child) -> None:
+    """家长预览课程和复习舱不会写入孩子成绩、奖励、能量或错题。"""
+    lesson = parent.get("/api/lessons/pro-02").json()
+    res = all_right(lesson)
+    res[0]["correct"] = False
+    r = parent.post("/api/lessons/pro-02/complete", json={"results": res})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["preview"] is True and body["energy_gained"] == 0 and body["new_part"] is None
+    # 孩子数据仍为空
+    home = child.get("/api/home").json()
+    assert home["status"]["parts"] == 0 and home["status"]["energy"] == 0
+    assert app.state.ys.db.one("SELECT COUNT(*) AS n FROM answers")["n"] == 0
+    assert app.state.ys.db.one("SELECT COUNT(*) AS n FROM review_items")["n"] == 0
+    # 家长预览复习提交同样不修改数据库
+    rev = parent.post("/api/review", json={"results": [{"lesson_id": "pro-02", "qkey": "b0", "correct": True}]})
+    assert rev.status_code == 200 and rev.json()["preview"] is True
+    assert parent.post("/api/review", json={"results": []}).status_code == 400
+
+
+def test_secret_change_revokes_old_sessions(app, parent, child, creds) -> None:
+    """修改孩子 PIN 立即吊销孩子旧会话；修改家长密码保留当前家长会话但吊销其他家长会话。"""
+    from fastapi.testclient import TestClient
+
+    other_parent = TestClient(app)
+    assert other_parent.post("/api/login", json={"role": "parent", "secret": creds["parent"]}).status_code == 200
+    # 修改孩子 PIN → 原 child 会话立即失效
+    assert parent.post("/api/parent/secret", json={"role": "child", "secret": "9527"}).status_code == 200
+    assert child.get("/api/home").status_code == 401
+    # 修改家长密码 → 当前 parent 仍有效，other_parent 失效
+    assert parent.post("/api/parent/secret", json={"role": "parent", "secret": "NewParentPass99"}).status_code == 200
+    assert parent.get("/api/parent/overview").status_code == 200
+    assert other_parent.get("/api/parent/overview").status_code == 401
+
+
+def test_share_revoke_and_count(parent, client) -> None:
+    """家长可查看有效分享链接数并一键作废全部旧链接。"""
+    t1 = parent.post("/api/parent/share").json()["token"]
+    t2 = parent.post("/api/parent/share").json()["token"]
+    assert parent.get("/api/parent/overview").json()["active_shares"] == 2
+    assert client.get(f"/api/share/{t1}").status_code == 200
+    rev = parent.post("/api/parent/share/revoke").json()
+    assert rev["revoked"] == 2
+    assert client.get(f"/api/share/{t1}").status_code == 404
+    assert client.get(f"/api/share/{t2}").status_code == 404
+
+
+def test_atomic_rollback_on_partial_invalid_submission(app, child) -> None:
+    """批量提交中混入非法题目编号时整体回滚，不留部分脏数据。"""
+    r = child.post(
+        "/api/lessons/pro-02/complete",
+        json={"results": [{"qkey": "b0", "correct": False}, {"qkey": "bad_key", "correct": True}]},
+    )
+    assert r.status_code == 400
+    db = app.state.ys.db
+    assert db.one("SELECT COUNT(*) AS n FROM answers")["n"] == 0
+    assert db.one("SELECT COUNT(*) AS n FROM review_items")["n"] == 0
+    # 复习提交原子性 + 空提交拒绝
+    learning.complete_lesson(db, app.state.ys.lessons["pro-02"], [{"qkey": "b0", "correct": False}], day="2026-12-01")
+    assert child.post("/api/review", json={"results": []}).status_code == 400
+    bad_rev = child.post(
+        "/api/review",
+        json={"results": [
+            {"lesson_id": "pro-02", "qkey": "b0", "correct": True},
+            {"lesson_id": "pro-02", "qkey": "missing", "correct": True},
+        ]},
+    )
+    assert bad_rev.status_code == 400
+    assert db.one("SELECT stage FROM review_items WHERE lesson_id='pro-02' AND qkey='b0'")["stage"] == 0
+
+
+def test_review_old_lesson_does_not_pollute_today_tasks(app) -> None:
+    """今天复习旧课错题，不会把旧课误算进今日新课任务。"""
+    st = app.state.ys
+    learning.complete_lesson(st.db, st.lessons["gen-01"], [{"qkey": "b0", "correct": False}], day="2026-12-01")
+    learning.submit_reviews(st.db, [{"lesson_id": "gen-01", "qkey": "b0", "correct": True}], day="2026-12-02")
+    tasks = learning.today_tasks(st.db, st.lessons, st.offline, day="2026-12-02")
+    ids = [x["id"] for x in tasks["lessons"]]
+    assert "gen-01" not in ids
+
+
+def test_growth_delete_and_not_found(parent) -> None:
+    """家长可删除误录成长记录；删除不存在的记录返回 404。"""
+    created = parent.post("/api/parent/growth", json={"height_cm": 123.0, "note": "体检"}).json()
+    assert created["ok"] and created["id"] > 0
+    assert parent.delete(f"/api/parent/growth/{created['id']}").status_code == 200
+    assert parent.delete(f"/api/parent/growth/{created['id']}").status_code == 404
+
+
+def test_static_cache_and_hangar_lesson_links(child, client) -> None:
+    """静态资源带 no-cache 防止旧壳缓存；机库零件/卡牌返回对应课程提示。"""
+    assert client.get("/static/js/app.js").headers.get("cache-control") == "no-cache"
+    hangar = child.get("/api/hangar").json()
+    assert hangar["parts"][0]["lesson_title"]
+    assert hangar["cards"][0]["lesson_title"]
+
+
+def test_stricter_content_validations(tmp_path: Path) -> None:
+    """校验不安全视频链接、同板块重复序号、重复奖励 ID 与无正确选项场景节点。"""
+    # 1. 不安全视频协议
+    dst1 = tmp_path / "c1"
+    shutil.copytree(ROOT / "content", dst1)
+    f1 = dst1 / "lessons" / "pro-02-clock.json"
+    d1 = json.loads(f1.read_text(encoding="utf-8"))
+    d1["video"] = "javascript:alert(1)"
+    f1.write_text(json.dumps(d1, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ContentError):
+        load_lessons(dst1)
+
+    # 2. 重复奖励零件 ID
+    dst2 = tmp_path / "c2"
+    shutil.copytree(ROOT / "content", dst2)
+    f2a = dst2 / "lessons" / "pro-01-add20.json"
+    f2b = dst2 / "lessons" / "pro-02-clock.json"
+    d2a = json.loads(f2a.read_text(encoding="utf-8"))
+    d2b = json.loads(f2b.read_text(encoding="utf-8"))
+    d2b["reward"]["part"] = d2a["reward"]["part"]
+    f2b.write_text(json.dumps(d2b, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ContentError, match="零件"):
+        load_lessons(dst2)
+
+    # 3. 场景节点缺少正确选项
+    dst3 = tmp_path / "c3"
+    shutil.copytree(ROOT / "content", dst3)
+    f3 = dst3 / "lessons" / "exp-01-traffic.json"
+    d3 = json.loads(f3.read_text(encoding="utf-8"))
+    for ch in d3["practice"]["nodes"]["start"]["choices"]:
+        ch["good"] = False
+    f3.write_text(json.dumps(d3, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ContentError):
+        load_lessons(dst3)
+
+
+def test_backup_script_and_rotation(app, data_dir: Path, tmp_path: Path) -> None:
+    """热备份脚本可生成通过完整性校验的副本、按份数轮转，并对缺失数据库报错。"""
+    from scripts.backup_db import backup_database
+
+    db_file = data_dir / "yanwustudy.db"
+    out_dir = tmp_path / "backups"
+    b1 = backup_database(db_file, out_dir, keep=2)
+    b2 = backup_database(db_file, out_dir, keep=2)
+    b3 = backup_database(db_file, out_dir, keep=2)
+    assert b3.exists()
+    remaining = list(out_dir.glob("yanwustudy_*.db"))
+    assert len(remaining) == 2 and b1 not in remaining and b2 in remaining
+    with pytest.raises(FileNotFoundError):
+        backup_database(tmp_path / "missing.db", out_dir, keep=2)
+    with pytest.raises(ValueError):
+        backup_database(db_file, out_dir, keep=0)

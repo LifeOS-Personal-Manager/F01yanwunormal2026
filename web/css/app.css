@@ -69,6 +69,12 @@ h3 { font-size: 17px; color: var(--orange); }
 .hud .name { font-weight: 800; font-size: 18px; }
 .hud .lv { color: var(--orange); font-size: 13px; letter-spacing: 1px; }
 .hud .grow { flex: 1; min-width: 0; }
+.hud .actions { display: flex; gap: 6px; align-items: center; flex: none; }
+.hud-btn {
+  min-width: 40px; min-height: 40px; padding: 0 10px; border: 1px solid var(--edge); border-radius: 8px;
+  background: #0a1322; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 700;
+}
+.hud-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 .bar { height: 10px; background: #0a1322; border: 1px solid var(--edge); position: relative; overflow: hidden; }
 .bar > i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--cyan), #9ff3ff); transition: width .6s; }
 .bar.orange > i { background: linear-gradient(90deg, var(--orange), var(--gold)); }
@@ -103,9 +109,22 @@ h3 { font-size: 17px; color: var(--orange); }
 
 /* ---------- 课程 ---------- */
 .stage-tabs { display: flex; gap: 6px; margin: 8px 0 4px; }
-.stage-tabs span { flex: 1; text-align: center; padding: 6px 0; font-size: 14px; background: #0a1322; color: var(--muted); border-bottom: 3px solid var(--edge); }
-.stage-tabs span.on { color: var(--cyan); border-color: var(--cyan); }
-.stage-tabs span.ok { color: var(--good); border-color: var(--good); }
+.stage-tabs span, .stage-tabs button { flex: 1; text-align: center; padding: 8px 0; font-size: 14px; background: #0a1322; color: var(--muted); border: 0; border-bottom: 3px solid var(--edge); }
+.stage-tabs button { cursor: pointer; }
+.stage-tabs button:hover { color: var(--text); }
+.stage-tabs .on { color: var(--cyan); border-color: var(--cyan); }
+.stage-tabs .ok { color: var(--good); border-color: var(--good); }
+.preview-bar { margin: 8px 0; padding: 8px 12px; font-size: 14px; border-left: 3px solid var(--orange); background: rgba(255,154,60,.12); color: var(--orange); }
+.notice-bar { margin: 10px 0; padding: 10px 14px; font-size: 14px; border-left: 3px solid var(--gold); background: rgba(255,200,61,.1); color: var(--text); }
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--edge); cursor: pointer; padding: 0; }
+.swatch.on { border-color: #fff; box-shadow: 0 0 8px var(--cyan); }
+.skill-grid { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+.skill-pill { padding: 4px 10px; font-size: 13px; border-radius: 6px; background: #0a1322; border: 1px solid var(--edge); }
+.skill-pill.mastered { border-color: var(--good); color: var(--good); }
+.skill-pill.weak { border-color: var(--orange); color: var(--orange); }
+.skill-pill.planned { opacity: .55; border-style: dashed; }
+.table-wrap { overflow-x: auto; }
 .learn-card { text-align: center; min-height: 260px; display: flex; flex-direction: column; justify-content: center; }
 .learn-card .emoji { font-size: 72px; line-height: 1.2; }
 .learn-card .t { font-size: 24px; font-weight: 800; color: var(--cyan); margin: 6px 0; }

@@ -62,8 +62,27 @@ def level_of(parts: int) -> int:
     return min(5, 1 + parts // 4)
 
 
+def streak_days(db: Database, day: str | None = None) -> int:
+    """计算连续出动天数（有答题或通过的线下任务即计为活跃日；今天未开始时从昨天续算）。"""
+    today = day or today_str()
+    rows = db.all(
+        "SELECT DISTINCT day FROM answers UNION SELECT DISTINCT day FROM offline_log WHERE status='approved'"
+    )
+    active = {str(r["day"]) for r in rows if r.get("day")}
+    if not active:
+        return 0
+    cur = today if today in active else add_days(today, -1)
+    if cur not in active:
+        return 0
+    streak = 0
+    while cur in active:
+        streak += 1
+        cur = add_days(cur, -1)
+    return streak
+
+
 def status(db: Database) -> dict[str, Any]:
-    """驾驶员状态：能量、零件数、卡牌数、等级与形态名。"""
+    """驾驶员状态：能量、零件数、卡牌数、等级、形态名与连续出动天数。"""
     parts = db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='part'")["n"]  # type: ignore[index]
     cards = db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='card'")["n"]  # type: ignore[index]
     lv = level_of(parts)
@@ -74,6 +93,7 @@ def status(db: Database) -> dict[str, Any]:
         "level": lv,
         "form": LEVEL_NAMES[lv - 1],
         "next_level_parts": None if lv >= 5 else lv * 4,
+        "streak_days": streak_days(db),
     }
 
 
@@ -102,17 +122,12 @@ def _add_energy(db: Database, amount: int, reason: str) -> None:
 
 # ---------- 课程完成 ----------
 
-def complete_lesson(db: Database, lesson: Lesson, results: list[dict[str, Any]], day: str | None = None) -> dict[str, Any]:
-    """记录一节课的答题结果，评星、发奖励、把错题放进复习舱。
-
-    results 每项为 {"qkey": "p0"/"b1"/"practice", "correct": bool}；
-    qkey 不属于本课时抛 LearningError。
-    """
-    day = day or today_str()
-    bank = question_bank(lesson)
+def _validate_lesson_results(lesson: Lesson, results: list[dict[str, Any]]) -> list[tuple[str, str, bool]]:
+    """校验一节课的答题提交列表，返回 (qkey, skill, correct) 列表；任一非法则抛 LearningError。"""
     if not results:
         raise LearningError("没有答题记录")
-    correct = 0
+    bank = question_bank(lesson)
+    parsed: list[tuple[str, str, bool]] = []
     for r in results:
         qkey, ok = str(r.get("qkey", "")), bool(r.get("correct"))
         if qkey == "practice":
@@ -121,35 +136,71 @@ def complete_lesson(db: Database, lesson: Lesson, results: list[dict[str, Any]],
             skill = bank[qkey].skill
         else:
             raise LearningError(f"题目编号 {qkey} 不属于课程 {lesson.id}")
-        correct += ok
-        db.execute(
-            "INSERT INTO answers(lesson_id, qkey, skill, correct, at, day) VALUES(?,?,?,?,?,?)",
-            (lesson.id, qkey, skill, int(ok), time.time(), day),
-        )
-        if not ok and qkey in bank:
-            db.execute(
-                "INSERT INTO review_items(lesson_id, qkey, stage, due_day) VALUES(?,?,0,?) "
-                "ON CONFLICT(lesson_id, qkey) DO UPDATE SET stage=0, due_day=excluded.due_day",
-                (lesson.id, qkey, add_days(day, 1)),
-            )
-    stars = stars_for(correct, len(results))
-    before = status(db)
-    prev = db.one("SELECT best_stars, times FROM lesson_progress WHERE lesson_id=?", (lesson.id,))
-    db.execute(
-        "INSERT INTO lesson_progress(lesson_id, best_stars, times, last_at) VALUES(?,?,1,?) "
-        "ON CONFLICT(lesson_id) DO UPDATE SET best_stars=MAX(best_stars, excluded.best_stars), "
-        "times=times+1, last_at=excluded.last_at",
-        (lesson.id, stars, time.time()),
-    )
-    gained = 5 + 5 * stars if not prev else 3 + stars
-    _add_energy(db, gained, f"完成课程 {lesson.title}")
-    new_part = _grant(db, "part", lesson.reward.part)
-    new_card = _grant(db, "card", lesson.reward.card)
-    after = status(db)
+        parsed.append((qkey, skill, ok))
+    return parsed
+
+
+def preview_lesson(db: Database, lesson: Lesson, results: list[dict[str, Any]]) -> dict[str, Any]:
+    """家长预览模式下计算课程得分，不写入任何学习记录、奖励或错题。"""
+    parsed = _validate_lesson_results(lesson, results)
+    correct = sum(1 for _, _, ok in parsed if ok)
+    stars = stars_for(correct, len(parsed))
     return {
+        "preview": True,
         "stars": stars,
         "correct": correct,
-        "total": len(results),
+        "total": len(parsed),
+        "energy_gained": 0,
+        "new_part": None,
+        "new_card": None,
+        "level_up": False,
+        "status": status(db),
+    }
+
+
+def complete_lesson(db: Database, lesson: Lesson, results: list[dict[str, Any]], day: str | None = None) -> dict[str, Any]:
+    """原子记录一节课的答题结果，评星、发奖励、把错题放进复习舱。
+
+    results 每项为 {"qkey": "p0"/"b1"/"practice", "correct": bool}；
+    任一 qkey 不属于本课时整体拒绝并抛 LearningError，不写入部分数据。
+    """
+    day = day or today_str()
+    bank = question_bank(lesson)
+    parsed = _validate_lesson_results(lesson, results)
+    correct = sum(1 for _, _, ok in parsed if ok)
+    stars = stars_for(correct, len(parsed))
+    now_ts = time.time()
+    with db.transaction():
+        before = status(db)
+        for qkey, skill, ok in parsed:
+            db.execute(
+                "INSERT INTO answers(lesson_id, qkey, skill, correct, at, day) VALUES(?,?,?,?,?,?)",
+                (lesson.id, qkey, skill, int(ok), now_ts, day),
+            )
+            if not ok and qkey in bank:
+                db.execute(
+                    "INSERT INTO review_items(lesson_id, qkey, stage, due_day) VALUES(?,?,0,?) "
+                    "ON CONFLICT(lesson_id, qkey) DO UPDATE SET stage=0, due_day=excluded.due_day",
+                    (lesson.id, qkey, add_days(day, 1)),
+                )
+        prev = db.one("SELECT best_stars, times FROM lesson_progress WHERE lesson_id=?", (lesson.id,))
+        db.execute(
+            "INSERT INTO lesson_progress(lesson_id, best_stars, times, last_at, first_day) VALUES(?,?,1,?,?) "
+            "ON CONFLICT(lesson_id) DO UPDATE SET best_stars=MAX(best_stars, excluded.best_stars), "
+            "times=times+1, last_at=excluded.last_at, "
+            "first_day=CASE WHEN first_day='' THEN excluded.first_day ELSE first_day END",
+            (lesson.id, stars, now_ts, day),
+        )
+        gained = 5 + 5 * stars if not prev else 3 + stars
+        _add_energy(db, gained, f"完成课程 {lesson.title}")
+        new_part = _grant(db, "part", lesson.reward.part)
+        new_card = _grant(db, "card", lesson.reward.card)
+        after = status(db)
+    return {
+        "preview": False,
+        "stars": stars,
+        "correct": correct,
+        "total": len(parsed),
         "energy_gained": gained,
         "new_part": lesson.reward.part_name if new_part else None,
         "new_card": lesson.reward.card_name if new_card else None,
@@ -159,8 +210,8 @@ def complete_lesson(db: Database, lesson: Lesson, results: list[dict[str, Any]],
 
 
 def lesson_progress(db: Database) -> dict[str, dict[str, Any]]:
-    """所有课程的进度：lesson_id → {best_stars, times}。"""
-    return {r["lesson_id"]: r for r in db.all("SELECT lesson_id, best_stars, times FROM lesson_progress")}
+    """所有课程的进度：lesson_id → {best_stars, times, first_day}。"""
+    return {r["lesson_id"]: r for r in db.all("SELECT lesson_id, best_stars, times, first_day FROM lesson_progress")}
 
 
 # ---------- 复习舱 ----------
@@ -180,35 +231,57 @@ def due_reviews(db: Database, lessons: dict[str, Lesson], day: str | None = None
     return out
 
 
+def preview_reviews(results: list[dict[str, Any]]) -> dict[str, Any]:
+    """家长预览复习舱时仅统计正确数，不修改孩子的间隔复习状态。"""
+    if not results:
+        raise LearningError("没有复习答题记录")
+    correct = sum(1 for r in results if bool(r.get("correct")))
+    return {"preview": True, "correct": correct, "total": len(results), "mastered": 0, "energy_gained": 0}
+
+
 def submit_reviews(db: Database, results: list[dict[str, Any]], day: str | None = None) -> dict[str, Any]:
-    """提交复习结果：答对进入下一间隔，答满 5 轮即“已掌握”；答错回到第一轮。"""
+    """原子提交复习结果：答对进入下一间隔，答满 5 轮即“已掌握”；答错回到第一轮。"""
+    if not results:
+        raise LearningError("没有复习答题记录")
     day = day or today_str()
+    now_ts = time.time()
+    parsed: list[tuple[str, str, bool]] = [
+        (str(r.get("lesson_id")), str(r.get("qkey")), bool(r.get("correct"))) for r in results
+    ]
     mastered = correct = 0
-    for r in results:
-        lid, qkey, ok = str(r.get("lesson_id")), str(r.get("qkey")), bool(r.get("correct"))
-        row = db.one("SELECT stage FROM review_items WHERE lesson_id=? AND qkey=?", (lid, qkey))
-        if not row:
-            raise LearningError(f"复习题不存在：{lid}/{qkey}")
-        skill_row = db.one("SELECT skill FROM answers WHERE lesson_id=? AND qkey=? LIMIT 1", (lid, qkey))
-        db.execute(
-            "INSERT INTO answers(lesson_id, qkey, skill, correct, at, day) VALUES(?,?,?,?,?,?)",
-            (lid, qkey, skill_row["skill"] if skill_row else "", int(ok), time.time(), day),
-        )
-        if ok:
-            correct += 1
-            stage = row["stage"] + 1
-            if stage >= len(REVIEW_INTERVALS):
-                db.execute("DELETE FROM review_items WHERE lesson_id=? AND qkey=?", (lid, qkey))
-                mastered += 1
+    with db.transaction():
+        # 先全部校验，防止中途报错导致部分写入
+        stages: dict[tuple[str, str], int] = {}
+        for lid, qkey, _ in parsed:
+            if (lid, qkey) not in stages:
+                row = db.one("SELECT stage FROM review_items WHERE lesson_id=? AND qkey=?", (lid, qkey))
+                if not row:
+                    raise LearningError(f"复习题不存在：{lid}/{qkey}")
+                stages[(lid, qkey)] = int(row["stage"])
+        for lid, qkey, ok in parsed:
+            row = db.one("SELECT stage FROM review_items WHERE lesson_id=? AND qkey=?", (lid, qkey))
+            if not row:
+                continue
+            skill_row = db.one("SELECT skill FROM answers WHERE lesson_id=? AND qkey=? LIMIT 1", (lid, qkey))
+            db.execute(
+                "INSERT INTO answers(lesson_id, qkey, skill, correct, at, day) VALUES(?,?,?,?,?,?)",
+                (lid, qkey, skill_row["skill"] if skill_row else "", int(ok), now_ts, day),
+            )
+            if ok:
+                correct += 1
+                stage = int(row["stage"]) + 1
+                if stage >= len(REVIEW_INTERVALS):
+                    db.execute("DELETE FROM review_items WHERE lesson_id=? AND qkey=?", (lid, qkey))
+                    mastered += 1
+                else:
+                    db.execute("UPDATE review_items SET stage=?, due_day=? WHERE lesson_id=? AND qkey=?",
+                               (stage, add_days(day, REVIEW_INTERVALS[stage]), lid, qkey))
             else:
-                db.execute("UPDATE review_items SET stage=?, due_day=? WHERE lesson_id=? AND qkey=?",
-                           (stage, add_days(day, REVIEW_INTERVALS[stage]), lid, qkey))
-        else:
-            db.execute("UPDATE review_items SET stage=0, due_day=? WHERE lesson_id=? AND qkey=?",
-                       (add_days(day, 1), lid, qkey))
-    if correct:
-        _add_energy(db, 2 * correct, "复习舱")
-    return {"correct": correct, "total": len(results), "mastered": mastered, "energy_gained": 2 * correct}
+                db.execute("UPDATE review_items SET stage=0, due_day=? WHERE lesson_id=? AND qkey=?",
+                           (add_days(day, 1), lid, qkey))
+        if correct:
+            _add_energy(db, 2 * correct, "复习舱")
+    return {"preview": False, "correct": correct, "total": len(parsed), "mastered": mastered, "energy_gained": 2 * correct}
 
 
 # ---------- 今日任务 ----------
@@ -217,11 +290,12 @@ def today_tasks(db: Database, lessons: dict[str, Lesson], offline: list[OfflineT
     """今日任务：最多 2 节新课（优先完成得少的板块）+ 到期复习 + 1 个线下任务。"""
     day = day or today_str()
     done = lesson_progress(db)
-    done_today = {r["lesson_id"] for r in db.all("SELECT DISTINCT lesson_id FROM answers WHERE day=?", (day,))}
+    # 仅以首次通关日判断今日新课完成情况，避免复习旧课错题污染今日任务列表
+    done_today = {lid for lid, r in done.items() if r.get("first_day") == day}
     by_sector: dict[str, list[Lesson]] = {s: [] for s in SECTORS}
     for lesson in sorted(lessons.values(), key=lambda x: x.order):
         by_sector[lesson.sector].append(lesson)
-    # 统计时不算今天完成的课，保证今天的任务列表在完成后不跳变
+    # 统计时不算今天首次完成的课，保证今天的任务列表在完成后不跳变
     count = {s: sum(1 for x in ls if x.id in done and x.id not in done_today) for s, ls in by_sector.items()}
     picks: list[dict[str, Any]] = []
     for s in sorted(SECTORS, key=lambda k: (count[k], list(SECTORS).index(k))):
@@ -287,16 +361,23 @@ def submit_offline(db: Database, task: OfflineTask, day: str | None = None) -> s
 
 
 def review_offline(db: Database, log_id: int, approve: bool, tasks: dict[str, OfflineTask]) -> str:
-    """家长确认或退回线下任务；确认时发能量。记录不存在或已处理时抛 LearningError。"""
-    row = db.one("SELECT task_id, status FROM offline_log WHERE id=?", (log_id,))
-    if not row or row["status"] != "pending":
-        raise LearningError("这条线下任务不存在或已经处理过")
-    status_ = "approved" if approve else "rejected"
-    db.execute("UPDATE offline_log SET status=? WHERE id=?", (status_, log_id))
-    task = tasks.get(row["task_id"])
-    if approve and task:
-        _add_energy(db, task.energy, f"线下任务 {task.title}")
+    """家长确认或退回线下任务；确认时原子发能量。记录不存在或已处理时抛 LearningError。"""
+    with db.transaction():
+        row = db.one("SELECT task_id, status FROM offline_log WHERE id=?", (log_id,))
+        if not row or row["status"] != "pending":
+            raise LearningError("这条线下任务不存在或已经处理过")
+        status_ = "approved" if approve else "rejected"
+        db.execute("UPDATE offline_log SET status=? WHERE id=?", (status_, log_id))
+        task = tasks.get(row["task_id"])
+        if approve and task:
+            _add_energy(db, task.energy, f"线下任务 {task.title}")
     return status_
+
+
+def delete_growth_record(db: Database, record_id: int) -> None:
+    """删除一条成长记录；不存在时抛 LearningError。"""
+    if db.execute_rowcount("DELETE FROM growth_records WHERE id=?", (record_id,)) == 0:
+        raise LearningError("这条成长记录不存在")
 
 
 # ---------- 家长统计 ----------
@@ -330,6 +411,6 @@ def parent_overview(db: Database, lessons: dict[str, Lesson], skills: dict[str, 
         "skills": sorted(skill_list, key=lambda x: x["accuracy"]),
         "review_items": db.one("SELECT COUNT(*) AS n FROM review_items")["n"],  # type: ignore[index]
         "pending_offline": pending,
-        "growth": db.all("SELECT day, height_cm, weight_kg, note FROM growth_records ORDER BY day DESC LIMIT 10"),
+        "growth": db.all("SELECT id, day, height_cm, weight_kg, note FROM growth_records ORDER BY day DESC, id DESC LIMIT 10"),
         "bonus_today": int(db.get_setting(f"bonus_{today}", 0) or 0),
     }

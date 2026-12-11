@@ -96,9 +96,28 @@ class Practice(BaseModel):
             raise ValueError(f"练习类型 {self.type} 缺少必要数据")
         if self.type == "scenario":
             for key, node in self.nodes.items():
+                if not node.end and not any(c.good for c in node.choices):
+                    raise ValueError(f"场景节点 {key} 缺少正确选项")
                 for c in node.choices:
                     if c.next not in self.nodes:
                         raise ValueError(f"场景节点 {key} 指向不存在的节点 {c.next}")
+            seen: set[str] = set()
+            stack = [self.start]
+            has_end = False
+            while stack:
+                cur = stack.pop()
+                if cur in seen:
+                    continue
+                seen.add(cur)
+                n = self.nodes[cur]
+                if n.end:
+                    has_end = True
+                else:
+                    for c in n.choices:
+                        if c.good:
+                            stack.append(c.next)
+            if not has_end:
+                raise ValueError("场景模拟从起点沿正确选项无法到达结局节点")
         if self.type in ("match", "sort", "speed", "scenario") and not self.skill:
             raise ValueError(f"练习类型 {self.type} 需要 skill 字段")
         return self
@@ -107,7 +126,7 @@ class Practice(BaseModel):
 class Battle(BaseModel):
     """“战”环节：限时选择题挑战。"""
 
-    time_limit: int = 90
+    time_limit: int = Field(default=90, ge=15, le=600)
     questions: list[Question] = Field(min_length=3)
 
 
@@ -137,6 +156,13 @@ class Lesson(BaseModel):
     battle: Battle
     reward: Reward
 
+    @model_validator(mode="after")
+    def _check_video_url(self) -> "Lesson":
+        """视频链接仅允许 https 或本站静态/媒体路径，避免不安全协议。"""
+        if self.video is not None and not self.video.startswith(("https://", "/static/", "/media/")):
+            raise ValueError(f"课程 {self.id} 的视频地址仅支持 https://、/static/ 或 /media/")
+        return self
+
 
 class OfflineTask(BaseModel):
     """线下任务（家长确认后发奖励）。"""
@@ -148,8 +174,11 @@ class OfflineTask(BaseModel):
 
 
 def load_lessons(content_dir: Path) -> dict[str, Lesson]:
-    """加载并校验全部课程，返回 id→Lesson；任一文件出错时抛 ContentError。"""
+    """加载并校验全部课程，返回 id→Lesson；任一文件出错或冲突时抛 ContentError。"""
     lessons: dict[str, Lesson] = {}
+    orders: dict[tuple[str, int], str] = {}
+    parts: dict[str, str] = {}
+    cards: dict[str, str] = {}
     files = sorted((content_dir / "lessons").glob("*.json"))
     if not files:
         raise ContentError(f"{content_dir / 'lessons'} 下没有课程文件")
@@ -160,6 +189,16 @@ def load_lessons(content_dir: Path) -> dict[str, Lesson]:
             raise ContentError(f"课程文件 {f.name} 格式错误：{e}") from e
         if lesson.id in lessons:
             raise ContentError(f"课程 id 重复：{lesson.id}（{f.name}）")
+        order_key = (lesson.sector, lesson.order)
+        if order_key in orders:
+            raise ContentError(f"板块 {lesson.sector} 序号 {lesson.order} 重复：{orders[order_key]} 与 {lesson.id}")
+        if lesson.reward.part in parts:
+            raise ContentError(f"奖励零件 id 重复：{lesson.reward.part}（{parts[lesson.reward.part]} 与 {lesson.id}）")
+        if lesson.reward.card in cards:
+            raise ContentError(f"奖励卡牌 id 重复：{lesson.reward.card}（{cards[lesson.reward.card]} 与 {lesson.id}）")
+        orders[order_key] = lesson.id
+        parts[lesson.reward.part] = lesson.id
+        cards[lesson.reward.card] = lesson.id
         lessons[lesson.id] = lesson
     return lessons
 

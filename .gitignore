@@ -4,6 +4,4 @@ __pycache__/
 data/
 media/
 .env
-docs/export/*.html
-!docs/export/.keep
 *.bak.*

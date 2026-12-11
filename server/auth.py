@@ -52,15 +52,26 @@ def ensure_credentials(db: Database, data_dir: Path) -> None:
     )
 
 
-def set_secret(db: Database, role: str, secret: str) -> None:
-    """修改家长密码或孩子 PIN；格式不合规时抛 AuthError。"""
+def initial_password_exists(data_dir: Path) -> bool:
+    """检查本机是否仍保留首次运行生成的初始密码文件（不读取其内容）。"""
+    return (data_dir / "初始密码.txt").exists()
+
+
+def set_secret(db: Database, role: str, secret: str, keep_token: str | None = None) -> None:
+    """修改家长密码或孩子 PIN；同时吊销该角色其余旧会话并清除锁定状态。"""
     if role == "child" and not (secret.isdigit() and len(secret) == 4):
         raise AuthError("孩子 PIN 必须是 4 位数字")
     if role == "parent" and len(secret) < 8:
         raise AuthError("家长密码至少 8 位")
     if role not in ("child", "parent"):
         raise AuthError("未知角色")
-    db.set_setting(f"{role}_hash", hash_secret(secret))
+    with db.transaction():
+        db.set_setting(f"{role}_hash", hash_secret(secret))
+        db.execute("DELETE FROM login_attempts WHERE role=?", (role,))
+        if keep_token:
+            db.execute("DELETE FROM sessions WHERE role=? AND token!=?", (role, keep_token))
+        else:
+            db.execute("DELETE FROM sessions WHERE role=?", (role,))
 
 
 def login(db: Database, role: str, secret: str, now: float | None = None) -> str:
@@ -82,12 +93,14 @@ def login(db: Database, role: str, secret: str, now: float | None = None) -> str
             (role, 0 if locked else fails, locked),
         )
         raise AuthError("口令不对，再试一次")
-    db.execute("DELETE FROM login_attempts WHERE role=?", (role,))
     token = secrets.token_urlsafe(32)
-    db.execute(
-        "INSERT INTO sessions(token, role, expires_at) VALUES(?,?,?)",
-        (token, role, now + SESSION_DAYS[role] * 86400),
-    )
+    with db.transaction():
+        db.execute("DELETE FROM login_attempts WHERE role=?", (role,))
+        db.execute("DELETE FROM sessions WHERE expires_at < ?", (now,))
+        db.execute(
+            "INSERT INTO sessions(token, role, expires_at) VALUES(?,?,?)",
+            (token, role, now + SESSION_DAYS[role] * 86400),
+        )
     return token
 
 
@@ -108,10 +121,24 @@ def logout(db: Database, token: str | None) -> None:
 
 
 def create_share_token(db: Database, days: int = 7) -> str:
-    """生成只读分享令牌（默认 7 天有效）。"""
+    """生成只读分享令牌（默认 7 天有效），同时清理已过期令牌。"""
+    now = time.time()
     token = secrets.token_urlsafe(16)
-    db.execute("INSERT INTO share_tokens(token, expires_at) VALUES(?,?)", (token, time.time() + days * 86400))
+    with db.transaction():
+        db.execute("DELETE FROM share_tokens WHERE expires_at <= ?", (now,))
+        db.execute("INSERT INTO share_tokens(token, expires_at) VALUES(?,?)", (token, now + days * 86400))
     return token
+
+
+def active_share_count(db: Database, now: float | None = None) -> int:
+    """返回当前未过期的只读分享链接数量。"""
+    row = db.one("SELECT COUNT(*) AS n FROM share_tokens WHERE expires_at > ?", (now or time.time(),))
+    return int(row["n"]) if row else 0
+
+
+def revoke_all_shares(db: Database) -> int:
+    """作废所有只读分享令牌，返回作废数量。"""
+    return db.execute_rowcount("DELETE FROM share_tokens")
 
 
 def share_valid(db: Database, token: str) -> bool:
