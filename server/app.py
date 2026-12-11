@@ -155,6 +155,14 @@ class QuestRewardIn(BaseModel):
     label: str = Field(default="", max_length=40)
 
 
+class MathGymRewardIn(BaseModel):
+    """数学思维特训营 6 大挑战通关奖励同步。"""
+
+    mode: str = Field(pattern=r"^(schulte|tangram|match|maze|pattern|hanoi)$")
+    energy: int = Field(ge=1, le=15)
+    label: str = Field(default="", max_length=40)
+
+
 def create_app(data_dir: Path | None = None, content_dir: Path | None = None) -> FastAPI:
     """创建应用实例（测试时可传入临时目录）。"""
     data_dir = data_dir or Path(os.environ.get("YS_DATA_DIR", ROOT / "data"))
@@ -395,6 +403,14 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         if role == "parent":
             return {"preview": True, "energy_gained": 0, "status": learning.status(st.db)}
         reason = f"英语卡牌大冒险 · {body.label or body.mode}"
+        st.db.execute("INSERT INTO energy_log(amount, reason, at) VALUES(?,?,?)", (body.energy, reason, learning.time.time()))
+        return {"preview": False, "energy_gained": body.energy, "status": learning.status(st.db)}
+
+    @app.post("/api/math-gym/reward")
+    def api_math_gym_reward(body: MathGymRewardIn, role: str = Depends(need_login)) -> dict[str, Any]:
+        if role == "parent":
+            return {"preview": True, "energy_gained": 0, "status": learning.status(st.db)}
+        reason = f"数学思维特训营 · {body.label or body.mode}"
         st.db.execute("INSERT INTO energy_log(amount, reason, at) VALUES(?,?,?)", (body.energy, reason, learning.time.time()))
         return {"preview": False, "energy_gained": body.energy, "status": learning.status(st.db)}
 

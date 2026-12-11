@@ -1,7 +1,7 @@
 // 一年级可视化交互教具、星际闯关航线图、荣誉勋章墙与家长六维能力雷达（纯原生 SVG + Web Audio，100% CSP 合规）。
 
-import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261211e";
-import { speak } from "./speech.js?v=20261211e";
+import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261211f";
+import { speak } from "./speech.js?v=20261211f";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -364,7 +364,63 @@ export function renderLessonVisual(lesson, cardIndex = 0) {
     if (/数独|四宫/.test(text)) return sudoku4SVG();
     // 5. 人民币
     if (lesson.id === "pro-17" || /人民币|元.*角|10\s*角/.test(text)) return rmbNotesSVG();
-    // 6. 几何图形
+    // 6. 七巧板拼组
+    if (lesson.id === "pro-26" || /七巧板/.test(text)) {
+      return `<div class="vis-box">
+        <div class="row spread" style="margin-bottom:4px">
+          <span class="vis-tag">标准七巧板 7 块大家族（5 三角 + 1 正方 + 1 平行四边）</span>
+          <a class="chip-btn" href="#/math-gym/tangram" style="text-decoration:none">📐 去七巧板工坊亲手拼 ▶</a>
+        </div>
+        <svg viewBox="0 0 180 140" class="vis-svg" style="max-width:190px">
+          <polygon points="30,10 150,10 90,70" fill="#ff5a5f" stroke="#081222" stroke-width="1.8"/>
+          <polygon points="30,10 90,70 30,130" fill="#ff9a3c" stroke="#081222" stroke-width="1.8"/>
+          <polygon points="150,10 150,70 120,40" fill="#38d97a" stroke="#081222" stroke-width="1.8"/>
+          <polygon points="120,40 150,70 120,100 90,70" fill="#3aa0ff" stroke="#081222" stroke-width="1.8"/>
+          <polygon points="90,70 120,100 60,100" fill="#2ce0d0" stroke="#081222" stroke-width="1.8"/>
+          <polygon points="30,130 60,100 120,100 90,130" fill="#a86bff" stroke="#081222" stroke-width="1.8"/>
+          <polygon points="150,70 150,130 90,130" fill="#ffd13b" stroke="#081222" stroke-width="1.8"/>
+        </svg>
+      </div>`;
+    }
+    // 7. 舒尔特与迷宫
+    if (lesson.id === "pro-27" || /舒尔特|走迷宫/.test(text)) {
+      return `<div class="vis-box">
+        <div class="row spread" style="margin-bottom:6px">
+          <span class="vis-tag">中心视野专注训练 · 余光扫四周</span>
+          <div class="row" style="gap:6px">
+            <a class="chip-btn" href="#/math-gym/schulte" style="text-decoration:none">🔢 玩舒尔特</a>
+            <a class="chip-btn" href="#/math-gym/maze" style="text-decoration:none">🧭 闯迷宫</a>
+          </div>
+        </div>
+        <svg viewBox="0 0 180 126" class="vis-svg" style="max-width:185px">
+          ${[7, 2, 9, 4, 5, 1, 8, 3, 6].map((v, idx) => {
+            const x = 33 + (idx % 3) * 38, y = 10 + Math.floor(idx / 3) * 36;
+            const mid = idx === 4;
+            return `<rect x="${x}" y="${y}" width="34" height="32" rx="6" fill="${mid ? "rgba(255,200,61,.25)" : "#0e203a"}" stroke="${mid ? "#ffc83d" : "#2f578d"}" stroke-width="2"/>
+              <text x="${x + 17}" y="${y + 22}" text-anchor="middle" fill="#eaf3ff" font-size="16" font-weight="700">${v}</text>`;
+          }).join("")}
+        </svg>
+      </div>`;
+    }
+    // 8. 汉诺塔
+    if (lesson.id === "pro-28" || /汉诺塔/.test(text)) {
+      return `<div class="vis-box">
+        <div class="row spread" style="margin-bottom:4px">
+          <span class="vis-tag">能量汉诺塔 · 大盘绝不压小盘</span>
+          <a class="chip-btn" href="#/math-gym/hanoi" style="text-decoration:none">🗼 亲手搬汉诺塔 ▶</a>
+        </div>
+        <svg viewBox="0 0 300 108" class="vis-svg" style="max-width:300px">
+          <rect x="18" y="88" width="264" height="8" rx="4" fill="#274b7a"/>
+          ${[62, 150, 238].map((x, i) => `<rect x="${x - 3}" y="22" width="6" height="66" rx="3" fill="#3a669e"/>
+            <text x="${x}" y="105" text-anchor="middle" fill="#97b0d1" font-size="11">${["A 起点", "B 中转", "C 目标"][i]}</text>`).join("")}
+          <rect x="24" y="72" width="76" height="15" rx="7" fill="#ffd13b"/>
+          <rect x="34" y="55" width="56" height="15" rx="7" fill="#ff9a3c"/>
+          <rect x="44" y="38" width="36" height="15" rx="7" fill="#ff5a5f"/>
+          <path d="M84,36 Q150,4 226,64" fill="none" stroke="#38e1ff" stroke-width="2.2" stroke-dasharray="4 3"/>
+        </svg>
+      </div>`;
+    }
+    // 9. 几何图形
     if (lesson.id === "pro-07" || lesson.id === "pro-23" || /长方形|正方形|三角形|平行四边形/.test(text)) return shapesSVG();
     // 7. 算式十格阵（凑十 / 破十 / 加减）
     const eqAdd = text.match(/(\d{1,2})\s*[+＋]\s*(\d{1,2})/);

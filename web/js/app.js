@@ -1,18 +1,19 @@
 // 云学堂特攻队 · 前端主程序：路由、各页面、使用时长守护。
 
-import { api, ApiError } from "./api.js?v=20261211e";
-import { mechaSVG } from "./mecha.js?v=20261211e";
-import { speak, stopSpeak, canSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261211e";
-import { runPractice, runBattle, esc } from "./games.js?v=20261211e";
-import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js?v=20261211e";
-import { mountEnglishQuest } from "./english_quest.js?v=20261211e";
+import { api, ApiError } from "./api.js?v=20261211f";
+import { mechaSVG } from "./mecha.js?v=20261211f";
+import { speak, stopSpeak, canSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261211f";
+import { runPractice, runBattle, esc } from "./games.js?v=20261211f";
+import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js?v=20261211f";
+import { mountEnglishQuest } from "./english_quest.js?v=20261211f";
+import { mountMathGym } from "./math_gym.js?v=20261211f";
 import {
   renderLessonVisual,
   bindVisualInteractions,
   renderStarRouteMap,
   renderAchievementBadges,
   renderParentRadarSVG,
-} from "./visuals.js?v=20261211e";
+} from "./visuals.js?v=20261211f";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");
@@ -303,7 +304,7 @@ function paintHome(d) {
           <span class="kpi-pill">星章 <b>★ ${totalStars}</b></span>
           <span class="kpi-pill">今日护眼余量 <b>${leftMin}</b> 分钟</span>
         </div>
-        <div class="row">${primaryCta}<a class="btn ghost small" href="#/hangar">🛡️ 机库勋章</a></div>
+        <div class="row">${primaryCta}<a class="btn ghost small" href="#/math-gym">🧠 思维特训营</a><a class="btn ghost small" href="#/hangar">🛡️ 机库勋章</a></div>
       </div>
     </div>
     <div class="panel">
@@ -395,17 +396,35 @@ async function sectorView(key, initSub = "ALL") {
           <a class="chip-btn" href="#/english-quest/album" style="text-decoration:none">📒 111张词卡册</a>
         </div>
       </div>`;
+    const mathGymCard = `
+      <div class="panel" style="border-color:var(--cyan);margin:8px 0 12px">
+        <div class="row spread">
+          <div><h3 style="margin:0;color:var(--cyan)">🧠 言午数学思维特训营（6 大真互动益智舱）</h3>
+            <p class="muted" style="margin:4px 0 0">舒尔特专注方格 · 七巧板拼图 · 数感配对翻牌 · 星际数字迷宫 · 找规律侦探 · 能量汉诺塔</p></div>
+          <a class="btn orange small" href="#/math-gym">进入特训 ▶</a>
+        </div>
+        <div class="chips-wrap" style="margin-top:8px">
+          <a class="chip-btn" href="#/math-gym/schulte" style="text-decoration:none">🔢 舒尔特方格</a>
+          <a class="chip-btn" href="#/math-gym/tangram" style="text-decoration:none">📐 七巧板工坊</a>
+          <a class="chip-btn" href="#/math-gym/match" style="text-decoration:none">🃏 算式配对翻牌</a>
+          <a class="chip-btn" href="#/math-gym/maze" style="text-decoration:none">🧭 星际数字迷宫</a>
+          <a class="chip-btn" href="#/math-gym/pattern" style="text-decoration:none">🔍 找规律侦探</a>
+          <a class="chip-btn" href="#/math-gym/hanoi" style="text-decoration:none">🗼 能量汉诺塔</a>
+        </div>
+      </div>`;
     const body = groups.map((sub) => {
       const list = d.lessons.filter((l) => l.subject === sub);
       const doneCnt = list.filter((l) => l.stars > 0).length;
+      const extraTag = sub === "英语启蒙" ? " + 卡牌大冒险" : sub === "数学" ? " + 思维特训营" : "";
       const stageListHtml = S.mapMode === "route"
         ? renderStarRouteMap(list, s.color, isParent, GAME_NAME)
         : `<div class="grid">${list.map((l, i) => cardHtml(l, i)).join("")}</div>`;
       return `<div class="panel" style="border-color:${s.color}">
         <div class="row spread">
-          <h3 style="margin:0;color:${s.color}">${esc(sub)} · 已通 ${doneCnt}/${list.length} 关${sub === "英语启蒙" ? " + 卡牌大冒险" : ""}</h3>
+          <h3 style="margin:0;color:${s.color}">${esc(sub)} · 已通 ${doneCnt}/${list.length} 关${extraTag}</h3>
           <span class="chip">★ ${list.reduce((a, x) => a + x.stars, 0)} / ${list.length * 3}</span>
         </div>
+        ${key === "pro" && sub === "数学" ? mathGymCard : ""}
         ${key === "pro" && sub === "英语启蒙" ? englishQuestCard : ""}
         ${stageListHtml}
       </div>`;
@@ -618,6 +637,23 @@ async function englishQuestView(mode = "hub") {
   }
   render(`<div data-eq-root></div>`, "#/");
   S.cleanup = mountEnglishQuest($app.querySelector("[data-eq-root]"), data, {
+    initialMode: mode,
+    onReward: (r) => {
+      if (r.status) {
+        S.status = r.status;
+        invalidateProgressCache();
+        const el = $app.querySelector(".hud .energy");
+        if (el) el.textContent = `⚡ ${r.status.energy}`;
+      }
+    },
+    onToast: (msg) => toast(msg, 2600),
+  });
+}
+
+// ---------- 言午数学思维特训营 ----------
+async function mathGymView(mode = "hub") {
+  render(`<div data-mg-root></div>`, "#/");
+  S.cleanup = mountMathGym($app.querySelector("[data-mg-root]"), {
     initialMode: mode,
     onReward: (r) => {
       if (r.status) {
@@ -932,6 +968,7 @@ async function route() {
     else if ((m = h.match(/^#\/sector\/(\w+)(?:\?sub=(.+))?$/))) await sectorView(m[1], m[2] ? decodeURIComponent(m[2]) : "ALL");
     else if ((m = h.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1]);
     else if ((m = h.match(/^#\/english-quest(?:\/(\w+))?$/))) await englishQuestView(m[1] || "hub");
+    else if ((m = h.match(/^#\/math-gym(?:\/(\w+))?$/))) await mathGymView(m[1] || "hub");
     else if (h === "#/review") await reviewView();
     else if (h === "#/coach") await coachView();
     else if (h === "#/hangar") await hangarView();

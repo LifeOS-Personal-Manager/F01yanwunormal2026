@@ -498,3 +498,125 @@ td, th { padding: 7px 6px; border-bottom: 1px solid var(--edge); text-align: lef
 .title-hero { text-align: center; margin: 5vh 0 10px; }
 .title-hero h1 { font-size: 32px; margin: 6px 0; color: var(--cyan); text-shadow: 0 0 14px rgba(56,225,255,.55); }
 .title-hero svg { width: 150px; height: 150px; }
+
+/* ---------- 言午数学思维特训营（6 大互动棋盘） ---------- */
+.mg-bar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 9px 14px; margin: 10px 0; border-radius: 10px; background: rgba(8,17,32,.82); border: 1px solid var(--edge);
+}
+.mg-target {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 34px; padding: 1px 10px;
+  border-radius: 8px; background: var(--gold); color: #051120; font-size: 20px; font-weight: 700;
+}
+
+/* 1. 舒尔特方格 */
+.schulte-grid {
+  display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 8px;
+  max-width: 420px; margin: 12px auto;
+}
+.schulte-cell {
+  aspect-ratio: 1 / 1; min-height: 54px; border-radius: 12px; border: 2px solid var(--edge);
+  background: linear-gradient(160deg, #1a335c, #0f203b); color: #fff;
+  font-size: clamp(20px, 5vw, 28px); font-weight: 700; cursor: pointer;
+  transition: transform .07s, background .14s, border-color .14s;
+}
+.schulte-cell:active { transform: scale(.93); }
+.schulte-cell.done {
+  background: rgba(56,217,122,.22); border-color: var(--good); color: var(--good); opacity: .72;
+}
+.schulte-cell.wrong { border-color: var(--bad); background: #4b1a1c; animation: shake .32s; }
+
+/* 2. 七巧板工坊 */
+.tangram-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: start; margin-top: 10px; }
+@media (max-width: 640px) { .tangram-layout { grid-template-columns: 1fr; } }
+.tangram-board-wrap {
+  background: rgba(8,17,32,.82); border: 1.5px solid rgba(56,225,255,.28); border-radius: 14px;
+  padding: 10px; text-align: center;
+}
+.tangram-svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
+.tg-slot { cursor: pointer; transition: opacity .15s; }
+.tg-slot:hover polygon { stroke: var(--gold); }
+.tg-preview-box {
+  background: rgba(8,17,32,.78); border: 1px solid var(--edge); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+}
+.tg-mini-svg { width: 120px; height: 92px; display: block; margin: 4px auto 0; }
+.tg-tray { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.tg-piece-btn {
+  min-height: 44px; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--edge);
+  background: #10213c; color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer;
+  border-left: 6px solid var(--pc, var(--cyan)); text-align: left;
+}
+.tg-piece-btn.on { border-color: var(--gold); background: #1a355e; box-shadow: 0 0 10px rgba(255,200,61,.28); }
+.tg-piece-btn.used { opacity: .32; filter: grayscale(1); cursor: default; }
+
+/* 4. 星际数字迷宫 */
+.maze-board {
+  display: grid; grid-template-columns: repeat(var(--mc, 7), 1fr); gap: 5px;
+  max-width: 390px; margin: 10px auto; padding: 8px; border-radius: 12px;
+  background: #081222; border: 1.5px solid var(--edge);
+}
+.maze-cell {
+  aspect-ratio: 1 / 1; min-height: 40px; padding: 0; border-radius: 8px; border: 1px solid #1c355c;
+  background: #102341; color: #eaf3ff; font-size: 14px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.maze-cell.wall {
+  background: repeating-linear-gradient(45deg, #070e1b 0 6px, #0d182d 6px 12px);
+  border-color: #0b1628; cursor: default;
+}
+.maze-cell.gate-next { border: 2px solid var(--gold); background: rgba(255,200,61,.22); color: var(--gold); animation: pulseRing 1.6s infinite; }
+.maze-cell.gate-wait { border-color: #3a649c; color: #9ec5f8; }
+.maze-cell.gate-done { border-color: var(--good); background: rgba(56,217,122,.2); color: var(--good); }
+.maze-cell.exit-open { border: 2px solid var(--cyan); background: rgba(56,225,255,.22); font-size: 20px; }
+.maze-cell.exit-lock { opacity: .55; font-size: 18px; }
+.maze-cell.hero { background: rgba(56,225,255,.32); border: 2px solid #fff; font-size: 22px; }
+.maze-dpad {
+  display: grid; grid-template-columns: repeat(3, 58px); gap: 6px; justify-content: center; margin-top: 10px;
+}
+
+/* 5. 找规律火车序列 */
+.pattern-train {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
+  padding: 14px 10px; background: rgba(8,17,32,.78); border: 1px solid var(--edge); border-radius: 12px;
+}
+.pt-box {
+  min-width: 48px; min-height: 48px; padding: 6px 10px; border-radius: 10px;
+  background: #162e52; border: 2px solid #2e568d; font-size: 23px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pt-box.ask { border-color: var(--gold); background: rgba(255,200,61,.18); color: var(--gold); }
+.pt-arrow { color: var(--muted); font-size: 15px; }
+
+/* 6. 能量汉诺塔 */
+.hanoi-stage {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  max-width: 540px; margin: 12px auto; padding: 14px 8px 10px;
+  background: rgba(8,17,32,.8); border: 1px solid var(--edge); border-radius: 14px;
+}
+.hanoi-peg {
+  position: relative; height: 176px; background: rgba(18,36,64,.55); border: 2px solid transparent;
+  border-radius: 12px; cursor: pointer; padding: 12px 4px 28px;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+}
+.hanoi-peg:hover { border-color: rgba(56,225,255,.4); }
+.hanoi-peg.sel { border-color: var(--gold); background: rgba(255,200,61,.09); }
+.peg-rod {
+  position: absolute; bottom: 28px; top: 24px; width: 8px; border-radius: 4px;
+  background: linear-gradient(180deg, #4b79b5, #233f68);
+}
+.peg-discs {
+  position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column-reverse;
+  align-items: center; gap: 3px;
+}
+.hanoi-disc {
+  height: 22px; border-radius: 11px; color: #071324; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.45);
+  transition: transform .15s ease;
+}
+.hanoi-disc.lifted { transform: translateY(-18px) scale(1.05); box-shadow: 0 10px 18px rgba(255,200,61,.45); outline: 2px solid #fff; }
+.peg-base {
+  position: absolute; left: 6px; right: 6px; bottom: 5px; height: 20px; border-radius: 6px;
+  background: #1b365e; color: #bfd6f6; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}

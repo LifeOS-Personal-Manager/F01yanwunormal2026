@@ -65,7 +65,7 @@ def test_home_has_today_tasks(child) -> None:
     assert d["profile"]["nickname"] == "言午"
     assert len(d["today"]["lessons"]) == 2
     assert {s["key"] for s in d["sectors"]} == {"general", "exp", "pro", "quality"}
-    assert sum(s["total"] for s in d["sectors"]) == 53
+    assert sum(s["total"] for s in d["sectors"]) == 56
 
 
 def test_sector_unlock_chain(child) -> None:
@@ -190,13 +190,13 @@ def test_parent_overview_profile_growth(parent) -> None:
     assert parent.post("/api/parent/growth", json={"height_cm": 122.5}).status_code == 200
     assert parent.post("/api/parent/growth", json={}).status_code == 400
     d = parent.get("/api/parent/overview").json()
-    assert d["growth"][0]["height_cm"] == 122.5 and len(d["screen"]) == 7 and len(d["lessons"]) == 53
+    assert d["growth"][0]["height_cm"] == 122.5 and len(d["screen"]) == 7 and len(d["lessons"]) == 56
 
 
 def test_share_link(parent, client) -> None:
     token = parent.post("/api/parent/share").json()["token"]
     d = client.get(f"/api/share/{token}").json()
-    assert d["lessons_total"] == 53 and "nickname" in d
+    assert d["lessons_total"] == 56 and "nickname" in d
     assert client.get("/api/share/invalid-token").status_code == 404
 
 
@@ -206,7 +206,7 @@ def test_frontend_and_headers(client) -> None:
     assert "default-src 'self'" in r.headers["content-security-policy"]
     assert client.get("/static/js/app.js").status_code == 200
     assert client.get("/static/nope.js").status_code == 404
-    assert client.get("/api/health").json()["lessons"] == 53
+    assert client.get("/api/health").json()["lessons"] == 56
 
 
 # ---------- 内容校验（异常路径） ----------
@@ -236,7 +236,7 @@ def test_scenario_dangling_node_rejected(tmp_path: Path) -> None:
 
 def test_all_real_content_loads() -> None:
     lessons = load_lessons(ROOT / "content")
-    assert len(lessons) == 53
+    assert len(lessons) == 56
     assert {x.practice.type for x in lessons.values()} == {"choice", "listen", "match", "sort", "speed", "scenario"}
     skills_data = json.loads((ROOT / "content" / "skills.json").read_text(encoding="utf-8"))
     all_skills = {s["id"] for g in skills_data for s in g["skills"]}
@@ -534,7 +534,7 @@ def test_content_workshop_draft_validate_publish_and_reject(tmp_path: Path) -> N
     assert saved["status"] == "draft" and saved["lesson_id"] == "gen-10"
     assert pclient.get(f"/api/parent/drafts/{saved['id']}").status_code == 200
     pub = pclient.post(f"/api/parent/drafts/{saved['id']}/publish").json()
-    assert pub["ok"] and pub["total_lessons"] == 54
+    assert pub["ok"] and pub["total_lessons"] == 57
     assert (cdir / "lessons" / "gen-10.json").exists()
     assert pclient.get("/api/lessons/gen-10").status_code == 200
     # 已上架草稿不可重复上架或退回
@@ -588,7 +588,7 @@ def test_four_bases_and_parallel_subject_unlock(child) -> None:
     # 科学百科舱为科学(7) + 文化(2) = 9
     gen = child.get("/api/sectors/general").json()
     assert gen["subjects"] == ["科学", "文化"] and len(gen["lessons"]) == 9
-    assert len(pro["lessons"]) == 25
+    assert len(pro["lessons"]) == 28
 
 
 def test_english_quest_content_and_energy_sync(child, parent) -> None:
@@ -671,7 +671,7 @@ def test_bootstrap_gzip_immutable_cache_and_prewarm(client, child) -> None:
     assert b.headers.get("content-encoding") == "gzip"
     payload = b.json()
     assert "home" in payload and set(payload["sectors_map"].keys()) == {"pro", "general", "exp", "quality"}
-    assert sum(len(v["lessons"]) for v in payload["sectors_map"].values()) == 53
+    assert sum(len(v["lessons"]) for v in payload["sectors_map"].values()) == 56
     assert all("stars" in s and "max_stars" in s for s in payload["home"]["sectors"])
 
     # 带 ?v= 的静态模块启用 immutable 强缓存，首页与无版本号请求保持 no-store
@@ -685,3 +685,23 @@ def test_bootstrap_gzip_immutable_cache_and_prewarm(client, child) -> None:
     phrases = collect_phrases(Path(__file__).resolve().parent.parent / "content")
     assert len(phrases) >= 250
     tts.shutdown_worker()
+
+
+def test_math_gym_reward_and_new_thinking_lessons(child, parent) -> None:
+    """数学思维特训营 6 大模式能量奖励、家长预览零污染及新主线课校验。"""
+    for lid in ("pro-26", "pro-27", "pro-28"):
+        r = child.get(f"/api/lessons/{lid}")
+        assert r.status_code == 200 and r.json()["subject"] == "数学"
+
+    before = child.get("/api/home").json()["status"]["energy"]
+    for idx, mode in enumerate(("schulte", "tangram", "match", "maze", "pattern", "hanoi"), 1):
+        res = child.post("/api/math-gym/reward", json={"mode": mode, "energy": 8, "label": f"挑战{mode}"})
+        assert res.status_code == 200 and res.json()["energy_gained"] == 8
+        assert child.get("/api/home").json()["status"]["energy"] == before + idx * 8
+
+    # 家长预览不污染孩子能量；非法模式或越界能量返回 422
+    pr = parent.post("/api/math-gym/reward", json={"mode": "hanoi", "energy": 10, "label": "预览"})
+    assert pr.status_code == 200 and pr.json()["preview"] is True and pr.json()["energy_gained"] == 0
+    assert child.get("/api/home").json()["status"]["energy"] == before + 48
+    assert child.post("/api/math-gym/reward", json={"mode": "other", "energy": 5}).status_code == 422
+    assert child.post("/api/math-gym/reward", json={"mode": "schulte", "energy": 99}).status_code == 422
