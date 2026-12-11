@@ -1,7 +1,7 @@
 """零依赖本地语音合成（TTS）与磁盘缓存。
 
-在 Windows 本机使用系统内置 PowerShell + .NET System.Speech 离线合成 WAV 语音，
-并缓存至 data/tts_cache/，解决微信内置浏览器、手机端及国内 Chrome 无可用语音包导致静音的问题。
+在 Windows 本机优先使用内置 PowerShell + .NET System.Speech（失败时自动回退 COM SAPI.SpVoice）
+离线合成 WAV 语音并缓存至 data/tts_cache/，确保 Chrome/Edge/Safari/iOS/Android/微信全端有声。
 """
 
 from __future__ import annotations
@@ -24,30 +24,53 @@ _WS_RE = re.compile(r"\s+")
 
 _WIN_PS_SCRIPT = r"""
 $ErrorActionPreference = 'Stop'
-Add-Type -AssemblyName System.Speech
 $text = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($env:TTS_TEXT_B64))
 $out  = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($env:TTS_OUT_B64))
 $lang = $env:TTS_LANG
-$synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$prefix = ($lang -split '-')[0]
+$done = $false
+
 try {
-  $voices = @($synth.GetInstalledVoices() | Where-Object { $_.Enabled } | ForEach-Object { $_.VoiceInfo })
-  $prefix = ($lang -split '-')[0]
-  $pick = $voices | Where-Object { $_.Culture.Name -ieq $lang } | Select-Object -First 1
-  if (-not $pick) {
-    $pick = $voices | Where-Object { $_.Culture.Name -like "$prefix*" } | Select-Object -First 1
+  Add-Type -AssemblyName System.Speech
+  $synth = New-Object -TypeName System.Speech.Synthesis.SpeechSynthesizer
+  try {
+    $voices = @($synth.GetInstalledVoices() | Where-Object { $_.Enabled } | ForEach-Object { $_.VoiceInfo })
+    $pick = $voices | Where-Object { $_.Culture.Name -ieq $lang } | Select-Object -First 1
+    if (-not $pick) {
+      $pick = $voices | Where-Object { $_.Culture.Name -like "$prefix*" } | Select-Object -First 1
+    }
+    if ($pick) { $synth.SelectVoice($pick.Name) }
+    if ($prefix -ieq 'en') { $synth.Rate = -2 } else { $synth.Rate = -1 }
+    $synth.Volume = 100
+    $synth.SetOutputToWaveFile($out)
+    $synth.Speak($text)
+    $done = $true
+  } finally {
+    $synth.Dispose()
   }
-  if ($pick) { $synth.SelectVoice($pick.Name) }
-  $synth.Rate = if ($prefix -ieq 'en') { -2 } else { -1 }
-  $synth.Volume = 100
-  $fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(
-    16000,
-    [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen,
-    [System.Speech.AudioFormat.AudioChannel]::Mono
-  )
-  $synth.SetOutputToWaveFile($out, $fmt)
-  $synth.Speak($text)
-} finally {
-  $synth.Dispose()
+} catch {
+  $done = $false
+}
+
+if (-not $done -or -not (Test-Path -LiteralPath $out) -or ((Get-Item -LiteralPath $out).Length -lt 44)) {
+  $sp = New-Object -ComObject SAPI.SpVoice
+  $st = New-Object -ComObject SAPI.SpFileStream
+  try {
+    $want = if ($prefix -ieq 'en') { '409' } else { '804' }
+    foreach ($v in $sp.GetVoices()) {
+      if ($v.GetAttribute('Language') -match $want) {
+        $sp.Voice = $v
+        break
+      }
+    }
+    if ($prefix -ieq 'en') { $sp.Rate = -2 } else { $sp.Rate = -1 }
+    $sp.Volume = 100
+    $st.Open($out, 3, $false)
+    $sp.AudioOutputStream = $st
+    [void]$sp.Speak($text)
+  } finally {
+    try { $st.Close() } catch {}
+  }
 }
 """
 

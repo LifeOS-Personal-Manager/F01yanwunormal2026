@@ -181,7 +181,7 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         if request.url.path.startswith("/api/") and not request.url.path.startswith("/api/tts"):
             resp.headers["Cache-Control"] = "no-store"
         elif request.url.path.startswith("/static/"):
-            resp.headers["Cache-Control"] = "no-cache"
+            resp.headers["Cache-Control"] = "no-store, max-age=0"
         return resp
 
     # ---------- 权限依赖 ----------
@@ -533,7 +533,7 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
 
     @app.get("/")
     def index() -> FileResponse:
-        return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
+        return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-store, max-age=0"})
 
     @app.exception_handler(404)
     async def not_found(request: Request, exc: Exception) -> Response:

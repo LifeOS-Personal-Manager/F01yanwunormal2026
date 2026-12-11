@@ -1,11 +1,11 @@
 // 云学堂特攻队 · 前端主程序：路由、各页面、使用时长守护。
 
-import { api, ApiError } from "./api.js";
-import { mechaSVG } from "./mecha.js";
-import { speak, stopSpeak, canSpeak } from "./speech.js";
-import { runPractice, runBattle, esc } from "./games.js";
-import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js";
-import { mountEnglishQuest } from "./english_quest.js";
+import { api, ApiError } from "./api.js?v=20261211c";
+import { mechaSVG } from "./mecha.js?v=20261211c";
+import { speak, stopSpeak, canSpeak, setSpeechErrorHandler } from "./speech.js?v=20261211c";
+import { runPractice, runBattle, esc } from "./games.js?v=20261211c";
+import { playSfx, sfxEnabled, toggleSfx } from "./sfx.js?v=20261211c";
+import { mountEnglishQuest } from "./english_quest.js?v=20261211c";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");
@@ -38,6 +38,7 @@ function toast(msg, ms = 2200) {
   clearTimeout(toast.t);
   toast.t = setTimeout(() => $toast.classList.add("hidden"), ms);
 }
+setSpeechErrorHandler((msg) => toast(msg, 3000));
 const stars = (n) => "★".repeat(n) + "☆".repeat(3 - n);
 const go = (hash) => { location.hash = hash; };
 

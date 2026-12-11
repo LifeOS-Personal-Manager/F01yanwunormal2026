@@ -336,8 +336,8 @@ def test_growth_delete_and_not_found(parent) -> None:
 
 
 def test_static_cache_and_hangar_lesson_links(child, client) -> None:
-    """静态资源带 no-cache 防止旧壳缓存；机库零件/卡牌返回对应课程提示。"""
-    assert client.get("/static/js/app.js").headers.get("cache-control") == "no-cache"
+    """静态资源带 no-store 防止浏览器与 Cloudflare 缓存旧壳；机库零件/卡牌返回对应课程提示。"""
+    assert "no-store" in client.get("/static/js/app.js").headers.get("cache-control", "")
     hangar = child.get("/api/hangar").json()
     assert hangar["parts"][0]["lesson_title"]
     assert hangar["cards"][0]["lesson_title"]
@@ -651,3 +651,9 @@ def test_tts_endpoint_cache_auth_and_csp(client, child, monkeypatch) -> None:
 
     health = client.get("/api/health").json()
     assert health["ok"] is True and isinstance(health["tts_backend"], bool)
+    # Windows PowerShell 5.1 语法防回归 + 静态资源禁止 Cloudflare 长缓存
+    assert "New-Object -TypeName System.Speech.Synthesis.SpeechSynthesizer" in tts._WIN_PS_SCRIPT
+    assert "SAPI.SpVoice" in tts._WIN_PS_SCRIPT
+    assert "SpeechAudioFormatInfo(" not in tts._WIN_PS_SCRIPT
+    js_resp = client.get("/static/js/speech.js")
+    assert js_resp.status_code == 200 and "no-store" in js_resp.headers.get("cache-control", "")
