@@ -1,0 +1,34 @@
+{
+  "id": "exp-05", "sector": "exp", "subject": "安全", "order": 5, "skills": ["SA5"],
+  "title": "守护任务：防溺水",
+  "intro": "水边很好玩，也藏着危险。守护号的浮力气囊为你护航！",
+  "learn": [
+    {"emoji": "🚫", "title": "不私自下水", "text": "没有大人陪着，不去河边、湖边、水库、池塘玩水游泳。"},
+    {"emoji": "🏊", "title": "去正规泳池", "text": "游泳要去有救生员的正规游泳池，有大人在身边。"},
+    {"emoji": "🙌", "title": "同伴落水怎么办", "text": "不能自己跳下去救，也不能手拉手去拉。要大声呼救，找大人，把木棍、救生圈、球这些能漂的东西扔给他。"},
+    {"emoji": "⚠️", "title": "看警示牌", "text": "看到“禁止游泳”“水深危险”的牌子，一定要远离。"}
+  ],
+  "practice": {"type": "scenario", "prompt": "场景模拟：公园的小河", "skill": "SA5", "start": "start", "nodes": {
+    "start": {"emoji": "🏞️", "text": "周末你和小伙伴在公园玩，看到小河里有小鱼。小伙伴说：“我们下去抓鱼吧！”你会怎么做？", "choices": [
+      {"text": "一起下河抓鱼", "next": "start", "good": false, "feedback": "危险！河水深浅看不出来，没有大人不能下水。"},
+      {"text": "说“不行，太危险了”，在岸边远远看", "next": "fall", "good": true, "feedback": "做得对！不私自下水。"}
+    ]},
+    "fall": {"emoji": "😱", "text": "小伙伴不小心滑进了河里！你会怎么做？", "choices": [
+      {"text": "自己跳下去救他", "next": "fall", "good": false, "feedback": "小朋友不能下水救人，可能两个人都有危险。"},
+      {"text": "大声喊“救命！”找附近的大人", "next": "throw", "good": true, "feedback": "非常好！大声呼救，让大人来帮忙。"}
+    ]},
+    "throw": {"emoji": "🛟", "text": "大人在跑过来。岸边有一根长树枝和一个救生圈。你还能做什么？", "choices": [
+      {"text": "把救生圈扔给他", "next": "end", "good": true, "feedback": "太棒了！扔能漂起来的东西，自己站在岸上。"},
+      {"text": "伸手去拉他", "next": "throw", "good": false, "feedback": "伸手拉可能被拖下水，要扔能漂的东西。"}
+    ]},
+    "end": {"emoji": "🏅", "text": "任务完成！大人把小伙伴救了上来。记住：不私自下水；同伴落水，呼救、找大人、扔漂浮物，自己不下水。", "end": true}
+  }},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "可以自己去河边游泳吗？", "options": ["可以", "不可以"], "answer": 1, "explain": "没有大人陪着，不去河边游泳。", "skill": "SA5"},
+    {"q": "同伴落水，你应该？", "options": ["跳下去救", "大声呼救，找大人"], "answer": 1, "explain": "小朋友不能下水救人。", "skill": "SA5"},
+    {"q": "可以扔给落水的人什么？", "options": ["石头", "救生圈", "书包"], "answer": 1, "explain": "扔能漂起来的东西。", "skill": "SA5"},
+    {"q": "游泳应该去哪里？", "options": ["有救生员的正规泳池", "水库", "池塘"], "answer": 0, "explain": "正规泳池有救生员。", "skill": "SA5"},
+    {"q": "看到“水深危险”的牌子，应该？", "options": ["远离", "走近看看"], "answer": 0, "explain": "看到警示牌一定要远离。", "skill": "SA5"}
+  ]},
+  "reward": {"part": "p-float", "part_name": "浮力气囊", "card": "c-water", "card_name": "防溺水卡", "card_text": "不私自下水；同伴落水，呼救、找大人、扔漂浮物。"}
+}

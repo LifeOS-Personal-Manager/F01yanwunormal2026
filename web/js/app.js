@@ -1,0 +1,408 @@
+// 云学堂特攻队 · 前端主程序：路由、各页面、使用时长守护。
+
+import { api, ApiError } from "./api.js";
+import { mechaSVG } from "./mecha.js";
+import { speak, stopSpeak, canSpeak } from "./speech.js";
+import { runPractice, runBattle, esc } from "./games.js";
+
+const $app = document.getElementById("app");
+const $overlay = document.getElementById("overlay");
+const $toast = document.getElementById("toast");
+const S = { role: null, profile: null, status: null, screen: null, cleanup: null };
+const SECTOR_EMOJI = { general: "🛰️", exp: "🛡️", pro: "⚡", quality: "🌈" };
+const GAME_NAME = { choice: "选择对战", listen: "听音雷达", match: "翻牌配对", sort: "组装线", speed: "速算防线", scenario: "场景模拟" };
+
+// ---------- 工具 ----------
+function toast(msg, ms = 2200) {
+  $toast.textContent = msg;
+  $toast.classList.remove("hidden");
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => $toast.classList.add("hidden"), ms);
+}
+const stars = (n) => "★".repeat(n) + "☆".repeat(3 - n);
+const go = (hash) => { location.hash = hash; };
+
+function hud() {
+  const p = S.profile || {}, st = S.status || {};
+  const need = st.next_level_parts;
+  const pct = need ? Math.min(100, ((st.parts - (st.level - 1) * 4) / 4) * 100) : 100;
+  return `<div class="hud">
+    <div class="avatar">${mechaSVG({ color: p.color, level: st.level || 1 })}</div>
+    <div class="grow">
+      <div class="row spread"><span class="name">${esc(p.nickname)} <span class="muted">${esc(p.en_name || "")}</span></span>
+        <span class="energy">⚡ ${st.energy ?? 0}</span></div>
+      <div class="lv">LV.${st.level || 1} · ${esc(st.form || "")}${S.role === "parent" ? " · 家长模式" : ""}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </div></div>`;
+}
+
+function nav(active) {
+  const items = [["#/", "🏠", "基地"], ["#/review", "🔁", "复习舱"], ["#/hangar", "🤖", "机库"], ["#/offline", "🏃", "线下任务"]];
+  if (S.role === "parent") items.push(["#/parent", "🧭", "指挥中心"]);
+  return `<nav class="nav">${items.map(([h, e, t]) => `<a href="${h}" class="${active === h ? "on" : ""}"><b>${e}</b>${t}</a>`).join("")}</nav>`;
+}
+
+function render(html, active) {
+  if (S.cleanup) { S.cleanup(); S.cleanup = null; }
+  stopSpeak();
+  $app.innerHTML = (S.role ? hud() : "") + html + (S.role && active !== null ? nav(active) : "");
+  window.scrollTo(0, 0);
+}
+
+function errorView(e) {
+  if (e instanceof ApiError && e.status === 401) { S.role = null; go("#/login"); return; }
+  if (e instanceof ApiError && e.status === 423) { lockScreen(e.message); return; }
+  render(`<div class="panel"><h2>出了点小问题</h2><p>${esc(e.message)}</p><a class="btn" href="#/">返回基地</a></div>`, "#/");
+}
+
+// ---------- 使用时长守护 ----------
+let restStart = Date.now();
+function lockScreen(reason) {
+  $overlay.innerHTML = `<div class="panel"><div class="title-hero" style="margin:0">${mechaSVG({ color: S.profile?.color, level: S.status?.level || 1 })}</div>
+    <h2>机甲休眠中 💤</h2><p>${esc(reason)}</p>
+    <p class="muted">可以去完成一个线下任务，或者请爸爸妈妈在指挥中心加时。</p>
+    <button class="btn ghost" data-logout>切换账号</button></div>`;
+  $overlay.classList.remove("hidden");
+  $overlay.querySelector("[data-logout]").onclick = async () => { await api("/api/logout", {}); $overlay.classList.add("hidden"); S.role = null; go("#/login"); };
+}
+function restBreak(minutes) {
+  let left = 120;
+  $overlay.innerHTML = `<div class="panel"><h2>护眼休息时间 👀</h2>
+    <p>已经连续学习 ${minutes} 分钟啦！站起来动一动，看看窗外远处的东西。</p>
+    <div class="timer" style="font-size:48px">${left}</div><p class="muted">倒计时结束后可以继续</p></div>`;
+  $overlay.classList.remove("hidden");
+  const t = setInterval(() => {
+    left--;
+    const el = $overlay.querySelector(".timer");
+    if (el) el.textContent = left;
+    if (left <= 0) { clearInterval(t); $overlay.classList.add("hidden"); restStart = Date.now(); }
+  }, 1000);
+}
+setInterval(async () => {
+  if (S.role !== "child" || document.hidden || !$overlay.classList.contains("hidden")) return;
+  try {
+    const chk = await api("/api/heartbeat", { seconds: 30 });
+    S.screen = chk;
+    if (!chk.allowed) lockScreen(chk.reason);
+    else if (Date.now() - restStart > chk.rest_every_min * 60000) restBreak(chk.rest_every_min);
+  } catch { /* 网络抖动忽略 */ }
+}, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - restStart > 10 * 60000 && $overlay.classList.contains("hidden")) restStart = Date.now(); });
+
+// ---------- 登录 ----------
+function loginView() {
+  S.role = null;
+  render(`<div class="title-hero">${mechaSVG({ color: "#38e1ff", level: 5, cls: "glow" })}
+    <h1>云学堂特攻队</h1><p class="muted">驾驶员，请输入出动口令</p></div>
+    <div class="panel" style="max-width:420px;margin:0 auto">
+      <div class="pindots">${"<i></i>".repeat(4)}</div>
+      <div class="pinpad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "⌫", 0, "✔"].map((k) => `<button data-k="${k}">${k}</button>`).join("")}</div>
+      <p class="muted" style="text-align:center" data-msg></p>
+      <details><summary class="muted">家长入口</summary>
+        <label>家长密码</label><input type="password" data-pw autocomplete="current-password">
+        <button class="btn orange block" data-parent style="margin-top:10px">进入指挥中心</button></details>
+    </div>`, null);
+  let pin = "";
+  const dots = $app.querySelectorAll(".pindots i");
+  const msg = $app.querySelector("[data-msg]");
+  const paint = () => dots.forEach((d, i) => d.classList.toggle("on", i < pin.length));
+  const submit = async (role, secret) => {
+    try {
+      await api("/api/login", { role, secret });
+      await boot(role === "parent" ? "#/parent" : "#/");
+    } catch (e) { msg.textContent = e.message; pin = ""; paint(); }
+  };
+  $app.querySelectorAll(".pinpad button").forEach((b) => (b.onclick = () => {
+    const k = b.dataset.k;
+    if (k === "⌫") pin = pin.slice(0, -1);
+    else if (k === "✔") { if (pin.length === 4) submit("child", pin); }
+    else if (pin.length < 4) pin += k;
+    paint();
+    if (pin.length === 4 && k !== "✔") submit("child", pin);
+  }));
+  $app.querySelector("[data-parent]").onclick = () => submit("parent", $app.querySelector("[data-pw]").value);
+}
+
+// ---------- 基地首页 ----------
+async function homeView() {
+  const d = await api("/api/home");
+  Object.assign(S, { profile: d.profile, status: d.status, screen: d.screen, role: d.role });
+  const t = d.today;
+  const offline = t.offline;
+  const lessonCards = t.lessons.map((l) => `<a class="card ${l.done ? "done" : ""}" style="--c:var(--${l.sector})" href="#/lesson/${l.id}">
+      <div class="big">${SECTOR_EMOJI[l.sector]}</div><div class="t">${esc(l.title)}</div><div class="muted">${esc(l.subject)} · 新课</div></a>`).join("");
+  render(`
+    <div class="panel"><div class="row spread"><h2>今日出动任务</h2>
+      <span class="chip">今天已用 ${d.screen.used_min} / ${d.screen.limit_min} 分钟</span></div>
+      <div class="grid">
+        ${lessonCards || `<div class="card"><div class="big">🏅</div><div class="t">新课全部完成！</div><div class="muted">去复习舱巩固一下吧</div></div>`}
+        <a class="card" style="--c:var(--orange)" href="#/review"><div class="big">🔁</div><div class="t">复习舱</div>
+          <div class="muted">${t.review_due ? `${t.review_due} 道题等你消灭` : "今天没有要复习的题"}</div></a>
+        ${offline ? `<a class="card ${offline.status === "approved" ? "done" : ""}" style="--c:var(--good)" href="#/offline"><div class="big">${esc(offline.emoji)}</div>
+          <div class="t">${esc(offline.title)}</div><div class="muted">线下任务 · ⚡${offline.energy}${offline.status === "pending" ? " · 等家长确认" : ""}</div></a>` : ""}
+      </div></div>
+    <div class="panel"><h2>四大基地</h2><div class="grid2">
+      ${d.sectors.map((s) => `<a class="card sector-card" style="--c:${s.color}" href="#/sector/${s.key}">
+        ${mechaSVG({ variant: s.key, color: s.color })}
+        <div><div class="t">${esc(s.name)}</div><div class="muted">${esc(s.mecha)} · ${s.done}/${s.total} 关</div>
+        <div class="bar" style="margin-top:6px"><i style="width:${(s.done / Math.max(1, s.total)) * 100}%"></i></div></div></a>`).join("")}
+    </div></div>
+    ${canSpeak() ? "" : `<p class="muted">提示：当前浏览器不支持语音朗读，文字内容不受影响。</p>`}`, "#/");
+  if (S.role === "child" && !d.screen.allowed) lockScreen(d.screen.reason);
+}
+
+// ---------- 板块地图 ----------
+async function sectorView(key) {
+  const d = await api(`/api/sectors/${key}`);
+  const s = d.sector;
+  render(`<div class="panel" style="border-color:${s.color}"><div class="row">
+      <div style="width:90px">${mechaSVG({ variant: key, color: s.color })}</div>
+      <div><h2 style="color:${s.color}">${esc(s.name)}</h2><div class="muted">${esc(s.mecha)} 带队 · 完成上一关解锁下一关</div></div></div></div>
+    <div class="grid">${d.lessons.map((l, i) => l.unlocked
+      ? `<a class="card" style="--c:${s.color}" href="#/lesson/${l.id}"><div class="row spread"><span class="chip">第 ${i + 1} 关</span><span class="stars">${stars(l.stars)}</span></div>
+          <div class="t">${esc(l.title)}</div><div class="muted">${esc(l.subject)} · ${GAME_NAME[l.game] || ""}</div><p class="muted">${esc(l.intro)}</p></a>`
+      : `<div class="card locked"><div class="row spread"><span class="chip">第 ${i + 1} 关</span><span>🔒</span></div><div class="t">${esc(l.title)}</div><div class="muted">完成上一关解锁</div></div>`).join("")}
+    </div><a class="btn ghost" href="#/">◀ 返回基地</a>`, "#/");
+}
+
+// ---------- 课程：学 → 练 → 战 → 得 ----------
+async function lessonView(id) {
+  const L = await api(`/api/lessons/${id}`);
+  const color = `var(--${L.sector})`;
+  const results = [];
+  const tabs = (on) => `<div class="stage-tabs">${["学", "练", "战", "得"].map((t, i) =>
+    `<span class="${i === on ? "on" : i < on ? "ok" : ""}">${["📘", "🎮", "⚔️", "🏆"][i]} ${t}</span>`).join("")}</div>`;
+  const frame = (on, inner) => render(`<div class="panel" style="border-color:${color}">
+      <div class="row spread"><h2 style="color:${color};margin:0">${esc(L.title)}</h2><a class="btn small ghost" href="#/sector/${L.sector}">退出</a></div>
+      ${tabs(on)}<div data-stage>${inner}</div></div>`, null);
+
+  const learn = (k = 0) => {
+    const c = L.learn[k];
+    frame(0, `<div class="learn-card"><div class="emoji pop">${esc(c.emoji)}</div><div class="t">${esc(c.title)}</div>
+        <p>${esc(c.text)}</p><div><button class="speak" data-say title="朗读">🔊</button></div></div>
+      ${k === 0 && L.video ? videoBlock(L.video) : ""}
+      <div class="row spread"><button class="btn ghost" data-prev ${k === 0 ? "disabled" : ""}>◀</button>
+        <span class="muted">${k + 1} / ${L.learn.length}</span>
+        <button class="btn" data-next>${k + 1 < L.learn.length ? "下一页 ▶" : "开始练习 🎮"}</button></div>`);
+    const say = () => speak(c.speak || `${c.title}。${c.text}`);
+    $app.querySelector("[data-say]").onclick = say;
+    $app.querySelector("[data-prev]").onclick = () => learn(k - 1);
+    $app.querySelector("[data-next]").onclick = () => (k + 1 < L.learn.length ? learn(k + 1) : practice());
+  };
+  const practice = () => {
+    frame(1, `<p class="muted"><span class="chip">${esc(GAME_NAME[L.practice.type])}</span> ${esc(L.practice.prompt)}</p><div data-game></div>`);
+    runPractice($app.querySelector("[data-game]"), L.practice, (r) => { results.push(...r); battleIntro(); });
+  };
+  const battleIntro = () => {
+    frame(2, `<div class="learn-card"><div class="emoji">⚔️</div><div class="t">Boss 战：错题病毒</div>
+      <p>限时 ${L.battle.time_limit} 秒，答对就攻击，答错护盾会受损。准备好了吗？</p></div>
+      <button class="btn orange block" data-go>出动！</button>`);
+    $app.querySelector("[data-go]").onclick = battle;
+  };
+  const battle = () => {
+    frame(2, `<div data-battle></div>`);
+    S.cleanup = runBattle($app.querySelector("[data-battle]"), L.battle,
+      { color: S.profile?.color, level: S.status?.level || 1 }, (r) => { results.push(...r); finish(); });
+  };
+  const finish = async () => {
+    frame(3, `<div class="learn-card"><div class="emoji">📡</div><p>正在上传战报…</p></div>`);
+    let res;
+    try { res = await api(`/api/lessons/${L.id}/complete`, { results }); }
+    catch (e) { errorView(e); return; }
+    S.status = res.status;
+    frame(3, `<div class="reward">
+        <div class="stars pop">${stars(res.stars)}</div>
+        <p>答对 ${res.correct} / ${res.total} · 获得能量 ⚡${res.energy_gained}</p>
+        ${mechaSVG({ color: S.profile?.color, level: res.status.level, cls: "glow" })}
+        ${res.level_up ? `<h2 class="pop">🎉 机甲升级！进入 ${esc(res.status.form)}</h2>` : ""}
+        ${res.new_part ? `<div class="tcard pop" style="--c:${color};margin:8px 0">🔩 新零件：<b>${esc(res.new_part)}</b></div>` : ""}
+        ${res.new_card ? `<div class="tcard pop" style="--c:var(--gold);margin:8px 0">🃏 新卡牌：<b>${esc(res.new_card)}</b><div class="muted">${esc(L.reward.card_text)}</div></div>` : ""}
+        ${res.correct < res.total ? `<p class="muted">答错的题已经放进复习舱，明天再来消灭它们！</p>` : ""}
+      </div>
+      <div class="grid2"><a class="btn ghost" href="#/sector/${L.sector}">返回基地地图</a><a class="btn" href="#/">回到首页</a></div>`);
+    speak(res.stars === 3 ? "太厉害了，三星通关！" : "任务完成，继续加油！");
+  };
+  learn(0);
+}
+
+function videoBlock(url) {
+  if (/\.(mp4|webm)(\?|$)/i.test(url)) return `<video src="${esc(url)}" controls playsinline style="width:100%;margin:8px 0"></video>`;
+  return `<div style="position:relative;padding-top:56%;margin:8px 0"><iframe src="${esc(url)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>`;
+}
+
+// ---------- 复习舱 ----------
+async function reviewView() {
+  const d = await api("/api/review");
+  if (!d.items.length) {
+    render(`<div class="panel"><h2>复习舱</h2><div class="learn-card"><div class="emoji">✨</div><p>今天没有需要复习的题目，干得漂亮！</p></div>
+      <a class="btn block" href="#/">回到基地</a></div>`, "#/review");
+    return;
+  }
+  render(`<div class="panel"><h2>复习舱 · ${d.items.length} 道题</h2>
+    <p class="muted">以前答错的题会按 1、2、4、7、15 天的间隔回来，连续答对 5 轮就彻底掌握。</p><div data-game></div></div>`, "#/review");
+  const qs = d.items.map((it) => it.question);
+  const el = $app.querySelector("[data-game]");
+  runPractice(el, { type: "choice", questions: qs }, async (r) => {
+    const results = r.map((x, i) => ({ lesson_id: d.items[i].lesson_id, qkey: d.items[i].qkey, correct: x.correct }));
+    try {
+      const res = await api("/api/review", { results });
+      el.innerHTML = `<div class="learn-card"><div class="emoji pop">🔁</div>
+        <p>答对 ${res.correct} / ${res.total}，获得能量 ⚡${res.energy_gained}${res.mastered ? `，彻底掌握 ${res.mastered} 题` : ""}！</p></div>
+        <a class="btn block" href="#/">回到基地</a>`;
+    } catch (e) { errorView(e); }
+  });
+}
+
+// ---------- 机库 ----------
+async function hangarView() {
+  const d = await api("/api/hangar");
+  S.status = d.status; S.profile = d.profile;
+  const st = d.status;
+  render(`<div class="panel" style="text-align:center"><h2>机甲机库</h2>
+      <div style="max-width:240px;margin:0 auto">${mechaSVG({ color: d.profile.color, level: st.level, cls: "glow" })}</div>
+      <h3>${esc(d.profile.nickname)}号 · LV.${st.level} ${esc(st.form)}</h3>
+      <p class="muted">零件 ${st.parts} / ${d.parts.length}${st.next_level_parts ? ` · 集齐 ${st.next_level_parts} 个零件升到下一级` : " · 已达终极形态！"}</p>
+      <div class="row" style="justify-content:center">${["见习", "战斗", "强化", "飞翼", "终极"].map((n, i) =>
+        `<span class="chip" style="${i + 1 <= st.level ? "border-color:var(--cyan);color:var(--cyan)" : ""}">${i + 1}·${n}</span>`).join("")}</div></div>
+    <div class="panel"><h2>零件仓库</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">
+      ${d.parts.map((p) => `<div class="part ${p.owned ? "" : "off"}" style="border-color:var(--${p.sector})"><b>${p.owned ? "🔩" : "❔"}</b>${esc(p.owned ? p.name : "未获得")}</div>`).join("")}
+    </div></div>
+    <div class="panel"><h2>卡牌图鉴</h2><div class="grid">
+      ${d.cards.map((c) => `<div class="tcard ${c.owned ? "" : "off"}" style="--c:var(--${c.sector})"><div class="t">🃏 ${esc(c.owned ? c.name : "？？？")}</div>
+        <div class="muted">${esc(c.owned ? c.text : "完成对应课程获得")}</div></div>`).join("")}
+    </div></div>`, "#/hangar");
+}
+
+// ---------- 线下任务 ----------
+async function offlineView() {
+  const d = await api("/api/offline");
+  const label = { pending: "⏳ 等家长确认", approved: "✅ 已获得能量", rejected: "↩️ 家长退回了，再试试" };
+  render(`<div class="panel"><h2>线下任务</h2><p class="muted">放下屏幕去完成，然后点“我完成了”，爸爸妈妈确认后发放能量。</p>
+    <div class="grid">${d.tasks.map((t) => `<div class="card" style="--c:var(--good);cursor:default">
+      <div class="big">${esc(t.emoji)}</div><div class="t">${esc(t.title)}</div><div class="muted">⚡ ${t.energy}</div>
+      ${t.status && t.status !== "rejected" ? `<p>${label[t.status]}</p>` : `${t.status ? `<p>${label[t.status]}</p>` : ""}<button class="btn small" data-t="${esc(t.id)}">我完成了</button>`}
+    </div>`).join("")}</div></div>`, "#/offline");
+  $app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = async () => {
+    try { await api(`/api/offline/${b.dataset.t}`, {}); toast("已提交，等爸爸妈妈确认！"); offlineView(); }
+    catch (e) { errorView(e); }
+  }));
+}
+
+// ---------- 家长指挥中心 ----------
+async function parentView() {
+  if (S.role !== "parent") { render(`<div class="panel"><h2>需要家长登录</h2><a class="btn" href="#/login">去登录</a></div>`, null); return; }
+  const d = await api("/api/parent/overview");
+  const lim = d.limits, p = d.profile;
+  const maxMin = Math.max(lim.daily_limit_min, ...d.screen.map((x) => x.minutes));
+  render(`
+    <div class="panel"><div class="row spread"><h2>指挥中心</h2><button class="btn small ghost" data-logout>退出家长模式</button></div>
+      <div class="grid2">
+        <div><h3>近 7 天使用时长（分钟）</h3><div class="bars">${d.screen.map((x) => `<div><span>${x.minutes}</span><i style="height:${(x.minutes / maxMin) * 90}%"></i>${x.day.slice(5)}</div>`).join("")}</div></div>
+        <div><h3>板块进度</h3><table>${d.sectors.map((s) => `<tr><td>${esc(s.name)}</td><td>${s.done}/${s.total}</td><td>${s.accuracy === null ? "—" : s.accuracy + "%"}</td></tr>`).join("")}</table>
+          <p class="muted">复习舱待巩固题目：${d.review_items}</p></div>
+      </div></div>
+    <div class="panel"><h3>待确认的线下任务</h3>${d.pending_offline.length ? d.pending_offline.map((o) => `<div class="row spread" style="margin:6px 0">
+        <span>${esc(o.day)} · ${esc(o.title)}</span><span><button class="btn small" data-ok="${o.id}">确认</button> <button class="btn small ghost" data-no="${o.id}">退回</button></span></div>`).join("") : `<p class="muted">暂无</p>`}</div>
+    <div class="panel"><h3>能力点掌握度（正确率从低到高）</h3>${d.skills.length ? `<table>${d.skills.map((s) => `<tr><td>${esc(s.id)} ${esc(s.name)}</td><td style="width:40%"><div class="bar ${s.accuracy < 70 ? "orange" : ""}"><i style="width:${s.accuracy}%"></i></div></td><td>${s.accuracy}%（${s.n} 题）</td></tr>`).join("")}</table>` : `<p class="muted">还没有答题数据</p>`}</div>
+    <div class="panel"><h3>时长与作息</h3><div class="grid2">
+      <div><label>每日上限（分钟）</label><input type="number" data-f="daily_limit_min" value="${lim.daily_limit_min}" min="5" max="240"></div>
+      <div><label>今日额外加时（分钟）</label><input type="number" data-f="bonus_today" value="${d.bonus_today}" min="0" max="120"></div>
+      <div><label>晚上几点后锁定</label><input type="number" data-f="night_lock_hour" value="${lim.night_lock_hour}" min="17" max="24"></div>
+      <div><label>早上几点开放</label><input type="number" data-f="morning_open_hour" value="${lim.morning_open_hour}" min="0" max="12"></div>
+      <div><label>连续学习多少分钟强制休息</label><input type="number" data-f="rest_every_min" value="${lim.rest_every_min}" min="5" max="60"></div>
+    </div><button class="btn" data-save-lim style="margin-top:10px">保存设置</button></div>
+    <div class="panel"><h3>驾驶员档案</h3><div class="grid2">
+      <div><label>昵称</label><input data-p="nickname" value="${esc(p.nickname)}" maxlength="12"></div>
+      <div><label>英文名</label><input data-p="en_name" value="${esc(p.en_name)}" maxlength="20"></div>
+      <div><label>机甲颜色</label><input type="color" data-p="color" value="${esc(p.color)}"></div>
+      <div><label>兴趣</label><input data-p="interests" value="${esc(p.interests)}" maxlength="100"></div>
+    </div><label>阶段目标</label><input data-p="goal" value="${esc(p.goal)}" maxlength="100">
+      <button class="btn" data-save-p style="margin-top:10px">保存档案</button></div>
+    <div class="panel"><h3>成长记录</h3><div class="grid2">
+      <div><label>身高（cm）</label><input type="number" step="0.1" data-g="height_cm"></div>
+      <div><label>体重（kg）</label><input type="number" step="0.1" data-g="weight_kg"></div></div>
+      <label>备注</label><input data-g="note" maxlength="200"><button class="btn" data-save-g style="margin-top:10px">添加记录</button>
+      ${d.growth.length ? `<table style="margin-top:10px"><tr><th>日期</th><th>身高</th><th>体重</th><th>备注</th></tr>${d.growth.map((g) => `<tr><td>${esc(g.day)}</td><td>${g.height_cm ?? ""}</td><td>${g.weight_kg ?? ""}</td><td>${esc(g.note)}</td></tr>`).join("")}</table>` : ""}</div>
+    <div class="panel"><h3>分享成就卡</h3><p class="muted">生成一个 7 天有效的只读链接，只显示昵称、等级和通关数，可发给家人。</p>
+      <button class="btn orange" data-share>生成分享链接</button><p data-share-out style="word-break:break-all"></p></div>
+    <div class="panel"><h3>修改口令</h3><div class="grid2">
+      <div><label>新的孩子 PIN（4 位数字）</label><input data-pin inputmode="numeric" maxlength="4"><button class="btn small" data-save-pin style="margin-top:8px">修改 PIN</button></div>
+      <div><label>新的家长密码（至少 8 位）</label><input type="password" data-ppw autocomplete="new-password"><button class="btn small" data-save-ppw style="margin-top:8px">修改密码</button></div></div></div>
+    <div class="panel"><h3>课程目录（${d.lessons.length} 节）</h3><table>${d.lessons.map((l) => `<tr><td>${SECTOR_EMOJI[l.sector]}</td><td>${esc(l.title)}</td><td class="muted">${esc(l.subject)} · ${GAME_NAME[l.game]}</td><td><a href="#/lesson/${l.id}">预览</a></td></tr>`).join("")}</table></div>`, "#/parent");
+
+  const val = (sel) => [...$app.querySelectorAll(sel)];
+  const act = async (fn, okMsg) => { try { await fn(); toast(okMsg); parentView(); } catch (e) { toast(e.message, 3500); } };
+  $app.querySelector("[data-logout]").onclick = async () => { await api("/api/logout", {}); S.role = null; go("#/login"); };
+  $app.querySelectorAll("[data-ok]").forEach((b) => (b.onclick = () => act(() => api(`/api/parent/offline/${b.dataset.ok}`, { approve: true }), "已确认，能量已发放")));
+  $app.querySelectorAll("[data-no]").forEach((b) => (b.onclick = () => act(() => api(`/api/parent/offline/${b.dataset.no}`, { approve: false }), "已退回")));
+  $app.querySelector("[data-save-lim]").onclick = () => act(() => api("/api/parent/settings",
+    Object.fromEntries(val("[data-f]").map((i) => [i.dataset.f, +i.value]))), "设置已保存");
+  $app.querySelector("[data-save-p]").onclick = () => act(() => api("/api/parent/profile",
+    Object.fromEntries(val("[data-p]").map((i) => [i.dataset.p, i.value.trim()]))), "档案已保存");
+  $app.querySelector("[data-save-g]").onclick = () => act(() => api("/api/parent/growth", Object.fromEntries(val("[data-g]").map((i) =>
+    [i.dataset.g, i.dataset.g === "note" ? i.value.trim() : (i.value === "" ? null : +i.value)]))), "成长记录已添加");
+  $app.querySelector("[data-save-pin]").onclick = () => act(() => api("/api/parent/secret", { role: "child", secret: $app.querySelector("[data-pin]").value }), "PIN 已修改");
+  $app.querySelector("[data-save-ppw]").onclick = () => act(() => api("/api/parent/secret", { role: "parent", secret: $app.querySelector("[data-ppw]").value }), "家长密码已修改");
+  $app.querySelector("[data-share]").onclick = async () => {
+    try {
+      const r = await api("/api/parent/share", {});
+      const url = `${location.origin}/#/share/${r.token}`;
+      $app.querySelector("[data-share-out]").innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>`;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("链接已复制"), () => {});
+    } catch (e) { toast(e.message); }
+  };
+}
+
+// ---------- 只读分享页 ----------
+async function shareView(token) {
+  try {
+    const d = await api(`/api/share/${encodeURIComponent(token)}`);
+    $app.innerHTML = `<div class="title-hero">${mechaSVG({ color: d.color, level: d.status.level, cls: "glow" })}
+      <h1>${esc(d.nickname)}号</h1><p>LV.${d.status.level} · ${esc(d.status.form)}</p></div>
+      <div class="panel" style="max-width:460px;margin:0 auto;text-align:center">
+        <p>🏅 已通关 <b>${d.lessons_done}</b> / ${d.lessons_total} 关 · ⭐ ${d.stars} 颗星</p>
+        <p>🔩 零件 ${d.status.parts} 个 · 🃏 卡牌 ${d.status.cards} 张 · ⚡ 能量 ${d.status.energy}</p>
+        <p class="muted">来自「云学堂特攻队」的成就卡</p></div>`;
+  } catch (e) {
+    $app.innerHTML = `<div class="panel"><h2>分享链接无效或已过期</h2></div>`;
+  }
+}
+
+// ---------- 路由 ----------
+async function route() {
+  const h = location.hash || "#/";
+  $overlay.classList.add("hidden");
+  const share = h.match(/^#\/share\/(.+)$/);
+  if (share) { await shareView(share[1]); return; }
+  if (h === "#/login") { loginView(); return; }
+  if (!S.role) { await boot(h); return; }
+  try {
+    let m;
+    if (h === "#/" || h === "#") await homeView();
+    else if ((m = h.match(/^#\/sector\/(\w+)$/))) await sectorView(m[1]);
+    else if ((m = h.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1]);
+    else if (h === "#/review") await reviewView();
+    else if (h === "#/hangar") await hangarView();
+    else if (h === "#/offline") await offlineView();
+    else if (h === "#/parent") await parentView();
+    else go("#/");
+  } catch (e) { errorView(e); }
+}
+
+async function boot(target) {
+  try {
+    const me = await api("/api/me");
+    S.role = me.role; S.profile = me.profile;
+    if (!S.role) { if (location.hash !== "#/login") go("#/login"); else loginView(); return; }
+    const home = await api("/api/home");
+    S.status = home.status; S.profile = home.profile;
+    restStart = Date.now();
+    if (location.hash !== target) go(target); else route();
+  } catch (e) {
+    $app.innerHTML = `<div class="panel"><h2>连接不上基地</h2><p>${esc(e.message)}</p><button class="btn" data-retry>重试</button></div>`;
+    $app.querySelector("[data-retry]").onclick = () => location.reload();
+  }
+}
+
+window.addEventListener("hashchange", route);
+route();

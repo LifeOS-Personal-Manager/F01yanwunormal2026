@@ -1,0 +1,40 @@
+[
+  {"sector": "pro", "subject": "数学", "basis": "2022 版数学课标第一学段 / 人教版一年级", "skills": [
+    {"id": "MA1", "name": "20 以内进位加法（凑十法）"},
+    {"id": "MA2", "name": "认识钟表（整时、半时）"},
+    {"id": "MA3", "name": "20 以内退位减法（规划中）"},
+    {"id": "MA4", "name": "认识图形（规划中）"}
+  ]},
+  {"sector": "pro", "subject": "语文", "basis": "2022 版语文课标第一学段 / 统编版一年级", "skills": [
+    {"id": "CN1", "name": "拼音：易混声母辨别"},
+    {"id": "CN2", "name": "象形字识字"},
+    {"id": "CN3", "name": "古诗诵读（规划中）"}
+  ]},
+  {"sector": "pro", "subject": "英语启蒙", "basis": "兴趣启蒙（课标三年级起开设）", "skills": [
+    {"id": "EN1", "name": "颜色单词"},
+    {"id": "EN2", "name": "数字单词（规划中）"}
+  ]},
+  {"sector": "general", "subject": "科学", "basis": "小学科学课标第一学段", "skills": [
+    {"id": "SC1", "name": "四季与天气"},
+    {"id": "SC2", "name": "认识太阳系"},
+    {"id": "SC3", "name": "动物与栖息地"},
+    {"id": "SC4", "name": "我们的身体"}
+  ]},
+  {"sector": "general", "subject": "文化", "basis": "百科拓展", "skills": [
+    {"id": "CU1", "name": "中国传统节日"}
+  ]},
+  {"sector": "exp", "subject": "安全", "basis": "道德与法治课标 + 中小学安全教育", "skills": [
+    {"id": "SA1", "name": "交通安全：过马路"},
+    {"id": "SA2", "name": "居家安全：陌生人敲门"},
+    {"id": "SA3", "name": "防走失"},
+    {"id": "SA4", "name": "用火用电安全"},
+    {"id": "SA5", "name": "防溺水"}
+  ]},
+  {"sector": "quality", "subject": "品格与艺体", "basis": "艺术、体育与健康、道德与法治课标", "skills": [
+    {"id": "EQ1", "name": "情绪管理：生气了怎么办"},
+    {"id": "AR1", "name": "认识乐器"},
+    {"id": "PE1", "name": "运动前热身"},
+    {"id": "AR2", "name": "三原色与混色"},
+    {"id": "MO1", "name": "文明礼貌用语"}
+  ]}
+]

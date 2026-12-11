@@ -1,0 +1,34 @@
+{
+  "id": "q-01", "sector": "quality", "subject": "品格", "order": 1, "skills": ["EQ1"],
+  "title": "情绪稳定器：生气了怎么办",
+  "intro": "每个人都会生气，机甲驾驶员要学会冷静下来。",
+  "learn": [
+    {"emoji": "😠", "title": "生气是正常的", "text": "生气、难过、害怕都是正常的情绪，没有对错。重要的是怎么处理它。"},
+    {"emoji": "🛑", "title": "第一步：停", "text": "生气时先停下来，不打人、不摔东西、不说伤人的话。"},
+    {"emoji": "🌬️", "title": "第二步：深呼吸", "text": "用鼻子慢慢吸气数 4 下，再用嘴巴慢慢呼气数 4 下，做 3 次。", "speak": "吸气，一，二，三，四。呼气，一，二，三，四。"},
+    {"emoji": "💬", "title": "第三步：说出来", "text": "用话说出感受：“我很生气，因为……”，再一起想办法。也可以找爸爸妈妈抱一抱。"}
+  ],
+  "practice": {"type": "scenario", "prompt": "场景模拟：被弄坏的积木", "skill": "EQ1", "start": "start", "nodes": {
+    "start": {"emoji": "🧱", "text": "你花了很久搭好一台积木机甲，弟弟不小心把它碰倒了！你好生气。你会怎么做？", "choices": [
+      {"text": "推弟弟一下", "next": "start", "good": false, "feedback": "推人会让别人受伤。先停下来，不动手。"},
+      {"text": "先停下来，做 3 次深呼吸", "next": "say", "good": true, "feedback": "很棒！深呼吸让情绪稳定器开始工作。"}
+    ]},
+    "say": {"emoji": "💬", "text": "你感觉好一点了。接下来你会怎么说？", "choices": [
+      {"text": "“我很生气，因为我的机甲倒了。”", "next": "fix", "good": true, "feedback": "说出感受，别人才知道你怎么了。"},
+      {"text": "“你是坏蛋，我再也不跟你玩了！”", "next": "say", "good": false, "feedback": "伤人的话会让大家都难过，试着说出自己的感受。"}
+    ]},
+    "fix": {"emoji": "🤝", "text": "弟弟说：“对不起，我不是故意的。”你会怎么做？", "choices": [
+      {"text": "“没关系，我们一起重新搭吧！”", "next": "end", "good": true, "feedback": "太了不起了！你把坏事变成了好事。"},
+      {"text": "一直哭，不理他", "next": "fix", "good": false, "feedback": "难过可以哭一会儿，但也可以试着原谅和一起解决。"}
+    ]},
+    "end": {"emoji": "🌈", "text": "任务完成！你们一起搭了一台更酷的机甲。记住：停一停、深呼吸、说出来、想办法。", "end": true}
+  }},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "生气了，第一步应该？", "options": ["停下来", "摔东西", "打人"], "answer": 0, "explain": "先停下来，不动手。", "skill": "EQ1"},
+    {"q": "生气是坏事吗？", "options": ["是", "不是，是正常的情绪"], "answer": 1, "explain": "情绪没有对错，要学会处理。", "skill": "EQ1"},
+    {"q": "深呼吸怎么做？", "options": ["慢慢吸气、慢慢呼气", "憋气不呼吸"], "answer": 0, "explain": "吸气数 4 下，呼气数 4 下。", "skill": "EQ1"},
+    {"q": "哪句话是在说出感受？", "options": ["“我很难过，因为……”", "“你是坏蛋！”"], "answer": 0, "explain": "用“我……因为……”说出感受。", "skill": "EQ1"},
+    {"q": "实在很难过时，可以？", "options": ["找爸爸妈妈抱一抱", "一个人躲起来不说话"], "answer": 0, "explain": "家人会帮你。", "skill": "EQ1"}
+  ]},
+  "reward": {"part": "p-stabilizer", "part_name": "情绪稳定器", "card": "c-calm", "card_name": "冷静卡", "card_text": "停一停、深呼吸、说出来、想办法。"}
+}

@@ -1,0 +1,26 @@
+{
+  "id": "gen-04", "sector": "general", "subject": "科学", "order": 4, "skills": ["SC4"],
+  "title": "人体机甲：我们的身体",
+  "intro": "我们的身体也是一台超级机甲！认识它的重要部件。",
+  "learn": [
+    {"emoji": "🧠", "title": "大脑", "text": "大脑是总指挥，负责思考、记忆，指挥全身动作。"},
+    {"emoji": "❤️", "title": "心脏", "text": "心脏像一个泵，不停地跳，把血液送到全身。运动时心跳会变快。"},
+    {"emoji": "🫁", "title": "肺", "text": "肺负责呼吸，吸进氧气，呼出二氧化碳。"},
+    {"emoji": "🦴", "title": "骨骼", "text": "骨骼是身体的支架，保护里面的器官。多喝牛奶、多晒太阳，骨骼更结实。"},
+    {"emoji": "🦷", "title": "牙齿", "text": "牙齿帮我们嚼碎食物。早晚刷牙，每次 3 分钟。"}
+  ],
+  "practice": {"type": "choice", "prompt": "人体部件检测", "questions": [
+    {"q": "身体的“总指挥”是？", "options": ["心脏", "大脑", "胃"], "answer": 1, "explain": "大脑指挥全身。", "skill": "SC4"},
+    {"q": "把血液送到全身的是？", "options": ["心脏", "肺", "骨骼"], "answer": 0, "explain": "心脏像泵一样输送血液。", "skill": "SC4"},
+    {"q": "负责呼吸的是？", "options": ["肺", "牙齿", "大脑"], "answer": 0, "explain": "肺吸进氧气。", "skill": "SC4"},
+    {"q": "每次刷牙最好刷多久？", "options": ["10 秒", "3 分钟", "30 分钟"], "answer": 1, "explain": "每次刷 3 分钟左右。", "skill": "SC4"}
+  ]},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "跑步以后心跳会？", "options": ["变快", "变慢", "停下"], "answer": 0, "explain": "运动时身体需要更多氧气，心跳变快。", "skill": "SC4"},
+    {"q": "身体的支架是？", "options": ["骨骼", "皮肤", "头发"], "answer": 0, "explain": "骨骼支撑身体。", "skill": "SC4"},
+    {"q": "肺吸进的是？", "options": ["二氧化碳", "氧气", "水"], "answer": 1, "explain": "肺吸进氧气。", "skill": "SC4"},
+    {"q": "怎样让骨骼更结实？", "options": ["多喝牛奶、多晒太阳", "多吃糖", "一直看电视"], "answer": 0, "explain": "钙和阳光帮助骨骼生长。", "skill": "SC4"},
+    {"q": "负责记忆和思考的是？", "options": ["大脑", "心脏", "肺"], "answer": 0, "explain": "大脑负责思考。", "skill": "SC4"}
+  ]},
+  "reward": {"part": "p-thruster", "part_name": "光子推进器", "card": "c-body", "card_name": "人体机甲卡", "card_text": "大脑指挥，心脏泵血，肺来呼吸，骨骼支撑。"}
+}

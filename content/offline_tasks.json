@@ -1,0 +1,9 @@
+[
+  {"id": "run", "title": "户外跑跳 20 分钟", "emoji": "🏃", "energy": 15},
+  {"id": "read", "title": "和爸爸妈妈读一本书", "emoji": "📖", "energy": 15},
+  {"id": "tidy", "title": "自己整理书包和玩具", "emoji": "🎒", "energy": 10},
+  {"id": "chore", "title": "帮家里做一件家务", "emoji": "🧹", "energy": 10},
+  {"id": "jump", "title": "跳绳 100 下", "emoji": "🪢", "energy": 15},
+  {"id": "draw", "title": "画一台自己设计的机甲", "emoji": "🎨", "energy": 10},
+  {"id": "teeth", "title": "早晚认真刷牙各 3 分钟", "emoji": "🪥", "energy": 10}
+]

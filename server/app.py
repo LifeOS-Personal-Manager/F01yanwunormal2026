@@ -1,0 +1,366 @@
+"""FastAPI 应用：API 路由、权限校验、静态前端。
+
+运行：uv run uvicorn server.app:app --host 127.0.0.1 --port 18780
+环境变量：YS_DATA_DIR（默认 data/）、YS_CONTENT_DIR（默认 content/）
+"""
+
+from __future__ import annotations
+
+import os
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any, AsyncIterator
+
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from . import auth, learning
+from .content import SECTORS, ContentError, Lesson, load_json, load_lessons, load_offline_tasks
+from .db import Database
+
+ROOT = Path(__file__).resolve().parent.parent
+WEB = ROOT / "web"
+COOKIE = "ys_session"
+VERSION = "0.1.0"
+
+
+class State:
+    """应用运行期状态：数据库与已加载的内容。"""
+
+    def __init__(self, data_dir: Path, content_dir: Path) -> None:
+        """加载内容并打开数据库；内容不合法时抛 ContentError。"""
+        self.data_dir = data_dir
+        self.content_dir = content_dir
+        self.lessons: dict[str, Lesson] = load_lessons(content_dir)
+        self.offline = load_offline_tasks(content_dir)
+        self.offline_map = {t.id: t for t in self.offline}
+        skills_data = load_json(content_dir, "skills.json")
+        self.skills: dict[str, str] = {s["id"]: s["name"] for g in skills_data for s in g["skills"]}  # type: ignore[union-attr]
+        self.skill_groups = skills_data
+        for lesson in self.lessons.values():
+            for sk in lesson.skills:
+                if sk not in self.skills:
+                    raise ContentError(f"课程 {lesson.id} 引用了能力图谱中不存在的能力点 {sk}")
+        self.db = Database(data_dir / "yanwustudy.db")
+        auth.ensure_credentials(self.db, data_dir)
+
+
+class LoginIn(BaseModel):
+    """登录请求。"""
+
+    role: str
+    secret: str = Field(max_length=64)
+
+
+class ResultsIn(BaseModel):
+    """答题结果提交。"""
+
+    results: list[dict[str, Any]] = Field(max_length=100)
+
+
+class HeartbeatIn(BaseModel):
+    """使用时长心跳。"""
+
+    seconds: int
+
+
+class SettingsIn(BaseModel):
+    """家长设置。"""
+
+    daily_limit_min: int = Field(ge=5, le=240)
+    night_lock_hour: int = Field(ge=17, le=24)
+    morning_open_hour: int = Field(ge=0, le=12)
+    rest_every_min: int = Field(ge=5, le=60)
+    bonus_today: int = Field(default=0, ge=0, le=120)
+
+
+class ProfileIn(BaseModel):
+    """驾驶员档案。"""
+
+    nickname: str = Field(min_length=1, max_length=12)
+    en_name: str = Field(default="", max_length=20)
+    color: str = Field(pattern=r"^#[0-9a-fA-F]{6}$")
+    interests: str = Field(default="", max_length=100)
+    goal: str = Field(default="", max_length=100)
+
+
+class GrowthIn(BaseModel):
+    """成长记录。"""
+
+    height_cm: float | None = Field(default=None, ge=50, le=200)
+    weight_kg: float | None = Field(default=None, ge=5, le=100)
+    note: str = Field(default="", max_length=200)
+
+
+class OfflineReviewIn(BaseModel):
+    """家长确认线下任务。"""
+
+    approve: bool
+
+
+class SecretIn(BaseModel):
+    """修改口令。"""
+
+    role: str
+    secret: str = Field(max_length=64)
+
+
+def create_app(data_dir: Path | None = None, content_dir: Path | None = None) -> FastAPI:
+    """创建应用实例（测试时可传入临时目录）。"""
+    data_dir = data_dir or Path(os.environ.get("YS_DATA_DIR", ROOT / "data"))
+    content_dir = content_dir or Path(os.environ.get("YS_CONTENT_DIR", ROOT / "content"))
+    st = State(data_dir, content_dir)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        yield
+        st.db.close()
+
+    app = FastAPI(title="言午的云学堂", version=VERSION, lifespan=lifespan, docs_url=None, redoc_url=None)
+    app.state.ys = st
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
+        resp = await call_next(request)
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["Referrer-Policy"] = "no-referrer"
+        resp.headers["Content-Security-Policy"] = (
+            "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+            "media-src 'self' https:; frame-src https:; connect-src 'self'"
+        )
+        if request.url.path.startswith("/api/"):
+            resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+    # ---------- 权限依赖 ----------
+    def role_of(request: Request) -> str | None:
+        return auth.session_role(st.db, request.cookies.get(COOKIE))
+
+    def need_login(request: Request) -> str:
+        role = role_of(request)
+        if not role:
+            raise HTTPException(401, "请先登录")
+        return role
+
+    def need_parent(request: Request) -> str:
+        role = need_login(request)
+        if role != "parent":
+            raise HTTPException(403, "需要家长权限")
+        return role
+
+    def need_open(role: str = Depends(need_login)) -> str:
+        """孩子在夜间锁定或超时后不能进入学习内容；家长不受限。"""
+        if role == "child":
+            chk = learning.screen_check(st.db)
+            if not chk["allowed"]:
+                raise HTTPException(423, chk["reason"])
+        return role
+
+    def get_lesson(lesson_id: str) -> Lesson:
+        lesson = st.lessons.get(lesson_id)
+        if not lesson:
+            raise HTTPException(404, "没有这节课")
+        return lesson
+
+    def bad(e: Exception) -> HTTPException:
+        return HTTPException(400, str(e))
+
+    # ---------- 登录 ----------
+    @app.post("/api/login")
+    def api_login(body: LoginIn, request: Request, response: Response) -> dict[str, Any]:
+        try:
+            token = auth.login(st.db, body.role, body.secret)
+        except auth.AuthError as e:
+            raise HTTPException(401, str(e)) from e
+        secure = request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
+        response.set_cookie(COOKIE, token, httponly=True, samesite="lax", secure=secure,
+                            max_age=auth.SESSION_DAYS[body.role] * 86400)
+        return {"role": body.role}
+
+    @app.post("/api/logout")
+    def api_logout(request: Request, response: Response) -> dict[str, bool]:
+        auth.logout(st.db, request.cookies.get(COOKIE))
+        response.delete_cookie(COOKIE)
+        return {"ok": True}
+
+    @app.get("/api/me")
+    def api_me(request: Request) -> dict[str, Any]:
+        role = role_of(request)
+        return {"role": role, "version": VERSION,
+                "profile": learning.profile(st.db) if role else None}
+
+    # ---------- 孩子端 ----------
+    @app.get("/api/home")
+    def api_home(role: str = Depends(need_login)) -> dict[str, Any]:
+        progress = learning.lesson_progress(st.db)
+        sectors = []
+        for key, meta in SECTORS.items():
+            ids = [x.id for x in st.lessons.values() if x.sector == key]
+            sectors.append({"key": key, **meta, "total": len(ids), "done": sum(1 for i in ids if i in progress)})
+        return {
+            "role": role,
+            "profile": learning.profile(st.db),
+            "status": learning.status(st.db),
+            "screen": learning.screen_check(st.db),
+            "today": learning.today_tasks(st.db, st.lessons, st.offline),
+            "sectors": sectors,
+        }
+
+    @app.get("/api/sectors/{sector}")
+    def api_sector(sector: str, _: str = Depends(need_open)) -> dict[str, Any]:
+        if sector not in SECTORS:
+            raise HTTPException(404, "没有这个板块")
+        progress = learning.lesson_progress(st.db)
+        items = sorted((x for x in st.lessons.values() if x.sector == sector), key=lambda x: x.order)
+        out, unlocked = [], True
+        for x in items:
+            p = progress.get(x.id)
+            out.append({"id": x.id, "title": x.title, "subject": x.subject, "intro": x.intro,
+                        "game": x.practice.type, "stars": p["best_stars"] if p else 0, "unlocked": unlocked})
+            unlocked = bool(p)  # 完成上一关才解锁下一关
+        return {"sector": {"key": sector, **SECTORS[sector]}, "lessons": out}
+
+    @app.get("/api/lessons/{lesson_id}")
+    def api_lesson(lesson_id: str, _: str = Depends(need_open)) -> dict[str, Any]:
+        return get_lesson(lesson_id).model_dump()
+
+    @app.post("/api/lessons/{lesson_id}/complete")
+    def api_complete(lesson_id: str, body: ResultsIn, _: str = Depends(need_login)) -> dict[str, Any]:
+        try:
+            return learning.complete_lesson(st.db, get_lesson(lesson_id), body.results)
+        except learning.LearningError as e:
+            raise bad(e) from e
+
+    @app.get("/api/review")
+    def api_review(_: str = Depends(need_open)) -> dict[str, Any]:
+        return {"items": learning.due_reviews(st.db, st.lessons)}
+
+    @app.post("/api/review")
+    def api_review_submit(body: ResultsIn, _: str = Depends(need_login)) -> dict[str, Any]:
+        try:
+            return learning.submit_reviews(st.db, body.results)
+        except learning.LearningError as e:
+            raise bad(e) from e
+
+    @app.get("/api/hangar")
+    def api_hangar(_: str = Depends(need_login)) -> dict[str, Any]:
+        owned = {(r["kind"], r["item_id"]) for r in st.db.all("SELECT kind, item_id FROM rewards")}
+        items = sorted(st.lessons.values(), key=lambda x: (list(SECTORS).index(x.sector), x.order))
+        return {
+            "profile": learning.profile(st.db),
+            "status": learning.status(st.db),
+            "parts": [{"id": x.reward.part, "name": x.reward.part_name, "sector": x.sector,
+                       "owned": ("part", x.reward.part) in owned} for x in items],
+            "cards": [{"id": x.reward.card, "name": x.reward.card_name, "text": x.reward.card_text,
+                       "sector": x.sector, "owned": ("card", x.reward.card) in owned} for x in items],
+        }
+
+    @app.post("/api/heartbeat")
+    def api_heartbeat(body: HeartbeatIn, role: str = Depends(need_login)) -> dict[str, Any]:
+        if role == "child":
+            learning.add_screen_time(st.db, body.seconds)
+        return learning.screen_check(st.db)
+
+    @app.get("/api/offline")
+    def api_offline(_: str = Depends(need_login)) -> dict[str, Any]:
+        day = learning.today_str()
+        logs = {r["task_id"]: r["status"] for r in st.db.all(
+            "SELECT task_id, status FROM offline_log WHERE day=? ORDER BY id", (day,))}
+        return {"tasks": [{**t.model_dump(), "status": logs.get(t.id)} for t in st.offline]}
+
+    @app.post("/api/offline/{task_id}")
+    def api_offline_submit(task_id: str, _: str = Depends(need_login)) -> dict[str, str]:
+        task = st.offline_map.get(task_id)
+        if not task:
+            raise HTTPException(404, "没有这个线下任务")
+        return {"status": learning.submit_offline(st.db, task)}
+
+    # ---------- 家长端 ----------
+    @app.get("/api/parent/overview")
+    def api_parent(_: str = Depends(need_parent)) -> dict[str, Any]:
+        data = learning.parent_overview(st.db, st.lessons, st.skills, st.offline_map)
+        data["skill_groups"] = st.skill_groups
+        data["lessons"] = [{"id": x.id, "title": x.title, "sector": x.sector, "subject": x.subject,
+                            "game": x.practice.type} for x in sorted(st.lessons.values(), key=lambda x: (x.sector, x.order))]
+        return data
+
+    @app.post("/api/parent/settings")
+    def api_settings(body: SettingsIn, _: str = Depends(need_parent)) -> dict[str, Any]:
+        data = body.model_dump()
+        bonus = data.pop("bonus_today")
+        st.db.set_setting("limits", data)
+        st.db.set_setting(f"bonus_{learning.today_str()}", bonus)
+        return {"limits": learning.limits(st.db), "bonus_today": bonus}
+
+    @app.post("/api/parent/profile")
+    def api_profile(body: ProfileIn, _: str = Depends(need_parent)) -> dict[str, Any]:
+        st.db.set_setting("profile", body.model_dump())
+        return learning.profile(st.db)
+
+    @app.post("/api/parent/growth")
+    def api_growth(body: GrowthIn, _: str = Depends(need_parent)) -> dict[str, bool]:
+        if body.height_cm is None and body.weight_kg is None and not body.note:
+            raise HTTPException(400, "至少填写一项")
+        st.db.execute("INSERT INTO growth_records(day, height_cm, weight_kg, note) VALUES(?,?,?,?)",
+                      (learning.today_str(), body.height_cm, body.weight_kg, body.note))
+        return {"ok": True}
+
+    @app.post("/api/parent/offline/{log_id}")
+    def api_offline_review(log_id: int, body: OfflineReviewIn, _: str = Depends(need_parent)) -> dict[str, str]:
+        try:
+            return {"status": learning.review_offline(st.db, log_id, body.approve, st.offline_map)}
+        except learning.LearningError as e:
+            raise bad(e) from e
+
+    @app.post("/api/parent/secret")
+    def api_secret(body: SecretIn, _: str = Depends(need_parent)) -> dict[str, bool]:
+        try:
+            auth.set_secret(st.db, body.role, body.secret)
+        except auth.AuthError as e:
+            raise bad(e) from e
+        return {"ok": True}
+
+    @app.post("/api/parent/share")
+    def api_share(_: str = Depends(need_parent)) -> dict[str, str]:
+        return {"token": auth.create_share_token(st.db)}
+
+    # ---------- 只读分享 ----------
+    @app.get("/api/share/{token}")
+    def api_share_view(token: str) -> dict[str, Any]:
+        if not auth.share_valid(st.db, token):
+            raise HTTPException(404, "分享链接无效或已过期")
+        p = learning.profile(st.db)
+        progress = learning.lesson_progress(st.db)
+        return {"nickname": p["nickname"], "color": p["color"], "status": learning.status(st.db),
+                "lessons_done": len(progress), "lessons_total": len(st.lessons),
+                "stars": sum(r["best_stars"] for r in progress.values())}
+
+    @app.get("/api/health")
+    def api_health() -> dict[str, Any]:
+        return {"ok": True, "version": VERSION, "lessons": len(st.lessons)}
+
+    # ---------- 前端 ----------
+    app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+    @app.get("/manifest.webmanifest")
+    def manifest() -> FileResponse:
+        return FileResponse(WEB / "manifest.webmanifest", media_type="application/manifest+json")
+
+    @app.get("/")
+    def index() -> FileResponse:
+        return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
+
+    @app.exception_handler(404)
+    async def not_found(request: Request, exc: Exception) -> Response:
+        if request.url.path.startswith(("/api/", "/static/")):
+            detail = getattr(exc, "detail", "没有找到")
+            return JSONResponse({"detail": detail}, status_code=404)
+        return FileResponse(WEB / "index.html", status_code=200)
+
+    return app
+
+
+app = create_app() if os.environ.get("YS_NO_AUTOAPP") != "1" else None  # type: ignore[assignment]

@@ -1,0 +1,25 @@
+{
+  "scope_version": "1.4.0",
+  "sha": "f333173a",
+  "scope": "E:\\AI\\Harness",
+  "project": "02【生活统筹】/02爱的城堡（言午&许丹）/01工具方法/02 言午的云学堂 程序（yanwustudy）",
+  "time": "2026-12-11T14:59:26",
+  "passed": true,
+  "results": [
+    {
+      "name": "SG1 范围入口文件与宪法一致",
+      "ok": true,
+      "note": "OK"
+    },
+    {
+      "name": "SG2 交接文件完整",
+      "ok": true,
+      "note": "OK"
+    },
+    {
+      "name": "SG3 项目门禁 uv run pytest",
+      "ok": true,
+      "note": "    from starlette.testclient import TestClient as TestClient  # noqa |  | -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html | 23 passed, 1 warning in 16.58s"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "exp-03", "sector": "exp", "subject": "安全", "order": 3, "skills": ["SA3"],
+  "title": "守护任务：和大人走散了",
+  "intro": "在商场和爸爸妈妈走散了？别怕，守护号的定位信标帮你。",
+  "learn": [
+    {"emoji": "🧍", "title": "原地等", "text": "发现和大人走散了，先停下来，在原地等。爸爸妈妈会回来找你。"},
+    {"emoji": "👮", "title": "找对的人帮忙", "text": "可以找警察、穿制服的工作人员、商店收银台的人，或者带着孩子的阿姨。"},
+    {"emoji": "📞", "title": "记住信息", "text": "记住爸爸妈妈的名字和手机号码，请工作人员帮忙打电话或广播。"},
+    {"emoji": "🙅", "title": "不跟陌生人走", "text": "陌生人说“我带你去找妈妈”，也不能跟着走，不吃陌生人给的东西。"}
+  ],
+  "practice": {"type": "scenario", "prompt": "场景模拟：热闹的商场", "skill": "SA3", "start": "start", "nodes": {
+    "start": {"emoji": "🛍️", "text": "你在商场看机甲玩具，一抬头，妈妈不见了！你会怎么做？", "choices": [
+      {"text": "停在原地，先不乱跑", "next": "stranger", "good": true, "feedback": "做得对！原地等，妈妈最容易找到你。"},
+      {"text": "到处跑着找妈妈", "next": "start", "good": false, "feedback": "到处跑会离妈妈越来越远，先停在原地。"}
+    ]},
+    "stranger": {"emoji": "🧑", "text": "一个不认识的叔叔说：“我知道你妈妈在哪儿，跟我走吧，还给你买糖。”你会怎么做？", "choices": [
+      {"text": "跟他走", "next": "stranger", "good": false, "feedback": "不能跟陌生人走，也不要他的糖！"},
+      {"text": "说“不用了”，走到收银台找工作人员", "next": "help", "good": true, "feedback": "非常好！找穿制服的工作人员帮忙。"}
+    ]},
+    "help": {"emoji": "🧑‍💼", "text": "工作人员问你：“你知道妈妈的电话吗？”你会怎么做？", "choices": [
+      {"text": "说出妈妈的名字和手机号", "next": "end", "good": true, "feedback": "太厉害了！工作人员马上联系到了妈妈。"},
+      {"text": "只会哭，什么都不说", "next": "help", "good": false, "feedback": "不要怕，深呼吸，把记住的妈妈电话说出来。"}
+    ]},
+    "end": {"emoji": "🤗", "text": "任务完成！妈妈很快来接你了。记住：原地等，找警察或工作人员，说出爸妈电话，不跟陌生人走。", "end": true}
+  }},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "和大人走散了，第一步应该？", "options": ["原地等待", "跑出商场", "躲起来"], "answer": 0, "explain": "原地等，大人会回来找。", "skill": "SA3"},
+    {"q": "可以向谁求助？", "options": ["穿制服的工作人员", "随便一个陌生人", "谁也不找"], "answer": 0, "explain": "警察、工作人员、收银台的人都可以帮忙。", "skill": "SA3"},
+    {"q": "陌生人给你糖，说带你找妈妈，你应该？", "options": ["跟他走", "拒绝，找工作人员"], "answer": 1, "explain": "不跟陌生人走，不吃陌生人的东西。", "skill": "SA3"},
+    {"q": "要记住爸爸妈妈的什么？", "options": ["名字和手机号", "喜欢的颜色", "鞋子尺码"], "answer": 0, "explain": "名字和电话能帮你找到他们。", "skill": "SA3"},
+    {"q": "为什么不能到处乱跑？", "options": ["会离大人越来越远", "会累"], "answer": 0, "explain": "乱跑会让大人更难找到你。", "skill": "SA3"}
+  ]},
+  "reward": {"part": "p-beacon", "part_name": "定位信标", "card": "c-lost", "card_name": "定位卡", "card_text": "原地等，找警察，说电话，不跟陌生人走。"}
+}

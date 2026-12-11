@@ -1,0 +1,26 @@
+{
+  "id": "q-02", "sector": "quality", "subject": "音乐", "order": 2, "skills": ["AR1"],
+  "title": "旋律音箱：认识乐器",
+  "intro": "彩虹号的音箱要升级！认识不同的乐器和它们怎么发声。",
+  "learn": [
+    {"emoji": "🎹", "title": "钢琴", "text": "钢琴有黑白琴键，按下琴键，里面的小锤子敲琴弦发声。"},
+    {"emoji": "🥁", "title": "鼓", "text": "鼓是打击乐器，用鼓槌敲打鼓面发声，能打出节奏。"},
+    {"emoji": "🎻", "title": "小提琴", "text": "小提琴是弦乐器，用琴弓拉琴弦发声。"},
+    {"emoji": "🎺", "title": "小号", "text": "小号是管乐器，用嘴吹气，声音响亮。"},
+    {"emoji": "🪈", "title": "笛子", "text": "笛子是中国传统乐器，横着吹，用手指按住孔洞变换声音。"}
+  ],
+  "practice": {"type": "choice", "prompt": "乐器问答", "questions": [
+    {"q": "有黑白琴键的乐器是？", "options": ["钢琴", "鼓", "小号"], "answer": 0, "explain": "钢琴有黑白琴键。", "skill": "AR1"},
+    {"q": "用琴弓拉的乐器是？", "options": ["笛子", "小提琴", "鼓"], "answer": 1, "explain": "小提琴用琴弓拉弦。", "skill": "AR1"},
+    {"q": "用嘴吹的乐器是？", "options": ["小号", "钢琴", "鼓"], "answer": 0, "explain": "小号是管乐器，要吹气。", "skill": "AR1"},
+    {"q": "敲打发声的乐器是？", "options": ["小提琴", "鼓", "笛子"], "answer": 1, "explain": "鼓是打击乐器。", "skill": "AR1"}
+  ]},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "中国传统乐器，横着吹的是？", "options": ["笛子", "小号", "钢琴"], "answer": 0, "explain": "笛子横着吹。", "skill": "AR1"},
+    {"q": "鼓属于什么乐器？", "options": ["弦乐器", "打击乐器", "管乐器"], "answer": 1, "explain": "敲打发声是打击乐器。", "skill": "AR1"},
+    {"q": "小提琴属于什么乐器？", "options": ["弦乐器", "打击乐器", "管乐器"], "answer": 0, "explain": "有琴弦的是弦乐器。", "skill": "AR1"},
+    {"q": "钢琴里面是什么在敲琴弦？", "options": ["小锤子", "鼓槌", "琴弓"], "answer": 0, "explain": "按键带动小锤子敲弦。", "skill": "AR1"},
+    {"q": "小号是怎么发声的？", "options": ["敲", "拉", "吹"], "answer": 2, "explain": "小号用嘴吹气发声。", "skill": "AR1"}
+  ]},
+  "reward": {"part": "p-speaker", "part_name": "旋律音箱", "card": "c-music", "card_name": "乐器卡", "card_text": "敲的是打击乐，拉的是弦乐，吹的是管乐。"}
+}

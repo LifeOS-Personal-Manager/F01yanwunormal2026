@@ -1,0 +1,24 @@
+{
+  "id": "pro-03", "sector": "pro", "subject": "语文", "order": 3, "skills": ["CN1"],
+  "title": "拼音雷达：b p d 和 m n",
+  "intro": "声波接收器启动！听清楚声音，分辨长得像的拼音。",
+  "learn": [
+    {"emoji": "📻", "title": "b 和 p", "text": "右下半圆 b b b，右上半圆 p p p。b 和 p 读的时候都要双唇先闭上；读 p 时把小手放在嘴前，能感到一股气。", "speak": "b，爸爸的爸。p，爬山的爬。"},
+    {"emoji": "🔁", "title": "b 和 d", "text": "b 的半圆在右边，d 的半圆在左边。口诀：左下半圆 d d d，右下半圆 b b b。", "speak": "d，大象的大。b，爸爸的爸。"},
+    {"emoji": "👃", "title": "m 和 n", "text": "m 像两个门洞，n 像一个门洞。读 m 时双唇闭上，读 n 时舌尖顶住上牙床。", "speak": "m，妈妈的妈。n，奶奶的奶。"}
+  ],
+  "practice": {"type": "listen", "prompt": "听声音，选出正确的拼音（点喇叭可以再听一遍）", "questions": [
+    {"say": "爸爸", "q": "你听到的是？", "options": ["bà ba", "pà pa", "dà da"], "answer": 0, "explain": "“爸爸”的声母是 b。", "skill": "CN1"},
+    {"say": "爬山", "q": "“爬”的拼音是？", "options": ["bá", "pá", "dá"], "answer": 1, "explain": "“爬”的声母是送气的 p。", "skill": "CN1"},
+    {"say": "大象", "q": "“大”的拼音是？", "options": ["bà", "dà", "pà"], "answer": 1, "explain": "“大”的声母是 d。", "skill": "CN1"},
+    {"say": "奶奶", "q": "“奶”的拼音是？", "options": ["mǎi", "nǎi", "lǎi"], "answer": 1, "explain": "“奶”的声母是 n。", "skill": "CN1"}
+  ]},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "“妈妈”的声母是？", "options": ["m", "n", "b"], "answer": 0, "explain": "妈妈 mā ma，声母是 m。", "skill": "CN1"},
+    {"q": "右下半圆的是哪个字母？", "options": ["d", "b", "q"], "answer": 1, "explain": "右下半圆 b b b。", "skill": "CN1"},
+    {"q": "读的时候嘴里要往外送气的是？", "options": ["b", "p"], "answer": 1, "explain": "p 是送气音。", "skill": "CN1"},
+    {"q": "“牛”的拼音是？", "options": ["niú", "miú", "liú"], "answer": 0, "explain": "牛 niú，声母是 n。", "skill": "CN1"},
+    {"q": "“肚子”的“肚”声母是？", "options": ["b", "d", "t"], "answer": 1, "explain": "肚 dù，声母是 d。", "skill": "CN1"}
+  ]},
+  "reward": {"part": "p-sonar", "part_name": "声波接收器", "card": "c-pinyin", "card_name": "拼音雷达卡", "card_text": "左下半圆 d，右下半圆 b；送气的是 p。"}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "exp-01", "sector": "exp", "subject": "安全", "order": 1, "skills": ["SA1"],
+  "title": "守护任务：安全过马路",
+  "intro": "守护号出动！马路上车来车往，学会保护自己。",
+  "learn": [
+    {"emoji": "🚦", "title": "红灯停，绿灯行", "text": "红灯亮了要停下，绿灯亮了才能走。黄灯亮了不要再往前冲。"},
+    {"emoji": "🦓", "title": "走斑马线", "text": "过马路要走斑马线、过街天桥或地下通道，不能翻越栏杆。"},
+    {"emoji": "👀", "title": "一停二看三通过", "text": "绿灯亮了也要先停一停，看看左右有没有转弯的车，确认安全再走。"},
+    {"emoji": "🚗", "title": "远离车头车尾", "text": "不在停着的车前面、后面玩，司机可能看不见你。过马路时牵好大人的手。"}
+  ],
+  "practice": {"type": "scenario", "prompt": "场景模拟：放学路上", "skill": "SA1", "start": "start", "nodes": {
+    "start": {"emoji": "🚸", "text": "放学了，你和妈妈走到路口，对面就是冰淇淋店。现在是红灯。你会怎么做？", "choices": [
+      {"text": "停下来，等绿灯", "next": "green", "good": true, "feedback": "做得对！红灯停，安全第一。"},
+      {"text": "看没车，快速跑过去", "next": "start", "good": false, "feedback": "危险！转弯的车可能突然开过来，红灯一定要停。"}
+    ]},
+    "green": {"emoji": "🟢", "text": "绿灯亮了！一辆汽车正在转弯。你会怎么做？", "choices": [
+      {"text": "马上冲过去", "next": "green", "good": false, "feedback": "绿灯也要一停二看，转弯的车可能看不到你。"},
+      {"text": "先停一停，看左右，等车过去再走斑马线", "next": "ball", "good": true, "feedback": "太棒了！一停二看三通过。"}
+    ]},
+    "ball": {"emoji": "⚽", "text": "过马路时，你的球掉了，滚到路中间。你会怎么做？", "choices": [
+      {"text": "跑去捡球", "next": "ball", "good": false, "feedback": "不能追着球跑进马路！请大人帮忙，或者等安全了再说。"},
+      {"text": "拉住妈妈，请妈妈确认安全后帮忙", "next": "end", "good": true, "feedback": "做得好！东西丢了还能再找，安全最重要。"}
+    ]},
+    "end": {"emoji": "🏅", "text": "任务完成！你安全地过了马路，买到了冰淇淋。记住：红灯停、绿灯行，一停二看三通过！", "end": true}
+  }},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "过马路应该走哪里？", "options": ["斑马线", "随便哪里", "翻栏杆"], "answer": 0, "explain": "走斑马线、天桥或地下通道。", "skill": "SA1"},
+    {"q": "黄灯亮了应该？", "options": ["赶快冲过去", "不再往前走", "在路中间玩"], "answer": 1, "explain": "黄灯亮了，没开始过马路就不要再走。", "skill": "SA1"},
+    {"q": "绿灯亮了可以直接跑吗？", "options": ["可以", "要先看看左右有没有车"], "answer": 1, "explain": "一停二看三通过。", "skill": "SA1"},
+    {"q": "可以在停着的汽车后面玩吗？", "options": ["可以", "不可以，司机看不见我"], "answer": 1, "explain": "车后面是司机的盲区，很危险。", "skill": "SA1"},
+    {"q": "过马路时应该？", "options": ["牵好大人的手", "边走边玩手机", "追着小伙伴跑"], "answer": 0, "explain": "牵好大人的手最安全。", "skill": "SA1"}
+  ]},
+  "reward": {"part": "p-lamp", "part_name": "安全警示灯", "card": "c-traffic", "card_name": "过马路卡", "card_text": "红灯停，绿灯行，一停二看三通过。"}
+}

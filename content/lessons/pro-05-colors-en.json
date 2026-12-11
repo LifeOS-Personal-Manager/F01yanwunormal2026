@@ -1,0 +1,26 @@
+{
+  "id": "pro-05", "sector": "pro", "subject": "英语启蒙", "order": 5, "skills": ["EN1"],
+  "title": "Color Power：英语颜色单词",
+  "intro": "给机甲换涂装！学会用英语说出 6 种颜色。",
+  "learn": [
+    {"emoji": "🔴", "title": "red 红色", "text": "Red, red, 苹果是 red。", "speak": "red"},
+    {"emoji": "🔵", "title": "blue 蓝色", "text": "Blue, blue, 天空是 blue。", "speak": "blue"},
+    {"emoji": "🟡", "title": "yellow 黄色", "text": "Yellow, yellow, 香蕉是 yellow。", "speak": "yellow"},
+    {"emoji": "🟢", "title": "green 绿色", "text": "Green, green, 树叶是 green。", "speak": "green"},
+    {"emoji": "⚫", "title": "black 和 white", "text": "Black 黑色，white 白色。熊猫是 black and white！", "speak": "black. white."}
+  ],
+  "practice": {"type": "listen", "prompt": "听英语，选颜色", "questions": [
+    {"say": "red", "q": "你听到的颜色是？", "options": ["🔴 红色", "🔵 蓝色", "🟢 绿色"], "answer": 0, "explain": "red 是红色。", "skill": "EN1"},
+    {"say": "green", "q": "你听到的颜色是？", "options": ["🟡 黄色", "🟢 绿色", "⚫ 黑色"], "answer": 1, "explain": "green 是绿色。", "skill": "EN1"},
+    {"say": "yellow", "q": "你听到的颜色是？", "options": ["🔴 红色", "⚪ 白色", "🟡 黄色"], "answer": 2, "explain": "yellow 是黄色。", "skill": "EN1"},
+    {"say": "blue", "q": "你听到的颜色是？", "options": ["🔵 蓝色", "🟢 绿色", "🔴 红色"], "answer": 0, "explain": "blue 是蓝色。", "skill": "EN1"}
+  ]},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "香蕉是什么颜色？", "options": ["red", "yellow", "blue"], "answer": 1, "explain": "香蕉是 yellow。", "skill": "EN1"},
+    {"q": "天空是什么颜色？", "options": ["blue", "black", "green"], "answer": 0, "explain": "天空是 blue。", "skill": "EN1"},
+    {"q": "“绿色”用英语怎么说？", "options": ["green", "red", "white"], "answer": 0, "explain": "绿色是 green。", "skill": "EN1"},
+    {"q": "熊猫是什么颜色？", "options": ["red and blue", "black and white", "yellow and green"], "answer": 1, "explain": "熊猫是 black and white。", "skill": "EN1"},
+    {"q": "red 是什么颜色？", "options": ["🔴 红色", "🟡 黄色", "🔵 蓝色"], "answer": 0, "explain": "red 是红色。", "skill": "EN1"}
+  ]},
+  "reward": {"part": "p-prism", "part_name": "彩色光谱仪", "card": "c-color-en", "card_name": "Color 卡", "card_text": "red 红、blue 蓝、yellow 黄、green 绿、black 黑、white 白。"}
+}

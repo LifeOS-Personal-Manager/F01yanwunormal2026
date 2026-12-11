@@ -1,0 +1,132 @@
+"""SQLite 数据访问层：建表、键值设置、通用查询。所有数据库读写都经过这里，便于以后更换数据库。"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+import threading
+from pathlib import Path
+from typing import Any
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+    token TEXT PRIMARY KEY,
+    role TEXT NOT NULL,            -- child / parent
+    expires_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS login_attempts (
+    role TEXT PRIMARY KEY,
+    fails INTEGER NOT NULL DEFAULT 0,
+    locked_until REAL NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS lesson_progress (
+    lesson_id TEXT PRIMARY KEY,
+    best_stars INTEGER NOT NULL DEFAULT 0,
+    times INTEGER NOT NULL DEFAULT 0,
+    last_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS answers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lesson_id TEXT NOT NULL,
+    qkey TEXT NOT NULL,
+    skill TEXT NOT NULL,
+    correct INTEGER NOT NULL,
+    at REAL NOT NULL,
+    day TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS review_items (
+    lesson_id TEXT NOT NULL,
+    qkey TEXT NOT NULL,
+    stage INTEGER NOT NULL DEFAULT 0,
+    due_day TEXT NOT NULL,
+    PRIMARY KEY (lesson_id, qkey)
+);
+CREATE TABLE IF NOT EXISTS rewards (
+    kind TEXT NOT NULL,            -- part / card
+    item_id TEXT NOT NULL,
+    at REAL NOT NULL,
+    PRIMARY KEY (kind, item_id)
+);
+CREATE TABLE IF NOT EXISTS energy_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    amount INTEGER NOT NULL,
+    reason TEXT NOT NULL,
+    at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS screen_time (
+    day TEXT PRIMARY KEY,
+    seconds INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS offline_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    task_id TEXT NOT NULL,
+    day TEXT NOT NULL,
+    status TEXT NOT NULL,          -- pending / approved / rejected
+    at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS growth_records (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    day TEXT NOT NULL,
+    height_cm REAL,
+    weight_kg REAL,
+    note TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS share_tokens (
+    token TEXT PRIMARY KEY,
+    expires_at REAL NOT NULL
+);
+"""
+
+
+class Database:
+    """线程安全的 SQLite 封装（单连接 + 锁，家庭规模足够）。"""
+
+    def __init__(self, path: Path | str) -> None:
+        """打开（必要时创建）数据库文件并建表。"""
+        if str(path) != ":memory:":
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+        self._conn = sqlite3.connect(str(path), check_same_thread=False)
+        self._conn.row_factory = sqlite3.Row
+        self._lock = threading.Lock()
+        with self._lock:
+            self._conn.executescript(SCHEMA)
+            self._conn.commit()
+
+    def execute(self, sql: str, params: tuple[Any, ...] = ()) -> int:
+        """执行写语句并提交，返回 lastrowid。"""
+        with self._lock:
+            cur = self._conn.execute(sql, params)
+            self._conn.commit()
+            return int(cur.lastrowid or 0)
+
+    def all(self, sql: str, params: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+        """执行查询，返回字典列表。"""
+        with self._lock:
+            return [dict(r) for r in self._conn.execute(sql, params).fetchall()]
+
+    def one(self, sql: str, params: tuple[Any, ...] = ()) -> dict[str, Any] | None:
+        """执行查询，返回第一行或 None。"""
+        rows = self.all(sql, params)
+        return rows[0] if rows else None
+
+    def get_setting(self, key: str, default: Any = None) -> Any:
+        """读取 JSON 编码的设置值。"""
+        row = self.one("SELECT value FROM settings WHERE key=?", (key,))
+        return json.loads(row["value"]) if row else default
+
+    def set_setting(self, key: str, value: Any) -> None:
+        """写入 JSON 编码的设置值。"""
+        self.execute(
+            "INSERT INTO settings(key, value) VALUES(?, ?) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            (key, json.dumps(value, ensure_ascii=False)),
+        )
+
+    def close(self) -> None:
+        """关闭连接。"""
+        with self._lock:
+            self._conn.close()

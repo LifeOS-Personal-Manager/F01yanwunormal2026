@@ -1,0 +1,22 @@
+{
+  "id": "gen-03", "sector": "general", "subject": "科学", "order": 3, "skills": ["SC3"],
+  "title": "动物的家",
+  "intro": "星图号雷达发现了很多动物！帮它们找到自己的家。",
+  "learn": [
+    {"emoji": "🐧", "title": "企鹅", "text": "企鹅生活在寒冷的南极，厚厚的脂肪帮它保暖。"},
+    {"emoji": "🐪", "title": "骆驼", "text": "骆驼生活在沙漠，驼峰里储存脂肪，可以很久不吃东西。"},
+    {"emoji": "🐟", "title": "鱼", "text": "鱼生活在水里，用鳃呼吸。"},
+    {"emoji": "🐒", "title": "猴子", "text": "猴子生活在森林里，喜欢在树上跳来跳去。"},
+    {"emoji": "🐻‍❄️", "title": "北极熊", "text": "北极熊生活在北极，白色的毛让它藏在冰雪里。"}
+  ],
+  "practice": {"type": "match", "prompt": "翻牌配对：动物和它的家", "skill": "SC3",
+    "pairs": [["🐧 企鹅", "南极冰原"], ["🐪 骆驼", "沙漠"], ["🐟 鱼", "河流海洋"], ["🐒 猴子", "森林"], ["🐻‍❄️ 北极熊", "北极"]]},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "骆驼生活在哪里？", "options": ["沙漠", "海洋", "南极"], "answer": 0, "explain": "骆驼是“沙漠之舟”。", "skill": "SC3"},
+    {"q": "鱼用什么呼吸？", "options": ["鼻子", "鳃", "皮肤"], "answer": 1, "explain": "鱼用鳃在水里呼吸。", "skill": "SC3"},
+    {"q": "企鹅生活在？", "options": ["北极", "南极", "沙漠"], "answer": 1, "explain": "企鹅生活在南极。", "skill": "SC3"},
+    {"q": "北极熊的毛为什么是白色的？", "options": ["好看", "藏在冰雪里", "怕热"], "answer": 1, "explain": "白色和冰雪一样，不容易被发现。", "skill": "SC3"},
+    {"q": "喜欢在树上跳来跳去的是？", "options": ["猴子", "企鹅", "骆驼"], "answer": 0, "explain": "猴子住在森林里的树上。", "skill": "SC3"}
+  ]},
+  "reward": {"part": "p-nav", "part_name": "导航芯片", "card": "c-habitat", "card_name": "动物之家卡", "card_text": "每种动物都有适合自己的家。"}
+}

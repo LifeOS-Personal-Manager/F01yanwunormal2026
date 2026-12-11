@@ -1,0 +1,34 @@
+{
+  "id": "exp-02", "sector": "exp", "subject": "安全", "order": 2, "skills": ["SA2"],
+  "title": "守护任务：陌生人敲门",
+  "intro": "一个人在家时，有人敲门怎么办？守护号教你守住大门。",
+  "learn": [
+    {"emoji": "🚪", "title": "不开门", "text": "一个人在家时，不管谁敲门，都不开门。"},
+    {"emoji": "🤐", "title": "不告诉", "text": "不告诉陌生人“家里只有我一个人”，可以说“爸爸在睡觉，不方便”。"},
+    {"emoji": "📞", "title": "打电话", "text": "马上给爸爸妈妈打电话。记住爸爸妈妈的手机号码。"},
+    {"emoji": "🆘", "title": "遇到危险", "text": "如果有人想撬门，要大声呼救，或者打 110 报警。"}
+  ],
+  "practice": {"type": "scenario", "prompt": "场景模拟：叮咚，有人敲门", "skill": "SA2", "start": "start", "nodes": {
+    "start": {"emoji": "🏠", "text": "妈妈下楼取快递，你一个人在家。“咚咚咚”，门外的人说：“我是送快递的，开开门！”你会怎么做？", "choices": [
+      {"text": "马上开门", "next": "start", "good": false, "feedback": "不能开门！一个人在家时，谁来都不开门。"},
+      {"text": "不开门，说“请放在门口吧”", "next": "ask", "good": true, "feedback": "做得对！不开门最安全。"}
+    ]},
+    "ask": {"emoji": "🚪", "text": "门外的人问：“小朋友，你家大人在吗？”你会怎么说？", "choices": [
+      {"text": "“爸爸在睡觉，不方便开门。”", "next": "call", "good": true, "feedback": "很聪明！不让陌生人知道你一个人在家。"},
+      {"text": "“只有我一个人在家。”", "next": "ask", "good": false, "feedback": "不要告诉陌生人你一个人在家。"}
+    ]},
+    "call": {"emoji": "📱", "text": "门外的人还不走，一直在敲门。你会怎么做？", "choices": [
+      {"text": "给妈妈打电话", "next": "end", "good": true, "feedback": "太棒了！让妈妈知道发生了什么。"},
+      {"text": "从窗户爬出去找妈妈", "next": "call", "good": false, "feedback": "非常危险！不能爬窗户。待在家里给大人打电话。"}
+    ]},
+    "end": {"emoji": "🛡️", "text": "任务完成！妈妈很快回来了。记住：不开门、不告诉、打电话，有危险打 110。", "end": true}
+  }},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "一个人在家，有人说是修水管的，要不要开门？", "options": ["开门", "不开门，打电话问爸妈"], "answer": 1, "explain": "谁来都不开门，先问爸爸妈妈。", "skill": "SA2"},
+    {"q": "报警电话是？", "options": ["110", "119", "120"], "answer": 0, "explain": "110 报警，119 火警，120 急救。", "skill": "SA2"},
+    {"q": "陌生人问你是不是一个人在家，你应该？", "options": ["说实话", "说大人在忙，不方便"], "answer": 1, "explain": "不告诉陌生人你一个人在家。", "skill": "SA2"},
+    {"q": "要记住谁的电话号码？", "options": ["爸爸妈妈", "动画片明星", "不用记"], "answer": 0, "explain": "记住爸妈电话，遇到事情能找到他们。", "skill": "SA2"},
+    {"q": "有人想撬门，你应该？", "options": ["躲起来不出声", "大声呼救、打 110"], "answer": 1, "explain": "遇到危险要呼救、报警。", "skill": "SA2"}
+  ]},
+  "reward": {"part": "p-shield", "part_name": "护盾发生器", "card": "c-door", "card_name": "守门卡", "card_text": "不开门、不告诉、打电话。"}
+}

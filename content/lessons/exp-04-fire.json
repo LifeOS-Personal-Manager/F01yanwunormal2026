@@ -1,0 +1,34 @@
+{
+  "id": "exp-04", "sector": "exp", "subject": "安全", "order": 4, "skills": ["SA4"],
+  "title": "守护任务：用火用电安全",
+  "intro": "火和电很有用，也很危险。守护号的灭火装置准备就绪！",
+  "learn": [
+    {"emoji": "🔥", "title": "不玩火", "text": "不玩打火机、火柴，不自己开燃气灶。"},
+    {"emoji": "🔌", "title": "不碰电", "text": "不用手指或金属去捅插座，湿手不摸开关和电器。"},
+    {"emoji": "🧣", "title": "着火了怎么逃", "text": "用湿毛巾捂住口鼻，弯下腰、低姿势，沿着安全出口往外走。不坐电梯，不躲在床底或柜子里。"},
+    {"emoji": "📞", "title": "打 119", "text": "到了安全的地方，告诉大人，打 119 火警电话，说清楚地址。"}
+  ],
+  "practice": {"type": "scenario", "prompt": "场景模拟：烟雾警报", "skill": "SA4", "start": "start", "nodes": {
+    "start": {"emoji": "💡", "text": "你刚洗完手，手还湿湿的，想去开台灯。你会怎么做？", "choices": [
+      {"text": "先把手擦干再开灯", "next": "smoke", "good": true, "feedback": "做得对！湿手碰电器容易触电。"},
+      {"text": "直接用湿手按开关", "next": "start", "good": false, "feedback": "危险！水会导电，一定要先擦干手。"}
+    ]},
+    "smoke": {"emoji": "💨", "text": "突然闻到烟味，楼道里冒出了烟！你会怎么做？", "choices": [
+      {"text": "躲到床底下", "next": "smoke", "good": false, "feedback": "躲起来消防员很难找到你，要往外逃生。"},
+      {"text": "用湿毛巾捂住口鼻，弯腰低姿往安全出口走", "next": "lift", "good": true, "feedback": "太棒了！烟往上飘，低姿势更安全。"}
+    ]},
+    "lift": {"emoji": "🛗", "text": "你走到电梯口和楼梯口。走哪边？", "choices": [
+      {"text": "坐电梯，快一点", "next": "lift", "good": false, "feedback": "着火时电梯可能断电，会被困住！要走楼梯。"},
+      {"text": "走楼梯下楼", "next": "end", "good": true, "feedback": "正确！着火时走楼梯，不坐电梯。"}
+    ]},
+    "end": {"emoji": "🚒", "text": "任务完成！你安全到了楼下，告诉大人打 119。记住：湿毛巾捂口鼻，弯腰低姿走楼梯。", "end": true}
+  }},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "火警电话是？", "options": ["110", "119", "120"], "answer": 1, "explain": "119 是火警电话。", "skill": "SA4"},
+    {"q": "着火时可以坐电梯吗？", "options": ["可以", "不可以，要走楼梯"], "answer": 1, "explain": "电梯可能断电被困。", "skill": "SA4"},
+    {"q": "逃生时为什么要弯腰？", "options": ["烟往上飘，下面烟少", "跑得快"], "answer": 0, "explain": "烟往上走，低处空气更好。", "skill": "SA4"},
+    {"q": "可以用铁丝捅插座吗？", "options": ["可以", "绝对不可以"], "answer": 1, "explain": "会触电，非常危险。", "skill": "SA4"},
+    {"q": "发现着火，可以躲进衣柜吗？", "options": ["可以", "不可以，要往外逃"], "answer": 1, "explain": "躲起来很难被找到，要逃到安全的地方。", "skill": "SA4"}
+  ]},
+  "reward": {"part": "p-extinguisher", "part_name": "灭火喷射器", "card": "c-fire", "card_name": "防火卡", "card_text": "湿毛巾捂口鼻，弯腰低姿走楼梯，到安全处打 119。"}
+}

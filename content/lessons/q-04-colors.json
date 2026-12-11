@@ -1,0 +1,25 @@
+{
+  "id": "q-04", "sector": "quality", "subject": "美术", "order": 4, "skills": ["AR2"],
+  "title": "彩虹画笔：三原色魔法",
+  "intro": "只用三种颜色，就能调出好多颜色！彩虹号的画笔开始调色。",
+  "learn": [
+    {"emoji": "🎨", "title": "三原色", "text": "画画颜料里的三原色是红、黄、蓝。它们混在一起，能调出很多颜色。"},
+    {"emoji": "🟠", "title": "红 + 黄 = 橙", "text": "红色和黄色混在一起，变成橙色，像橘子一样。"},
+    {"emoji": "🟢", "title": "黄 + 蓝 = 绿", "text": "黄色和蓝色混在一起，变成绿色，像树叶一样。"},
+    {"emoji": "🟣", "title": "红 + 蓝 = 紫", "text": "红色和蓝色混在一起，变成紫色，像葡萄一样。"}
+  ],
+  "practice": {"type": "choice", "prompt": "调色实验室", "questions": [
+    {"q": "红色 + 黄色 = ?", "options": ["🟠 橙色", "🟢 绿色", "🟣 紫色"], "answer": 0, "explain": "红 + 黄 = 橙。", "skill": "AR2"},
+    {"q": "黄色 + 蓝色 = ?", "options": ["🟣 紫色", "🟢 绿色", "🟠 橙色"], "answer": 1, "explain": "黄 + 蓝 = 绿。", "skill": "AR2"},
+    {"q": "红色 + 蓝色 = ?", "options": ["🟣 紫色", "🟠 橙色", "⚫ 黑色"], "answer": 0, "explain": "红 + 蓝 = 紫。", "skill": "AR2"},
+    {"q": "颜料的三原色是？", "options": ["红黄蓝", "黑白灰", "橙绿紫"], "answer": 0, "explain": "颜料三原色是红、黄、蓝。", "skill": "AR2"}
+  ]},
+  "battle": {"time_limit": 90, "questions": [
+    {"q": "想画绿色的树叶，可以用哪两种颜色调？", "options": ["黄 + 蓝", "红 + 黄", "红 + 蓝"], "answer": 0, "explain": "黄 + 蓝 = 绿。", "skill": "AR2"},
+    {"q": "想画紫色的葡萄，可以用？", "options": ["红 + 蓝", "黄 + 蓝", "红 + 黄"], "answer": 0, "explain": "红 + 蓝 = 紫。", "skill": "AR2"},
+    {"q": "橙色是哪两种颜色调出来的？", "options": ["红 + 黄", "蓝 + 黄", "红 + 蓝"], "answer": 0, "explain": "红 + 黄 = 橙。", "skill": "AR2"},
+    {"q": "下面哪个是三原色之一？", "options": ["绿色", "蓝色", "紫色"], "answer": 1, "explain": "蓝色是三原色之一。", "skill": "AR2"},
+    {"q": "三原色一共有几种？", "options": ["2 种", "3 种", "7 种"], "answer": 1, "explain": "红、黄、蓝 3 种。", "skill": "AR2"}
+  ]},
+  "reward": {"part": "p-brush", "part_name": "彩虹画笔", "card": "c-primary", "card_name": "调色卡", "card_text": "红黄得橙，黄蓝得绿，红蓝得紫。"}
+}
