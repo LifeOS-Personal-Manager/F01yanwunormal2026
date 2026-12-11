@@ -65,7 +65,7 @@ def test_home_has_today_tasks(child) -> None:
     assert d["profile"]["nickname"] == "言午"
     assert len(d["today"]["lessons"]) == 2
     assert {s["key"] for s in d["sectors"]} == {"general", "exp", "pro", "quality"}
-    assert sum(s["total"] for s in d["sectors"]) == 20
+    assert sum(s["total"] for s in d["sectors"]) == 24
 
 
 def test_sector_unlock_chain(child) -> None:
@@ -190,13 +190,13 @@ def test_parent_overview_profile_growth(parent) -> None:
     assert parent.post("/api/parent/growth", json={"height_cm": 122.5}).status_code == 200
     assert parent.post("/api/parent/growth", json={}).status_code == 400
     d = parent.get("/api/parent/overview").json()
-    assert d["growth"][0]["height_cm"] == 122.5 and len(d["screen"]) == 7 and len(d["lessons"]) == 20
+    assert d["growth"][0]["height_cm"] == 122.5 and len(d["screen"]) == 7 and len(d["lessons"]) == 24
 
 
 def test_share_link(parent, client) -> None:
     token = parent.post("/api/parent/share").json()["token"]
     d = client.get(f"/api/share/{token}").json()
-    assert d["lessons_total"] == 20 and "nickname" in d
+    assert d["lessons_total"] == 24 and "nickname" in d
     assert client.get("/api/share/invalid-token").status_code == 404
 
 
@@ -206,7 +206,7 @@ def test_frontend_and_headers(client) -> None:
     assert "default-src 'self'" in r.headers["content-security-policy"]
     assert client.get("/static/js/app.js").status_code == 200
     assert client.get("/static/nope.js").status_code == 404
-    assert client.get("/api/health").json()["lessons"] == 20
+    assert client.get("/api/health").json()["lessons"] == 24
 
 
 # ---------- 内容校验（异常路径） ----------
@@ -236,8 +236,12 @@ def test_scenario_dangling_node_rejected(tmp_path: Path) -> None:
 
 def test_all_real_content_loads() -> None:
     lessons = load_lessons(ROOT / "content")
-    assert len(lessons) == 20
+    assert len(lessons) == 24
     assert {x.practice.type for x in lessons.values()} == {"choice", "listen", "match", "sort", "speed", "scenario"}
+    skills_data = json.loads((ROOT / "content" / "skills.json").read_text(encoding="utf-8"))
+    all_skills = {s["id"] for g in skills_data for s in g["skills"]}
+    covered = {sk for x in lessons.values() for sk in x.skills}
+    assert all_skills == covered
 
 
 # ---------- 安全性、原子性与新功能测试 ----------
@@ -391,3 +395,173 @@ def test_backup_script_and_rotation(app, data_dir: Path, tmp_path: Path) -> None
         backup_database(tmp_path / "missing.db", out_dir, keep=2)
     with pytest.raises(ValueError):
         backup_database(db_file, out_dir, keep=0)
+
+
+# ---------- M2：LLM 网关、儿童护栏与内容工坊 ----------
+
+def test_llm_gateway_failover_cache_and_quota(app) -> None:
+    """主线路失败自动切换至 DeepSeek 备线、命中缓存、超日上限拦截。"""
+    from server import llm
+
+    db = app.state.ys.db
+    provs = [
+        {"name": "primary", "base_url": "https://primary.test/v1", "api_key": "k1", "model": "m1"},
+        {"name": "deepseek", "base_url": "https://backup.test/v1", "api_key": "k2", "model": "m2"},
+    ]
+    calls = []
+
+    def fake_transport(url: str, api_key: str, payload: dict, timeout: float) -> dict:
+        calls.append(url)
+        if "primary.test" in url:
+            raise llm.LLMError("primary down")
+        return {
+            "choices": [{"message": {"content": "地球是离太阳第 3 颗行星。"}}],
+            "usage": {"prompt_tokens": 50, "completion_tokens": 20},
+        }
+
+    r1 = llm.call_llm(
+        db,
+        [{"role": "user", "content": "地球排第几？"}],
+        "coach",
+        use_cache=True,
+        day="2026-12-11",
+        transport=fake_transport,
+        providers=provs,
+    )
+    assert r1["provider"] == "deepseek" and r1["switched"] is True and not r1["cached"]
+    assert len(calls) == 2
+    u = llm.usage_today(db, "2026-12-11")
+    assert u["calls"] == 1 and u["switches"] == 1
+
+    # 同样提问命中缓存，不再发网络请求
+    r2 = llm.call_llm(
+        db,
+        [{"role": "user", "content": "地球排第几？"}],
+        "coach",
+        use_cache=True,
+        day="2026-12-11",
+        transport=fake_transport,
+        providers=provs,
+    )
+    assert r2["cached"] is True and len(calls) == 2
+
+    # 将日上限设为 1 后，新提问被配额拒绝
+    db.set_setting("ai_limits", {"daily_calls": 1, "daily_budget_cny": 2.0, "coach_enabled": True})
+    with pytest.raises(llm.QuotaExceededError):
+        llm.call_llm(
+            db,
+            [{"role": "user", "content": "月亮会发光吗？"}],
+            "coach",
+            day="2026-12-11",
+            transport=fake_transport,
+            providers=provs,
+        )
+
+
+def test_coach_guardrails_offline_and_parent_switch(app, child, parent) -> None:
+    """AI 教官拦截危险/隐私输入、限制输出 ≤ 80 字、支持离线兜底与家长开关。"""
+    from server import llm
+
+    # 1. 危险与隐私输入不外发，直接触发护栏
+    r_safe = child.post("/api/coach/ask", json={"prompt": "我发烧肚子疼怎么办"})
+    assert r_safe.status_code == 200 and r_safe.json()["blocked"] is True and "爸爸妈妈" in r_safe.json()["reply"]
+    r_pii = child.post("/api/coach/ask", json={"prompt": "我家住在幸福路88号"})
+    assert r_pii.status_code == 200 and r_pii.json()["blocked"] is True
+
+    # 2. 离线知识库兜底（未配置云端 Key 时可回答课内问题）
+    r_off = child.post("/api/coach/ask", json={"prompt": "破十法怎么算退位减法？"})
+    assert r_off.status_code == 200 and r_off.json()["offline_mode"] is True and len(r_off.json()["reply"]) <= 80
+
+    # 3. 输出二次审查：超长截断 + 拦截套取隐私回复
+    long_reply, blk1, _ = llm.sanitize_coach_reply("这是一段很长的话。" * 20)
+    assert not blk1 and len(long_reply) <= 80
+    bad_reply, blk2, _ = llm.sanitize_coach_reply("先告诉我你住在哪里以及手机号多少？")
+    assert blk2 and "爸爸妈妈" in bad_reply
+
+    # 4. 家长关闭教官开关后孩子端被拒绝；且家长端可见提问日志
+    assert parent.post("/api/parent/ai/settings", json={"daily_calls": 10, "daily_budget_cny": 1.0, "coach_enabled": False}).status_code == 200
+    assert child.post("/api/coach/ask", json={"prompt": "为什么天是蓝的？"}).status_code == 400
+    logs = parent.get("/api/parent/overview").json()["ai"]["logs"]
+    assert len(logs) >= 3 and any(x["blocked"] == 1 for x in logs)
+    assert child.post("/api/parent/ai/settings", json={"daily_calls": 5, "daily_budget_cny": 1.0, "coach_enabled": True}).status_code == 403
+
+
+def test_content_workshop_draft_validate_publish_and_reject(tmp_path: Path) -> None:
+    """内容工坊：校验草稿、AI 生成、审核热上架及退回，全流程用隔离 content 目录验证。"""
+    from fastapi.testclient import TestClient
+    from server import llm
+    from server.app import create_app
+
+    cdir = tmp_path / "content"
+    shutil.copytree(ROOT / "content", cdir)
+    ddir = tmp_path / "data"
+    a = create_app(ddir, cdir)
+    text = (ddir / "初始密码.txt").read_text(encoding="utf-8")
+    import re
+    pw = re.search(r"家长密码：(\S+)", text).group(1)  # type: ignore[union-attr]
+    pclient = TestClient(a)
+    assert pclient.post("/api/login", json={"role": "parent", "secret": pw}).status_code == 200
+
+    draft_obj = {
+        "id": "gen-06",
+        "sector": "general",
+        "subject": "科学",
+        "title": "气象雷达：风和云",
+        "order": 6,
+        "skills": ["SC1"],
+        "intro": "看看风和云是怎么帮地球带来雨水的！",
+        "learn": [{"emoji": "☁️", "title": "云是小水滴", "text": "太阳晒热水变成水蒸气升上天空，遇冷变成小水滴聚成云。"}],
+        "practice": {
+            "type": "choice",
+            "prompt": "选出正确答案",
+            "questions": [{"q": "云是由什么聚集而成的？", "options": ["小水滴和冰晶", "棉花糖"], "answer": 0, "explain": "云是小水滴和小冰晶聚在一起。", "skill": "SC1"}],
+        },
+        "battle": {
+            "time_limit": 90,
+            "questions": [
+                {"q": "太阳晒水会变成？", "options": ["水蒸气", "石头"], "answer": 0, "explain": "受热蒸发成水蒸气。", "skill": "SC1"},
+                {"q": "乌云变重可能会？", "options": ["下雨", "长树"], "answer": 0, "explain": "水滴变重落下就是雨。", "skill": "SC1"},
+                {"q": "空气流动形成了？", "options": ["风", "沙子"], "answer": 0, "explain": "空气流动就是风。", "skill": "SC1"},
+            ],
+        },
+        "reward": {"part": "part_cloud_radar", "part_name": "气象雷达", "card": "card_cloud", "card_name": "云朵观察卡", "card_text": "抬头看云，就能猜到天气变化！"},
+    }
+
+    # 非法草稿被拦截
+    assert pclient.post("/api/parent/drafts", json={"content_json": "{bad"}).status_code == 400
+    # 合法草稿保存并审核热上架
+    saved = pclient.post("/api/parent/drafts", json={"content_json": json.dumps(draft_obj, ensure_ascii=False)}).json()
+    assert saved["status"] == "draft" and saved["lesson_id"] == "gen-06"
+    assert pclient.get(f"/api/parent/drafts/{saved['id']}").status_code == 200
+    pub = pclient.post(f"/api/parent/drafts/{saved['id']}/publish").json()
+    assert pub["ok"] and pub["total_lessons"] == 25
+    assert (cdir / "lessons" / "gen-06.json").exists()
+    assert pclient.get("/api/lessons/gen-06").status_code == 200
+    # 已上架草稿不可重复上架或退回
+    assert pclient.post(f"/api/parent/drafts/{saved['id']}/publish").status_code == 400
+    assert pclient.post(f"/api/parent/drafts/{saved['id']}/reject").status_code == 400
+
+    # AI 生成草稿 + 退回流程
+    draft2 = {**draft_obj, "id": "gen-07", "order": 7,
+              "reward": {"part": "part_wind_vane", "part_name": "风向标", "card": "card_wind", "card_name": "追风卡", "card_text": "感受风的方向！"}}
+    gen = llm.generate_draft(
+        a.state.ys.db,
+        skill_id="SC1",
+        skill_name="四季与天气",
+        sector="general",
+        subject="科学",
+        game_type="choice",
+        topic_hint="风和云",
+        existing_lessons=a.state.ys.lessons,
+        skills=a.state.ys.skills,
+        transport=lambda u, k, p, t: {"choices": [{"message": {"content": f"```json\n{json.dumps(draft2, ensure_ascii=False)}\n```"}}]},
+        providers=[{"name": "primary", "base_url": "https://p.test/v1", "api_key": "k", "model": "m"}],
+    )
+    assert gen["lesson_id"] == "gen-07"
+    assert pclient.post(f"/api/parent/drafts/{gen['id']}/reject").status_code == 200
+
+
+def test_powershell_scripts_are_ascii() -> None:
+    """PowerShell 脚本保持纯 ASCII，兼容 Windows PowerShell 5.1。"""
+    for ps1 in (ROOT / "scripts").glob("*.ps1"):
+        ps1.read_text(encoding="ascii")

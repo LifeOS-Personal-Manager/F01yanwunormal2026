@@ -1,0 +1,42 @@
+{
+  "id": "pro-09",
+  "sector": "pro",
+  "subject": "英语启蒙",
+  "title": "Number Launch：英语数字 1–10",
+  "order": 9,
+  "skills": ["EN2"],
+  "intro": "用英语从 one 数到 ten，完成机甲倒计时发射！",
+  "learn": [
+    {"emoji": "1️⃣", "title": "1, 2, 3：one, two, three", "text": "1 是 one，2 是 two，3 是 three。One, two, three, go!", "speak": "one, two, three"},
+    {"emoji": "4️⃣", "title": "4, 5, 6：four, five, six", "text": "4 是 four，5 是 five，6 是 six。Give me five!", "speak": "four, five, six"},
+    {"emoji": "7️⃣", "title": "7, 8：seven, eight", "text": "7 是 seven，8 是 eight。一周有 seven 天！", "speak": "seven, eight"},
+    {"emoji": "🔟", "title": "9, 10：nine, ten", "text": "9 是 nine，10 是 ten。两只小手一共 ten 根手指！", "speak": "nine, ten"}
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语数字，点击对应的数字按钮！",
+    "questions": [
+      {"q": "你听到的数字是？", "say": "three", "options": ["3", "2", "5", "8"], "answer": 0, "explain": "three 是数字 3。", "skill": "EN2"},
+      {"q": "你听到的数字是？", "say": "five", "options": ["4", "5", "6", "9"], "answer": 1, "explain": "five 是数字 5。", "skill": "EN2"},
+      {"q": "你听到的数字是？", "say": "eight", "options": ["6", "7", "8", "10"], "answer": 2, "explain": "eight 是数字 8。", "skill": "EN2"},
+      {"q": "你听到的数字是？", "say": "ten", "options": ["1", "7", "9", "10"], "answer": 3, "explain": "ten 是数字 10。", "skill": "EN2"}
+    ]
+  },
+  "battle": {
+    "time_limit": 90,
+    "questions": [
+      {"q": "“7”用英语怎么说？", "options": ["six", "seven", "eight", "nine"], "answer": 1, "explain": "7 是 seven。", "skill": "EN2"},
+      {"q": "two + three 等于几？", "options": ["four", "five", "six", "seven"], "answer": 1, "explain": "2 + 3 = 5，5 是 five。", "skill": "EN2"},
+      {"q": "“nine”代表数字几？", "options": ["6", "8", "9", "10"], "answer": 2, "explain": "nine 是数字 9。", "skill": "EN2"},
+      {"q": "两只手一共有几根手指？", "options": ["five", "eight", "nine", "ten"], "answer": 3, "explain": "两只手一共 10 根手指，ten。", "skill": "EN2"},
+      {"q": "按顺序数：one, two, ___, four", "options": ["three", "five", "six", "ten"], "answer": 0, "explain": "1, 2, 3, 4：one, two, three, four。", "skill": "EN2"}
+    ]
+  },
+  "reward": {
+    "part": "part_countdown_thruster",
+    "part_name": "倒计时推进器",
+    "card": "card_numbers_en",
+    "card_name": "英语数字卡",
+    "card_text": "One to ten 倒计时，机甲全速升空！"
+  }
+}

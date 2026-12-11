@@ -81,11 +81,53 @@ CREATE TABLE IF NOT EXISTS share_tokens (
     token TEXT PRIMARY KEY,
     expires_at REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS ai_usage (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    day TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    feature TEXT NOT NULL,
+    tokens_in INTEGER NOT NULL DEFAULT 0,
+    tokens_out INTEGER NOT NULL DEFAULT 0,
+    cost_cny REAL NOT NULL DEFAULT 0,
+    switched INTEGER NOT NULL DEFAULT 0,
+    at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ai_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    day TEXT NOT NULL,
+    role TEXT NOT NULL,
+    prompt TEXT NOT NULL,
+    reply TEXT NOT NULL,
+    blocked INTEGER NOT NULL DEFAULT 0,
+    reason TEXT NOT NULL DEFAULT '',
+    provider TEXT NOT NULL DEFAULT '',
+    at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ai_cache (
+    cache_key TEXT PRIMARY KEY,
+    reply TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS lesson_drafts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lesson_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    sector TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    content_json TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'draft',  -- draft / published / rejected
+    source TEXT NOT NULL DEFAULT 'manual', -- ai / manual
+    created_at REAL NOT NULL,
+    reviewed_at REAL
+);
 CREATE INDEX IF NOT EXISTS idx_answers_day ON answers(day);
 CREATE INDEX IF NOT EXISTS idx_answers_lq ON answers(lesson_id, qkey);
 CREATE INDEX IF NOT EXISTS idx_answers_skill ON answers(skill);
 CREATE INDEX IF NOT EXISTS idx_offline_day_status ON offline_log(day, status);
 CREATE INDEX IF NOT EXISTS idx_sessions_exp ON sessions(expires_at);
+CREATE INDEX IF NOT EXISTS idx_ai_usage_day ON ai_usage(day);
+CREATE INDEX IF NOT EXISTS idx_ai_logs_day ON ai_logs(day);
 """
 
 

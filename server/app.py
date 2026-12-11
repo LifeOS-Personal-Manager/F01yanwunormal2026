@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import auth, learning
+from . import auth, learning, llm
 from .content import SECTORS, ContentError, Lesson, load_json, load_lessons, load_offline_tasks
 from .db import Database
 
@@ -38,6 +38,10 @@ class State:
         self.offline_map = {t.id: t for t in self.offline}
         skills_data = load_json(content_dir, "skills.json")
         self.skills: dict[str, str] = {s["id"]: s["name"] for g in skills_data for s in g["skills"]}  # type: ignore[union-attr]
+        self.skill_meta: dict[str, dict[str, str]] = {
+            s["id"]: {"name": s["name"], "sector": g["sector"], "subject": g["subject"]}
+            for g in skills_data for s in g["skills"]  # type: ignore[union-attr]
+        }
         self.skill_groups = skills_data
         for lesson in self.lessons.values():
             used_skills = list(lesson.skills)
@@ -110,6 +114,35 @@ class SecretIn(BaseModel):
 
     role: str
     secret: str = Field(max_length=64)
+
+
+class CoachIn(BaseModel):
+    """AI 机甲教官提问。"""
+
+    prompt: str = Field(min_length=1, max_length=120)
+    lesson_id: str | None = Field(default=None, max_length=40)
+
+
+class AISettingsIn(BaseModel):
+    """AI 用量上限与开关设置。"""
+
+    daily_calls: int = Field(ge=1, le=500)
+    daily_budget_cny: float = Field(ge=0.1, le=100.0)
+    coach_enabled: bool = True
+
+
+class ManualDraftIn(BaseModel):
+    """手动导入课程草稿 JSON。"""
+
+    content_json: str = Field(min_length=2, max_length=40_000)
+
+
+class GenerateDraftIn(BaseModel):
+    """AI 内容工坊出课请求。"""
+
+    skill_id: str = Field(min_length=1, max_length=20)
+    game_type: str = Field(default="choice", max_length=20)
+    topic_hint: str = Field(default="", max_length=100)
 
 
 def create_app(data_dir: Path | None = None, content_dir: Path | None = None) -> FastAPI:
@@ -293,6 +326,15 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             raise HTTPException(404, "没有这个线下任务")
         return {"status": learning.submit_offline(st.db, task)}
 
+    @app.post("/api/coach/ask")
+    def api_coach_ask(body: CoachIn, role: str = Depends(need_open)) -> dict[str, Any]:
+        try:
+            return llm.ask_coach(st.db, role, body.prompt, st.lessons, lesson_id=body.lesson_id)
+        except llm.QuotaExceededError as e:
+            raise HTTPException(429, str(e)) from e
+        except llm.LLMError as e:
+            raise bad(e) from e
+
     # ---------- 家长端 ----------
     @app.get("/api/parent/overview")
     def api_parent(_: str = Depends(need_parent)) -> dict[str, Any]:
@@ -301,6 +343,13 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         data["covered_skills"] = sorted({sk for x in st.lessons.values() for sk in x.skills})
         data["active_shares"] = auth.active_share_count(st.db)
         data["has_initial_password_file"] = auth.initial_password_exists(st.data_dir)
+        data["ai"] = {
+            "status": llm.provider_status(),
+            "limits": llm.ai_limits(st.db),
+            "usage": llm.usage_today(st.db),
+            "logs": llm.recent_ai_logs(st.db),
+            "drafts": llm.list_drafts(st.db),
+        }
         data["lessons"] = [{"id": x.id, "title": x.title, "sector": x.sector, "subject": x.subject,
                             "game": x.practice.type} for x in sorted(st.lessons.values(), key=lambda x: (x.sector, x.order))]
         return data
@@ -357,6 +406,64 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     @app.post("/api/parent/share/revoke")
     def api_share_revoke(_: str = Depends(need_parent)) -> dict[str, int]:
         return {"revoked": auth.revoke_all_shares(st.db)}
+
+    @app.post("/api/parent/ai/settings")
+    def api_ai_settings(body: AISettingsIn, _: str = Depends(need_parent)) -> dict[str, Any]:
+        st.db.set_setting("ai_limits", body.model_dump())
+        return llm.ai_limits(st.db)
+
+    @app.get("/api/parent/drafts/{draft_id}")
+    def api_draft_detail(draft_id: int, _: str = Depends(need_parent)) -> dict[str, Any]:
+        row = st.db.one("SELECT * FROM lesson_drafts WHERE id=?", (draft_id,))
+        if not row:
+            raise HTTPException(404, "草稿不存在")
+        return row
+
+    @app.post("/api/parent/drafts")
+    def api_draft_manual(body: ManualDraftIn, _: str = Depends(need_parent)) -> dict[str, Any]:
+        try:
+            return llm.save_draft(st.db, body.content_json, st.lessons, st.skills, source="manual")
+        except llm.LLMError as e:
+            raise bad(e) from e
+
+    @app.post("/api/parent/drafts/generate")
+    def api_draft_generate(body: GenerateDraftIn, _: str = Depends(need_parent)) -> dict[str, Any]:
+        meta = st.skill_meta.get(body.skill_id)
+        if not meta:
+            raise HTTPException(400, f"能力点 {body.skill_id} 不存在")
+        try:
+            return llm.generate_draft(
+                st.db,
+                skill_id=body.skill_id,
+                skill_name=meta["name"],
+                sector=meta["sector"],
+                subject=meta["subject"],
+                game_type=body.game_type,
+                topic_hint=body.topic_hint,
+                existing_lessons=st.lessons,
+                skills=st.skills,
+            )
+        except llm.QuotaExceededError as e:
+            raise HTTPException(429, str(e)) from e
+        except llm.LLMError as e:
+            raise bad(e) from e
+
+    @app.post("/api/parent/drafts/{draft_id}/publish")
+    def api_draft_publish(draft_id: int, _: str = Depends(need_parent)) -> dict[str, Any]:
+        try:
+            lesson = llm.publish_draft(st.db, draft_id, st.content_dir, st.lessons, st.skills)
+            st.lessons[lesson.id] = lesson
+            return {"ok": True, "lesson_id": lesson.id, "title": lesson.title, "total_lessons": len(st.lessons)}
+        except llm.LLMError as e:
+            raise bad(e) from e
+
+    @app.post("/api/parent/drafts/{draft_id}/reject")
+    def api_draft_reject(draft_id: int, _: str = Depends(need_parent)) -> dict[str, bool]:
+        try:
+            llm.reject_draft(st.db, draft_id)
+            return {"ok": True}
+        except llm.LLMError as e:
+            raise bad(e) from e
 
     # ---------- 只读分享 ----------
     @app.get("/api/share/{token}")

@@ -67,8 +67,14 @@ function hud() {
 }
 
 function nav(active) {
-  const items = [["#/", "🏠", "基地"], ["#/review", "🔁", "复习舱"], ["#/hangar", "🤖", "机库"], ["#/offline", "🏃", "线下任务"]];
-  if (S.role === "parent") items.push(["#/parent", "🧭", "指挥中心"]);
+  const items = [
+    ["#/", "🏠", "基地"],
+    ["#/review", "🔁", "复习舱"],
+    ["#/coach", "🤖", "教官"],
+    ["#/hangar", "🛡️", "机库"],
+    ["#/offline", "🏃", "线下"],
+  ];
+  if (S.role === "parent") items.push(["#/parent", "🧭", "指挥"]);
   return `<nav class="nav">${items.map(([h, e, t]) => `<a href="${h}" class="${active === h ? "on" : ""}"><b>${e}</b>${t}</a>`).join("")}</nav>`;
 }
 
@@ -413,6 +419,75 @@ async function offlineView() {
   }));
 }
 
+// ---------- AI 机甲教官 ----------
+const COACH_STARTERS = [
+  "破十法怎么算退位减法？",
+  "太阳系有哪八大行星？",
+  "遇到陌生人敲门怎么办？",
+  "生气的时候怎么冷静下来？",
+];
+const coachHistory = [];
+
+async function coachView() {
+  const renderChat = () => {
+    const box = $app.querySelector("[data-chat]");
+    if (!box) return;
+    if (!coachHistory.length) {
+      box.innerHTML = `<div class="bubble bot">你好，驾驶员！学习上有什么好奇的问题，都可以问我哦。</div>`;
+      return;
+    }
+    box.innerHTML = coachHistory.map((m, idx) => m.who === "me"
+      ? `<div class="bubble me">${esc(m.text)}</div>`
+      : `<div class="bubble bot ${m.blocked ? "blocked" : ""}">
+          <div>${esc(m.text)}</div>
+          <div class="row spread" style="margin-top:6px">
+            <span class="muted" style="font-size:12px">${m.blocked ? "🛡️ 安全守护" : m.offline ? "📘 离线知识库" : "🤖 机甲教官"}</span>
+            <button type="button" class="hud-btn" data-say-idx="${idx}" aria-label="朗读回答">🔊</button>
+          </div></div>`).join("");
+    box.querySelectorAll("[data-say-idx]").forEach((b) => (b.onclick = () => speak(coachHistory[+b.dataset.sayIdx].text)));
+    box.scrollTop = box.scrollHeight;
+  };
+
+  render(`<div class="panel">
+      <div class="row"><div style="width:72px">${mechaSVG({ variant: "general", color: "#38e1ff" })}</div>
+        <div><h2 style="margin:0">AI 机甲教官</h2><p class="muted" style="margin:4px 0 0">简短好懂、专心学习；涉及安全或隐私会提醒你找爸爸妈妈。</p></div></div>
+      <div class="chips-wrap">${COACH_STARTERS.map((q) => `<button type="button" class="chip-btn" data-quick="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+      <div class="chat-box" data-chat></div>
+      <form data-cform class="row">
+        <input data-q maxlength="120" placeholder="输入你的小问题…" style="flex:1;min-width:180px">
+        <button class="btn" type="submit" data-send>发送</button>
+      </form>
+    </div>`, "#/coach");
+  renderChat();
+
+  let busy = false;
+  const input = $app.querySelector("[data-q]");
+  const sendBtn = $app.querySelector("[data-send]");
+  const ask = async (text) => {
+    const q = text.trim();
+    if (!q || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    coachHistory.push({ who: "me", text: q });
+    input.value = "";
+    renderChat();
+    try {
+      const res = await api("/api/coach/ask", { prompt: q });
+      playSfx(res.blocked ? "bad" : "ok");
+      coachHistory.push({ who: "bot", text: res.reply, blocked: res.blocked, offline: res.offline_mode });
+      renderChat();
+    } catch (e) {
+      if (e instanceof ApiError && (e.status === 401 || e.status === 423)) { errorView(e); return; }
+      toast(e.message, 3200);
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+    }
+  };
+  $app.querySelector("[data-cform]").onsubmit = (ev) => { ev.preventDefault(); ask(input.value); };
+  $app.querySelectorAll("[data-quick]").forEach((b) => (b.onclick = () => ask(b.dataset.quick)));
+}
+
 // ---------- 家长指挥中心 ----------
 async function parentView() {
   if (S.role !== "parent") { render(`<div class="panel"><h2>需要家长登录</h2><a class="btn" href="#/login">去登录</a></div>`, null); return; }
@@ -473,6 +548,7 @@ async function parentView() {
     <div class="panel"><h3>修改口令</h3><p class="muted">修改后将自动踢出该角色在其他设备上的旧登录会话。</p><div class="grid2">
       <div><label>新的孩子 PIN（4 位数字）</label><input data-pin inputmode="numeric" maxlength="4"><button class="btn small" data-save-pin style="margin-top:8px">修改 PIN</button></div>
       <div><label>新的家长密码（至少 8 位）</label><input type="password" data-ppw autocomplete="new-password"><button class="btn small" data-save-ppw style="margin-top:8px">修改密码</button></div></div></div>
+    ${renderParentAISections(d)}
     <div class="panel"><h3>课程目录（${d.lessons.length} 节 · 预览不计入成绩）</h3><div class="table-wrap"><table>${d.lessons.map((l) => `<tr><td>${SECTOR_EMOJI[l.sector]}</td><td>${esc(l.title)}</td><td class="muted">${esc(l.subject)} · ${GAME_NAME[l.game]}</td><td><a href="#/lesson/${l.id}">预览</a></td></tr>`).join("")}</table></div></div>`, "#/parent");
 
   const val = (sel) => [...$app.querySelectorAll(sel)];
@@ -509,6 +585,108 @@ async function parentView() {
   if (revokeBtn) {
     revokeBtn.onclick = () => act(() => api("/api/parent/share/revoke", {}), "已作废全部分享链接");
   }
+  bindParentAIHandlers(act);
+}
+
+function renderParentAISections(d) {
+  const ai = d.ai || { status: {}, limits: {}, usage: {}, logs: [], drafts: [] };
+  const st = ai.status || {}, lim = ai.limits || {}, u = ai.usage || {};
+  const skillOpts = (d.skill_groups || []).flatMap((g) => g.skills.map((s) =>
+    `<option value="${esc(s.id)}">${esc(g.subject)} · ${esc(s.id)} ${esc(s.name)}</option>`)).join("");
+  const draftRows = (ai.drafts || []).map((dr) => `
+    <tr>
+      <td><b>${esc(dr.lesson_id)}</b> ${esc(dr.title)}<div class="muted" style="font-size:12px">${esc(dr.subject)} · ${esc(dr.source)}</div></td>
+      <td>${dr.status === "draft" ? "待审核" : dr.status === "published" ? "✅ 已上架" : "已退回"}</td>
+      <td>
+        <button class="btn small ghost" data-view-draft="${dr.id}">查看</button>
+        ${dr.status === "draft" ? `<button class="btn small" data-pub-draft="${dr.id}">上架</button> <button class="btn small ghost" data-rej-draft="${dr.id}">退回</button>` : ""}
+      </td>
+    </tr>`).join("");
+  const logRows = (ai.logs || []).map((l) => `
+    <tr><td>${esc(l.day)}</td><td>${esc(l.prompt)}</td><td>${esc(l.reply)}</td>
+      <td>${l.blocked ? "🛡️ 拦截" : esc(l.provider || "正常")}</td></tr>`).join("");
+  return `
+    <div class="panel"><h3>AI 教官与费用护栏</h3>
+      <div class="chips-wrap">
+        <span class="chip">主线路(Sub2API)：${st.primary_configured ? "✅ 已配置" : "未配置"}</span>
+        <span class="chip">备线路(DeepSeek)：${st.backup_configured ? "✅ 已配置" : "未配置"}</span>
+        <span class="chip">今日调用：${u.calls ?? 0} / ${lim.daily_calls ?? 20}</span>
+        <span class="chip">预估费用：¥${u.cost_cny ?? 0} / ¥${lim.daily_budget_cny ?? 2}</span>
+        <span class="chip">主备切换：${u.switches ?? 0} 次</span>
+      </div>
+      <div class="grid2">
+        <div><label>每日调用上限（1–500）</label><input type="number" data-ai="daily_calls" value="${lim.daily_calls ?? 20}" min="1" max="500"></div>
+        <div><label>每日费用上限（元，0.1–100）</label><input type="number" step="0.1" data-ai="daily_budget_cny" value="${lim.daily_budget_cny ?? 2}" min="0.1" max="100"></div>
+      </div>
+      <label class="check-row"><input type="checkbox" data-ai-en ${lim.coach_enabled !== false ? "checked" : ""}> 启用孩子端 AI 机甲教官</label>
+      <button class="btn small" data-save-ai style="margin-top:10px">保存 AI 设置</button>
+      <details style="margin-top:10px"><summary class="muted">查看孩子近期 AI 提问记录（${(ai.logs || []).length} 条）</summary>
+        ${logRows ? `<div class="table-wrap" style="margin-top:8px"><table><tr><th>日期</th><th>提问</th><th>回复</th><th>状态</th></tr>${logRows}</table></div>` : `<p class="muted">暂无提问记录</p>`}
+      </details>
+    </div>
+    <div class="panel"><h3>内容工坊（生成 → 自动校验 → 审核上架）</h3>
+      <div class="grid2">
+        <div><label>挂接课标能力点</label><select data-ws="skill_id">${skillOpts}</select></div>
+        <div><label>互动游戏模板</label><select data-ws="game_type">${Object.entries(GAME_NAME).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
+      </div>
+      <label>主题提示（可选）</label><input data-ws="topic_hint" maxlength="100" placeholder="例如：结合太空站场景讲 20 以内减法">
+      <div class="row" style="margin-top:10px">
+        <button class="btn orange small" data-gen-draft>AI 生成课程草稿</button>
+      </div>
+      <details style="margin-top:10px"><summary class="muted">或手动粘贴课程 JSON 导入待审草稿</summary>
+        <textarea data-manual-json rows="6" placeholder="粘贴符合 Lesson 结构的 JSON…"></textarea>
+        <button class="btn small" data-save-manual style="margin-top:8px">校验并保存草稿</button>
+      </details>
+      <div data-draft-preview></div>
+      ${draftRows ? `<div class="table-wrap" style="margin-top:10px"><table><tr><th>草稿</th><th>状态</th><th>操作</th></tr>${draftRows}</table></div>` : `<p class="muted" style="margin-top:10px">暂无待审草稿</p>`}
+    </div>`;
+}
+
+function bindParentAIHandlers(act) {
+  $app.querySelector("[data-save-ai]").onclick = () => {
+    const calls = +$app.querySelector('[data-ai="daily_calls"]').value;
+    const budget = +$app.querySelector('[data-ai="daily_budget_cny"]').value;
+    const enabled = $app.querySelector("[data-ai-en]").checked;
+    if (Number.isNaN(calls) || Number.isNaN(budget)) { toast("请填写有效数字", 2500); return; }
+    act(() => api("/api/parent/ai/settings", { daily_calls: calls, daily_budget_cny: budget, coach_enabled: enabled }), "AI 护栏设置已保存");
+  };
+  $app.querySelector("[data-gen-draft]").onclick = async (ev) => {
+    const btn = ev.currentTarget;
+    btn.disabled = true;
+    btn.textContent = "正在生成并校验…";
+    try {
+      const payload = {
+        skill_id: $app.querySelector('[data-ws="skill_id"]').value,
+        game_type: $app.querySelector('[data-ws="game_type"]').value,
+        topic_hint: $app.querySelector('[data-ws="topic_hint"]').value.trim(),
+      };
+      await api("/api/parent/drafts/generate", payload);
+      toast("草稿已生成并通过校验，请审核后上架");
+      parentView();
+    } catch (e) {
+      toast(e.message, 4000);
+      btn.disabled = false;
+      btn.textContent = "AI 生成课程草稿";
+    }
+  };
+  $app.querySelector("[data-save-manual]").onclick = () => act(
+    () => api("/api/parent/drafts", { content_json: $app.querySelector("[data-manual-json]").value }),
+    "草稿校验通过，已加入待审队列",
+  );
+  $app.querySelectorAll("[data-view-draft]").forEach((b) => (b.onclick = async () => {
+    try {
+      const d = await api(`/api/parent/drafts/${b.dataset.viewDraft}`);
+      $app.querySelector("[data-draft-preview]").innerHTML = `<pre class="draft-json">${esc(d.content_json)}</pre>`;
+    } catch (e) { toast(e.message); }
+  }));
+  $app.querySelectorAll("[data-pub-draft]").forEach((b) => (b.onclick = () => act(
+    () => api(`/api/parent/drafts/${b.dataset.pubDraft}/publish`, {}),
+    "审核通过，新课程已热上架！",
+  )));
+  $app.querySelectorAll("[data-rej-draft]").forEach((b) => (b.onclick = () => act(
+    () => api(`/api/parent/drafts/${b.dataset.rejDraft}/reject`, {}),
+    "草稿已退回",
+  )));
 }
 
 // ---------- 只读分享页 ----------
@@ -541,6 +719,7 @@ async function route() {
     else if ((m = h.match(/^#\/sector\/(\w+)$/))) await sectorView(m[1]);
     else if ((m = h.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1]);
     else if (h === "#/review") await reviewView();
+    else if (h === "#/coach") await coachView();
     else if (h === "#/hangar") await hangarView();
     else if (h === "#/offline") await offlineView();
     else if (h === "#/parent") await parentView();
