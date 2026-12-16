@@ -1,10 +1,11 @@
 // 安迪英语卡牌大冒险（移植自 card-quest-english 并扩充日常短语特训，100% CSP 合规原生模块）
 // 包含：9 大词组 111 词卡牌对战、6 大主题 48 条日常短语互动、36 句奶酪大追逐、7 大情景世界 38 场对话、跟我说、111 张词卡册。
 
-import { api } from "./api.js?v=20261211g";
-import { speak, stopSpeak, prefetchSpeech } from "./speech.js?v=20261211g";
-import { playSfx } from "./sfx.js?v=20261211g";
-import { esc } from "./games.js?v=20261211g";
+import { api } from "./api.js?v=20261216a";
+import { speak, speakAsync, stopSpeak, prefetchSpeech } from "./speech.js?v=20261216a";
+import { playSfx } from "./sfx.js?v=20261216a";
+import { esc } from "./games.js?v=20261216a";
+import { playNativeMedia, onAudioInterrupt } from "./audio.js?v=20261216a";
 
 const STORE_KEY = "ys_english_quest_v1";
 const DEF_SAVE = { cards: {}, wrongMap: {}, scenes: {}, phrases: {}, daily: {}, zh: true, spoken: 0, chase: 0 };
@@ -69,8 +70,13 @@ function speechScore(target, alts) {
  * @param {object} data  来自 /api/english-quest 的完整题库
  * @param {{ initialMode?: string, onReward?: (res: object) => void, onToast?: (msg: string) => void }} opts
  */
-export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = () => {}, onToast = () => {} } = {}) {
+export function mountEnglishQuest(root, data, { initialMode = "hub", preview = false, onReward = () => {}, onToast = () => {} } = {}) {
+  const isPreview = Boolean(preview);
   const S = loadSave();
+  const persist = (st) => {
+    if (isPreview) return;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch { /* 忽略隐私模式 */ }
+  };
   const name = data.en_name || "Andy";
   const N = (s) => String(s || "").replace(/\{N\}/g, name);
   const CATS = data.categories || [];
@@ -85,7 +91,8 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
   let disposed = false;
   let curRec = null;
   let mediaRec = null;
-  let myClip = null;
+  let myClipBlob = null;
+  let myClipMime = "audio/webm";
   const timers = new Set();
 
   const after = (fn, ms) => {
@@ -101,12 +108,21 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
     }
     mediaRec = null;
   };
+  const offInterrupt = onAudioInterrupt(() => {
+    if (curRec) { try { curRec.abort(); } catch {} curRec = null; }
+    if (mediaRec && mediaRec.state === "recording") {
+      mediaRec.onstop = null;
+      try { mediaRec.stop(); mediaRec.stream?.getTracks().forEach((t) => t.stop()); } catch {}
+    }
+    mediaRec = null;
+  });
   const cleanup = () => {
     disposed = true;
+    offInterrupt();
     timers.forEach((id) => clearTimeout(id));
     timers.clear();
     stopAudioAll();
-    if (myClip) { URL.revokeObjectURL(myClip); myClip = null; }
+    myClipBlob = null;
   };
 
   const daily = () => {
@@ -124,6 +140,7 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
     return true;
   };
   const syncEnergy = async (mode, energy, label) => {
+    if (isPreview) return;
     try {
       const r = await api("/api/english-quest/reward", { mode, energy, label });
       onReward(r);
@@ -175,10 +192,18 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
     box.querySelector("[data-skip]").onclick = () => finish(false);
 
     const showJudge = (hasClip) => {
-      stat.innerHTML = `${hasClip ? `<button type="button" class="btn small ghost" data-mine>▶ 听我的录音</button> ` : ""}
-        <button type="button" class="btn small" data-ok>👍 说得好</button>`;
+      stat.innerHTML = `${hasClip ? `<button type="button" class="btn small milk" data-mine>▶ 听我的录音</button> ` : ""}
+        <button type="button" class="btn small go" data-ok>👍 说得好</button>`;
       const mine = stat.querySelector("[data-mine]");
-      if (mine) mine.onclick = () => { if (myClip) new Audio(myClip).play().catch(() => {}); };
+      if (mine) {
+        mine.onclick = async () => {
+          if (!myClipBlob) return;
+          const res = await playNativeMedia(myClipBlob, { mimeType: myClipMime, channel: "recording" });
+          if (!res.ok && !disposed && box.isConnected) {
+            onToast(res.reason || "录音回放未启动，请再点一次试试");
+          }
+        };
+      }
       stat.querySelector("[data-ok]").onclick = () => { playSfx("ok"); speak("Good job!"); finish(true); };
     };
 
@@ -192,9 +217,9 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
         rec.onstop = () => {
           stream.getTracks().forEach((t) => t.stop());
           mediaRec = null;
-          if (myClip) URL.revokeObjectURL(myClip);
-          myClip = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" }));
-          if (!disposed && box.isConnected) { sayBtn.textContent = "🎤 再录一次"; showJudge(true); }
+          myClipMime = rec.mimeType || "audio/webm";
+          myClipBlob = chunks.length ? new Blob(chunks, { type: myClipMime }) : null;
+          if (!disposed && box.isConnected) { sayBtn.textContent = "🎤 再录一次"; showJudge(Boolean(myClipBlob)); }
         };
         stopSpeak();
         rec.start();
@@ -203,7 +228,7 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
         stat.textContent = "🔴 正在录音，说完点 ⏹ 与标准音对比";
         after(() => { if (rec.state === "recording") rec.stop(); }, 6000);
       } catch {
-        stat.textContent = "未获得麦克风权限，大声读完后可请家长点 👍";
+        stat.textContent = "未获得麦克风权限也没关系，大声读完后点 👍 同样完成！";
         showJudge(false);
       }
     };
@@ -245,14 +270,15 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
   const header = (title, backFn) => `
     <div class="row spread" style="margin-bottom:10px">
       <div class="row">
-        ${backFn ? `<button type="button" class="btn small ghost" data-eq-back>◀ 返回</button>` : `<a class="btn small ghost" href="#/sector/pro?sub=${encodeURIComponent("英语启蒙")}">◀ 回英语板块</a>`}
+        ${backFn ? `<button type="button" class="btn small ghost" data-eq-back>◀ 返回</button>` : `<a class="btn small ghost" href="${isPreview ? "#/parent" : `#/sector/pro?sub=${encodeURIComponent("英语启蒙")}`}">◀ ${isPreview ? "回家长页" : "回英语目录"}</a>`}
         <h2 style="margin:0">${esc(title)}</h2>
       </div>
       <div class="row">
         <span class="chip">🃏 ${cardCount()}/${WORDS.length} 词卡</span>
         <button type="button" class="hud-btn" data-toggle-zh>${S.zh ? "中文提示：开" : "纯英语模式"}</button>
       </div>
-    </div>`;
+    </div>
+    ${isPreview ? `<div class="preview-bar">🧭 家长预览模式：本次试玩仅在内存运行，不会改写浏览器本机词卡存档或孩子能量。</div>` : ""}`;
 
   const bindHeader = (backFn, reRender) => {
     const b = root.querySelector("[data-eq-back]");
@@ -712,7 +738,7 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
           const starsCnt = Math.min(3, S.phrases[it.en] || 0);
           return `<button type="button" class="card eq-tile" style="--c:${pack.color};padding:12px" data-say-ph="${esc(it.en)}">
             <div class="row spread">
-              <span style="font-size:24px">${esc(it.e)} <b style="font-size:18px;color:#fff">${esc(it.en)}</b></span>
+              <span style="font-size:24px">${esc(it.e)} <b style="font-size:18px;color:var(--text)">${esc(it.en)}</b></span>
               <span class="stars" style="font-size:13px">${starsCnt ? "★".repeat(starsCnt) : "🔊"}</span>
             </div>
             <div style="color:${pack.color};font-weight:700;margin-top:3px">${esc(it.zh)}</div>
@@ -812,7 +838,11 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
           ${drillBar}
           <div class="learn-card" style="min-height:150px">
             <p class="muted">👂 仔细听英语短语，选出它对应的意思！</p>
-            <div><button type="button" class="speak" data-say title="再听一遍">🔊</button></div>
+            <div class="row" style="justify-content:center">
+              <button type="button" class="speak" data-say title="再听一遍">🔊</button>
+              <button type="button" class="chip-btn" data-ph-text>📖 看文字练习</button>
+            </div>
+            <div class="q hidden" data-ph-word style="margin-top:6px">“${esc(item.en)}”</div>
             ${S.zh ? `<div class="muted" style="font-size:13px;margin-top:6px">提示图标：${esc(item.e)}</div>` : ""}
           </div>
           <div class="opts">
@@ -822,8 +852,13 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", onReward = 
         </div>`;
         bindHeader(() => showPhrasesMenu(pack ? pack.id : "routine"), showQ);
         root.querySelectorAll("[data-drill]").forEach((b) => (b.onclick = () => startPhrases(packId, b.dataset.drill)));
+        const phWord = root.querySelector("[data-ph-word]");
+        const phTextBtn = root.querySelector("[data-ph-text]");
+        if (phTextBtn && phWord) phTextBtn.onclick = () => { phWord.classList.remove("hidden"); phTextBtn.classList.add("hidden"); };
         root.querySelector("[data-say]").onclick = () => speak(item.en);
-        speak(item.en);
+        void speakAsync(item.en).then((r) => {
+          if (!r.ok && r.code !== "superseded" && phWord && !disposed) phWord.classList.remove("hidden");
+        });
 
         root.querySelectorAll(".opt").forEach((b) => {
           b.onclick = () => {

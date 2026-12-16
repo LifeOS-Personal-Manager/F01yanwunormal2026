@@ -1,10 +1,10 @@
 // 言午数学思维特训营（6 大真互动益智挑战舱，纯原生 SVG/DOM + Web Audio，100% CSP 合规）
 // 包含：1.舒尔特专注方格  2.七巧板空间工坊  3.数感算式配对翻牌  4.星际数字迷宫  5.找规律侦探社  6.能量汉诺塔
 
-import { api } from "./api.js?v=20261211g";
-import { speak, stopSpeak } from "./speech.js?v=20261211g";
-import { playSfx, playPianoNote } from "./sfx.js?v=20261211g";
-import { esc } from "./games.js?v=20261211g";
+import { api } from "./api.js?v=20261216a";
+import { speak, stopSpeak } from "./speech.js?v=20261216a";
+import { playSfx, playPianoNote } from "./sfx.js?v=20261216a";
+import { esc } from "./games.js?v=20261216a";
 
 const STORE_KEY = "ys_math_gym_v1";
 const DEF_SAVE = {
@@ -197,7 +197,12 @@ const MAZE_LEVELS = [
 ];
 
 export function mountMathGym(root, opts = {}) {
+  const isPreview = Boolean(opts.preview);
   const S = loadSave();
+  const persist = (st) => {
+    if (isPreview) return;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch { /* 隐私模式忽略 */ }
+  };
   let disposed = false;
   let keyHandler = null;
   const timers = new Set();
@@ -231,18 +236,23 @@ export function mountMathGym(root, opts = {}) {
 
   const toast = (msg) => { if (opts.onToast) opts.onToast(msg); };
   const grantEnergy = async (mode, energy, label) => {
+    if (isPreview) return;
     try {
       const r = await api("/api/math-gym/reward", { mode, energy, label });
       if (opts.onReward) opts.onReward(r);
     } catch { /* 离线或预览忽略 */ }
   };
 
-  const navHeader = (title, onBack) => `
+  const previewBanner = () => (isPreview
+    ? `<div class="preview-bar">🧭 家长预览模式：本次特训仅在内存试玩，不会改写浏览器本机最佳纪录或孩子能量。</div>`
+    : "");
+
+  const navHeader = (title) => `
     <div class="row spread" style="margin-bottom:10px">
       <button type="button" class="btn small ghost" data-mg-back>◀ 返回特训营</button>
       <h2 style="margin:0;color:var(--cyan)">${title}</h2>
-      <a class="btn small ghost" href="#/sector/pro?sub=%E6%95%B0%E5%AD%A6">数学航线</a>
-    </div>`;
+      <a class="btn small ghost" href="${isPreview ? "#/parent" : "#/sector/pro?sub=%E6%95%B0%E5%AD%A6"}">${isPreview ? "回家长页" : "数学目录"}</a>
+    </div>${previewBanner()}`;
 
   const bindNav = (onBack) => {
     const b = root.querySelector("[data-mg-back]");
@@ -273,8 +283,9 @@ export function mountMathGym(root, opts = {}) {
           <h2 style="margin:0;color:var(--gold)">🧠 言午数学思维特训营</h2>
           <p class="muted" style="margin:4px 0 0">6 大无限重玩互动挑战舱 · 每次通关自动充能机甲 ⚡</p>
         </div>
-        <a class="btn small ghost" href="#/sector/pro?sub=%E6%95%B0%E5%AD%A6">◀ 返回数学</a>
+        <a class="btn small ghost" href="${isPreview ? "#/parent" : "#/sector/pro?sub=%E6%95%B0%E5%AD%A6"}">◀ ${isPreview ? "回家长页" : "返回数学"}</a>
       </div>
+      ${previewBanner()}
       <div class="grid2" style="margin-top:12px">
         ${modes.map((m) => `<button type="button" class="card eq-tile" data-open="${m.id}" style="--c:${m.color}">
           <div class="row spread"><span class="big">${m.icon}</span><span class="chip" style="border-color:${m.color};color:${m.color}">${esc(m.sub)}</span></div>
@@ -403,8 +414,8 @@ export function mountMathGym(root, opts = {}) {
                 const tpl = TANGRAM_PIECES.find((p) => p.kind === sl.kind);
                 const got = placed[sIdx];
                 return `<g class="tg-slot ${got ? "filled" : ""}" data-slot="${sIdx}" transform="translate(${sl.x},${sl.y}) rotate(${sl.deg})">
-                  <polygon points="${tpl.pts}" fill="${got ? got.color : "rgba(56,225,255,.09)"}"
-                    stroke="${got ? "#081222" : "#38e1ff"}" stroke-width="${got ? "1.6" : "2"}"
+                  <polygon points="${tpl.pts}" fill="${got ? got.color : "rgba(19,102,95,.09)"}"
+                    stroke="${got ? "#173e45" : "#13665f"}" stroke-width="${got ? "1.6" : "2"}"
                     stroke-dasharray="${got ? "none" : "5 3"}"/>
                 </g>`;
               }).join("")}
@@ -426,7 +437,7 @@ export function mountMathGym(root, opts = {}) {
                 </div>
               </div>
               <svg viewBox="-50 -42 100 84" class="tg-mini-svg">
-                <polygon points="${curPiece.pts}" fill="${curPiece.color}" stroke="#fff" stroke-width="1.5" transform="rotate(${selDeg})"/>
+                <polygon points="${curPiece.pts}" fill="${curPiece.color}" stroke="#173e45" stroke-width="1.6" transform="rotate(${selDeg})"/>
               </svg>
             </div>
             <div class="tg-tray">

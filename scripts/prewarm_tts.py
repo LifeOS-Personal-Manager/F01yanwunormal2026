@@ -73,7 +73,7 @@ def main() -> int:
     ok = 0
     try:
         for idx, (text, lang) in enumerate(phrases, 1):
-            tts.synthesize_wav(data_dir, text, lang)
+            tts.synthesize_audio(data_dir, text, lang, content_dir)
             ok += 1
             if idx % 40 == 0 or idx == len(phrases):
                 elapsed = time.perf_counter() - t0

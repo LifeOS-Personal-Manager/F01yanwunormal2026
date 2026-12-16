@@ -24,7 +24,7 @@ from .db import Database
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 COOKIE = "ys_session"
-VERSION = "0.2.0"
+VERSION = "3.4.0"
 
 
 class State:
@@ -555,15 +555,32 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
                 "lessons_done": len(progress), "lessons_total": len(st.lessons),
                 "stars": sum(r["best_stars"] for r in progress.values())}
 
+    @app.get("/api/tts/meta")
+    def api_tts_meta(_: str = Depends(need_login)) -> dict[str, Any]:
+        return tts.voice_pack_status(st.content_dir)
+
     @app.get("/api/tts")
-    def api_tts(text: str, lang: str = "auto", _: str = Depends(need_login)) -> FileResponse:
+    def api_tts(text: str, lang: str = "auto", v: str = "", _: str = Depends(need_login)) -> FileResponse:
+        _ = v  # 客户端缓存版本标识参数
         try:
-            wav = tts.synthesize_wav(st.data_dir, text, lang)
+            res = tts.synthesize_audio(st.data_dir, text, lang, content_dir=st.content_dir)
         except tts.TTSError as e:
             raise bad(e) from e
         except tts.TTSUnavailableError as e:
             raise HTTPException(503, str(e)) from e
-        return FileResponse(wav, media_type="audio/wav", headers={"Cache-Control": "private, max-age=604800"})
+        return FileResponse(
+            res.path,
+            media_type=res.media_type,
+            headers={
+                "Cache-Control": "private, max-age=604800",
+                "Vary": "Cookie",
+                "X-TTS-Source": res.source,
+                "X-TTS-Voice": res.actual_voice,
+                "X-TTS-Target": f"{res.target_voice}@{res.target_rate}",
+                "X-TTS-Fallback": "1" if res.is_fallback else "0",
+                "X-TTS-Version": tts.ASSET_VERSION,
+            },
+        )
 
     @app.get("/api/health")
     def api_health() -> dict[str, Any]:

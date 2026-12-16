@@ -1,0 +1,57 @@
+{
+  "asset_version": "v3.8-a1",
+  "profile_name": "A组温暖老师型（C1晓晓 + E3 Jenny）",
+  "voices": {
+    "zh-CN": {
+      "id": "zh-CN-XiaoxiaoNeural",
+      "label": "C1 晓晓（温暖女老师）",
+      "rate": "-7%",
+      "pitch": "+0Hz"
+    },
+    "en-US": {
+      "id": "en-US-JennyNeural",
+      "label": "E3 Jenny（美式亲切女声）",
+      "rate": "-12%",
+      "pitch": "+0Hz"
+    }
+  },
+  "note": "固定课程优先命中本清单中的已审听预生成本地音频；未收录条目自动回退至本机离线语音（SAPI）并在响应头标注 fallback=1，严禁未经授权调用在线合成服务。",
+  "items": [
+    {
+      "id": "sample-c1-1",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "早上好！今天，我们一起数星星吧。看，这里有八颗星星。还差几颗，就能凑成十呢？",
+      "file": "samples/C1-1.mp3",
+      "tier": "audition-sample"
+    },
+    {
+      "id": "sample-c1-2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "别着急，看看第二排。对啦，八加二，正好是十！你是怎么发现的呀？",
+      "file": "samples/C1-2.mp3",
+      "tier": "audition-sample"
+    },
+    {
+      "id": "sample-e3-1",
+      "lang": "en-US",
+      "voice": "en-US-JennyNeural",
+      "rate": "-12%",
+      "text": "Good morning! Let’s count the stars together. I can see eight stars. How many more do we need to make ten?",
+      "file": "samples/E3-1.mp3",
+      "tier": "audition-sample"
+    },
+    {
+      "id": "sample-e3-2",
+      "lang": "en-US",
+      "voice": "en-US-JennyNeural",
+      "rate": "-12%",
+      "text": "Take your time. Look at the second row. That’s right! Eight plus two makes ten. How did you know?",
+      "file": "samples/E3-2.mp3",
+      "tier": "audition-sample"
+    }
+  ]
+}
