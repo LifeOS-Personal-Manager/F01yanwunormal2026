@@ -5,9 +5,9 @@
 // 3. 科学 gen-01 提供「同一棵树的四季变化」可交互绘本观察台；
 // 4. 英语启蒙真实课程页内嵌单句示范 + 分短语慢听 + 开口跟读回放卡（麦克风拒绝时自动切换听读自评）。
 
-import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261216a";
-import { speak } from "./speech.js?v=20261216a";
-import { mountInlineFollowRead } from "./sound_check.js?v=20261216a";
+import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261216e";
+import { speak } from "./speech.js?v=20261216e";
+import { mountInlineFollowRead } from "./sound_check.js?v=20261216e";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",

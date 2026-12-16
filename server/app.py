@@ -24,7 +24,7 @@ from .db import Database
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 COOKIE = "ys_session"
-VERSION = "3.4.0"
+VERSION = "3.4.1"
 
 
 class State:
@@ -562,8 +562,10 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     @app.get("/api/tts")
     def api_tts(text: str, lang: str = "auto", v: str = "", _: str = Depends(need_login)) -> FileResponse:
         _ = v  # 客户端缓存版本标识参数
+        prof = learning.profile(st.db)
+        redact = [str(prof.get("nickname") or ""), str(prof.get("en_name") or "")]
         try:
-            res = tts.synthesize_audio(st.data_dir, text, lang, content_dir=st.content_dir)
+            res = tts.synthesize_audio(st.data_dir, text, lang, content_dir=st.content_dir, redact_names=redact)
         except tts.TTSError as e:
             raise bad(e) from e
         except tts.TTSUnavailableError as e:

@@ -6,21 +6,21 @@
 // 4. 英语朗读（E3 Jenny 已审听样音 + 实时英语本机回退对照，如实标注音源）
 // 5. 麦克风跟读录音与统一播放器回放 + 设备本地普通话音色验证
 
-import { api } from "./api.js?v=20261216a";
+import { api } from "./api.js?v=20261216e";
 import {
   getAudioDiagnostics,
   getEmbeddedSoftChimeUri,
   playNativeMedia,
   stopAllAudio,
   onAudioInterrupt,
-} from "./audio.js?v=20261216a";
+} from "./audio.js?v=20261216e";
 import {
   speakAsync,
   playBrowserTts,
   listLocalDeviceVoices,
   resetSpeechCooldown,
-} from "./speech.js?v=20261216a";
-import { playPianoNote, playDrumBeat, sfxEnabled } from "./sfx.js?v=20261216a";
+} from "./speech.js?v=20261216e";
+import { playPianoNote, playDrumBeat, sfxEnabled } from "./sfx.js?v=20261216e";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -43,8 +43,9 @@ function pickSupportedRecorderMime() {
 
 function describeSource(res) {
   if (!res || !res.ok) return "";
-  if (res.source === "pregenerated") return `已命中本地预生成样音（${res.voice}）`;
-  if (res.source === "local-fallback") return `已使用服务端本机离线回退音色（${res.voice}，非 C1/E3）`;
+  if (res.source === "pregenerated") return `已命中本地预生成自然语音（${res.voice}）`;
+  if (res.source === "neural-c1-e3") return `已通过脱敏自然语音合成并缓存（${res.voice}）`;
+  if (res.source === "local-fallback") return `网络离线，已使用本机离线回退音色（${res.voice}，非 C1/E3）`;
   if (res.source === "browser-device") return `已使用当前设备浏览器音色（${res.voice}）`;
   return `播放器已启动（${res.channel || "audio"}）`;
 }
@@ -272,12 +273,12 @@ export function mountSoundCheckPanel(root, { onBack = null, showBack = true } = 
 
         <div class="sc-row" data-row="zh">
           <div class="sc-info">
-            <b>③ 中文讲解（A 组 C1 晓晓样音 & 本机回退）</b>
-            <small>目标音色：<code>zh-CN-XiaoxiaoNeural</code>（语速 −7%）。未导入全量语音包时，课程算式由本机离线引擎口语化兜底。</small>
+            <b>③ 中文讲解（A 组 C1 晓晓自然语音）</b>
+            <small>音色：<code>zh-CN-XiaoxiaoNeural</code>（语速 −7%）。全站固定课程已本地预生成，动态新句自动脱敏合成缓存，仅断网时回退离线音。</small>
           </div>
           <div class="sc-actions">
-            <button type="button" class="btn small milk speech-btn" data-test-zh-sample>▷ 听 C1 晓晓样音</button>
-            <button type="button" class="btn small ghost speech-btn" data-test-zh-live>▷ 测本机算式朗读</button>
+            <button type="button" class="btn small milk speech-btn" data-test-zh-sample>▷ 听 C1 晓晓故事</button>
+            <button type="button" class="btn small ghost speech-btn" data-test-zh-live>▷ 测中文算式朗读</button>
             <span class="sc-judge">
               <button type="button" class="chip-btn" data-heard="zh:yes">听见了</button>
               <button type="button" class="chip-btn" data-heard="zh:no">没听见</button>
@@ -287,12 +288,12 @@ export function mountSoundCheckPanel(root, { onBack = null, showBack = true } = 
 
         <div class="sc-row" data-row="en">
           <div class="sc-info">
-            <b>④ 英语示范（A 组 E3 Jenny 样音 & 本机回退）</b>
-            <small>目标音色：<code>en-US-JennyNeural</code>（美式，语速 −12%）。支持对比预生成样音与本机离线英语合成。</small>
+            <b>④ 英语示范（A 组 E3 Jenny 自然语音）</b>
+            <small>音色：<code>en-US-JennyNeural</code>（美式，语速 −12%）。全站英语单词、日常短语与情景对话均使用自然语音。</small>
           </div>
           <div class="sc-actions">
-            <button type="button" class="btn small milk speech-btn" data-test-en-sample>▷ 听 E3 Jenny 样音</button>
-            <button type="button" class="btn small ghost speech-btn" data-test-en-live>▷ 测本机英语朗读</button>
+            <button type="button" class="btn small milk speech-btn" data-test-en-sample>▷ 听 E3 Jenny 示范</button>
+            <button type="button" class="btn small ghost speech-btn" data-test-en-live>▷ 测日常短语朗读</button>
             <span class="sc-judge">
               <button type="button" class="chip-btn" data-heard="en:yes">听见了</button>
               <button type="button" class="chip-btn" data-heard="en:no">没听见</button>
@@ -359,7 +360,7 @@ export function mountSoundCheckPanel(root, { onBack = null, showBack = true } = 
     if (!diagChipsEl || disposed) return;
     const d = getAudioDiagnostics();
     const packText = serverMeta
-      ? `预生成样音 ${serverMeta.pregenerated_ready} 条 / 本机回退 ${serverMeta.local_fallback_engine || "无"}`
+      ? `本地自然语音包 ${serverMeta.pregenerated_ready} 条 / 动态自然语音 ${serverMeta.neural_runtime_available ? "已就绪" : "关闭"} / 离线兜底 ${serverMeta.local_fallback_engine || "无"}`
       : "正在读取音源配置…";
     const items = [
       `资源版本：${d.version}`,

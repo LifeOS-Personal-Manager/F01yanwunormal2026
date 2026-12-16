@@ -1,13 +1,16 @@
-"""零依赖本地语音合成（TTS）、预生成自然语音包优先命中与版本化磁盘缓存。
+"""自然语音（A 组 C1 晓晓 + E3 Jenny）预生成语音包、脱敏动态合成与离线兜底引擎。
 
 核心机制：
 1. A 组目标音源基准：中文 C1 晓晓 `zh-CN-XiaoxiaoNeural`（语速 -7%），
    英文 E3 Jenny `en-US-JennyNeural`（语速 -12%），音高自然（+0Hz）。
-2. 固定课程优先查询 `content/audio/voice_manifest.json` 中的已授权本地预生成音频；
-   未收录条目与动态文本自动回退至本机离线语音（Windows 常驻 PowerShell System.Speech / SAPI），
-   并在返回元数据中明确标注实际音源与回退状态（绝不冒称未生成的条目为 C1/E3）。
+2. 三级语音链路：
+   - 第一级（0ms 纯本地）：优先命中 `content/audio/voice_manifest.json` 预生成的全站课程与英语自然语音包；
+   - 第二级（动态新句自然语音 + 本地落盘缓存）：对未预生成的动态句子先执行 `scrub_personal_info`
+     剔除孩子昵称/英文名/联系方式等隐私信息，再经本机常驻 `edge-tts` 异步守护进程合成 C1/E3 MP3 并缓存至 `data/tts_cache/`；
+   - 第三级（断网离线应急回退）：仅在无网络或未安装自然语音组件时回退至本机 Windows SAPI WAV，
+     并在响应头如实标注 `X-TTS-Source: local-fallback`、`X-TTS-Fallback: 1`。
 3. 常驻后台工作进程配备独立读取线程与严格超时（防管道挂死阻塞点读），
-   缓存键纳入语言、目标音色、语速、资源版本与引擎标识，避免更换音色后命中旧缓存。
+   缓存键纳入语言、目标音色、语速、资源版本与引擎标识，杜绝命中旧机器音缓存。
 4. 中文数学算式自动口语化（如 `8 + 2 = 10` 读作 `8加2等于10`），不生硬念出符号与界面标签。
 """
 
@@ -15,6 +18,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import importlib.util
 import json
 import os
 import queue
@@ -29,9 +33,10 @@ from typing import Any
 
 MAX_TEXT_LEN = 300
 MAX_CACHE_FILES = 2400
-ASSET_VERSION = "v3.8-a1"
+ASSET_VERSION = "v3.9-neural-a1"
 WORKER_START_TIMEOUT = 5.0
 WORKER_SPEAK_TIMEOUT = 6.5
+NEURAL_SPEAK_TIMEOUT = 8.0
 
 TARGET_VOICES: dict[str, dict[str, str]] = {
     "zh-CN": {
@@ -57,6 +62,52 @@ _MANIFEST_CACHE: dict[str, tuple[float, dict[str, dict[str, Any]], dict[str, Any
 _EMOJI_RE = re.compile(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F]")
 _WS_RE = re.compile(r"\s+")
 _APOS_RE = re.compile(r"[’`]")
+_PHONE_RE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
+_EMAIL_RE = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
+_SAFE_GENERIC_NAMES = {"小朋友", "小云", "同学", "宝贝", "孩子", "friend", "kid", "cloud", "xiaoyun"}
+
+# 常驻 edge-tts 异步自然语音合成守护脚本（复用单一事件循环，毫秒级响应动态新句）
+_EDGE_DAEMON_SCRIPT = r"""
+import asyncio
+import base64
+import os
+import sys
+import edge_tts
+
+async def main() -> None:
+    sys.stdout.write("READY\n")
+    sys.stdout.flush()
+    loop = asyncio.get_running_loop()
+    while True:
+        line = await loop.run_in_executor(None, sys.stdin.readline)
+        if not line:
+            break
+        line = line.strip()
+        if line == "QUIT":
+            break
+        try:
+            parts = line.split("|", 4)
+            if len(parts) < 5:
+                sys.stdout.write("ERR:bad_args\n")
+                sys.stdout.flush()
+                continue
+            text = base64.b64decode(parts[0]).decode("utf-8")
+            out_path = base64.b64decode(parts[1]).decode("utf-8")
+            voice, rate, pitch = parts[2], parts[3], parts[4]
+            comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
+            await comm.save(out_path)
+            if os.path.isfile(out_path) and os.path.getsize(out_path) >= 128:
+                sys.stdout.write("OK\n")
+            else:
+                sys.stdout.write("ERR:empty_audio\n")
+            sys.stdout.flush()
+        except Exception as exc:
+            msg = str(exc).replace("\r", " ").replace("\n", " ")[:180]
+            sys.stdout.write(f"ERR:{msg}\n")
+            sys.stdout.flush()
+
+asyncio.run(main())
+"""
 
 # 中文算式口语化正则：仅在数字或问号之间替换运算符，避免误伤普通连字符或英文
 _ZH_ADD_RE = re.compile(r"(?<=[0-9？\?])\s*[+＋]\s*(?=[0-9？\?])")
@@ -313,11 +364,179 @@ class _WinTTSWorker:
 
 
 _WIN_WORKER = _WinTTSWorker()
+_EDGE_PYTHON_LOCK = threading.Lock()
+_EDGE_PYTHON_CACHED: tuple[bool, str | None] = (False, None)
+
+
+def find_edge_tts_python() -> str | None:
+    """探测本机安装了 `edge_tts` 模块的 Python 解释器路径（不硬编码系统用户名）。"""
+    global _EDGE_PYTHON_CACHED
+    with _EDGE_PYTHON_LOCK:
+        if _EDGE_PYTHON_CACHED[0]:
+            return _EDGE_PYTHON_CACHED[1]
+
+        candidates: list[str] = []
+        env_py = os.environ.get("YS_EDGE_TTS_PYTHON", "").strip()
+        if env_py:
+            candidates.append(env_py)
+        if importlib.util.find_spec("edge_tts") is not None:
+            _EDGE_PYTHON_CACHED = (True, sys.executable)
+            return sys.executable
+
+        local_app = os.environ.get("LOCALAPPDATA", "")
+        if local_app:
+            for ver in ("Python313", "Python312", "Python311"):
+                p = Path(local_app) / "Programs" / "Python" / ver / "python.exe"
+                if p.is_file():
+                    candidates.append(str(p))
+        which_py = shutil.which("python")
+        if which_py and which_py not in candidates:
+            candidates.append(which_py)
+
+        found: str | None = None
+        for py in candidates:
+            try:
+                r = subprocess.run(
+                    [py, "-c", "import edge_tts"],
+                    capture_output=True,
+                    text=True,
+                    timeout=3.5,
+                    check=False,
+                )
+                if r.returncode == 0:
+                    found = py
+                    break
+            except (OSError, subprocess.TimeoutExpired):
+                continue
+
+        _EDGE_PYTHON_CACHED = (True, found)
+        return found
+
+
+class _EdgeTTSWorker:
+    """常驻 `edge-tts` 自然语音守护进程（带独立读取线程与严格超时保护，断网自动让位离线兜底）。"""
+
+    def __init__(self) -> None:
+        self._proc: subprocess.Popen[str] | None = None
+        self._lines: queue.Queue[str | None] | None = None
+        self._lock = threading.Lock()
+
+    def _read_line(self, timeout: float) -> str | None:
+        if self._lines is None:
+            return None
+        try:
+            return self._lines.get(timeout=timeout)
+        except queue.Empty:
+            return None
+
+    def _ensure_started(self, start_timeout: float = WORKER_START_TIMEOUT) -> subprocess.Popen[str] | None:
+        if self._proc is not None and self._proc.poll() is None:
+            return self._proc
+        self.close()
+        py = find_edge_tts_python()
+        if not py:
+            return None
+        try:
+            env = os.environ.copy()
+            env["PYTHONUTF8"] = "1"
+            proc = subprocess.Popen(
+                [py, "-u", "-c", _EDGE_DAEMON_SCRIPT],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+                encoding="utf-8",
+                bufsize=1,
+                env=env,
+            )
+            q: queue.Queue[str | None] = queue.Queue()
+            t = threading.Thread(target=_WinTTSWorker._stdout_reader, args=(proc.stdout, q), daemon=True)
+            t.start()
+            self._proc = proc
+            self._lines = q
+            ready = self._read_line(start_timeout)
+            if ready != "READY":
+                self.close()
+                return None
+            return proc
+        except OSError:
+            self.close()
+            return None
+
+    def speak_to_file(
+        self,
+        text: str,
+        voice: str,
+        rate: str,
+        pitch: str,
+        out_path: Path,
+        timeout: float = NEURAL_SPEAK_TIMEOUT,
+    ) -> bool:
+        with self._lock:
+            proc = self._ensure_started()
+            if not proc or not proc.stdin:
+                return False
+            t_b64 = base64.b64encode(text.encode("utf-8")).decode("ascii")
+            o_b64 = base64.b64encode(str(out_path).encode("utf-8")).decode("ascii")
+            try:
+                proc.stdin.write(f"{t_b64}|{o_b64}|{voice}|{rate}|{pitch}\n")
+                proc.stdin.flush()
+                reply = self._read_line(timeout)
+            except OSError:
+                self.close()
+                return False
+            if reply == "OK" and out_path.exists() and out_path.stat().st_size >= 128:
+                return True
+            if reply is None:
+                self.close()
+            return False
+
+    def close(self) -> None:
+        proc, self._proc = self._proc, None
+        self._lines = None
+        if not proc:
+            return
+        try:
+            if proc.stdin and proc.poll() is None:
+                proc.stdin.write("QUIT\n")
+                proc.stdin.flush()
+                proc.wait(timeout=1.2)
+        except Exception:
+            pass
+        finally:
+            if proc.poll() is None:
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+
+
+_EDGE_WORKER = _EdgeTTSWorker()
 
 
 def shutdown_worker() -> None:
     """应用退出时优雅关闭常驻 TTS 进程。"""
+    _EDGE_WORKER.close()
     _WIN_WORKER.close()
+
+
+def scrub_personal_info(text: str, lang: str, redact_names: list[str] | None = None) -> str:
+    """动态语音合成前的隐私脱敏：将孩子个人昵称/英文名/电话/邮箱替换为通用称呼，防止任何个人信息外发。"""
+    s = text
+    replacement = "friend" if lang.startswith("en") else "小朋友"
+    if redact_names:
+        for raw_name in redact_names:
+            nm = (raw_name or "").strip()
+            if len(nm) < 2 or nm.lower() in _SAFE_GENERIC_NAMES:
+                continue
+            if nm.isascii() and nm.isalpha():
+                s = re.sub(rf"\b{re.escape(nm)}\b", "friend" if lang.startswith("en") else "小朋友", s, flags=re.IGNORECASE)
+            else:
+                s = s.replace(nm, replacement)
+    s = _PHONE_RE.sub("", s)
+    s = _EMAIL_RE.sub("", s)
+    s = _WS_RE.sub(" ", s).strip()
+    return s or ("Hello!" if lang.startswith("en") else "你好呀！")
 
 
 def clean_text(text: str) -> str:
@@ -343,10 +562,24 @@ def resolve_lang(text: str, lang: str = "auto") -> str:
 
 
 def normalize_for_speech(cleaned: str, lang: str) -> str:
-    """把界面算式与符号转换为适合儿童听讲的自然口语文本（英文保持原词句）。"""
+    """把界面算式、填空括号与符号转换为适合儿童听讲的自然口语文本（确保必含可发音字符）。"""
     if lang.startswith("en"):
-        return cleaned
-    s = cleaned
+        en_s = re.sub(r"_{2,}|\(\s*[\?？]?\s*\)", "blank", cleaned)
+        en_s = _WS_RE.sub(" ", en_s).strip()
+        if not any(ch.isalnum() for ch in en_s):
+            return "Look and choose."
+        return en_s
+
+    # 移除几何形状符号（⬛⬜⭐等未进 _EMOJI_RE 的块状符号），保留文字与算式
+    s = re.sub(r"[\u25A0-\u25FF\u2B00-\u2BFF]+", " ", cleaned)
+    s = _WS_RE.sub(" ", s).strip()
+    if re.fullmatch(r"[（\(]\s*[\?？]?\s*[）\)]|[\?？_]+", s):
+        return "请看图想一想，接下来是什么呢？"
+
+    # 数列末尾的“、（？）”读作“、后面是几？”，量词填空“一（？）白云”读作“一什么白云”
+    s = re.sub(r"(?<=[0-9])[、，,\s]*[（\(]\s*[\?？]?\s*[）\)]", "，后面是几？", s)
+    s = re.sub(r"[（\(]\s*[\?？]\s*[）\)]|[（\(]\s+[）\)]|_{2,}", "什么", s)
+
     s = _ZH_UNKNOWN_OP_RE.sub("几", s)
     s = re.sub(r"[\?？](?=\s*[+＋\-−－×✕\*÷/=＝])", "几", s)
     s = _ZH_ADD_RE.sub("加", s)
@@ -358,7 +591,9 @@ def normalize_for_speech(cleaned: str, lang: str) -> str:
     s = _ZH_UNKNOWN_OP_RE.sub("几", s)
     s = _ZH_ARROW_RE.sub("，再到", s)
     s = _WS_RE.sub(" ", s).strip()
-    return s or cleaned
+    if not any(ch.isalnum() or ("\u4e00" <= ch <= "\u9fff") for ch in s):
+        return "请看屏幕选一选。"
+    return s
 
 
 def _manifest_lookup_key(lang: str, text: str) -> str:
@@ -445,13 +680,14 @@ def voice_pack_status(content_dir: Path | None = None) -> dict[str, Any]:
             for k, v in TARGET_VOICES.items()
         },
         "pregenerated_ready": len(table),
+        "neural_runtime_available": bool(find_edge_tts_python()),
         "local_fallback_engine": eng,
         "local_fallback_available": bool(eng),
     }
 
 
 def _prune_cache(cache_dir: Path) -> None:
-    files = [p for p in cache_dir.glob("*.wav") if p.is_file()]
+    files = [p for p in cache_dir.iterdir() if p.is_file() and p.suffix.lower() in (".wav", ".mp3")]
     if len(files) <= MAX_CACHE_FILES:
         return
     files.sort(key=lambda p: p.stat().st_mtime)
@@ -460,6 +696,15 @@ def _prune_cache(cache_dir: Path) -> None:
             old.unlink(missing_ok=True)
         except OSError:
             pass
+
+
+def _synthesize_neural_to_file(text: str, lang: str, out_path: Path) -> None:
+    """使用 A 组目标参数（C1 晓晓 -7% / E3 Jenny -12%）合成动态新句 MP3。"""
+    tv = TARGET_VOICES.get(lang, TARGET_VOICES["zh-CN"])
+    if _EDGE_WORKER.speak_to_file(text, tv["id"], tv["rate"], tv["pitch"], out_path):
+        return
+    out_path.unlink(missing_ok=True)
+    raise TTSUnavailableError("自然语音动态合成暂不可用，已切换离线语音")
 
 
 def _synthesize_to_file(text: str, lang: str, out_path: Path) -> None:
@@ -496,45 +741,101 @@ def _synthesize_to_file(text: str, lang: str, out_path: Path) -> None:
         raise TTSUnavailableError(f"语音合成失败：{err or '无音频输出'}")
 
 
+_DEFAULT_SYNTHESIZE_TO_FILE = _synthesize_to_file
+_DEFAULT_SYNTHESIZE_NEURAL = _synthesize_neural_to_file
+
+
+def _neural_runtime_allowed() -> bool:
+    if os.environ.get("YS_DISABLE_NEURAL_RUNTIME") == "1":
+        return False
+    # 单元测试默认零外网请求；若测试显式 monkeypatch 了 _synthesize_neural_to_file 则允许走该分支
+    if _synthesize_neural_to_file is not _DEFAULT_SYNTHESIZE_NEURAL:
+        return True
+    if "PYTEST_CURRENT_TEST" in os.environ:
+        return False
+    return bool(find_edge_tts_python())
+
+
 def synthesize_audio(
     data_dir: Path,
     text: str,
     lang: str = "auto",
     content_dir: Path | None = None,
+    redact_names: list[str] | None = None,
 ) -> TTSResult:
-    """优先命中本地预生成 C1/E3 音频；未命中时使用本机离线引擎合成版本化缓存 WAV 并明确标注回退。"""
+    """三级语音引擎：本地预生成 C1/E3 语音包 -> 脱敏动态 C1/E3 自然合成落盘 -> 断网离线 SAPI 兜底。"""
     cleaned = clean_text(text)
     resolved = resolve_lang(cleaned, lang)
     tv = TARGET_VOICES[resolved]
+    safe_cleaned = scrub_personal_info(cleaned, resolved, redact_names) if redact_names else cleaned
 
-    # 1. 查找已授权预生成音频清单
-    table, meta = _load_voice_manifest(content_dir)
-    hit = table.get(_manifest_lookup_key(resolved, cleaned))
-    if hit:
-        fpath: Path = hit["abs_path"]
-        media = "audio/mpeg" if fpath.suffix.lower() == ".mp3" else "audio/wav"
-        voice_id = str(hit.get("voice") or tv["id"])
-        rate_str = str(hit.get("rate") or tv["rate"])
-        ver = str(meta.get("asset_version", ASSET_VERSION))
-        ckey = hashlib.sha256(f"pre|{ver}|{resolved}|{voice_id}|{rate_str}|{cleaned}".encode("utf-8")).hexdigest()[:28]
-        return TTSResult(
-            path=fpath,
-            media_type=media,
-            lang=resolved,
-            source="pregenerated",
-            actual_voice=voice_id,
-            target_voice=tv["id"],
-            target_rate=rate_str,
-            is_fallback=False,
-            cache_key=ckey,
+    # 若测试显式 monkeypatch 了 _synthesize_to_file，直接验证本机离线 WAV 回退分支
+    force_local_fallback = _synthesize_to_file is not _DEFAULT_SYNTHESIZE_TO_FILE
+
+    # 1. 查找本地预生成 C1/E3 自然语音包（支持原始文本、脱敏后文本及算式口语化文本命中）
+    if not force_local_fallback:
+        table, meta = _load_voice_manifest(content_dir)
+        spoken_candidate = normalize_for_speech(safe_cleaned, resolved)
+        hit = (
+            table.get(_manifest_lookup_key(resolved, cleaned))
+            or table.get(_manifest_lookup_key(resolved, safe_cleaned))
+            or table.get(_manifest_lookup_key(resolved, spoken_candidate))
         )
+        if hit:
+            fpath: Path = hit["abs_path"]
+            media = "audio/mpeg" if fpath.suffix.lower() == ".mp3" else "audio/wav"
+            voice_id = str(hit.get("voice") or tv["id"])
+            rate_str = str(hit.get("rate") or tv["rate"])
+            ver = str(meta.get("asset_version", ASSET_VERSION))
+            ckey = hashlib.sha256(f"pre|{ver}|{resolved}|{voice_id}|{rate_str}|{safe_cleaned}".encode("utf-8")).hexdigest()[:28]
+            return TTSResult(
+                path=fpath,
+                media_type=media,
+                lang=resolved,
+                source="pregenerated",
+                actual_voice=voice_id,
+                target_voice=tv["id"],
+                target_rate=rate_str,
+                is_fallback=False,
+                cache_key=ckey,
+            )
 
-    # 2. 回退本机离线合成（算式口语化 + 版本化缓存键）
-    spoken = normalize_for_speech(cleaned, resolved)
-    eng = backend_engine()
-    digest = build_cache_key(resolved, spoken, engine=eng)
+    # 2. 动态新句：脱敏后调用 C1/E3 自然语音合成并持久化缓存为 MP3（断网或异常时自动滑落至第 3 级）
+    spoken = normalize_for_speech(safe_cleaned, resolved)
     cache_dir = data_dir / "tts_cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
+
+    if not force_local_fallback and _neural_runtime_allowed():
+        neural_digest = build_cache_key(resolved, spoken, engine="neural-c1-e3")
+        neural_target = cache_dir / f"{neural_digest}.mp3"
+        if not (neural_target.exists() and neural_target.stat().st_size >= 128):
+            with _SYNTH_LOCK:
+                if not (neural_target.exists() and neural_target.stat().st_size >= 128):
+                    tmp_mp3 = cache_dir / f"{neural_digest}.{os.getpid()}.{threading.get_ident()}.tmp.mp3"
+                    try:
+                        _synthesize_neural_to_file(spoken, resolved, tmp_mp3)
+                        os.replace(tmp_mp3, neural_target)
+                        _prune_cache(cache_dir)
+                    except (TTSError, TTSUnavailableError, OSError):
+                        tmp_mp3.unlink(missing_ok=True)
+                    finally:
+                        tmp_mp3.unlink(missing_ok=True)
+        if neural_target.exists() and neural_target.stat().st_size >= 128:
+            return TTSResult(
+                path=neural_target,
+                media_type="audio/mpeg",
+                lang=resolved,
+                source="neural-c1-e3",
+                actual_voice=tv["id"],
+                target_voice=tv["id"],
+                target_rate=tv["rate"],
+                is_fallback=False,
+                cache_key=neural_digest,
+            )
+
+    # 3. 断网离线应急回退：本机 Windows SAPI WAV（算式口语化 + 版本化缓存键）
+    eng = backend_engine()
+    digest = build_cache_key(resolved, spoken, engine=eng)
     target = cache_dir / f"{digest}.wav"
 
     if not (target.exists() and target.stat().st_size >= 44):

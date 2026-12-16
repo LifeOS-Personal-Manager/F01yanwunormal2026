@@ -67,7 +67,33 @@ def test_pregenerated_c1_e3_hit_vs_honest_local_fallback_headers(client: Any, ch
     assert r_pre_en.headers["x-tts-voice"] == "en-US-JennyNeural"
     assert r_pre_en.headers["x-tts-fallback"] == "0"
 
-    # 3. 未收录动态算式走本机离线回退，响应头如实标记 fallback=1，绝不冒充 C1/E3
+    # 3. 脱敏动态自然语音合成（Tier 2）：剔除孩子昵称/英文名与手机号后以 C1/E3 MP3 缓存返回（fallback=0）
+    parent_prof = {"nickname": "小石头", "en_name": "Rocky", "color": "#ff5a4e", "interests": "", "goal": ""}
+    child.app.state.ys.db.set_setting("profile", parent_prof)
+
+    neural_captured: list[tuple[str, str]] = []
+    fake_mp3 = b"ID3" + b"\x00" * 160
+
+    def fake_neural(text: str, lang: str, out_path: Path) -> None:
+        neural_captured.append((text, lang))
+        out_path.write_bytes(fake_mp3)
+
+    monkeypatch.setattr(tts, "_synthesize_neural_to_file", fake_neural)
+    r_dyn = child.get("/api/tts", params={"text": "太棒啦，小石头！用了 9.2 秒完成挑战！13812345678", "lang": "zh-CN"})
+    assert r_dyn.status_code == 200
+    assert r_dyn.headers["content-type"].startswith("audio/mpeg")
+    assert r_dyn.headers["x-tts-source"] == "neural-c1-e3"
+    assert r_dyn.headers["x-tts-voice"] == "zh-CN-XiaoxiaoNeural"
+    assert r_dyn.headers["x-tts-fallback"] == "0"
+    assert len(neural_captured) == 1
+    assert "小石头" not in neural_captured[0][0] and "小朋友" in neural_captured[0][0]
+    assert "13812345678" not in neural_captured[0][0]
+
+    # 4. 断网应急回退（Tier 3）：当动态自然语音不可用时自动滑落至本机离线 WAV，并诚实标注 fallback=1
+    def failing_neural(_text: str, _lang: str, _out_path: Path) -> None:
+        raise tts.TTSUnavailableError("模拟网络断开")
+
+    monkeypatch.setattr(tts, "_synthesize_neural_to_file", failing_neural)
     fake_wav = b"RIFF" + b"\x00" * 64
     captured: list[tuple[str, str]] = []
 
@@ -75,14 +101,15 @@ def test_pregenerated_c1_e3_hit_vs_honest_local_fallback_headers(client: Any, ch
         captured.append((text, lang))
         out_path.write_bytes(fake_wav)
 
+    monkeypatch.setattr(tts, "_DEFAULT_SYNTHESIZE_TO_FILE", fake_synth)
     monkeypatch.setattr(tts, "_synthesize_to_file", fake_synth)
-    r_fb = child.get("/api/tts", params={"text": "8 + 5 = 13", "lang": "zh-CN"})
+    r_fb = child.get("/api/tts", params={"text": "动态未缓存算式 17 - 9 = 8", "lang": "zh-CN"})
     assert r_fb.status_code == 200
     assert r_fb.headers["content-type"].startswith("audio/wav")
     assert r_fb.headers["x-tts-source"] == "local-fallback"
     assert r_fb.headers["x-tts-fallback"] == "1"
     assert r_fb.headers["x-tts-voice"] != "zh-CN-XiaoxiaoNeural"
-    assert captured == [("8加5等于13", "zh-CN")]
+    assert captured == [("动态未缓存算式 17减9等于8", "zh-CN")]
 
 
 def test_worker_hang_timeout_recovers_cleanly(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -111,14 +138,14 @@ def test_worker_hang_timeout_recovers_cleanly(tmp_path: Path, monkeypatch: pytes
         worker.close()
 
 
-def test_voice_pack_missing_report_and_unauthorized_guard() -> None:
-    """缺失语音包清单如实列出第一批示范课与其余课程；未配置官方 Azure 凭据时严禁联网合成。"""
+def test_voice_pack_full_coverage_and_azure_key_guard() -> None:
+    """全站固定台词语音包覆盖率校验；未配置官方 Azure 凭据时严禁误调 Azure 接口。"""
     from scripts.build_voice_pack import synthesize_with_official_azure
 
     rep = build_missing_report(ROOT / "content")
-    assert rep["ready_in_manifest"] >= 4
-    assert rep["catalog_total"] >= 295
-    assert rep["missing_by_group"].get("batch1_demo", 0) > 0
+    assert rep["catalog_total"] >= 800
+    assert rep["ready_in_manifest"] >= rep["catalog_total"]
+    assert rep["missing_total"] == 0
 
     with pytest.raises(RuntimeError, match="AZURE_SPEECH_KEY"):
         synthesize_with_official_azure(ROOT / "content", limit=1)

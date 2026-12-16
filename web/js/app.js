@@ -5,22 +5,22 @@
 // 4. 板块与课堂记住学科筛选（?sub=）与滚动位置，退出课堂精准回到原学科与原关卡位置；
 // 5. 家长独立分区总览（总览与待办、学习报告、课程与工坊、作息守护、账号与隐私、声音自检），预览全程零污染。
 
-import { api, ApiError } from "./api.js?v=20261216a";
-import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261216d";
-import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261216a";
-import { stopAllAudio } from "./audio.js?v=20261216a";
-import { runPractice, runBattle, esc } from "./games.js?v=20261216a";
-import { playSfx, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261216a";
-import { mountEnglishQuest } from "./english_quest.js?v=20261216a";
-import { mountMathGym } from "./math_gym.js?v=20261216a";
-import { mountSoundCheckPanel } from "./sound_check.js?v=20261216a";
+import { api, ApiError } from "./api.js?v=20261216e";
+import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261216e";
+import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261216e";
+import { stopAllAudio } from "./audio.js?v=20261216e";
+import { runPractice, runBattle, esc } from "./games.js?v=20261216e";
+import { playSfx, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261216e";
+import { mountEnglishQuest } from "./english_quest.js?v=20261216e";
+import { mountMathGym } from "./math_gym.js?v=20261216e";
+import { mountSoundCheckPanel } from "./sound_check.js?v=20261216e";
 import {
   renderLessonVisual,
   bindVisualInteractions,
   renderStarRouteMap,
   renderAchievementBadges,
   renderParentRadarSVG,
-} from "./visuals.js?v=20261216b";
+} from "./visuals.js?v=20261216e";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");
@@ -460,7 +460,7 @@ function paintHome(d) {
     } else {
       headline = L.title;
       desc = `小云已经翻开今天的${L.subject}绘本啦，点一下就能开始。`;
-      sayLine = `${greeting()}，${nick}！今天我们一起看看${L.title}吧。`;
+      sayLine = `欢迎来到云学堂！今天我们一起翻开《${L.title}》的故事吧。`;
     }
     primaryBtnHtml = `<a class="btn go" data-start-primary href="#/lesson/${esc(L.id)}">开始学习　→</a>`;
   } else if (decision.kind === "review") {

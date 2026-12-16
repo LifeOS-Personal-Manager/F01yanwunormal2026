@@ -6,7 +6,7 @@
 // 4. 页面隐藏/锁屏（visibilitychange / pagehide）立即停止全部旧声音，返回后不突然续播，等首次手点恢复；
 // 5. 诊断信息仅保存在本机内存，绝不记录儿童原话、录音、完整 URL 或登录凭据。
 
-const APP_AUDIO_VER = "v3.8-a1";
+const APP_AUDIO_VER = "v3.9-neural-a1";
 
 let sharedCtx = null;
 let sharedMedia = null;

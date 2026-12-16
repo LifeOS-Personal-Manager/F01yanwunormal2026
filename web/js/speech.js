@@ -19,11 +19,11 @@ import {
   setSpeechActive,
   recordAudioDiagnostic,
   onAudioInterrupt,
-} from "./audio.js?v=20261216a";
+} from "./audio.js?v=20261216e";
 
 export { getSharedAudioCtx };
 
-export const VOICE_CACHE_VER = "v3.8-a1";
+export const VOICE_CACHE_VER = "v3.9-neural-a1";
 const EMOJI_RE = /[\u{10000}-\u{10FFFF}\u2600-\u27BF\uFE0F]/gu;
 const MAX_MEM_CACHE = 180;
 const MAX_RAW_CACHE = 180;
