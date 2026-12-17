@@ -15172,6 +15172,1644 @@
       "text": "12点半",
       "file": "pack/zh-CN_ffc7fd01b6256b1d.mp3",
       "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "4f2fb08410edafa1",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "想让游乐园秋千的吊臂来回自由摆动，顶梁挂轴应该选哪种零件？",
+      "file": "pack/zh-CN_4f2fb08410edafa1.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "78ae66e6937e75f5",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "把立柱固定在底座孔梁上，怎样连接才不会前后倾倒旋转？",
+      "file": "pack/zh-CN_78ae66e6937e75f5.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "7af7868ed4ef5268",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《认识梁销与稳固搭接：游乐园秋千架》的故事吧。",
+      "file": "pack/zh-CN_7af7868ed4ef5268.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b1eb3ef1069a13ed",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在零件盒里区分 7 孔直梁和 11 孔直梁，最准确的方法是什么？",
+      "file": "pack/zh-CN_b1eb3ef1069a13ed.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "927003f1e327ff78",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "两点固定防旋转。两根孔梁如果只插 1 颗黑销，一碰还是会像剪刀一样转动；并排或直角插满 2 颗黑销，门架立刻锁死纹丝不动！",
+      "file": "pack/zh-CN_927003f1e327ff78.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e4f8242b407bbc01",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《图标模块与顺序指令：声光旋转木马》的故事吧。",
+      "file": "pack/zh-CN_e4f8242b407bbc01.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "88a3c5aa659a4afb",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "程序就像排队开火车。在 SPIKE 图标模块里，最左边是黄色播放启动块，后面的积木从左往右一个接一个按顺序执行，绝不插队。",
+      "file": "pack/zh-CN_88a3c5aa659a4afb.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "34e4d59e5cb13947",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "数圆孔认孔梁。小颗粒科技梁没有凸点，靠圆孔连接。数一数梁上有几个圆孔，7 个孔就叫 7 孔直梁，弯成直角的是 L 型弯梁。",
+      "file": "pack/zh-CN_34e4d59e5cb13947.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "c60d2d7e6d82ea44",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：先猜动作再按运行。点运行前先手指着屏幕说出木马第一步和第二步做什么；再试着把欢呼音效挪到电机前面，听听顺序发生了什么变化！",
+      "file": "pack/zh-CN_c60d2d7e6d82ea44.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "bc20ec1317f9c251",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "搭建与积木拼接四步曲。把电机插集线器 A 口、灯阵插 B 口。依次拼上：黄色启动、紫色笑脸灯、蓝色电机转 3 秒、粉色欢呼音效。",
+      "file": "pack/zh-CN_bc20ec1317f9c251.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "6836735ce02de06c",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：搭游乐园秋千架。拿 4 根 11 孔梁和 L 型弯梁用双黑销锁紧立柱顶梁，正中间穿 1 颗灰光滑销挂上 7 孔梁秋千椅，推一推看能荡几下！",
+      "file": "pack/zh-CN_6836735ce02de06c.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "054ae30b6b71b887",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "黑销紧，灰销转。黑色摩擦销身上有小凸脊，插进孔梁紧紧咬住不晃动；灰色光滑销滑溜溜的，专门用来做会摆动的秋千挂轴。",
+      "file": "pack/zh-CN_054ae30b6b71b887.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "236c9ce2bbba4216",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "如果把“粉色欢呼音效”放在“蓝色电机旋转”的前面，会发生什么？",
+      "file": "pack/zh-CN_236c9ce2bbba4216.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "2f03326d529b7fc8",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "认准四大彩色图标家族。黄色管启动与等待，紫色管彩色灯阵亮图案，粉色管喇叭放音效，蓝色管电机顺时针或逆时针转动。",
+      "file": "pack/zh-CN_2f03326d529b7fc8.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "dc55cce291fd9e85",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "想让旋转木马转一会儿自动停下，蓝色转动积木后面应该接什么？",
+      "file": "pack/zh-CN_dc55cce291fd9e85.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "cc8a36ab0572ae62",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "SPIKE 横向图标模块程序是按什么方向依次执行的？",
+      "file": "pack/zh-CN_cc8a36ab0572ae62.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "42d23dcff13d2221",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《智能集线器与电机：游乐园迎宾大门》的故事吧。",
+      "file": "pack/zh-CN_42d23dcff13d2221.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "7c1d16af87c84dbe",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "机器人的大脑与肌肉。智能集线器负责思考和供电，侧面的 A、B 接口用来连外设；角位置电机就是机器人的肌肉，能精确转出指定角度。",
+      "file": "pack/zh-CN_7c1d16af87c84dbe.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "1a358930406780d9",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "你把 11 孔梁门杆插在 A 口电机上，按下启动键后，门杆没有往上抬，反而往桌面上压过去发出咔咔声！第一步该怎么做？",
+      "file": "pack/zh-CN_1a358930406780d9.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "17da3d5574f0cae6",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "迎宾大门稳稳抬起 90 度，小人仔顺利入园后又轻轻落杆归位，排障满分！",
+      "file": "pack/zh-CN_17da3d5574f0cae6.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "3233f323a3c81287",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在乐高 SPIKE 机器人里，相当于机器人“大脑和心脏”的部件是哪一个？",
+      "file": "pack/zh-CN_3233f323a3c81287.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "1aa045dc1abded47",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "方向改对啦！现在你想让水平关着的门杆刚好竖直立起来放小人仔进门，电机应该转多少圈？",
+      "file": "pack/zh-CN_1aa045dc1abded47.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "ed025a12c6d22612",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《三角形稳固高塔与三维空间方位》的故事吧。",
+      "file": "pack/zh-CN_ed025a12c6d22612.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "f6337f3192179019",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "水平栏杆向上抬起变成竖直状态，电机需要旋转多少角度？",
+      "file": "pack/zh-CN_f6337f3192179019.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "04e977f0e8e6014a",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "四边形易歪，三角形稳如山。用 4 根梁拼成正方形框，从侧面轻轻一推就会歪成平行四边形；只要在对角斜加 1 根梁分成两个三角形，立刻推不动！",
+      "file": "pack/zh-CN_04e977f0e8e6014a.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "9481c77bbc70aeb1",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "安装大门栏杆到角位置电机前，先对准电机圆盘上的“零点小三角”有什么好处？",
+      "file": "pack/zh-CN_9481c77bbc70aeb1.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "21efd165caef53de",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "装门杆前先对齐零点小三角。仔细看电机旋转盘上有一个小三角记号！先把小三角对准底座圆点刻度，再把 11 孔梁门杆水平装上去，角度才不会歪。",
+      "file": "pack/zh-CN_21efd165caef53de.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "1b832f44b39dd434",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "防堵转保护铁律。抬起门杆只需要转四分之一圈（0.25 圈即 90 度）。如果方向设反把门杆往桌面上硬砸，要立刻按停止键改方向，不能硬掰电机。",
+      "file": "pack/zh-CN_1b832f44b39dd434.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "86492c32ecfe0aca",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "乐高黄金斜撑口诀：横4竖3斜5。斜梁怎么对准孔位不别劲？从直角孔往横数 4 格、往竖数 3 格，斜跨上去第 5 格圆孔刚好严丝合缝锁成直角三角形！",
+      "file": "pack/zh-CN_86492c32ecfe0aca.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "ff95f67ab7349ae9",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：迎宾大门开合调试。电机插 A 口，编写“抬杆 0.25 圈 → 等待 2 秒让小人仔通过 → 反向落杆 0.25 圈”，并在任务板块完成联调打卡！",
+      "file": "pack/zh-CN_ff95f67ab7349ae9.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "87a7d8f818d1539c",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "三维空间六方位与下重上轻。看立体图纸要分清前后、左右、上下。搭高塔时底座要宽，并把最重的集线器压在塔底降低重心，晃动桌面也不会倒。",
+      "file": "pack/zh-CN_87a7d8f818d1539c.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e24a22404d6dcce2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "一个用灰销拼成的正方形木框左右摇晃严重，最少加几根斜梁就能让它彻底稳固？",
+      "file": "pack/zh-CN_e24a22404d6dcce2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "701c785153378233",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：25厘米抗震信号塔。用 11 孔和 15 孔梁搭带斜撑的三角桁架高塔，集线器压底、塔顶装闪烁航标灯，放上一本厚词典做承重挑战！",
+      "file": "pack/zh-CN_701c785153378233.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "76cb9c4906cb6811",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "搭建 25 厘米高的信号发射塔时，沉甸甸的智能集线器放在哪里最不容易翻倒？",
+      "file": "pack/zh-CN_76cb9c4906cb6811.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "1cec75a84021c77f",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "和爸爸玩“隔书听指令盲搭”时，说清一块积木的位置需要指明哪三个维度？",
+      "file": "pack/zh-CN_1cec75a84021c77f.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "c57f3c30ce7d8d2b",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "电动伸缩门之所以能一拉就伸长、一推就缩拢，巧妙利用了哪种结构的变形特点？",
+      "file": "pack/zh-CN_c57f3c30ce7d8d2b.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "ddda8fa119497043",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "观察高压电线铁塔、跨江大桥桁架和自行车车架，它们共同利用了哪种图形的稳定性？",
+      "file": "pack/zh-CN_ddda8fa119497043.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "2adc2afa93403661",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《轮轴减摩与对称小车底盘》的故事吧。",
+      "file": "pack/zh-CN_2adc2afa93403661.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "23296313a5ce7cbe",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "用乐高孔梁拼不别劲的直角三角形斜撑，最经典的孔距搭配是哪一组？",
+      "file": "pack/zh-CN_23296313a5ce7cbe.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a9b54782a7463ee0",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "小车装好车轮后，用手拨动车轮觉得很紧、松手立刻停死，最可能是什么原因？",
+      "file": "pack/zh-CN_a9b54782a7463ee0.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "31123ebee1db8174",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "十字轴带轮转，圆孔让轴穿。十字形的车轴穿过孔梁圆孔，两端插紧车轮十字孔，这样两只车轮就能带着十字轴在圆孔里轻快旋转。",
+      "file": "pack/zh-CN_31123ebee1db8174.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b8a9b1bfedac2982",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "无动力小车从斜坡滑下后总是往左边拐大弯，最应该先检查哪里？",
+      "file": "pack/zh-CN_b8a9b1bfedac2982.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "012f7aae51cc1df5",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：斜坡滑行对比大赛。搭一辆对称四轮或双轮滑橇底盘，用书本垫一块斜坡，分别测试“夹紧轴套 vs 留微缝”和“装橡胶胎 vs 拆掉橡胶胎”谁滑得又直又远！",
+      "file": "pack/zh-CN_012f7aae51cc1df5.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b0e55396ecd6940b",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在光滑瓷砖地板上起步时，给塑料轮毂套上黑色橡胶轮胎皮的主要作用是什么？",
+      "file": "pack/zh-CN_b0e55396ecd6940b.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "3620d06ceaac9a58",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "左右镜像对称与居中配重。左车架和右车架就像照镜子一样对称，车轮孔位必须对齐同一排；沉重的集线器要装在底盘正中央，左右轮压地力量才均匀不跑偏。",
+      "file": "pack/zh-CN_3620d06ceaac9a58.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "dfc4b8991af49987",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "车轴穿过车架孔梁圆孔后，在两侧卡上黄色或灰色小轴套的作用是什么？",
+      "file": "pack/zh-CN_dfc4b8991af49987.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "67c570699b35b934",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "安装电机连接线到底盘上时，哪项习惯是合格小工程师必须遵守的？",
+      "file": "pack/zh-CN_67c570699b35b934.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e33e13a5581b524d",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "双驱动轮小车为了在地面站稳，通常在车尾底部加一颗光滑圆顶滑橇或万向钢球轮，这构成了什么支撑？",
+      "file": "pack/zh-CN_e33e13a5581b524d.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "abdd741374c6c7da",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "黄金手感：轴套留一张纸的微缝。轴套用来防止车轴左右滑脱。如果把左右轴套死死捏紧夹住孔梁，摩擦力会刹住车轴；留出 0.5 毫米微缝，手指一弹能空转好几秒！",
+      "file": "pack/zh-CN_abdd741374c6c7da.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "97442a09b6764fd7",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《词语模块初识：会眨眼的表情机器人》的故事吧。",
+      "file": "pack/zh-CN_97442a09b6764fd7.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a27f8c3cd5f1bf21",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "直到结束 vs 开始播放。“播放音效直到结束”会等声音唱完才走下一行；而“开始播放音效”一声令下立刻同时往下走，能让机器人一边叫一边眨眼！",
+      "file": "pack/zh-CN_a27f8c3cd5f1bf21.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "68ea78f84d5a082c",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "明明拼了“睁眼图案”和“闭眼图案”两块积木，运行后却只看见最后一张图，没看见眨眼，为什么？",
+      "file": "pack/zh-CN_68ea78f84d5a082c.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "6511b93166e2fbc5",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在 SPIKE 词语模块编程界面中，纵向排列的程序积木是按什么顺序运行的？",
+      "file": "pack/zh-CN_6511b93166e2fbc5.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "c255019346b8d005",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "想让机器小狗“一边播放汪汪叫声，一边同时摇动耳朵电机”，声音积木该选哪一块？",
+      "file": "pack/zh-CN_c255019346b8d005.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "98868ff614e1b3c8",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "眨眼动画的秘密：快切帧加等待。先显示“睁眼笑脸”等 1 秒，再切换成“闭眼横线”等 0.15 秒，再切回“睁眼笑脸”！如果漏掉中间的等待块，电脑瞬间闪过人眼根本看不见！",
+      "file": "pack/zh-CN_98868ff614e1b3c8.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e5dc4e3e371d7d7f",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：三表情电子宠物秀。搭一只大眼睛桌面小宠物，用词语模块编排“开心笑脸打招呼 → 快速眨眼 → 困了打哈欠”15 秒表演秀展示给家人看！",
+      "file": "pack/zh-CN_e5dc4e3e371d7d7f.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a52a119c69fdf5c0",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "从横向图标升级纵向词语模块。词语模块和 Scratch 一样从上往下拼接！每块积木自带清晰中文和数字输入框，能精确写出等待 0.15 秒或指定音调。",
+      "file": "pack/zh-CN_a52a119c69fdf5c0.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "20099008a4501c04",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《电机方向速度与循环：巡逻机械哨兵》的故事吧。",
+      "file": "pack/zh-CN_20099008a4501c04.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "2e785673daa0bd05",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "开机第一步：先回 0 度立正。正式巡逻前先加一行“电机最短路径转到位置 0 度”，就像士兵先立正对齐，防止上一次停歪导致电线越缠越紧。",
+      "file": "pack/zh-CN_2e785673daa0bd05.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "bc6ee3fd43d91c0b",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：搭建雷达巡逻哨兵。在 A 口电机上装一根 7 孔梁雷达天线，先验证 90 度、180 度、360 度实际转角，再跑通自动回零加 5 次往返巡逻程序！",
+      "file": "pack/zh-CN_bc6ee3fd43d91c0b.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "cc8d4cf15bb9dd30",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "电机旋转 1 整圈是 360 度，如果想让雷达天线刚好转半圈（掉头朝后），度数应该填多少？",
+      "file": "pack/zh-CN_cc8d4cf15bb9dd30.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "286deb9efb21d632",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "为什么每次程序启动开头，推荐先写一句“电机最短路径转到位置 0 度”？",
+      "file": "pack/zh-CN_286deb9efb21d632.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "4dbe1e65a35cff98",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "把“左转 90 度 → 右转 90 度”放进“重复 5 次”循环积木里，雷达天线一共会左右往返摆动几回合？",
+      "file": "pack/zh-CN_4dbe1e65a35cff98.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "542e0c50301bd6ba",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "想让巡逻哨兵只要通着电就一直不停地左右扫描，应该把“重复 5 次”换成哪块积木？",
+      "file": "pack/zh-CN_542e0c50301bd6ba.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "73f586e7ef877a1c",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "测试新搭建的机械摇臂时，第一次通电把电机速度设为多少最安全？",
+      "file": "pack/zh-CN_73f586e7ef877a1c.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "43d4489364d3e213",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "电机三参数：方向、速度与度数。在词语模块里，电机转 1 整圈等于 360 度，转半圈是 180 度，转直角是 90 度；速度填 30% 稳重慢转，填 90% 飞快旋转。",
+      "file": "pack/zh-CN_43d4489364d3e213.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "fecda8c3c417d536",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "循环大嘴巴：把重复动作吞进去。把“顺时针转 90 度 → 等 0.5 秒 → 逆时针转 90 度 → 等 0.5 秒”塞进橙色“重复 5 次”积木大嘴巴里，代码瞬间清爽好改！",
+      "file": "pack/zh-CN_fecda8c3c417d536.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a02a0f82701ea4b7",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《双轮差速小车：镜像修正与正方形巡航》的故事吧。",
+      "file": "pack/zh-CN_a02a0f82701ea4b7.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "432c6f9c8d3e2986",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "循环里只写了“顺时针转 90 度”，没有写“逆时针转 90 度”，重复 4 次后雷达天线总共转了多少？",
+      "file": "pack/zh-CN_432c6f9c8d3e2986.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a700b22297545ba5",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "差速转弯的两种绝招。一轮转、一轮停，小车绕着停住的轮子画弧拐弯；左轮前转、右轮倒转，小车就能站在原地干净利落地自转 90 度！",
+      "file": "pack/zh-CN_a700b22297545ba5.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "22ff60febec0c534",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "面对面电机的转向小秘密。左右两个驱动电机背靠背装在车架两侧时，朝向刚好相反！如果单独让两个电机都顺时针转，一只轮往前、一只轮往后，小车就会原地转圈！",
+      "file": "pack/zh-CN_22ff60febec0c534.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "467b990b20c8806f",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "双轮表情小车沿着地板砖稳稳走完 4 条直边与 4 个直角，精准停回起点线！",
+      "file": "pack/zh-CN_467b990b20c8806f.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e5bceb69cfde556f",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "双轮差速小车想站在圆心“原地快速右转”，左右两个车轮应该怎么配合？",
+      "file": "pack/zh-CN_e5bceb69cfde556f.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "36aa8aafd2fde830",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "直行调通啦！接着跑“重复 4 次：直行 2 圈 + 原地右转 0.60 圈”画正方形，却发现每次拐弯都拐过头了（大于 90 度），该怎么微调？",
+      "file": "pack/zh-CN_36aa8aafd2fde830.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "cb39321cd505c5f6",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "左轮接 A 口、右轮接 B 口，但点了“向前直行”小车却笔直往后倒车，最简单的修正办法是什么？",
+      "file": "pack/zh-CN_cb39321cd505c5f6.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "d5f7241e360a9fc6",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "粉色“运动电机组”一键直行。在 SPIKE 里使用“设置运动电机为 A+B”，系统会自动把左轮逆时针、右轮顺时针配合成笔直前进，不用自己算正反啦！",
+      "file": "pack/zh-CN_d5f7241e360a9fc6.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "1762a9a171eeb0db",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "用循环指令控制双轮小车走完一个闭合正方形，循环次数和每次转弯角度分别是多少？",
+      "file": "pack/zh-CN_1762a9a171eeb0db.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a4e44329368b6514",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "双轮小车搭好啦！你写了让 A 电机和 B 电机都“顺时针转 2 圈”，结果小车根本没往前走，而是在原地滴溜溜打转！为什么？",
+      "file": "pack/zh-CN_a4e44329368b6514.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "79dd11954e361c34",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：在客厅走出闭合正方形。左轮接 A、右轮接 B，用“重复 4 次：直行 2 圈 → 原地右转约 0.48 圈”，对照地板砖微调转弯圈数，让小车精准跑回起点！",
+      "file": "pack/zh-CN_79dd11954e361c34.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "13285f10987d60d4",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《六轴陀螺仪：体感方向盘与冲坡小车》的故事吧。",
+      "file": "pack/zh-CN_13285f10987d60d4.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "15f516fe1c0956a4",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "藏在集线器里的平衡感。就像我们闭着眼睛坐电梯也能感觉到升降和歪斜一样，集线器内置了六轴陀螺仪与加速度计，时刻感知车身姿态。",
+      "file": "pack/zh-CN_15f516fe1c0956a4.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b7ae9e037846a0b5",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "不往 A/B 端口插任何外部传感器，智能集线器自己能感知到下面哪种动作？",
+      "file": "pack/zh-CN_b7ae9e037846a0b5.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "06b6fb5642461f18",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：摇晃唤醒冲坡车。让双轮小车开机先显示呼呼睡觉表情；轻轻摇晃集线器立刻瞪大眼出发，爬上书本斜坡自动变加油表情提速冲顶！",
+      "file": "pack/zh-CN_06b6fb5642461f18.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "cc8fe768c7412857",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "制作“摇晃集线器电子骰子”时，应该选用哪个黄色事件启动块？",
+      "file": "pack/zh-CN_cc8fe768c7412857.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "1a64709fba0b7418",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "双轮小车从平地开上 20 度上坡木板时，车头高、车尾低，陀螺仪会检测到哪种姿态？",
+      "file": "pack/zh-CN_1a64709fba0b7418.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "cac12d3590af63ea",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《杠杆省力原理与平行连杆机械爪》的故事吧。",
+      "file": "pack/zh-CN_cac12d3590af63ea.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a6b0d87eecff2afc",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "认识抬头、低头与左右倾。车头往上翘叫“抬头（俯仰）”，车头朝下俯冲叫“低头”；车身往左歪叫“左倾（翻滚）”，往右歪叫“右倾”，晃一晃还能触发“被摇晃”事件！",
+      "file": "pack/zh-CN_a6b0d87eecff2afc.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a189d002f8d596dd",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "两种超酷体感玩法。玩法一：双手握着集线器当体感方向盘遥控桌面转向架；玩法二：小车开上斜坡检测到“抬头”立刻自动提速到 80% 大马力冲坡！",
+      "file": "pack/zh-CN_a189d002f8d596dd.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b1948ed3337e34d5",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "机械爪合拢后夹光滑纸杯老是往下滑脱，哪种改装最管用？",
+      "file": "pack/zh-CN_b1948ed3337e34d5.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "51b5c6f19fb17a66",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "杠杆三兄弟：支点、动力臂与阻力臂。绕着转动的灰销叫“支点”。把支点挪得离重物越近、离我们手按的地方越远（动力臂大于阻力臂），撬起重物就越省力！",
+      "file": "pack/zh-CN_51b5c6f19fb17a66.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "7037f64660d6fa05",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "双齿轮同步螃蟹钳。把两个一样大的 20 齿齿轮并排咬合：电机带动左齿轮顺时针往里收，右齿轮天生逆时针跟着往里收，两只L型爪就完美同步合拢啦！",
+      "file": "pack/zh-CN_7037f64660d6fa05.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "f0eddfbddf742c79",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "用一根 15 孔长梁撬起沉重的集线器，把灰销“支点”放在哪里最省力？",
+      "file": "pack/zh-CN_f0eddfbddf742c79.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e2db2b0deb58e0a4",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "生活中的指甲刀、羊角锤拔钉子属于省力杠杆；那我们吃饭用的“筷子”和夹小零件的“镊子”属于什么？",
+      "file": "pack/zh-CN_e2db2b0deb58e0a4.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "f63caa9d61727ff4",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "机械爪只装了 1 个电机，怎样让左右两只钳爪同时向中间对称合拢？",
+      "file": "pack/zh-CN_f63caa9d61727ff4.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "140940d54422ee18",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "爪尖套橡胶，夹杯不打滑。光滑塑料梁直接夹纸杯很容易滑掉。在左右爪尖各套两颗黑色橡胶轴套增大摩擦，再用“按秒持续施力”柔和夹紧，空纸杯稳稳提起！",
+      "file": "pack/zh-CN_140940d54422ee18.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "9a2cb8a12cb677c3",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "想让机械爪夹住纸杯在空中保持高度水平不歪斜，进阶结构通常采用几连杆平行机构？",
+      "file": "pack/zh-CN_9a2cb8a12cb677c3.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "f9dbc76670f0c233",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "程序控制机械爪夹住大小不一的物品时，哪种电机积木写法不容易因为硬转过头而崩开齿轮？",
+      "file": "pack/zh-CN_f9dbc76670f0c233.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "9879e95cae640e4e",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：桌面垃圾分类机械手。先搭可移动支点杠杆尺验证 1 翘 3，再拼好单电机双齿轮同步机械爪，把红色和绿色积木块分别夹进对应的分类盒！",
+      "file": "pack/zh-CN_9879e95cae640e4e.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "04379d33df9fde3e",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《大小齿轮啮合：加速风扇与减速爬坡车》的故事吧。",
+      "file": "pack/zh-CN_04379d33df9fde3e.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "3f0df0b6ce4bb158",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "大带小：加速旋风（1 圈变 3 圈）。电机装 36 齿大齿轮，带动 12 齿小齿轮：大轮每转 1 圈，小轮要飞快转 3 圈！速度翻 3 倍但力气变小，最适合做小风扇和陀螺发射器。",
+      "file": "pack/zh-CN_3f0df0b6ce4bb158.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "6bf49d0880123f18",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "主动轮是 36 齿大齿轮（顺时针转 1 圈），直接啮合的 12 齿小齿轮会怎么转？",
+      "file": "pack/zh-CN_6bf49d0880123f18.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "f40e7f192822ed05",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《事件等待与如果…那么：智能信号道闸》的故事吧。",
+      "file": "pack/zh-CN_f40e7f192822ed05.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "998264dbec08e5d7",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "小带大：减速大力士（力气翻 3 倍）。反过来电机装 12 齿小齿轮，带动车轮轴上的 36 齿大齿轮：小轮转 3 圈车轮才慢悠悠转 1 圈，但扭力猛增 3 倍，轻松推着重物爬上 35 度陡坡！",
+      "file": "pack/zh-CN_998264dbec08e5d7.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "77ce07206b8760be",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：双边加固爬坡越野车。在孔梁上隔 1 空孔装好 12 齿带 36 齿减速箱，外面再扣一根平行孔梁双边夹持防打齿，和直驱小车比赛爬三本厚书搭的陡坡！",
+      "file": "pack/zh-CN_77ce07206b8760be.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "44d22308dedbbe26",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "小车爬 35 度书本陡坡时动力不足停在半坡，应该怎样改装电机到车轮的齿轮组？",
+      "file": "pack/zh-CN_44d22308dedbbe26.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b6a6b3bc90696c5c",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "两轮咬合反向转，三个齿轮首尾同。接在电机上的叫“主动轮”，被带着转的叫“从动轮”。两个齿轮直接咬合转向必定相反；中间再夹一颗惰轮，首尾两轮就变回同向啦！",
+      "file": "pack/zh-CN_b6a6b3bc90696c5c.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "ab97d9930ebdb739",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "爬坡车用力时齿轮发出“咔咔咔”跳齿打滑声，除了核对孔距，结构上最有效的加固方法是什么？",
+      "file": "pack/zh-CN_ab97d9930ebdb739.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a64971c8a974627a",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "聪明等待：等待直到条件成立。“等待 3 秒”不管三七二十一傻等；而“等待直到距离小于 12 厘米”像机灵的守门员，平时静静候命，火车一靠近瞬间触发动作！",
+      "file": "pack/zh-CN_a64971c8a974627a.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e0585c67016b4c5d",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "如果…那么…否则二选一岔路口。菱形槽里塞进判断问题：如果“距离小于 12 厘米”成立，就走上面的落杆红灯分支；否则走下面的抬杆绿灯分支。",
+      "file": "pack/zh-CN_e0585c67016b4c5d.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a728e3a47eb392f7",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在无限循环里，检测到有车靠近时想让栏杆“落平到 90 度并保持住”，应该选哪块电机积木？",
+      "file": "pack/zh-CN_a728e3a47eb392f7.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "ddf47805451b41b2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "必考排障：为什么外面要套无限循环？。如果只写一个“如果…那么”不套无限循环，集线器只在开机第 0.01 秒看一眼传感器就下班啦！套上无限循环才会每秒不停巡检！",
+      "file": "pack/zh-CN_ddf47805451b41b2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "fc339dd2858d3604",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "想做一辆“通电停在起跑线不动，一看到绿旗挥过就立刻全速冲刺”的赛车，最简洁的写法是什么？",
+      "file": "pack/zh-CN_fc339dd2858d3604.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "9e06beeefae3ab44",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "小朋友写了【当启动时 → 如果看到红色那么鸣笛】，没套循环。开机后再把红积木放到传感器前却不响，为什么？",
+      "file": "pack/zh-CN_9e06beeefae3ab44.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "fde4253df18773ae",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：智能铁路道口栏杆。电机插 A 控道闸杆、传感器插 B 看轨道。循环内用“转到位置 90 度 / 0 度”代替“顺时针转 90 度”，防止栏杆一直狂甩成螺旋桨！",
+      "file": "pack/zh-CN_fde4253df18773ae.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "dac42791f2232017",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在 `如果 <距离 < 15 厘米> 那么 [急停亮红灯] 否则 [直行亮绿灯]` 程序中，当前方 40 厘米空无一物时，机器人做什么？",
+      "file": "pack/zh-CN_dac42791f2232017.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "d998bc7f58908951",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在程序流程图里，通常用什么形状的框来表示“条件判断（是 / 否分叉）”？",
+      "file": "pack/zh-CN_d998bc7f58908951.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "fbeb27246617200e",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "想让智能小车区分“红灯停、黄灯慢速、绿灯全速”三种情况，该怎么组合条件积木？",
+      "file": "pack/zh-CN_fbeb27246617200e.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "d9203a1ddafde7f1",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "超声波测距：像小蝙蝠一样防撞。车头朝前的距离传感器发射超声波测回音：发现前方小于 15 厘米有水瓶，立刻刹车、弹出惊讶大眼表情，后退半圈再右转 90 度绕开！",
+      "file": "pack/zh-CN_d9203a1ddafde7f1.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b7185c857c700575",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "朝下看路牌：离地 1 厘米最抗干扰。车头底部朝下装颜色传感器，离地面大约 1 块薄砖高度（1 厘米），既不会蹭地，又能挡住客厅顶灯杂光，认色又快又准！",
+      "file": "pack/zh-CN_b7185c857c700575.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "8c67dcb70237481e",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末毕业路演：客厅全自动挑战道。在地板贴一条黄减速带和一条红终点线，中间摆两个水瓶障碍，放手让智能车一次跑通全程，并录制 30 秒小工程师毕业讲解视频！",
+      "file": "pack/zh-CN_8c67dcb70237481e.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "18882866e0780b25",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《毕业旗舰：双轮表情避障与识色智能车》的故事吧。",
+      "file": "pack/zh-CN_18882866e0780b25.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "461896cf55f3f3e2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "智能小车笑眯眯地以 50% 速度出发啦！底盘朝下的颜色传感器刚压上地板上的“黄色学校减速带”，程序该怎么响应？",
+      "file": "pack/zh-CN_461896cf55f3f3e2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "95d8c22fdac625f0",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "绕过水瓶后，小车顺利压上红色终点胶带，稳稳刹停、播放胜利音乐并亮起安心睡觉表情，一年级旗舰大考完美通关！",
+      "file": "pack/zh-CN_95d8c22fdac625f0.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "74be2e047bfea808",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "多状态智能驾驶总逻辑。在无限循环里按安全优先级排好：第一优先查前方障碍防撞；没障碍再看地面颜色——黄胶带 25% 慢速过学校、红胶带停稳打呼噜、白地面 50% 笑脸巡航！",
+      "file": "pack/zh-CN_74be2e047bfea808.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "fe9f57719aea6226",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "把颜色传感器朝下安装在车头底部识别地面彩色胶带时，探头离地面多高最准确抗干扰？",
+      "file": "pack/zh-CN_fe9f57719aea6226.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "03028a20e039c4a2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《箱体框架与蜗轮自锁：港口开合吊桥》的故事吧。",
+      "file": "pack/zh-CN_03028a20e039c4a2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "f53e2af82af96f17",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "驶出减速带后，车头距离传感器突然发现正前方 12 厘米处立着一个矿泉水瓶！怎样才能优雅脱困不卡死？",
+      "file": "pack/zh-CN_f53e2af82af96f17.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a2b1a1edd060f0d2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "避障小车检测到前方 12 厘米有墙时，为什么推荐“先倒车半圈、再原地转弯”，而不是贴着墙直接拐？",
+      "file": "pack/zh-CN_a2b1a1edd060f0d2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "8d6081dda7f14539",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "口字框梁：三维立体抗扭箱体。单层扁平车架吊重物时容易像麻花一样扭曲。使用 5×7 口字框梁配合横竖交叉黑销搭成立体箱体，上下左右四个面互相撑住，坚固十倍！",
+      "file": "pack/zh-CN_8d6081dda7f14539.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "705cb923081f5997",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在同一个无限循环里同时判断“前方防撞急停”和“地面白色加速直行”，应该把哪个判断放在最前面第一优先级？",
+      "file": "pack/zh-CN_705cb923081f5997.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "6510657591cb9f40",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：搭建二年级港口开合吊桥。把蜗杆夹在口字框梁两壁之间防窜动，上方咬合桥面转轴上的 24 齿齿轮，通电升起吊桥 60 度后关电，用手轻轻按一按验证自锁神力！",
+      "file": "pack/zh-CN_6510657591cb9f40.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "28ab1ead93871624",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "断电防坠落的安全工程。电梯、起重机和开合吊桥最怕停电时轰隆砸下来。有了蜗轮蜗杆机械自锁，哪怕吊桥升到半空拔掉电池，桥面也能稳稳悬停在空中！",
+      "file": "pack/zh-CN_28ab1ead93871624.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "ef6cc5f373347475",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "安装蜗杆轴穿过口字框梁时，为什么蜗杆两端要紧贴框梁内壁或加轴套限位？",
+      "file": "pack/zh-CN_ef6cc5f373347475.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "526b77f9f478f4f4",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "蜗轮蜗杆的单向自锁魔法。螺旋状的“蜗杆”咬合 24 齿齿轮：电机带蜗杆转 24 圈，齿轮才慢而有力地转 1 圈；更神奇的是，用手去压吊桥桥面，齿轮根本推不动蜗杆！",
+      "file": "pack/zh-CN_526b77f9f478f4f4.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "d630e9b5122303ef",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "电机带动单头蜗杆旋转 1 整圈，与之啮合的 24 齿大齿轮会转多少？",
+      "file": "pack/zh-CN_d630e9b5122303ef.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "467ab4f13e586f29",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "相比单根扁平直梁，二年级竞赛与重型机械底座普遍采用“口字框梁箱体结构”的核心优势是什么？",
+      "file": "pack/zh-CN_467ab4f13e586f29.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "59fdb7452e9c0e22",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "港口开合吊桥升到半空时如果突然断电，哪种传动机构能靠机械自锁牢牢托住桥面不砸下来？",
+      "file": "pack/zh-CN_59fdb7452e9c0e22.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "fc9f2d5f8915dd68",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "吊桥降落到底时，为了防止电机多转半圈把桥面压断，桥墩下方应该设计什么结构？",
+      "file": "pack/zh-CN_fc9f2d5f8915dd68.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "8a06ecab5c0c2eb1",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《变量防抖计分与广播多任务协同》的故事吧。",
+      "file": "pack/zh-CN_8a06ecab5c0c2eb1.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b2560b4cb09fc800",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "广播消息：总指挥的一声哨响。当车数满 3 辆时发送“广播：升桥维护”！灯光脚本、音响脚本和电机脚本同时拥有“当接收到升桥维护”帽子块，听到哨响立刻分头并行工作！",
+      "file": "pack/zh-CN_b2560b4cb09fc800.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "8295cfc15c6d4826",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "如果开机第一行忘了写“将变量【得分】设为 0”，第二次再运行游戏时可能会发生什么？",
+      "file": "pack/zh-CN_8295cfc15c6d4826.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a990c1e59152a3bc",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "防重复刷分神技：等车走完再数下一辆。小车经过传感器需要半秒钟，如果不加拦截，循环会在半秒内狂加几十次分！加分后立刻写一句“等待直到距离大于 15 厘米”，确保一车只记 1 分！",
+      "file": "pack/zh-CN_a990c1e59152a3bc.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "ba0ece0a5b132c1a",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "变量就像贴了名字的记分小抽屉。新建变量“通过车数”，开机先清零设为 0；每当传感器检测到一辆小车经过，就执行“将通过车数增加 1”并在点阵屏亮出新数字！",
+      "file": "pack/zh-CN_ba0ece0a5b132c1a.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "8a19310ceed9f68b",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "想在口字框梁的正面和侧面同时锁紧垂直立柱，这种横竖方向交叉插销的技巧叫什么？",
+      "file": "pack/zh-CN_8a19310ceed9f68b.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "cac0c66dff9e14d3",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在 SPIKE 编程中，“广播消息”积木最大的本领是什么？",
+      "file": "pack/zh-CN_cac0c66dff9e14d3.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e3b229dc577142ee",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：计分通行道闸挑战。把距离传感器摆在车道旁，用手推玩具车依次经过 3 次，观察屏幕精准跳出 1、2、3，第 3 辆过完瞬间触发声光广播警报！",
+      "file": "pack/zh-CN_e3b229dc577142ee.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "8b31519a9ceaf88c",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《多外设协同：智慧港口互锁与自动分拣站》的故事吧。",
+      "file": "pack/zh-CN_8b31519a9ceaf88c.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "eb1d59cf0f2c4895",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "只推了 1 辆玩具车慢慢经过距离传感器，屏幕上的【通过车数】却一下跳到了 28！漏掉了哪句关键积木？",
+      "file": "pack/zh-CN_eb1d59cf0f2c4895.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "ad0314056e9124fc",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "多外设端口规划表先行。外设一多最怕插错口！动手前先定规矩：A 口接汽车护栏电机，B 口接吊桥升降电机，C 口接航道传感器看轮船，D 口接力传感器应急按钮。",
+      "file": "pack/zh-CN_ad0314056e9124fc.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "34963af9ff200838",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：四外设联调或双色分拣台。对照端口表接好所有线缆，故意测试“船过之后先降平吊桥、再抬开汽车护栏”的完整闭环，体验真正系统工程师的严谨感！",
+      "file": "pack/zh-CN_34963af9ff200838.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "a723cd959e9815cb",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "智慧港口护栏吊桥安全互锁、红蓝货物百发百中入仓，二年级多外设协同圆满通关！",
+      "file": "pack/zh-CN_a723cd959e9815cb.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "04e093b1cfe5d3b2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "C 口距离传感器发现一艘大货轮正驶向吊桥！此时桥头还有小汽车开过来，A 口护栏电机和 B 口吊桥电机应该按什么安全顺序动作？",
+      "file": "pack/zh-CN_04e093b1cfe5d3b2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "8c437e51f1f14ae2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "自动分拣传送带的延迟小妙招。在分拣流水线上，颜色传感器看到红积木的位置离后方拨杆还有一段距离；必须先“等待 0.8 秒”等红积木刚好走到拨杆口再挥杆分拣！",
+      "file": "pack/zh-CN_8c437e51f1f14ae2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "d899127ca6c3d5eb",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "货轮卸下红、蓝集装箱积木上了传送带！颜色传感器装在入口，分拣拨杆装在 8 厘米后的出口。传感器刚看到红色就立刻挥拨杆，结果扑了个空！怎么调？",
+      "file": "pack/zh-CN_d899127ca6c3d5eb.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "07b90ca6c1bed753",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "连接 4 个外设（双电机 + 双传感器）到集线器 A/B/C/D 端口时，哪项做法能最快排查“张冠李戴动作乱套”？",
+      "file": "pack/zh-CN_07b90ca6c1bed753.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e0863a43dfe7f8fb",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "传送带速度从 30% 提速到 60%（快了一倍）后，原来“看到颜色等待 0.8 秒再挥拨杆”的延迟时间应该怎么调？",
+      "file": "pack/zh-CN_e0863a43dfe7f8fb.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "f62dfc0b6782fca5",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "轮船顺利驶过开合吊桥后，恢复公路通车的正确安全解锁顺序应该是哪一个？",
+      "file": "pack/zh-CN_f62dfc0b6782fca5.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "46e7e78fe77714c9",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "拒绝面条代码：封装红色自制积木。竞赛场上要直行十几次，每次都拖三四块积木太乱啦！点击“自制积木”，新建一个带参数 `前进厘米(距离, 速度)`，以后一行就能调用！",
+      "file": "pack/zh-CN_46e7e78fe77714c9.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "c66dcea3d3208eb2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《C1 进阶：自制积木函数与 Python 初识》的故事吧。",
+      "file": "pack/zh-CN_c66dcea3d3208eb2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "3b7ac05b86224d17",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "零门槛破冰：积木与 Python 一一对应。Python 根本不可怕！`重复 4 次` 写成 `for i in range(4):`，`如果反射光 < 50` 写成 `if reflection < 50:`，向右缩进 4 格就是积木大嘴巴包住的内容！",
+      "file": "pack/zh-CN_3b7ac05b86224d17.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "481e105bb01be206",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "安全互锁时序：先落护栏，后升吊桥。如果轮船来了直接升吊桥，桥上的汽车会掉进河里！必须严格按时序互锁：第一步先落汽车护栏拦车 → 等 1 秒确认净空 → 第二步再升起吊桥！",
+      "file": "pack/zh-CN_481e105bb01be206.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "caed590dd7dd8ea9",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "轮周长公式：把厘米换算成电机度数。假设竞赛大车轮转 1 圈（360 度）刚好前进 17.5 厘米，那想走指定厘米数，电机度数就等于 `距离 ÷ 17.5 × 360`，算无遗策！",
+      "file": "pack/zh-CN_caed590dd7dd8ea9.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "c1bdc87ae20b4c13",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "竞赛大车轮转 1 圈（360 度）小车前进 17.5 厘米。想让小车精准前进 35 厘米，电机应该转多少度？",
+      "file": "pack/zh-CN_c1bdc87ae20b4c13.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "de959cd252391d14",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在竞赛大程序里把“直行、精准转弯、巡线”分别打包成带参数的自制积木（函数），最大的好处是什么？",
+      "file": "pack/zh-CN_de959cd252391d14.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b9079edd1454abf2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：同一任务积木与 Python 双通。在 SPIKE App 里先用自制积木让小车准确直行 35 厘米停在靶心，再新建 Python 项目敲出 8 行代码完成一模一样的动作！",
+      "file": "pack/zh-CN_b9079edd1454abf2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "bd5cc856048f5edc",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "开环盲走 vs 闭环负反馈控制。不看传感器纯靠数圈数走叫“开环控制”，好比蒙眼走路越走越歪；边看传感器边实时算出偏差往回纠偏叫“闭环反馈”，怎么推都不脱轨！",
+      "file": "pack/zh-CN_bd5cc856048f5edc.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "e8c531d528613dc4",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "欢迎来到云学堂！今天我们一起翻开《C1 竞赛启蒙：闭环反馈与比例巡线竞赛车》的故事吧。",
+      "file": "pack/zh-CN_e8c531d528613dc4.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "64a55b349a060b4d",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "比例 P 公式：偏得越多，拐得越狠。`转向值 = (当前反射光 - 50) × Kp`！压上白地（80>50）算出来是正数自动往黑线拐；压深进黑线（20<50）算出来是负数自动往白地拐；正好 50 就笔直飞驰！",
+      "file": "pack/zh-CN_64a55b349a060b4d.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "20468cb28056adc4",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在 Python 代码 `for i in range(4):` 的下一行，怎样表示这行动作归属于这个循环内部？",
+      "file": "pack/zh-CN_20468cb28056adc4.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "44718feaca9090c2",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "为什么单颜色传感器巡线不能瞄准“纯黑线正中心”走，而要瞄准“黑线左侧或右侧边缘”走？",
+      "file": "pack/zh-CN_44718feaca9090c2.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "b60abc67eb2f49a9",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "比赛现场实测黑色赛道线反射光为 16%，白色底板反射光为 84%，单光感巡线的最佳黑白交界目标值（Target）应该设多少？",
+      "file": "pack/zh-CN_b60abc67eb2f49a9.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "fcacbb5be937ad9b",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "巡线的奥秘：不是走黑线中间，而是走边缘！。单传感器巡线走的是黑线与白地的“交界灰边”！假设黑胶带反射光 20%、白地板 80%，目标阈值就是中位数 `(20+80)÷2 = 50%`！",
+      "file": "pack/zh-CN_fcacbb5be937ad9b.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "3aff99327290970a",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "调试比例巡线 `转向 = (反射光 - 目标) × Kp` 时，发现小车在直道上像喝醉酒一样剧烈左右疯狂甩头震荡，该怎么调 `Kp`？",
+      "file": "pack/zh-CN_3aff99327290970a.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "cfe62466d62260f0",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "周末实操：贴黑胶带赛道调参大赛。在白垫上用电工胶带贴出 S 弯赛道，亲手把比例系数 Kp 分别设为 0.2、0.9 和 2.5，见证小车从冲出弯道到丝滑贴线飞驰的奇迹！",
+      "file": "pack/zh-CN_cfe62466d62260f0.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "2242e8891628c6b6",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "“不读取任何传感器，只命令电机固定旋转 10 圈”，这种不看结果、有误差也不会自我纠正的控制方式叫什么？",
+      "file": "pack/zh-CN_2242e8891628c6b6.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "f8e48e8d7223c7dd",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "把家里调好的巡线车带去灯光更暗的比赛体育馆，上场前最关键的第一步准备动作是什么？",
+      "file": "pack/zh-CN_f8e48e8d7223c7dd.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "bd11f579cfeba24b",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "加上对角斜梁变成两个三角形，怎么推都稳如泰山！",
+      "file": "pack/zh-CN_bd11f579cfeba24b.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "281d0d74fe17c343",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "四角框没有斜梁，轻轻一推就歪成平行四边形啦。",
+      "file": "pack/zh-CN_281d0d74fe17c343.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "1ae89afd0cde4103",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "在比例巡线公式 `转向 = (当前反射光 - 50) × 0.8` 中，当传感器正好骑在黑白边缘读出 `50` 时，算出的转向值是多少？",
+      "file": "pack/zh-CN_1ae89afd0cde4103.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "eb3752b6cef80b1e",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "大齿轮带小齿轮，小轮转速翻了三倍，像小旋风一样快！",
+      "file": "pack/zh-CN_eb3752b6cef80b1e.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "5dae3636a16f92c7",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "小齿轮带大齿轮，虽然转得慢，但是爬坡力气放大了三倍！",
+      "file": "pack/zh-CN_5dae3636a16f92c7.mp3",
+      "tier": "neural-pack-c1e3"
+    },
+    {
+      "id": "33fd32f0a06be25c",
+      "lang": "zh-CN",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-7%",
+      "text": "启动双轮表情小车：遇到黄线减速，发现前方水瓶自动急停绕行，稳稳到达红线终点！",
+      "file": "pack/zh-CN_33fd32f0a06be25c.mp3",
+      "tier": "neural-pack-c1e3"
     }
   ]
 }

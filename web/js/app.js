@@ -5,22 +5,23 @@
 // 4. 学段标签（G1A/G1B…）与五态掌握毕业勋章（已毕业课探索页展示勋章、可自愿重玩不计任务）；
 // 5. 家长端：本机出生年月与学段推算/手动覆盖、五模块能力雷达、手动标记毕业与重新学习。
 
-import { api, ApiError } from "./api.js?v=20261217p1";
-import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261217p1";
-import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261217p1";
-import { stopAllAudio } from "./audio.js?v=20261217p1";
-import { runPractice, runBattle, esc } from "./games.js?v=20261217p1";
-import { playSfx, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261217p1";
-import { mountEnglishQuest } from "./english_quest.js?v=20261217p1";
-import { mountMathGym } from "./math_gym.js?v=20261217p1";
-import { mountSoundCheckPanel } from "./sound_check.js?v=20261217p1";
+import { api, ApiError } from "./api.js?v=20261217p2";
+import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261217p2";
+import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261217p2";
+import { stopAllAudio } from "./audio.js?v=20261217p2";
+import { runPractice, runBattle, esc } from "./games.js?v=20261217p2";
+import { playSfx, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261217p2";
+import { mountEnglishQuest } from "./english_quest.js?v=20261217p2";
+import { mountMathGym } from "./math_gym.js?v=20261217p2";
+import { mountSoundCheckPanel } from "./sound_check.js?v=20261217p2";
 import {
   renderLessonVisual,
   bindVisualInteractions,
   renderStarRouteMap,
   renderAchievementBadges,
   renderParentRadarSVG,
-} from "./visuals.js?v=20261217p1";
+  renderTechRoadmapPanel,
+} from "./visuals.js?v=20261217p2";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");
@@ -766,6 +767,14 @@ async function exploreView() {
           `<a class="chip-btn" href="#/sector/literacy?group=${encodeURIComponent(grp)}">${esc(label)}</a>`
         ).join("")}
       </div>
+
+      <h3 style="margin-top:14px">解构世界·科技特长 · 三大分组与每周实操指南直达</h3>
+      <div class="chips-wrap">
+        <a class="chip-btn" href="#/sector/tech?group=${encodeURIComponent("结构搭建")}">🧱 结构搭建（梁销·桁架·齿轮·吊桥 6 课）</a>
+        <a class="chip-btn" href="#/sector/tech?group=${encodeURIComponent("编程思维")}">💻 编程思维（图标·词语模块·Python 6 课）</a>
+        <a class="chip-btn" href="#/sector/tech?group=${encodeURIComponent("机器人")}">🤖 机器人（双轮表情避障车·C1巡线 6 课）</a>
+        <a class="chip-btn" href="#/sector/tech?group=ALL&guide=1">🗺️ 全学段周实操表</a>
+      </div>
     </section>
 
     <div class="home-paths" style="grid-template-columns:1fr">
@@ -779,7 +788,7 @@ async function exploreView() {
 }
 
 // ---------- 模块目录（支持四分组切换、“即将开放”空状态、学段标签与毕业勋章） ----------
-async function sectorView(key, initSub = "", initGroup = "") {
+async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
   let d = S.cache.sectors[key];
   if (!d) {
     d = await api(`/api/sectors/${key}`);
@@ -837,9 +846,9 @@ async function sectorView(key, initSub = "", initGroup = "") {
     return;
   }
 
-  // 判断该模块按“四分组”（如通识素质）还是按“学科”组织
+  // 判断该模块按分组（通识素质、科技特长）还是按学科组织
   const validGroups = (d.groups || []).filter((g) => d.lessons.some((l) => l.group === g));
-  const useGroups = key === "literacy" && validGroups.length > 1;
+  const useGroups = (key === "literacy" || key === "tech") && validGroups.length > 1;
   const tabsList = useGroups
     ? validGroups
     : (d.subjects && d.subjects.length ? d.subjects : [...new Set(d.lessons.map((l) => l.subject))]);
@@ -861,6 +870,8 @@ async function sectorView(key, initSub = "", initGroup = "") {
 
   let activeSubFilter = (useGroups && initSub && d.lessons.some((l) => l.subject === initSub)) ? initSub : "ALL";
   let showFullCatalog = false;
+  let techGuideTab = initGuide === "yearly" || initGuide === "stages" ? initGuide : "sop";
+  let techGuideOpen = Boolean(initGuide);
 
   const currentSectorHash = () => {
     const params = new URLSearchParams();
@@ -1003,8 +1014,23 @@ async function sectorView(key, initSub = "", initGroup = "") {
           <button type="button" class="chip-btn ${activeTab === "ALL" ? "on" : ""}" data-sec-tab="ALL">全部（${d.lessons.length}）</button>
         </div>` : ""}
       </section>
+      ${key === "tech" ? renderTechRoadmapPanel(techGuideTab, techGuideOpen, originQuery) : ""}
       ${body}
     `, "#/explore", { preserveScroll: restoreScroll });
+
+    const guideDetails = $app.querySelector("[data-tech-guide]");
+    if (guideDetails) {
+      guideDetails.addEventListener("toggle", () => {
+        techGuideOpen = guideDetails.open;
+      });
+      guideDetails.querySelectorAll("[data-tech-gtab]").forEach((btn) => {
+        btn.onclick = () => {
+          techGuideTab = btn.dataset.techGtab;
+          techGuideOpen = true;
+          paint(window.scrollY);
+        };
+      });
+    }
 
     $app.querySelectorAll("[data-sec-tab]").forEach((b) => {
       b.onclick = () => {
@@ -1060,7 +1086,7 @@ async function lessonView(id, fromParam = "") {
   const isParent = S.role === "parent";
   const defaultExit = isParent
     ? "#/parent?tab=courses"
-    : L.sector === "literacy" && L.group
+    : (L.sector === "literacy" || L.sector === "tech") && L.group
       ? `#/sector/${L.sector}?group=${encodeURIComponent(L.group)}&sub=${encodeURIComponent(L.subject)}`
       : `#/sector/${L.sector}?sub=${encodeURIComponent(L.subject)}`;
   const exitHash = fromParam || S.lessonOrigin?.hash || defaultExit;
@@ -1706,6 +1732,8 @@ async function parentView(initTab = "") {
               <a class="chip-btn" href="#/lesson/pro-01?from=%23%2Fparent">⭐ 数学：凑十法全课</a>
               <a class="chip-btn" href="#/lesson/pro-29?from=%23%2Fparent">🗣️ 英语：跟读口语课</a>
               <a class="chip-btn" href="#/lesson/gen-01?from=%23%2Fparent">🌳 科学：四季里的树</a>
+              <a class="chip-btn" href="#/lesson/tech-04?from=%23%2Fparent">🧱 科技：三角稳固塔</a>
+              <a class="chip-btn" href="#/lesson/tech-13?from=%23%2Fparent">🤖 科技：双轮智能车</a>
               <a class="chip-btn" href="#/math-gym">🧠 数学思维馆</a>
               <a class="chip-btn" href="#/english-quest">🃏 英语短语馆</a>
             </div>
@@ -1775,7 +1803,7 @@ async function parentView(initTab = "") {
                 </tr>`).join("")}
               </table></div>`
             : `<p class="muted">目前还没有答题记录，零数据不做能力强弱推断。</p>`}
-          <details style="margin-top:12px"><summary class="muted" style="cursor:pointer;font-weight:700">展开全部 58 项课标能力点五态覆盖表</summary><div style="margin-top:8px">${skillMapHtml}</div></details>
+          <details style="margin-top:12px"><summary class="muted" style="cursor:pointer;font-weight:700">展开全部 ${(d.skill_groups || []).reduce((acc, g) => acc + (g.skills ? g.skills.length : 0), 0)} 项课标能力点五态覆盖表</summary><div style="margin-top:8px">${skillMapHtml}</div></details>
         </section>
 
         <section class="panel">
@@ -2240,7 +2268,7 @@ async function route() {
         await route();
         return;
       }
-      await sectorView(secKey, q.sub || "", q.group || "");
+      await sectorView(secKey, q.sub || "", q.group || "", q.guide || "");
     }
     else if ((m = pathPart.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1], q.from || "");
     else if ((m = pathPart.match(/^#\/english-quest(?:\/(\w+))?$/))) await englishQuestView(m[1] || "hub");

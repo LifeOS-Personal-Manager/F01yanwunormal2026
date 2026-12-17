@@ -34,7 +34,7 @@ from .db import Database
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 COOKIE = "ys_session"
-VERSION = "3.5.0"
+VERSION = "3.6.0"
 
 
 class State:

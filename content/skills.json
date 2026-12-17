@@ -78,5 +78,29 @@
   {"sector": "social", "group": "社会交际", "subject": "自我成长", "basis": "道德与法治课标第一学段（礼仪与合作）", "skills": [
     {"id": "MO1", "name": "文明礼貌用语", "stage": "G1A"},
     {"id": "MO2", "name": "友好相处与轮流分享", "stage": "G1B"}
+  ]},
+  {"sector": "tech", "group": "结构搭建", "subject": "结构搭建", "basis": "小学科学课标技术与工程领域 + LEGO SPIKE 机械结构进阶体系", "skills": [
+    {"id": "TK1", "name": "认识梁销与两点稳固搭接", "stage": "K"},
+    {"id": "TK4", "name": "三角形稳固桁架与三维空间方位", "stage": "G1A"},
+    {"id": "TK5", "name": "轮轴传动减摩与对称小车底盘", "stage": "G1A"},
+    {"id": "TK10", "name": "杠杆省力原理与平行连杆机械爪", "stage": "G1B"},
+    {"id": "TK11", "name": "大小齿轮啮合：加速与减速增扭", "stage": "G1B"},
+    {"id": "TK14", "name": "口字箱体框架与蜗轮自锁吊桥", "stage": "G2A"}
+  ]},
+  {"sector": "tech", "group": "编程思维", "subject": "编程思维", "basis": "义务教育信息科技课标身边的算法 + SPIKE 图标/词语模块与 Python 衔接", "skills": [
+    {"id": "TK2", "name": "图标模块与从左到右顺序指令", "stage": "K"},
+    {"id": "TK6", "name": "词语模块初识与多帧声光表情", "stage": "G1A"},
+    {"id": "TK7", "name": "电机方向速度参数与循环结构", "stage": "G1A"},
+    {"id": "TK12", "name": "事件等待与条件判断（如果…那么）", "stage": "G1B"},
+    {"id": "TK15", "name": "变量防抖计分与广播多任务协同", "stage": "G2A"},
+    {"id": "TK17", "name": "自制积木函数封装与 Python 初识", "stage": "G3A"}
+  ]},
+  {"sector": "tech", "group": "机器人", "subject": "机器人", "basis": "义务教育信息科技过程与控制 + 青少年机器人 C1–C3 工程实践", "skills": [
+    {"id": "TK3", "name": "智能集线器端口与电机安全初体验", "stage": "K"},
+    {"id": "TK8", "name": "双电机镜像修正与差速转向驾驶", "stage": "G1A"},
+    {"id": "TK9", "name": "六轴陀螺仪姿态感知与体感控制", "stage": "G1A"},
+    {"id": "TK13", "name": "距离与颜色感知：双轮表情避障车", "stage": "G1B"},
+    {"id": "TK16", "name": "多外设安全互锁与自动分拣协同", "stage": "G2B"},
+    {"id": "TK18", "name": "开环闭环控制与比例 P 自动巡线", "stage": "G3A"}
   ]}
 ]

@@ -5,5 +5,8 @@
   {"id": "chore", "title": "帮家里做一件家务", "emoji": "🧹", "energy": 10},
   {"id": "jump", "title": "跳绳 100 下", "emoji": "🪢", "energy": 15},
   {"id": "draw", "title": "画一台自己设计的机甲", "emoji": "🎨", "energy": 10},
-  {"id": "teeth", "title": "早晚认真刷牙各 3 分钟", "emoji": "🪥", "energy": 10}
+  {"id": "teeth", "title": "早晚认真刷牙各 3 分钟", "emoji": "🪥", "energy": 10},
+  {"id": "tech_build", "title": "科技实操：按本周结构课完成乐高实体搭建并测试稳固与顺畅度", "emoji": "🧱", "energy": 20},
+  {"id": "tech_code", "title": "SPIKE 联调：连接集线器拼搭程序积木，先预测动作再真机跑通", "emoji": "🤖", "energy": 20},
+  {"id": "tech_explain", "title": "小小工程师复盘：给爸妈演示作品 30 秒，讲出 1 个结构或编程原理并归位零件", "emoji": "🎤", "energy": 15}
 ]

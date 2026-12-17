@@ -65,7 +65,7 @@ def test_home_has_today_tasks(child) -> None:
     assert d["profile"]["nickname"] == "言午"
     assert len(d["today"]["lessons"]) == 2
     assert {s["key"] for s in d["sectors"]} == {"literacy", "tech", "hoops", "social", "family"}
-    assert sum(s["total"] for s in d["sectors"]) == 58
+    assert sum(s["total"] for s in d["sectors"]) == 76
 
 
 def test_sector_unlock_chain(child) -> None:
@@ -190,13 +190,13 @@ def test_parent_overview_profile_growth(parent) -> None:
     assert parent.post("/api/parent/growth", json={"height_cm": 122.5}).status_code == 200
     assert parent.post("/api/parent/growth", json={}).status_code == 400
     d = parent.get("/api/parent/overview").json()
-    assert d["growth"][0]["height_cm"] == 122.5 and len(d["screen"]) == 7 and len(d["lessons"]) == 58
+    assert d["growth"][0]["height_cm"] == 122.5 and len(d["screen"]) == 7 and len(d["lessons"]) == 76
 
 
 def test_share_link(parent, client) -> None:
     token = parent.post("/api/parent/share").json()["token"]
     d = client.get(f"/api/share/{token}").json()
-    assert d["lessons_total"] == 58 and "nickname" in d
+    assert d["lessons_total"] == 76 and "nickname" in d
     assert client.get("/api/share/invalid-token").status_code == 404
 
 
@@ -206,7 +206,7 @@ def test_frontend_and_headers(client) -> None:
     assert "default-src 'self'" in r.headers["content-security-policy"]
     assert client.get("/static/js/app.js").status_code == 200
     assert client.get("/static/nope.js").status_code == 404
-    assert client.get("/api/health").json()["lessons"] == 58
+    assert client.get("/api/health").json()["lessons"] == 76
 
 
 # ---------- 内容校验（异常路径） ----------
@@ -236,7 +236,7 @@ def test_scenario_dangling_node_rejected(tmp_path: Path) -> None:
 
 def test_all_real_content_loads() -> None:
     lessons = load_lessons(ROOT / "content")
-    assert len(lessons) == 58
+    assert len(lessons) == 76
     assert {x.practice.type for x in lessons.values()} == {"choice", "listen", "match", "sort", "speed", "scenario"}
     skills_data = json.loads((ROOT / "content" / "skills.json").read_text(encoding="utf-8"))
     all_skills = {s["id"] for g in skills_data for s in g["skills"]}
@@ -536,7 +536,7 @@ def test_content_workshop_draft_validate_publish_and_reject(tmp_path: Path) -> N
     assert saved["status"] == "draft" and saved["lesson_id"] == "gen-10"
     assert pclient.get(f"/api/parent/drafts/{saved['id']}").status_code == 200
     pub = pclient.post(f"/api/parent/drafts/{saved['id']}/publish").json()
-    assert pub["ok"] and pub["total_lessons"] == 59
+    assert pub["ok"] and pub["total_lessons"] == 77
     assert (cdir / "lessons" / "gen-10.json").exists()
     assert pclient.get("/api/lessons/gen-10").status_code == 200
     # 已上架草稿不可重复上架或退回
@@ -592,8 +592,13 @@ def test_four_bases_and_parallel_subject_unlock(child) -> None:
     # 篮球特长包含运动身体基础(3)
     hoops = child.get("/api/sectors/hoops").json()
     assert hoops["subjects"] == ["运动"] and len(hoops["lessons"]) == 3
-    # 科技特长与家庭探险当前为 0 节即将开放
-    assert len(child.get("/api/sectors/tech").json()["lessons"]) == 0
+    # 科技特长包含结构搭建(6) + 编程思维(6) + 机器人(6) = 18，各组第 1 关均并行开启；家庭探险当前为 0 节即将开放
+    tech = child.get("/api/sectors/tech").json()
+    assert tech["subjects"] == ["结构搭建", "编程思维", "机器人"] and len(tech["lessons"]) == 18
+    tech_by_id = {x["id"]: x for x in tech["lessons"]}
+    assert tech_by_id["tech-01"]["unlocked"] and not tech_by_id["tech-04"]["unlocked"]
+    assert tech_by_id["tech-02"]["unlocked"] and not tech_by_id["tech-06"]["unlocked"]
+    assert tech_by_id["tech-03"]["unlocked"] and not tech_by_id["tech-08"]["unlocked"]
     assert len(child.get("/api/sectors/family").json()["lessons"]) == 0
 
 
@@ -681,7 +686,7 @@ def test_bootstrap_gzip_immutable_cache_and_prewarm(client, child) -> None:
     assert b.headers.get("content-encoding") == "gzip"
     payload = b.json()
     assert "home" in payload and set(payload["sectors_map"].keys()) == {"literacy", "tech", "hoops", "social", "family"}
-    assert sum(len(v["lessons"]) for v in payload["sectors_map"].values()) == 58
+    assert sum(len(v["lessons"]) for v in payload["sectors_map"].values()) == 76
     assert all("stars" in s and "max_stars" in s for s in payload["home"]["sectors"])
 
     # 带 ?v= 的静态模块启用 immutable 强缓存，首页与无版本号请求保持 no-store

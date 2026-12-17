@@ -5,9 +5,9 @@
 // 3. 科学 gen-01 提供「同一棵树的四季变化」可交互绘本观察台；
 // 4. 英语启蒙真实课程页内嵌单句示范 + 分短语慢听 + 开口跟读回放卡（麦克风拒绝时自动切换听读自评）。
 
-import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261217p1";
-import { speak } from "./speech.js?v=20261217p1";
-import { mountInlineFollowRead } from "./sound_check.js?v=20261217p1";
+import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261217p2";
+import { speak } from "./speech.js?v=20261217p2";
+import { mountInlineFollowRead } from "./sound_check.js?v=20261217p2";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -306,6 +306,7 @@ function shapesSVG() {
   </div>`;
 }
 
+
 function rmbNotesSVG() {
   const bills = [
     { v: "1 元", sub: "10 角", bg: "#2e7859", bd: "#84d9b3" },
@@ -478,6 +479,7 @@ function waterCycleSVG() {
   </div>`;
 }
 
+
 function emergencyCardWidget() {
   const nums = [
     { code: "110", label: "警察叔叔（报警求助）", color: "#2374c7" },
@@ -494,6 +496,205 @@ function emergencyCardWidget() {
   </div>`;
 }
 
+// ---------- 7B. 解构世界·科技特长：三大可交互机械与 SPIKE 编程仿真台 ----------
+export function techTrussLabWidget(braced = false, pushed = false) {
+  const dx = (!braced && pushed) ? 32 : 0;
+  const topY = (!braced && pushed) ? 32 : 26;
+  const botY = 114;
+  const leftX = 86, rightX = 206;
+  const tlX = leftX + dx, trX = rightX + dx;
+  const statusColor = braced ? "#1f8f5a" : (pushed ? "#d65341" : "#6c5ce7");
+  const caption = braced
+    ? (pushed
+      ? "✅ 加了对角斜梁锁成两个三角形：用力推也 0° 变形，稳如泰山！"
+      : "已加装 3-4-5 对角斜梁（双三角形桁架）。点「👉 用手推一下」试试它稳不稳！")
+    : (pushed
+      ? "⚠️ 看！只有 4 根梁的四角框一推就歪成了平行四边形！快点「➕ 加装三角斜撑」加固它！"
+      : "现在是 4 颗灰销拼成的四边形孔梁框。点「👉 用手推一下」看看会发生什么？");
+
+  const pinHoleRow = (x1, y1, x2, y2, count = 6, fill = "#7c6cf0", stroke = "#3a2e8a") => {
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+    const holes = Array.from({ length: count }, (_, i) => {
+      const hx = (len * i) / (count - 1);
+      return `<circle cx="${hx.toFixed(1)}" cy="0" r="3.2" fill="#fffdf7" stroke="${stroke}" stroke-width="1.2"/>`;
+    }).join("");
+    return `<g transform="translate(${x1},${y1}) rotate(${ang.toFixed(2)})">
+      <rect x="-7" y="-7" width="${(len + 14).toFixed(1)}" height="14" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+      ${holes}
+    </g>`;
+  };
+
+  return `<div class="vis-box" data-tech-truss data-braced="${braced ? "1" : "0"}" data-pushed="${pushed ? "1" : "0"}">
+    <div class="vis-tag">科技结构受力台 · 四边形变形 vs 三角形桁架稳固</div>
+    <svg viewBox="0 0 300 138" class="vis-svg" style="max-width:320px">
+      <line x1="24" y1="122" x2="276" y2="122" stroke="#b9cec6" stroke-width="3" stroke-linecap="round"/>
+      ${pushed ? `<g>
+        <path d="M22,${topY} H${tlX - 16}" stroke="#e06236" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="${tlX - 12},${topY} ${tlX - 22},${topY - 6} ${tlX - 22},${topY + 6}" fill="#e06236"/>
+        <text x="42" y="${topY - 10}" text-anchor="middle" fill="#c94b22" font-size="11.5" font-weight="800">侧推力 F</text>
+      </g>` : ""}
+      ${pinHoleRow(leftX, botY, rightX, botY, 7, "#5e7ce2", "#263b80")}
+      ${pinHoleRow(leftX, botY, tlX, topY, 6, "#8574f2", "#3a2e8a")}
+      ${pinHoleRow(rightX, botY, trX, topY, 6, "#8574f2", "#3a2e8a")}
+      ${pinHoleRow(tlX, topY, trX, topY, 7, "#8574f2", "#3a2e8a")}
+      ${braced ? pinHoleRow(leftX, botY, trX, topY, 8, "#ffca4b", "#b87409") : ""}
+      <rect x="218" y="8" width="74" height="24" rx="12" fill="${statusColor}"/>
+      <text x="255" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">${braced ? "稳固 0°" : (pushed ? "歪斜 20°" : "待测试")}</text>
+    </svg>
+    <div class="vis-caption">${esc(caption)}</div>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      <button type="button" class="btn small ${pushed ? "milk" : "go"}" data-truss-push>${pushed ? "↺ 松开推力" : "👉 用手推一下"}</button>
+      <button type="button" class="chip-btn ${braced ? "on" : ""}" data-truss-brace>${braced ? "➖ 拆掉斜梁对比" : "➕ 加装三角斜撑"}</button>
+    </div>
+  </div>`;
+}
+
+function drawSvgGear(cx, cy, r, teeth, rotDeg, fill, stroke, label) {
+  const pts = [];
+  for (let i = 0; i < teeth; i++) {
+    const a0 = (i / teeth) * Math.PI * 2;
+    const a1 = ((i + 0.22) / teeth) * Math.PI * 2;
+    const a2 = ((i + 0.5) / teeth) * Math.PI * 2;
+    const a3 = ((i + 0.72) / teeth) * Math.PI * 2;
+    const rIn = r - 5.5, rOut = r + 4.5;
+    pts.push(
+      `${(Math.cos(a0) * rIn).toFixed(1)},${(Math.sin(a0) * rIn).toFixed(1)}`,
+      `${(Math.cos(a1) * rOut).toFixed(1)},${(Math.sin(a1) * rOut).toFixed(1)}`,
+      `${(Math.cos(a2) * rOut).toFixed(1)},${(Math.sin(a2) * rOut).toFixed(1)}`,
+      `${(Math.cos(a3) * rIn).toFixed(1)},${(Math.sin(a3) * rIn).toFixed(1)}`
+    );
+  }
+  return `<g transform="translate(${cx},${cy})">
+    <g transform="rotate(${rotDeg})">
+      <polygon points="${pts.join(" ")}" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="${(r * 0.55).toFixed(1)}" fill="#fffdf6" stroke="${stroke}" stroke-width="1.6"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="0" cy="${(-r * 0.34).toFixed(1)}" r="3.4" fill="#e06236"/>
+    </g>
+    <text x="0" y="${r + 18}" text-anchor="middle" fill="#173e45" font-size="11.5" font-weight="800">${esc(label)}</text>
+  </g>`;
+}
+
+export function techGearLabWidget(mode = "down", turns = 0) {
+  // mode: "down" (12齿带36齿 减速爬坡), "up" (36齿带12齿 加速风扇), "pair" (20齿带20齿 反向同步机械爪)
+  let svgInner = "";
+  let caption = "";
+  if (mode === "down") {
+    const a1 = turns * 360;
+    const a2 = -turns * 120;
+    svgInner = `
+      ${drawSvgGear(96, 64, 21, 10, a1, "#ffd54f", "#b87409", "电机主动轮 12齿")}
+      ${drawSvgGear(174, 64, 46, 20, a2, "#8f80f5", "#3a2e8a", "车轮从动轮 36齿")}
+      <text x="252" y="54" text-anchor="middle" fill="#1f8f5a" font-size="12.5" font-weight="800">爬坡扭力 ×3</text>
+      <text x="252" y="74" text-anchor="middle" fill="#526a6e" font-size="11.5">小轮转 ${turns} 圈</text>
+      <text x="252" y="91" text-anchor="middle" fill="#526a6e" font-size="11.5">大轮反向 ${(turns / 3).toFixed(1)} 圈</text>`;
+    caption = "⛰️ 小带大（12齿带36齿）：电机转 3 圈车轮才反向转 1 圈，速度慢但爬坡力气放大 3 倍！";
+  } else if (mode === "up") {
+    const a1 = turns * 120;
+    const a2 = -turns * 360;
+    svgInner = `
+      ${drawSvgGear(110, 64, 46, 20, a1, "#8f80f5", "#3a2e8a", "电机主动轮 36齿")}
+      ${drawSvgGear(188, 64, 21, 10, a2, "#57cc8a", "#1d7546", "风扇从动轮 12齿")}
+      <text x="255" y="54" text-anchor="middle" fill="#d97236" font-size="12.5" font-weight="800">旋风转速 ×3</text>
+      <text x="255" y="74" text-anchor="middle" fill="#526a6e" font-size="11.5">大轮转 ${(turns / 3).toFixed(1)} 圈</text>
+      <text x="255" y="91" text-anchor="middle" fill="#526a6e" font-size="11.5">小轮飞转 ${turns} 圈</text>`;
+    caption = "🌪️ 大带小（36齿带12齿）：大轮转 1 圈带动小轮反向飞转 3 圈，适合风扇和陀螺发射器！";
+  } else {
+    const pinch = (turns % 2 === 1) ? 26 : 0;
+    svgInner = `
+      ${drawSvgGear(118, 72, 28, 14, pinch, "#55a8f2", "#1e5d99", "左爪齿轮 20齿")}
+      ${drawSvgGear(182, 72, 28, 14, -pinch, "#ff8b7b", "#a8382b", "右爪齿轮 20齿")}
+      <path d="M104,46 L${96 + pinch * 0.65},16 L${116 + pinch * 0.65},14" fill="none" stroke="#1e5d99" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M196,46 L${204 - pinch * 0.65},16 L${184 - pinch * 0.65},14" fill="none" stroke="#a8382b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    caption = "🦀 等齿啮合反向同步：只用 1 个电机带左齿轮往里转，右齿轮天生反向跟着往里合拢夹物！";
+  }
+
+  return `<div class="vis-box" data-tech-gear data-mode="${esc(mode)}" data-turns="${turns}">
+    <div class="vis-tag">齿轮传动实验台 · 点按钮拨动齿轮观察方向与快慢</div>
+    <svg viewBox="0 0 306 132" class="vis-svg" style="max-width:330px">
+      <rect x="38" y="57" width="182" height="14" rx="7" fill="#e9e4f8" stroke="#b9aee6"/>
+      ${svgInner}
+    </svg>
+    <div class="vis-caption">${esc(caption)}</div>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      <button type="button" class="btn small go" data-gear-spin>⚙️ 拨动电机转一格</button>
+      <button type="button" class="chip-btn ${mode === "down" ? "on" : ""}" data-gear-mode="down">小带大(爬坡)</button>
+      <button type="button" class="chip-btn ${mode === "up" ? "on" : ""}" data-gear-mode="up">大带小(加速)</button>
+      <button type="button" class="chip-btn ${mode === "pair" ? "on" : ""}" data-gear-mode="pair">等齿双爪</button>
+    </div>
+  </div>`;
+}
+
+export function techSpikeSimWidget(preset = "smart", step = 0) {
+  // step 0: 待命起点, 1: 压黄带减速, 2: 测距避障绕瓶, 3: 抵达红线终点
+  const isSquare = preset === "square";
+  const blocks = isSquare
+    ? [
+        { c: "#f5b82e", t: "▶ 当程序启动时" },
+        { c: "#8b6ef3", t: "😊 点阵屏亮开心笑脸" },
+        { c: "#e8833a", t: "🔁 重复 4 次：直行 2 圈" },
+        { c: "#3b8beb", t: "↻ 差速原地右转 90°" },
+      ]
+    : [
+        { c: "#f5b82e", t: "▶ 当启动 → 无限循环巡检" },
+        { c: "#e8833a", t: "🟡 遇黄胶带 → 降速 25%" },
+        { c: "#6c5ce7", t: "🦇 距瓶 <15cm → 😮 绕障" },
+        { c: "#df4b38", t: "🏁 遇红终点 → 停稳庆祝" },
+      ];
+
+  const poses = isSquare
+    ? [
+        { x: 184, y: 92, deg: 0, face: "😊", msg: "点「▶ 单步运行积木」，看双轮小车按顺序走出正方形！" },
+        { x: 252, y: 92, deg: -90, face: "😊", msg: "第 1 步：A+B 双电机同步直行到右下角，准备差速原地转 90°！" },
+        { x: 252, y: 30, deg: -180, face: "😄", msg: "第 2–3 步：循环执行直行 + 90° 转向，沿着正方形边线精准巡航！" },
+        { x: 184, y: 92, deg: 0, face: "🥳", msg: "第 4 步：走完 4 条边与 4 个直角，精准闭合停回起点！" },
+      ]
+    : [
+        { x: 168, y: 72, deg: 0, face: "😊", msg: "点「▶ 运行下一步」，测试一年级旗舰《双轮表情避障智能车》！" },
+        { x: 202, y: 72, deg: 0, face: "🙂", msg: "朝下颜色传感器识别到黄色减速带，车速自动降为 25% 安全慢行！" },
+        { x: 236, y: 36, deg: 18, face: "😮", msg: "超声波发现前方 <15cm 水瓶！弹出惊讶表情，倒车半圈右转优雅绕开！" },
+        { x: 280, y: 72, deg: 0, face: "😴", msg: "绕过障碍压上红色终点线，自动刹停亮起安心睡觉表情，通关！" },
+      ];
+
+  const cur = poses[step % 4];
+
+  return `<div class="vis-box" data-tech-sim data-preset="${esc(preset)}" data-step="${step % 4}">
+    <div class="vis-tag">SPIKE 积木与智能小车仿真台 · 先看积木逻辑再跑小车</div>
+    <svg viewBox="0 0 320 128" class="vis-svg" style="max-width:345px">
+      <rect x="4" y="6" width="144" height="116" rx="12" fill="#f5f2ff" stroke="#cbc2f5"/>
+      ${blocks.map((b, idx) => {
+        const active = (step % 4) === idx;
+        const y = 14 + idx * 27;
+        return `<g>
+          <rect x="10" y="${y}" width="132" height="23" rx="6" fill="${b.c}" opacity="${active ? "1" : "0.78"}" stroke="${active ? "#173e45" : "none"}" stroke-width="2.2"/>
+          <text x="16" y="${y + 15.5}" fill="#fff" font-size="10.2" font-weight="800">${esc(b.t)}</text>
+        </g>`;
+      }).join("")}
+      <rect x="154" y="6" width="162" height="116" rx="12" fill="#fffdf7" stroke="#b8cfc6"/>
+      ${isSquare
+        ? `<rect x="184" y="30" width="68" height="62" fill="none" stroke="#85b8cb" stroke-width="2.5" stroke-dasharray="5 3"/>`
+        : `<rect x="198" y="14" width="10" height="100" rx="3" fill="#ffd54f"/>
+           <rect x="278" y="14" width="10" height="100" rx="3" fill="#ea5b47"/>
+           <circle cx="242" cy="72" r="10" fill="#8ad4f5" stroke="#1e729c" stroke-width="2"/>
+           <text x="242" y="76" text-anchor="middle" font-size="11">🍼</text>`}
+      <g transform="translate(${cur.x},${cur.y}) rotate(${cur.deg})">
+        <rect x="-15" y="-13" width="30" height="26" rx="7" fill="#6c5ce7" stroke="#2d2178" stroke-width="2"/>
+        <rect x="-11" y="-17" width="22" height="5" rx="2.5" fill="#2c3539"/>
+        <rect x="-11" y="12" width="22" height="5" rx="2.5" fill="#2c3539"/>
+        <text x="0" y="5" text-anchor="middle" font-size="14">${cur.face}</text>
+      </g>
+    </svg>
+    <div class="vis-caption">${esc(cur.msg)}</div>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      <button type="button" class="btn small go" data-sim-step>▶ ${(step % 4) === 3 ? "重新从头运行" : "运行下一步积木"}</button>
+      <button type="button" class="chip-btn ${!isSquare ? "on" : ""}" data-sim-preset="smart">避障识色车</button>
+      <button type="button" class="chip-btn ${isSquare ? "on" : ""}" data-sim-preset="square">正方形巡航</button>
+    </div>
+  </div>`;
+}
+
 // ---------- 自动匹配课程「学」精讲页可视化教具（严格按当前卡语义匹配，绝不张冠李戴） ----------
 export function renderLessonVisual(lesson, cardIndex = 0) {
   const c = lesson.learn[cardIndex] || {};
@@ -502,6 +703,21 @@ export function renderLessonVisual(lesson, cardIndex = 0) {
   const sub = lesson.subject || "";
 
   if (sub === "音乐") return rainbowPianoWidget();
+
+  // 解构世界·科技特长（结构受力台 / 齿轮传动台 / SPIKE 积木与智能车仿真台）
+  if (lesson.sector === "tech") {
+    if (lesson.id === "tech-01" || lesson.id === "tech-04" || lesson.id === "tech-14") {
+      return techTrussLabWidget(cardIndex >= 2, false);
+    }
+    if (lesson.id === "tech-10") {
+      return techGearLabWidget("pair", cardIndex % 2);
+    }
+    if (lesson.id === "tech-05" || lesson.id === "tech-11") {
+      return techGearLabWidget(cardIndex === 1 && lesson.id === "tech-11" ? "up" : "down", 0);
+    }
+    const useSquare = ["tech-02", "tech-03", "tech-06", "tech-07", "tech-08", "tech-09"].includes(lesson.id);
+    return techSpikeSimWidget(useSquare ? "square" : "smart", 0);
+  }
 
   // 凑十法示范课 pro-01：逐卡精准对齐图、文、语音与算式
   if (lesson.id === "pro-01") {
@@ -817,6 +1033,86 @@ export function bindVisualInteractions(root) {
     };
   }
 
+  // 6. 科技特长：结构受力台 / 齿轮传动台 / SPIKE 积木仿真台交互
+  const trussBox = root.querySelector("[data-tech-truss]");
+  if (trussBox) {
+    const braced = trussBox.dataset.braced === "1";
+    const pushed = trussBox.dataset.pushed === "1";
+    const pushBtn = trussBox.querySelector("[data-truss-push]");
+    const braceBtn = trussBox.querySelector("[data-truss-brace]");
+    if (pushBtn) {
+      pushBtn.onclick = () => {
+        const nextPush = !pushed;
+        trussBox.outerHTML = techTrussLabWidget(braced, nextPush);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (nextPush) {
+          speak(braced
+            ? "加上对角斜梁变成两个三角形，怎么推都稳如泰山！"
+            : "四角框没有斜梁，轻轻一推就歪成平行四边形啦。");
+        }
+      };
+    }
+    if (braceBtn) {
+      braceBtn.onclick = () => {
+        const nextBrace = !braced;
+        trussBox.outerHTML = techTrussLabWidget(nextBrace, true);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (nextBrace) speak("加上对角斜梁变成两个三角形，怎么推都稳如泰山！");
+      };
+    }
+  }
+
+  const gearBox = root.querySelector("[data-tech-gear]");
+  if (gearBox) {
+    const mode = gearBox.dataset.mode || "down";
+    const turns = +gearBox.dataset.turns || 0;
+    const spinBtn = gearBox.querySelector("[data-gear-spin]");
+    if (spinBtn) {
+      spinBtn.onclick = () => {
+        gearBox.outerHTML = techGearLabWidget(mode, turns + 1);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+      };
+    }
+    gearBox.querySelectorAll("[data-gear-mode]").forEach((b) => {
+      b.onclick = () => {
+        const nextMode = b.dataset.gearMode;
+        gearBox.outerHTML = techGearLabWidget(nextMode, 1);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (nextMode === "down") speak("小齿轮带大齿轮，虽然转得慢，但是爬坡力气放大了三倍！");
+        else if (nextMode === "up") speak("大齿轮带小齿轮，小轮转速翻了三倍，像小旋风一样快！");
+      };
+    });
+  }
+
+  const simBox = root.querySelector("[data-tech-sim]");
+  if (simBox) {
+    const preset = simBox.dataset.preset || "smart";
+    const step = +simBox.dataset.step || 0;
+    const stepBtn = simBox.querySelector("[data-sim-step]");
+    if (stepBtn) {
+      stepBtn.onclick = () => {
+        const nextStep = (step + 1) % 4;
+        simBox.outerHTML = techSpikeSimWidget(preset, nextStep);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (nextStep === 3 && preset === "smart") {
+          speak("启动双轮表情小车：遇到黄线减速，发现前方水瓶自动急停绕行，稳稳到达红线终点！");
+        }
+      };
+    }
+    simBox.querySelectorAll("[data-sim-preset]").forEach((b) => {
+      b.onclick = () => {
+        simBox.outerHTML = techSpikeSimWidget(b.dataset.simPreset, 0);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+      };
+    });
+  }
+
   return () => cleanups.forEach((fn) => { try { fn(); } catch { /* 忽略 */ } });
 }
 
@@ -961,4 +1257,96 @@ export function renderParentRadarSVG(d) {
       ${labels}
     </svg>
   </div>`;
+}
+
+// ---------- 11. 解构世界·科技特长：三阶段九级别培养路线图与每周“理论+实操”执行手册 ----------
+export function renderTechRoadmapPanel(tab = "sop", isOpen = false, originQuery = "") {
+  const tabs = [
+    ["sop", "📅 每周实操五步法 & 图纸材料"],
+    ["yearly", "🗓️ 学年·12个月理论+实践表"],
+    ["stages", "🏆 三阶段·九级别全景蓝图"],
+  ];
+
+  let bodyHtml = "";
+  if (tab === "sop") {
+    bodyHtml = `
+      <div class="grid2" style="margin-top:10px">
+        <div class="tech-step-card">
+          <b>📘 周中 1 次 · 线上理论与仿真（12–15 分钟 · 不开积木箱）</b>
+          <p class="muted" style="margin-top:4px">周三或周四晚在本页点开当周关卡：① 听小云讲清空间方位、机械传动或积木逻辑；② 亲手操作屏幕上的「结构受力台 / 齿轮传动台 / SPIKE 积木仿真器」；③ 完成闯关题，先把原理想透。</p>
+        </div>
+        <div class="tech-step-card">
+          <b>🛠️ 周末 1 次 · 线下搭建与真机联调（35–50 分钟 · 动箱实操）</b>
+          <p class="muted" style="margin-top:4px">① <b>5分寻宝备件</b>（数孔挑梁销进托盘）→ ② <b>15分先骨架后外设</b>（轴套留 0.5mm 微缝手拨顺畅、理线不碰轮）→ ③ <b>10分先口头预测动作再点运行</b> → ④ <b>10分微改造测试</b> → ⑤ <b>5分录 30 秒讲原理 + 五分格归位</b>，去 <a href="#/offline"><b>任务页</b></a> 打卡领能量！</p>
+        </div>
+      </div>
+      <div class="tech-step-card" style="margin-top:10px;background:#fffdf6">
+        <b>🎬 官方 3D 分步图纸、零广告视频材料与五分格收纳指引（D36 合规）</b>
+        <ul class="tech-guide-list">
+          <li><b>官方离线分步图纸</b>：平板/电脑安装免费 <code>LEGO Education SPIKE</code> 客户端（<code>spike.legoeducation.com</code>）→ 大班开《奇妙的游乐园》《伟大的冒险》（图标模块）；一年级开《快乐的旅行》《古怪的创作》（词语模块）；二年级至 C1/C2 竞赛开 SPIKE Prime《发明小队》《比赛准备 Competition Ready》。</li>
+          <li><b>无广告视频与家庭影像仓</b>：家长备课可查 <code>education.lego.com/zh-cn/lessons</code> 及「国家中小学智慧教育平台」小学科学/信息科技专栏；孩子每次搭完录制的 30 秒讲原理短片可放入本机 <code>media/tech/</code> 目录，零商业推荐流干扰。</li>
+          <li><b>五分格收纳省时法</b>：按「①直梁框梁 ②黑/灰销与轴套 ③齿轮车轮 ④集线器电机传感器 ⑤装饰件」分五格收纳，再备 1 卷黑电工胶带 + 红黄蓝胶带 + 6 个纸杯即可铺设家庭测试赛道。</li>
+        </ul>
+      </div>`;
+  } else if (tab === "yearly") {
+    const rows = [
+      ["大班 K · 9–11月", "小颗粒梁销与图标顺序启蒙", "tech-01", "tech-01 梁销搭接 / tech-02 图标顺序 / tech-03 迎宾门", "双黑销锁立柱、灰销挂秋千；A口电机零点对齐抬杆 90°；声光旋转木马"],
+      ["一年级上 · 9月", "三角形桁架与三维空间方位", "tech-04", "tech-04 三角形稳固高塔与空间方位", "W1 四角框加 3-4-5 斜梁测抗变形；W2 隔书听方位盲搭；W3-4 25cm抗震航标塔"],
+      ["一年级上 · 10月", "轮轴减摩与对称小车底盘", "tech-05", "tech-05 轮轴减摩与对称小车底盘", "W1 轴套夹紧 vs 留0.5mm微缝斜坡滑行赛；W2-4 镜像对称双轮滑橇底盘与理线"],
+      ["一年级上 · 11月", "词语模块初识与多帧动画", "tech-06", "tech-06 会眨眼的表情机器人", "W1-2 纵向词语模块拼接、并行播放音效；W3-4 0.15秒快切帧做三表情电子宠"],
+      ["一年级上 · 12月", "电机角度参数与循环结构", "tech-07", "tech-07 巡逻往返机械哨兵", "W1 实测 90°/180°/360°；W2-4 开机回 0° 基准位 + 重复 5 次左右扫描雷达塔"],
+      ["一年级上 · 1月", "双轮差速转向与陀螺仪体感", "tech-08", "tech-08 双轮差速车 / tech-09 六轴陀螺仪", "W1-2 运动电机 A+B 跑闭合正方形；W3-4 摇晃唤醒小车与抬头上坡自动提速"],
+      ["一年级下 · 2月", "杠杆省力与双齿轮同步爪", "tech-10", "tech-10 杠杆原理与平行连杆机械爪", "W1 杠杆尺 1 翘 3 实验；W2-4 单电机双20齿反向同步螃蟹爪（爪尖套橡胶夹纸杯）"],
+      ["一年级下 · 3月", "大小齿轮加速与减速爬坡", "tech-11", "tech-11 大小齿轮啮合爬坡车", "W1-2 36齿带12齿旋风陀螺 vs 12齿带36齿 3倍扭力爬坡；W3-4 双层孔梁夹轴防打齿"],
+      ["一年级下 · 4月", "事件等待与如果…那么分支", "tech-12", "tech-12 智能铁路信号道闸", "W1-2 无限循环套如果…那么实时巡检；W3-4 转到绝对 90° 防乱甩智能火车栏杆"],
+      ["一年级下 · 5–8月", "毕业旗舰：双轮表情避障车", "tech-13", "tech-13 双轮表情避障与识色智能车", "前向<15cm亮惊讶脸倒车右转绕水瓶 + 朝下1cm识黄带减速/红带停机 + 毕业路演"],
+      ["二年级 · 全年", "口字箱体、蜗杆自锁与多外设", "tech-14", "tech-14 开合吊桥 / tech-15 变量广播 / tech-16 港口协同", "口字框夹蜗杆断电自锁吊桥；过车防抖计分；先落护栏后升桥互锁 + 延迟分拣带"],
+      ["三年级 C1 · 全年", "自制积木、Python与闭环巡线", "tech-17", "tech-17 自制积木与Python / tech-18 比例巡线竞赛车", "轮周长算厘米封装函数；黑白反射光求中值，调比例系数 Kp 跑通高速 S 弯巡线 & Python 改写"],
+    ];
+    bodyHtml = `
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <tr><th>学年与月份</th><th>月度核心主题</th><th>周中：线上理论课（点标题直达）</th><th>周末：线下实体搭建与编程实践内容</th></tr>
+          ${rows.map(([period, theme, lid, ltitle, prac]) => `<tr>
+            <td><b>${esc(period)}</b></td>
+            <td>${esc(theme)}</td>
+            <td><a href="#/lesson/${esc(lid)}${originQuery}"><b>${esc(ltitle)} ›</b></a></td>
+            <td>${esc(prac)}</td>
+          </tr>`).join("")}
+        </table>
+      </div>`;
+  } else {
+    const stages = [
+      ["创想未来", "小班（3–4岁）", "大颗粒蒸汽小火车、拱桥", "乐高大颗粒", "无软件（纯实物）", "上下前后里外对称空间方位，错缝叠高"],
+      ["创想未来", "中班（4–5岁）", "伸缩剪刀机械爪、连杆恐龙", "大颗粒简单机械 9656", "CC 实物编程（指令卡/色块）", "螺丝刀/撬棒工具使用、手部肌肉群、顺序与重复启蒙"],
+      ["Spike编程", "大班（K）", "游乐园秋千架、迎宾大门", "乐高小颗粒 SPIKE 45345", "图标模块编程（Icon Blocks）", "孔梁与摩擦销/光滑销精细动作、横向图标事件顺序流"],
+      ["Spike编程", "一年级（G1A/G1B）★", "双轮表情智能避障小车", "乐高小颗粒 SPIKE 45345", "词语模块编程（Word Blocks）", "三角桁架/轮轴/杠杆/齿轮、循环与条件分支、双轮差速与双传感器"],
+      ["Spike编程", "二年级（G2A/G2B）", "港口开合吊桥、自动分拣站", "SPIKE 45345 → Prime 45678", "词语模块编程（进阶）", "口字框梁箱体抗扭、蜗轮自锁、多电机多传感器并发互锁与变量广播"],
+      ["高端竞赛", "三年级 C1（G3）", "双轮传感器比例巡线竞赛车", "高端竞赛套装 45678+45681", "自制积木函数 / Python 初识", "差速竞赛底盘、四连杆与齿条、开环vs闭环负反馈与比例 P 巡线"],
+      ["高端竞赛", "四年级 C2（G4）", "多电机陀螺仪导航工程车", "高端竞赛套装 45678+45681", "词语模块 / Python 3 主力", "复合齿轮比计算、PTO 动力分流、PID 控制算法、陀螺仪锁航向与梯形加减速"],
+      ["高端竞赛", "五六年级 C3（G5–G6）", "赛事实战车 + AI 视觉机器人", "竞赛套装 + AI 视觉模块", "Python 状态机 + 机器学习", "FLL/WRO/白名单赛事路线规划与工程笔记答辩、图像样本训练与闭环识别"],
+      ["高端竞赛", "初高中（12–18岁）", "五指仿生灵巧机械手", "工业级材料/3D打印/STM32", "嵌入式 C / C++ 语言", "铝合金/3D打印结构力学、定时器中断串级 PID、视觉/肌电逆运动学与生活科创"],
+    ];
+    bodyHtml = `
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <tr><th>阶段</th><th>级别</th><th>标志性实例</th><th>硬件配置</th><th>软件与编程</th><th>核心培养指标</th></tr>
+          ${stages.map((r) => `<tr>${r.map((cell, idx) => `<td>${idx < 2 ? `<b>${esc(cell)}</b>` : esc(cell)}</td>`).join("")}</tr>`).join("")}
+        </table>
+      </div>`;
+  }
+
+  return `<details class="panel tech-guide-panel" data-tech-guide ${isOpen ? "open" : ""}>
+    <summary class="tech-guide-summary">
+      <span>🗺️ <b>科技特长培养方案与每周实操指南</b>（创想未来 → Spike编程 → C1/C2/C3高端竞赛 · 理论+搭建双轨表）</span>
+      <span class="chip">点此展开 / 收起</span>
+    </summary>
+    <div style="margin-top:10px">
+      <div class="chips-wrap">
+        ${tabs.map(([k, label]) => `<button type="button" class="chip-btn ${tab === k ? "on" : ""}" data-tech-gtab="${k}">${esc(label)}</button>`).join("")}
+        <a class="chip-btn" href="#/offline">🏃 去任务页提交本周搭建打卡 ›</a>
+      </div>
+      ${bodyHtml}
+    </div>
+  </details>`;
 }

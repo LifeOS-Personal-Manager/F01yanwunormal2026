@@ -32,17 +32,27 @@ def _all_right(lesson_dict: dict[str, Any]) -> list[dict[str, Any]]:
 # ---------- 1. 五模块与四分组课程归属及异常校验 ----------
 
 def test_five_modules_counts_groups_and_invalid_sector_group_rejected(tmp_path: Path) -> None:
-    """五模块课程数严格为 50 / 0 / 3 / 5 / 0（通识四组 17 / 13 / 6 / 14），非法 sector/group 报错并指出文件名。"""
+    """五模块课程数严格为 50 / 18 / 3 / 5 / 0（通识四组 17/13/6/14，科技三组 6/6/6），非法 sector/group 报错并指出文件名。"""
     lessons = load_lessons(ROOT / "content")
-    assert len(lessons) == 58
+    assert len(lessons) == 76
 
     sec_counts = {k: sum(1 for x in lessons.values() if x.sector == k) for k in SECTORS}
     assert sec_counts == {
         "literacy": 50,
-        "tech": 0,
+        "tech": 18,
         "hoops": 3,
         "social": 5,
         "family": 0,
+    }
+
+    tech_groups = {
+        g: sum(1 for x in lessons.values() if x.sector == "tech" and x.group == g)
+        for g in SECTOR_GROUPS["tech"]
+    }
+    assert tech_groups == {
+        "结构搭建": 6,
+        "编程思维": 6,
+        "机器人": 6,
     }
 
     lit_groups = {
@@ -100,8 +110,10 @@ def test_legacy_sector_redirects_coming_soon_and_unknown_404(child: Any) -> None
         assert r_follow.status_code == 200
         assert r_follow.json()["sector"]["key"] == new_key
 
-    # 科技特长与家庭探险暂无课程，返回 coming_soon 空状态且不报错
-    for empty_sec in ("tech", "family"):
+    # 家庭探险暂无课程，返回 coming_soon 空状态且不报错；科技特长已开放 18 课
+    res_tech = child.get("/api/sectors/tech").json()
+    assert res_tech["sector"]["coming_soon"] is False and len(res_tech["lessons"]) == 18
+    for empty_sec in ("family",):
         res = child.get(f"/api/sectors/{empty_sec}")
         assert res.status_code == 200
         body = res.json()

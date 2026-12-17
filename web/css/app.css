@@ -1410,3 +1410,35 @@ th { color: var(--muted); font-weight: 700; }
   .emg-row { grid-template-columns: 1fr; }
   .snode-row.pos-left, .snode-row.pos-right { justify-content: stretch; padding: 0; }
 }
+
+/* ---------- 科技特长全学段路线图与每周实操面板 ---------- */
+.tech-guide-panel { border-left: 5px solid #6c5ce7; background: #fbfaff; }
+.tech-guide-summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 15.5px;
+  color: #271d61;
+  list-style: none;
+}
+.tech-guide-summary::-webkit-details-marker { display: none; }
+.tech-step-card {
+  background: #f5f2ff;
+  border: 1.5px solid #dcd4fa;
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.tech-guide-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13.8px;
+  line-height: 1.6;
+}
+.tech-guide-list li + li { margin-top: 4px; }
+
