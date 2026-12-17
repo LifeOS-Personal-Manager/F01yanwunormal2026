@@ -768,15 +768,10 @@ async function exploreView() {
       </div>
     </section>
 
-    <div class="home-paths">
+    <div class="home-paths" style="grid-template-columns:1fr">
       <a class="path-card mint" href="#/camp">
         <div class="path-icon">🎮</div>
         <div class="path-body"><b>去训练营练本领</b><small>数学思维馆 6 大棋盘 · 英语短语与词卡冒险</small></div>
-        <span class="path-arrow">›</span>
-      </a>
-      <a class="path-card" href="#/coach">
-        <div class="path-icon">💬</div>
-        <div class="path-body"><b>小云问答教官</b><small>好奇的课内问题都可以问，简短安全</small></div>
         <span class="path-arrow">›</span>
       </a>
     </div>
