@@ -1,4 +1,4 @@
-# Start yanwustudy in background (listens on 127.0.0.1:18780 only; public access via Tailscale Funnel).
+# Start yanwustudy in background (listens on 127.0.0.1:18780 only; public access via Cloudflare Tunnel).
 # ASCII only: Windows PowerShell 5.1 misreads BOM-less UTF-8 scripts.
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start.ps1
 $ErrorActionPreference = 'Stop'
