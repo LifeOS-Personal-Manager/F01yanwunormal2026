@@ -8,13 +8,96 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
-Sector = Literal["general", "exp", "pro", "quality"]
-SECTORS: dict[str, dict[str, str]] = {
-    "pro": {"name": "语数英学院", "mecha": "雷霆号", "color": "#ff5a4e", "desc": "数学 · 语文 · 英语核心能力"},
-    "general": {"name": "科学百科舱", "mecha": "星图号", "color": "#3aa0ff", "desc": "自然 · 太空 · 身体 · 中华文化"},
-    "exp": {"name": "安全与自我营", "mecha": "守护号", "color": "#38d97a", "desc": "安全自护 · 情绪管理 · 文明礼仪"},
-    "quality": {"name": "艺体创造馆", "mecha": "彩虹号", "color": "#ffc83d", "desc": "音乐 · 美术 · 运动体能"},
+Sector = Literal["literacy", "tech", "hoops", "social", "family"]
+Stage = Literal["K", "G1A", "G1B", "G2A", "G2B", "G3A", "G3B", "G4A", "G4B", "G5A", "G5B", "G6A", "G6B"]
+
+STAGES: tuple[str, ...] = (
+    "K",
+    "G1A", "G1B",
+    "G2A", "G2B",
+    "G3A", "G3B",
+    "G4A", "G4B",
+    "G5A", "G5B",
+    "G6A", "G6B",
+)
+
+STAGE_NAMES: dict[str, str] = {
+    "K": "学前启蒙",
+    "G1A": "一年级上",
+    "G1B": "一年级下",
+    "G2A": "二年级上",
+    "G2B": "二年级下",
+    "G3A": "三年级上",
+    "G3B": "三年级下",
+    "G4A": "四年级上",
+    "G4B": "四年级下",
+    "G5A": "五年级上",
+    "G5B": "五年级下",
+    "G6A": "六年级上",
+    "G6B": "六年级下",
 }
+
+SECTORS: dict[str, dict[str, str]] = {
+    "literacy": {
+        "name": "求知如渴·通识素质",
+        "mecha": "星图号",
+        "color": "#2374c7",
+        "desc": "语言表达 · 自然数理 · 音乐美术 · 自然&社会",
+    },
+    "tech": {
+        "name": "解构世界·科技特长",
+        "mecha": "创构号",
+        "color": "#6c5ce7",
+        "desc": "结构搭建 · 编程思维 · 机器人",
+    },
+    "hoops": {
+        "name": "奔赴热爱·篮球特长",
+        "mecha": "疾风号",
+        "color": "#e06236",
+        "desc": "身体素质 · 球性与技术 · 规则与比赛",
+    },
+    "social": {
+        "name": "社会交际",
+        "mecha": "守护号",
+        "color": "#1f8f5a",
+        "desc": "礼貌合作 · 规则意识 · 自我保护实操",
+    },
+    "family": {
+        "name": "愉快假期·家庭探险",
+        "mecha": "远航号",
+        "color": "#d48a17",
+        "desc": "出游前小课 · 亲子任务 · 假期计划",
+    },
+}
+
+# 各模块合法分组定义（通识素质、科技特长、篮球特长必填组名；社会交际与家庭探险无子分组，允许空串或模块同名）
+SECTOR_GROUPS: dict[str, tuple[str, ...]] = {
+    "literacy": ("语言表达", "自然数理", "音乐美术", "自然&社会"),
+    "tech": ("结构搭建", "编程思维", "机器人"),
+    "hoops": ("身体素质", "球性与技术", "规则与比赛"),
+    "social": ("", "社会交际"),
+    "family": ("", "家庭探险"),
+}
+
+# 旧版四基地到新版五模块的兼容映射（供旧链接与 API 参数重定向）
+LEGACY_SECTOR_MAP: dict[str, str] = {
+    "pro": "literacy",
+    "general": "literacy",
+    "exp": "social",
+    "quality": "literacy",
+}
+
+
+def resolve_legacy_sector(sector: str) -> str | None:
+    """将旧版板块编码映射为新版五模块编码；非旧版编码返回 None。"""
+    return LEGACY_SECTOR_MAP.get(sector)
+
+
+def stage_index(stage: str) -> int:
+    """返回学段在递进序列中的下标；未知学段抛 ValueError。"""
+    if stage not in STAGES:
+        raise ValueError(f"未知学段编码：{stage}")
+    return STAGES.index(stage)
 
 
 class ContentError(Exception):
@@ -145,7 +228,10 @@ class Lesson(BaseModel):
 
     id: str
     sector: Sector
+    group: str = ""
     subject: str
+    stage: Stage
+    prereq: list[str] = Field(default_factory=list)
     title: str
     order: int
     skills: list[str] = Field(min_length=1)
@@ -157,8 +243,13 @@ class Lesson(BaseModel):
     reward: Reward
 
     @model_validator(mode="after")
-    def _check_video_url(self) -> "Lesson":
-        """视频链接仅允许 https 或本站静态/媒体路径，避免不安全协议。"""
+    def _check_group_and_video(self) -> "Lesson":
+        """校验模块内分组归属合法性，以及视频链接安全协议。"""
+        allowed_groups = SECTOR_GROUPS.get(self.sector, ())
+        if self.group not in allowed_groups:
+            raise ValueError(
+                f"课程 {self.id} 的 group={self.group!r} 不属于模块 {self.sector} 允许的分组 {allowed_groups}"
+            )
         if self.video is not None and not self.video.startswith(("https://", "/static/", "/media/")):
             raise ValueError(f"课程 {self.id} 的视频地址仅支持 https://、/static/ 或 /media/")
         return self
@@ -174,7 +265,7 @@ class OfflineTask(BaseModel):
 
 
 def load_lessons(content_dir: Path) -> dict[str, Lesson]:
-    """加载并校验全部课程，返回 id→Lesson；任一文件出错或冲突时抛 ContentError。"""
+    """加载并校验全部课程，返回 id→Lesson；任一文件出错或冲突时抛 ContentError 并指出文件名。"""
     lessons: dict[str, Lesson] = {}
     orders: dict[tuple[str, int], str] = {}
     parts: dict[str, str] = {}
@@ -191,11 +282,11 @@ def load_lessons(content_dir: Path) -> dict[str, Lesson]:
             raise ContentError(f"课程 id 重复：{lesson.id}（{f.name}）")
         order_key = (lesson.sector, lesson.order)
         if order_key in orders:
-            raise ContentError(f"板块 {lesson.sector} 序号 {lesson.order} 重复：{orders[order_key]} 与 {lesson.id}")
+            raise ContentError(f"模块 {lesson.sector} 序号 {lesson.order} 重复：{orders[order_key]} 与 {lesson.id}（{f.name}）")
         if lesson.reward.part in parts:
-            raise ContentError(f"奖励零件 id 重复：{lesson.reward.part}（{parts[lesson.reward.part]} 与 {lesson.id}）")
+            raise ContentError(f"奖励零件 id 重复：{lesson.reward.part}（{parts[lesson.reward.part]} 与 {lesson.id}，{f.name}）")
         if lesson.reward.card in cards:
-            raise ContentError(f"奖励卡牌 id 重复：{lesson.reward.card}（{cards[lesson.reward.card]} 与 {lesson.id}）")
+            raise ContentError(f"奖励卡牌 id 重复：{lesson.reward.card}（{cards[lesson.reward.card]} 与 {lesson.id}，{f.name}）")
         orders[order_key] = lesson.id
         parts[lesson.reward.part] = lesson.id
         cards[lesson.reward.card] = lesson.id

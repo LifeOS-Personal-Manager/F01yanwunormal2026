@@ -1,11 +1,11 @@
 // 安迪英语卡牌大冒险（移植自 card-quest-english 并扩充日常短语特训，100% CSP 合规原生模块）
 // 包含：9 大词组 111 词卡牌对战、6 大主题 48 条日常短语互动、36 句奶酪大追逐、7 大情景世界 38 场对话、跟我说、111 张词卡册。
 
-import { api } from "./api.js?v=20261216e";
-import { speak, speakAsync, stopSpeak, prefetchSpeech } from "./speech.js?v=20261216e";
-import { playSfx } from "./sfx.js?v=20261216e";
-import { esc } from "./games.js?v=20261216e";
-import { playNativeMedia, onAudioInterrupt } from "./audio.js?v=20261216e";
+import { api } from "./api.js?v=20261217p1";
+import { speak, speakAsync, stopSpeak, prefetchSpeech } from "./speech.js?v=20261217p1";
+import { playSfx } from "./sfx.js?v=20261217p1";
+import { esc } from "./games.js?v=20261217p1";
+import { playNativeMedia, onAudioInterrupt } from "./audio.js?v=20261217p1";
 
 const STORE_KEY = "ys_english_quest_v1";
 const DEF_SAVE = { cards: {}, wrongMap: {}, scenes: {}, phrases: {}, daily: {}, zh: true, spoken: 0, chase: 0 };
@@ -270,7 +270,7 @@ export function mountEnglishQuest(root, data, { initialMode = "hub", preview = f
   const header = (title, backFn) => `
     <div class="row spread" style="margin-bottom:10px">
       <div class="row">
-        ${backFn ? `<button type="button" class="btn small ghost" data-eq-back>◀ 返回</button>` : `<a class="btn small ghost" href="${isPreview ? "#/parent" : `#/sector/pro?sub=${encodeURIComponent("英语启蒙")}`}">◀ ${isPreview ? "回家长页" : "回英语目录"}</a>`}
+        ${backFn ? `<button type="button" class="btn small ghost" data-eq-back>◀ 返回</button>` : `<a class="btn small ghost" href="${isPreview ? "#/parent" : "#/camp"}">◀ ${isPreview ? "回家长页" : "回训练营"}</a>`}
         <h2 style="margin:0">${esc(title)}</h2>
       </div>
       <div class="row">

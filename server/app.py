@@ -13,18 +13,28 @@ from typing import Any, AsyncIterator
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import auth, learning, llm, tts
-from .content import SECTORS, ContentError, Lesson, load_json, load_lessons, load_offline_tasks
+from .content import (
+    SECTOR_GROUPS,
+    SECTORS,
+    STAGE_NAMES,
+    ContentError,
+    Lesson,
+    load_json,
+    load_lessons,
+    load_offline_tasks,
+    resolve_legacy_sector,
+)
 from .db import Database
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 COOKIE = "ys_session"
-VERSION = "3.4.1"
+VERSION = "3.5.0"
 
 
 class State:
@@ -41,12 +51,19 @@ class State:
         skills_data = load_json(content_dir, "skills.json")
         self.skills: dict[str, str] = {s["id"]: s["name"] for g in skills_data for s in g["skills"]}  # type: ignore[union-attr]
         self.skill_meta: dict[str, dict[str, str]] = {
-            s["id"]: {"name": s["name"], "sector": g["sector"], "subject": g["subject"]}
-            for g in skills_data for s in g["skills"]  # type: ignore[union-attr]
+            s["id"]: {
+                "name": s["name"],
+                "sector": g["sector"],
+                "group": g.get("group", ""),
+                "subject": g["subject"],
+                "stage": s.get("stage", "G1A"),
+            }
+            for g in skills_data
+            for s in g["skills"]  # type: ignore[union-attr]
         }
         self.skill_groups = skills_data
         for lesson in self.lessons.values():
-            used_skills = list(lesson.skills)
+            used_skills = list(lesson.skills) + list(lesson.prereq)
             if lesson.practice.skill:
                 used_skills.append(lesson.practice.skill)
             used_skills.extend(q.skill for q in lesson.practice.questions)
@@ -88,13 +105,21 @@ class SettingsIn(BaseModel):
 
 
 class ProfileIn(BaseModel):
-    """驾驶员档案。"""
+    """驾驶员档案与家长端出生年月/学段设置。"""
 
     nickname: str = Field(min_length=1, max_length=12)
     en_name: str = Field(default="", max_length=20)
     color: str = Field(pattern=r"^#[0-9a-fA-F]{6}$")
     interests: str = Field(default="", max_length=100)
     goal: str = Field(default="", max_length=100)
+    birth_date: str = Field(default="", max_length=16)
+    stage_override: str = Field(default="", max_length=8)
+
+
+class GraduationIn(BaseModel):
+    """家长端手动标记课程毕业或重新学习。"""
+
+    action: str = Field(pattern=r"^(graduate|relearn)$")
 
 
 class GrowthIn(BaseModel):
@@ -253,19 +278,48 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     @app.get("/api/me")
     def api_me(request: Request) -> dict[str, Any]:
         role = role_of(request)
-        return {"role": role, "version": VERSION,
-                "profile": learning.profile(st.db) if role else None}
+        return {
+            "role": role,
+            "version": VERSION,
+            "profile": learning.profile(st.db) if role else None,
+        }
 
-    def _build_home_payload(role: str, progress: dict[str, Any]) -> dict[str, Any]:
+    def _build_home_payload(
+        role: str,
+        progress: dict[str, Any],
+        unlock_map: dict[str, dict[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        umap = unlock_map if unlock_map is not None else learning.compute_unlock_map(st.db, st.lessons, skills=st.skills)
+        grads = learning.lesson_graduations(st.db)
         sectors = []
         for key, meta in SECTORS.items():
             ids = [x.id for x in st.lessons.values() if x.sector == key]
-            stars_sum = sum(progress[i]["best_stars"] for i in ids if i in progress)
+            stars_sum = sum(
+                (3 if (i in grads and i not in progress) else int(progress[i]["best_stars"]))
+                for i in ids
+                if (i in progress or i in grads)
+            )
+            groups_list = [g for g in SECTOR_GROUPS.get(key, ()) if g]
+            group_counts = [
+                {
+                    "name": g,
+                    "total": sum(1 for x in st.lessons.values() if x.sector == key and x.group == g),
+                    "done": sum(
+                        1
+                        for x in st.lessons.values()
+                        if x.sector == key and x.group == g and (x.id in progress or x.id in grads)
+                    ),
+                }
+                for g in groups_list
+            ]
             sectors.append({
                 "key": key,
                 **meta,
+                "groups": group_counts,
+                "coming_soon": len(ids) == 0,
                 "total": len(ids),
-                "done": sum(1 for i in ids if i in progress),
+                "done": sum(1 for i in ids if i in progress or i in grads),
+                "graduated": sum(1 for i in ids if umap.get(i, {}).get("graduated")),
                 "stars": stars_sum,
                 "max_stars": len(ids) * 3,
             })
@@ -274,57 +328,91 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             "profile": learning.profile(st.db),
             "status": learning.status(st.db),
             "screen": learning.screen_check(st.db),
-            "today": learning.today_tasks(st.db, st.lessons, st.offline),
+            "today": learning.today_tasks(st.db, st.lessons, st.offline, skills=st.skills),
             "sectors": sectors,
         }
 
-    def _build_sector_payload(sector: str, progress: dict[str, Any]) -> dict[str, Any]:
+    def _build_sector_payload(
+        sector: str,
+        progress: dict[str, Any],
+        unlock_map: dict[str, dict[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        umap = unlock_map if unlock_map is not None else learning.compute_unlock_map(st.db, st.lessons, skills=st.skills)
+        cur_stg = learning.current_stage(st.db)
         items = sorted((x for x in st.lessons.values() if x.sector == sector), key=lambda x: x.order)
-        subj_unlocked: dict[str, bool] = {}
         subjects: list[str] = []
         out = []
         for x in items:
-            if x.subject not in subj_unlocked:
-                subj_unlocked[x.subject] = True
+            if x.subject not in subjects:
                 subjects.append(x.subject)
+            uinfo = umap.get(x.id, {})
             p = progress.get(x.id)
             out.append({
                 "id": x.id,
                 "title": x.title,
+                "group": x.group,
                 "subject": x.subject,
+                "stage": x.stage,
+                "stage_name": STAGE_NAMES.get(x.stage, x.stage),
+                "prereq": x.prereq,
                 "intro": x.intro,
                 "game": x.practice.type,
-                "stars": p["best_stars"] if p else 0,
-                "unlocked": subj_unlocked[x.subject],
+                "stars": uinfo.get("stars", int(p["best_stars"]) if p else 0),
+                "unlocked": bool(uinfo.get("unlocked", False)),
+                "early_unlocked": bool(uinfo.get("early_unlocked", False)),
+                "state": uinfo.get("state", "not_started"),
+                "state_label": uinfo.get("state_label", "未开始"),
+                "graduated": bool(uinfo.get("graduated", False)),
             })
-            subj_unlocked[x.subject] = bool(p)
-        return {"sector": {"key": sector, **SECTORS[sector]}, "subjects": subjects, "lessons": out}
+        groups = [g for g in SECTOR_GROUPS.get(sector, ()) if g]
+        return {
+            "sector": {"key": sector, **SECTORS[sector], "coming_soon": len(items) == 0},
+            "stage": cur_stg,
+            "stage_name": STAGE_NAMES.get(cur_stg, cur_stg),
+            "groups": groups,
+            "subjects": subjects,
+            "lessons": out,
+        }
 
     # ---------- 孩子端 ----------
     @app.get("/api/home")
     def api_home(role: str = Depends(need_login)) -> dict[str, Any]:
         progress = learning.lesson_progress(st.db)
-        return _build_home_payload(role, progress)
+        umap = learning.compute_unlock_map(st.db, st.lessons, skills=st.skills)
+        return _build_home_payload(role, progress, unlock_map=umap)
 
     @app.get("/api/bootstrap")
     def api_bootstrap(role: str = Depends(need_login)) -> dict[str, Any]:
-        """一站式极速预加载：单次请求返回首页状态与四大基地完整关卡航线，消除跨境切页等待。"""
+        """一站式极速预加载：单次请求返回首页状态与五大探索模块完整关卡航线。"""
         progress = learning.lesson_progress(st.db)
-        home = _build_home_payload(role, progress)
+        umap = learning.compute_unlock_map(st.db, st.lessons, skills=st.skills)
+        home = _build_home_payload(role, progress, unlock_map=umap)
         can_open = role == "parent" or bool(home["screen"]["allowed"])
-        sectors_map = {k: _build_sector_payload(k, progress) for k in SECTORS} if can_open else {}
+        sectors_map = {k: _build_sector_payload(k, progress, unlock_map=umap) for k in SECTORS} if can_open else {}
         return {"home": home, "sectors_map": sectors_map}
 
-    @app.get("/api/sectors/{sector}")
-    def api_sector(sector: str, _: str = Depends(need_open)) -> dict[str, Any]:
+    @app.get("/api/sectors/{sector}", response_model=None)
+    def api_sector(sector: str, _: str = Depends(need_open)) -> dict[str, Any] | RedirectResponse:
+        legacy_target = resolve_legacy_sector(sector)
+        if legacy_target:
+            return RedirectResponse(url=f"/api/sectors/{legacy_target}", status_code=307)
         if sector not in SECTORS:
             raise HTTPException(404, "没有这个板块")
         progress = learning.lesson_progress(st.db)
-        return _build_sector_payload(sector, progress)
+        umap = learning.compute_unlock_map(st.db, st.lessons, skills=st.skills)
+        return _build_sector_payload(sector, progress, unlock_map=umap)
 
     @app.get("/api/lessons/{lesson_id}")
     def api_lesson(lesson_id: str, _: str = Depends(need_open)) -> dict[str, Any]:
-        return get_lesson(lesson_id).model_dump()
+        lesson = get_lesson(lesson_id)
+        l_state = learning.lesson_states(st.db, {lesson.id: lesson}).get(lesson.id, "not_started")
+        return {
+            **lesson.model_dump(),
+            "stage_name": STAGE_NAMES.get(lesson.stage, lesson.stage),
+            "state": l_state,
+            "state_label": learning.STATE_LABELS.get(l_state, "未开始"),
+            "graduated": l_state == "graduated",
+        }
 
     @app.post("/api/lessons/{lesson_id}/complete")
     def api_complete(lesson_id: str, body: ResultsIn, role: str = Depends(need_login)) -> dict[str, Any]:
@@ -345,23 +433,43 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         try:
             if role == "parent":
                 return learning.preview_reviews(body.results)
-            return learning.submit_reviews(st.db, body.results)
+            return learning.submit_reviews(st.db, body.results, lessons=st.lessons)
         except learning.LearningError as e:
             raise bad(e) from e
 
     @app.get("/api/hangar")
     def api_hangar(_: str = Depends(need_login)) -> dict[str, Any]:
         owned = {(r["kind"], r["item_id"]) for r in st.db.all("SELECT kind, item_id FROM rewards")}
+        grads = learning.lesson_graduations(st.db)
         items = sorted(st.lessons.values(), key=lambda x: (list(SECTORS).index(x.sector), x.order))
         return {
             "profile": learning.profile(st.db),
             "status": learning.status(st.db),
-            "parts": [{"id": x.reward.part, "name": x.reward.part_name, "sector": x.sector,
-                       "lesson_id": x.id, "lesson_title": x.title,
-                       "owned": ("part", x.reward.part) in owned} for x in items],
-            "cards": [{"id": x.reward.card, "name": x.reward.card_name, "text": x.reward.card_text,
-                       "sector": x.sector, "lesson_id": x.id, "lesson_title": x.title,
-                       "owned": ("card", x.reward.card) in owned} for x in items],
+            "parts": [
+                {
+                    "id": x.reward.part,
+                    "name": x.reward.part_name,
+                    "sector": x.sector,
+                    "lesson_id": x.id,
+                    "lesson_title": x.title,
+                    "graduated": x.id in grads,
+                    "owned": ("part", x.reward.part) in owned,
+                }
+                for x in items
+            ],
+            "cards": [
+                {
+                    "id": x.reward.card,
+                    "name": x.reward.card_name,
+                    "text": x.reward.card_text,
+                    "sector": x.sector,
+                    "lesson_id": x.id,
+                    "lesson_title": x.title,
+                    "graduated": x.id in grads,
+                    "owned": ("card", x.reward.card) in owned,
+                }
+                for x in items
+            ],
         }
 
     @app.post("/api/heartbeat")
@@ -373,8 +481,10 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     @app.get("/api/offline")
     def api_offline(_: str = Depends(need_login)) -> dict[str, Any]:
         day = learning.today_str()
-        logs = {r["task_id"]: r["status"] for r in st.db.all(
-            "SELECT task_id, status FROM offline_log WHERE day=? ORDER BY id", (day,))}
+        logs = {
+            r["task_id"]: r["status"]
+            for r in st.db.all("SELECT task_id, status FROM offline_log WHERE day=? ORDER BY id", (day,))
+        }
         return {"tasks": [{**t.model_dump(), "status": logs.get(t.id)} for t in st.offline]}
 
     @app.post("/api/offline/{task_id}")
@@ -396,7 +506,10 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     @app.get("/api/english-quest")
     def api_english_quest(_: str = Depends(need_open)) -> dict[str, Any]:
         p = learning.profile(st.db)
-        return {"en_name": p.get("en_name") or p.get("nickname") or "Andy", **(st.english_quest if isinstance(st.english_quest, dict) else {})}
+        return {
+            "en_name": p.get("en_name") or p.get("nickname") or "Andy",
+            **(st.english_quest if isinstance(st.english_quest, dict) else {}),
+        }
 
     @app.post("/api/english-quest/reward")
     def api_english_quest_reward(body: QuestRewardIn, role: str = Depends(need_login)) -> dict[str, Any]:
@@ -418,6 +531,9 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     @app.get("/api/parent/overview")
     def api_parent(_: str = Depends(need_parent)) -> dict[str, Any]:
         data = learning.parent_overview(st.db, st.lessons, st.skills, st.offline_map)
+        l_states = data.get("lesson_states", {})
+        prog = learning.lesson_progress(st.db)
+        grads = learning.lesson_graduations(st.db)
         data["skill_groups"] = st.skill_groups
         data["covered_skills"] = sorted({sk for x in st.lessons.values() for sk in x.skills})
         data["active_shares"] = auth.active_share_count(st.db)
@@ -429,8 +545,24 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             "logs": llm.recent_ai_logs(st.db),
             "drafts": llm.list_drafts(st.db),
         }
-        data["lessons"] = [{"id": x.id, "title": x.title, "sector": x.sector, "subject": x.subject,
-                            "game": x.practice.type} for x in sorted(st.lessons.values(), key=lambda x: (x.sector, x.order))]
+        data["lessons"] = [
+            {
+                "id": x.id,
+                "title": x.title,
+                "sector": x.sector,
+                "group": x.group,
+                "subject": x.subject,
+                "stage": x.stage,
+                "stage_name": STAGE_NAMES.get(x.stage, x.stage),
+                "prereq": x.prereq,
+                "game": x.practice.type,
+                "stars": 3 if (x.id in grads and x.id not in prog) else (int(prog[x.id]["best_stars"]) if x.id in prog else 0),
+                "state": l_states.get(x.id, "not_started"),
+                "state_label": learning.STATE_LABELS.get(l_states.get(x.id, "not_started"), "未开始"),
+                "graduated": l_states.get(x.id) == "graduated",
+            }
+            for x in sorted(st.lessons.values(), key=lambda x: (list(SECTORS).index(x.sector), x.order))
+        ]
         return data
 
     @app.post("/api/parent/settings")
@@ -443,15 +575,27 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
 
     @app.post("/api/parent/profile")
     def api_profile(body: ProfileIn, _: str = Depends(need_parent)) -> dict[str, Any]:
-        st.db.set_setting("profile", body.model_dump())
-        return learning.profile(st.db)
+        try:
+            return learning.save_parent_profile(st.db, body.model_dump())
+        except learning.LearningError as e:
+            raise bad(e) from e
+
+    @app.post("/api/parent/lessons/{lesson_id}/graduation")
+    def api_parent_graduation(lesson_id: str, body: GraduationIn, _: str = Depends(need_parent)) -> dict[str, Any]:
+        lesson = get_lesson(lesson_id)
+        try:
+            return learning.set_lesson_graduation(st.db, lesson, body.action)
+        except learning.LearningError as e:
+            raise bad(e) from e
 
     @app.post("/api/parent/growth")
     def api_growth(body: GrowthIn, _: str = Depends(need_parent)) -> dict[str, Any]:
         if body.height_cm is None and body.weight_kg is None and not body.note:
             raise HTTPException(400, "至少填写一项")
-        rid = st.db.execute("INSERT INTO growth_records(day, height_cm, weight_kg, note) VALUES(?,?,?,?)",
-                            (learning.today_str(), body.height_cm, body.weight_kg, body.note))
+        rid = st.db.execute(
+            "INSERT INTO growth_records(day, height_cm, weight_kg, note) VALUES(?,?,?,?)",
+            (learning.today_str(), body.height_cm, body.weight_kg, body.note),
+        )
         return {"ok": True, "id": rid}
 
     @app.delete("/api/parent/growth/{record_id}")
@@ -516,7 +660,9 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
                 skill_id=body.skill_id,
                 skill_name=meta["name"],
                 sector=meta["sector"],
+                group=meta.get("group", ""),
                 subject=meta["subject"],
+                stage=meta.get("stage", "G1A"),
                 game_type=body.game_type,
                 topic_hint=body.topic_hint,
                 existing_lessons=st.lessons,
@@ -551,9 +697,20 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             raise HTTPException(404, "分享链接无效或已过期")
         p = learning.profile(st.db)
         progress = learning.lesson_progress(st.db)
-        return {"nickname": p["nickname"], "color": p["color"], "status": learning.status(st.db),
-                "lessons_done": len(progress), "lessons_total": len(st.lessons),
-                "stars": sum(r["best_stars"] for r in progress.values())}
+        grads = learning.lesson_graduations(st.db)
+        all_done = set(progress.keys()) | set(grads.keys())
+        stars_sum = sum(
+            (3 if (i in grads and i not in progress) else int(progress[i]["best_stars"]))
+            for i in all_done
+        )
+        return {
+            "nickname": p["nickname"],
+            "color": p["color"],
+            "status": learning.status(st.db),
+            "lessons_done": len(all_done),
+            "lessons_total": len(st.lessons),
+            "stars": stars_sum,
+        }
 
     @app.get("/api/tts/meta")
     def api_tts_meta(_: str = Depends(need_login)) -> dict[str, Any]:
@@ -563,7 +720,8 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     def api_tts(text: str, lang: str = "auto", v: str = "", _: str = Depends(need_login)) -> FileResponse:
         _ = v  # 客户端缓存版本标识参数
         prof = learning.profile(st.db)
-        redact = [str(prof.get("nickname") or ""), str(prof.get("en_name") or "")]
+        birth_secret = learning.growth_stage_settings(st.db).get("birth_date", "")
+        redact = [str(prof.get("nickname") or ""), str(prof.get("en_name") or ""), birth_secret]
         try:
             res = tts.synthesize_audio(st.data_dir, text, lang, content_dir=st.content_dir, redact_names=redact)
         except tts.TTSError as e:

@@ -64,7 +64,7 @@ def test_home_has_today_tasks(child) -> None:
     d = child.get("/api/home").json()
     assert d["profile"]["nickname"] == "言午"
     assert len(d["today"]["lessons"]) == 2
-    assert {s["key"] for s in d["sectors"]} == {"general", "exp", "pro", "quality"}
+    assert {s["key"] for s in d["sectors"]} == {"literacy", "tech", "hoops", "social", "family"}
     assert sum(s["total"] for s in d["sectors"]) == 58
 
 
@@ -504,10 +504,12 @@ def test_content_workshop_draft_validate_publish_and_reject(tmp_path: Path) -> N
 
     draft_obj = {
         "id": "gen-10",
-        "sector": "general",
+        "sector": "literacy",
+        "group": "自然&社会",
         "subject": "科学",
+        "stage": "G1A",
         "title": "气象雷达：风和云",
-        "order": 10,
+        "order": 51,
         "skills": ["SC1"],
         "intro": "看看风和云是怎么帮地球带来雨水的！",
         "learn": [{"emoji": "☁️", "title": "云是小水滴", "text": "太阳晒热水变成水蒸气升上天空，遇冷变成小水滴聚成云。"}],
@@ -542,14 +544,16 @@ def test_content_workshop_draft_validate_publish_and_reject(tmp_path: Path) -> N
     assert pclient.post(f"/api/parent/drafts/{saved['id']}/reject").status_code == 400
 
     # AI 生成草稿 + 退回流程
-    draft2 = {**draft_obj, "id": "gen-11", "order": 11,
+    draft2 = {**draft_obj, "id": "gen-11", "order": 52,
               "reward": {"part": "part_wind_vane", "part_name": "风向标", "card": "card_wind", "card_name": "追风卡", "card_text": "感受风的方向！"}}
     gen = llm.generate_draft(
         a.state.ys.db,
         skill_id="SC1",
         skill_name="四季与天气",
-        sector="general",
+        sector="literacy",
+        group="自然&社会",
         subject="科学",
+        stage="G1A",
         game_type="choice",
         topic_hint="风和云",
         existing_lessons=a.state.ys.lessons,
@@ -568,27 +572,29 @@ def test_powershell_scripts_are_ascii() -> None:
 
 
 def test_four_bases_and_parallel_subject_unlock(child) -> None:
-    """四大成长基地命名清晰，语数英学院内数学/语文/英语第 1 关并行开启，同科依次解锁。"""
+    """五大探索模块命名清晰，各学科第 1 关并行开启，同科依次解锁。"""
     home = child.get("/api/home").json()
     names = [s["name"] for s in home["sectors"]]
-    assert names == ["语数英学院", "科学百科舱", "安全与自我营", "艺体创造馆"]
-    pro = child.get("/api/sectors/pro").json()
-    assert pro["subjects"] == ["数学", "语文", "英语启蒙"]
-    by_id = {x["id"]: x for x in pro["lessons"]}
-    # 三科第一关均已开启，同科第二关锁定
+    assert names == ["求知如渴·通识素质", "解构世界·科技特长", "奔赴热爱·篮球特长", "社会交际", "愉快假期·家庭探险"]
+    lit = child.get("/api/sectors/literacy").json()
+    assert set(lit["subjects"]) == {"数学", "语文", "英语启蒙", "音乐", "美术", "科学", "文化", "安全", "自我成长"}
+    by_id = {x["id"]: x for x in lit["lessons"]}
+    # 语数英及各学科第一关均已开启，同科第二关锁定
     assert by_id["pro-01"]["unlocked"] and not by_id["pro-02"]["unlocked"]
     assert by_id["pro-03"]["unlocked"] and not by_id["pro-04"]["unlocked"]
     assert by_id["pro-05"]["unlocked"] and not by_id["pro-09"]["unlocked"]
-    # 安全与自我营包含安全(6) + 自我成长(4)
-    exp = child.get("/api/sectors/exp").json()
-    assert exp["subjects"] == ["安全", "自我成长"] and len(exp["lessons"]) == 10
-    # 艺体创造馆为纯音乐(3)/运动(3)/美术(3) = 9
-    qual = child.get("/api/sectors/quality").json()
-    assert set(qual["subjects"]) == {"音乐", "运动", "美术"} and len(qual["lessons"]) == 9
-    # 科学百科舱为科学(7) + 文化(2) = 9
-    gen = child.get("/api/sectors/general").json()
-    assert gen["subjects"] == ["科学", "文化"] and len(gen["lessons"]) == 9
-    assert len(pro["lessons"]) == 30
+    assert by_id["gen-01"]["unlocked"] and not by_id["gen-02"]["unlocked"]
+    assert by_id["q-02"]["unlocked"] and not by_id["q-06"]["unlocked"]
+    assert len(lit["lessons"]) == 50
+    # 社会交际包含安全实操(3) + 礼仪合作(2) = 5
+    soc = child.get("/api/sectors/social").json()
+    assert soc["subjects"] == ["安全", "自我成长"] and len(soc["lessons"]) == 5
+    # 篮球特长包含运动身体基础(3)
+    hoops = child.get("/api/sectors/hoops").json()
+    assert hoops["subjects"] == ["运动"] and len(hoops["lessons"]) == 3
+    # 科技特长与家庭探险当前为 0 节即将开放
+    assert len(child.get("/api/sectors/tech").json()["lessons"]) == 0
+    assert len(child.get("/api/sectors/family").json()["lessons"]) == 0
 
 
 def test_english_quest_content_and_energy_sync(child, parent) -> None:
@@ -674,7 +680,7 @@ def test_bootstrap_gzip_immutable_cache_and_prewarm(client, child) -> None:
     assert b.status_code == 200
     assert b.headers.get("content-encoding") == "gzip"
     payload = b.json()
-    assert "home" in payload and set(payload["sectors_map"].keys()) == {"pro", "general", "exp", "quality"}
+    assert "home" in payload and set(payload["sectors_map"].keys()) == {"literacy", "tech", "hoops", "social", "family"}
     assert sum(len(v["lessons"]) for v in payload["sectors_map"].values()) == 58
     assert all("stars" in s and "max_stars" in s for s in payload["home"]["sectors"])
 

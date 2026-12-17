@@ -1,78 +1,82 @@
 [
-  {"sector": "pro", "subject": "数学", "basis": "2022 版数学课标第一学段 / 人教版一年级 + 数学思维训练", "skills": [
-    {"id": "MA1", "name": "20 以内进位加法（凑十法）"},
-    {"id": "MA2", "name": "认识钟表（整时、半时）"},
-    {"id": "MA3", "name": "20 以内退位减法（破十法）"},
-    {"id": "MA4", "name": "认识常见平面与立体图形"},
-    {"id": "MA5", "name": "认识人民币（元角分与找零）"},
-    {"id": "MA6", "name": "找规律与逻辑推理"},
-    {"id": "MA7", "name": "空间思维：图形拼搭与数积木"},
-    {"id": "MA8", "name": "观察思维：有序数图形与分类"},
-    {"id": "MA9", "name": "逻辑思维：天平代换与排除推理"},
-    {"id": "MA10", "name": "综合思维：排队、移多补少与间隔"},
-    {"id": "MA11", "name": "专注与路径：舒尔特观察与迷宫规划"},
-    {"id": "MA12", "name": "几何分割：七巧板拼组与图形变换"},
-    {"id": "MA13", "name": "策略递推：汉诺塔与最优步骤规划"}
+  {"sector": "literacy", "group": "自然数理", "subject": "数学", "basis": "2022 版数学课标第一学段 / 人教版一年级 + 数学思维训练", "skills": [
+    {"id": "MA1", "name": "20 以内进位加法（凑十法）", "stage": "G1A"},
+    {"id": "MA2", "name": "认识钟表（整时、半时）", "stage": "G1A"},
+    {"id": "MA3", "name": "20 以内退位减法（破十法）", "stage": "G1B"},
+    {"id": "MA4", "name": "认识常见平面与立体图形", "stage": "G1A"},
+    {"id": "MA5", "name": "认识人民币（元角分与找零）", "stage": "G1B"},
+    {"id": "MA6", "name": "找规律与逻辑推理", "stage": "G1B"},
+    {"id": "MA7", "name": "空间思维：图形拼搭与数积木", "stage": "G1A"},
+    {"id": "MA8", "name": "观察思维：有序数图形与分类", "stage": "G1A"},
+    {"id": "MA9", "name": "逻辑思维：天平代换与排除推理", "stage": "G1A"},
+    {"id": "MA10", "name": "综合思维：排队、移多补少与间隔", "stage": "G1A"},
+    {"id": "MA11", "name": "专注与路径：舒尔特观察与迷宫规划", "stage": "G1A"},
+    {"id": "MA12", "name": "几何分割：七巧板拼组与图形变换", "stage": "G1B"},
+    {"id": "MA13", "name": "策略递推：汉诺塔与最优步骤规划", "stage": "G1A"}
   ]},
-  {"sector": "pro", "subject": "语文", "basis": "2022 版语文课标第一学段 / 统编版一年级", "skills": [
-    {"id": "CN1", "name": "拼音：易混声母辨别"},
-    {"id": "CN2", "name": "象形字识字"},
-    {"id": "CN3", "name": "古诗诵读启蒙"},
-    {"id": "CN4", "name": "拼音：韵母与四声调"},
-    {"id": "CN5", "name": "常用量词搭配"},
-    {"id": "CN6", "name": "反义词与词语积累"}
+  {"sector": "literacy", "group": "语言表达", "subject": "语文", "basis": "2022 版语文课标第一学段 / 统编版一年级", "skills": [
+    {"id": "CN1", "name": "拼音：易混声母辨别", "stage": "G1A"},
+    {"id": "CN2", "name": "象形字识字", "stage": "G1A"},
+    {"id": "CN3", "name": "古诗诵读启蒙", "stage": "G1A"},
+    {"id": "CN4", "name": "拼音：韵母与四声调", "stage": "G1A"},
+    {"id": "CN5", "name": "常用量词搭配", "stage": "G1A"},
+    {"id": "CN6", "name": "反义词与词语积累", "stage": "G1A"}
   ]},
-  {"sector": "pro", "subject": "英语启蒙", "basis": "兴趣启蒙 + 卡牌英语大冒险词库（课标三年级起开设）", "skills": [
-    {"id": "EN1", "name": "颜色单词（Colors）"},
-    {"id": "EN2", "name": "数字单词 1–10（Numbers）"},
-    {"id": "EN3", "name": "动物单词（Animals）"},
-    {"id": "EN4", "name": "食物单词（Food）"},
-    {"id": "EN5", "name": "身体部位（Body）"},
-    {"id": "EN6", "name": "家人与伙伴（Family）"},
-    {"id": "EN7", "name": "玩具与物品（Toys & Things）"},
-    {"id": "EN8", "name": "常用动作（Actions）"},
-    {"id": "EN9", "name": "天气与自然（Nature）"},
-    {"id": "EN10", "name": "日常短语：礼貌魔法词与课堂口语"},
-    {"id": "EN11", "name": "日常短语：早晚作息与伙伴互动口语"}
+  {"sector": "literacy", "group": "语言表达", "subject": "英语启蒙", "basis": "兴趣启蒙 + 卡牌英语大冒险词库（课标三年级起开设）", "skills": [
+    {"id": "EN1", "name": "颜色单词（Colors）", "stage": "G1A"},
+    {"id": "EN2", "name": "数字单词 1–10（Numbers）", "stage": "G1A"},
+    {"id": "EN3", "name": "动物单词（Animals）", "stage": "G1A"},
+    {"id": "EN4", "name": "食物单词（Food）", "stage": "G1A"},
+    {"id": "EN5", "name": "身体部位（Body）", "stage": "G1A"},
+    {"id": "EN6", "name": "家人与伙伴（Family）", "stage": "G1A"},
+    {"id": "EN7", "name": "玩具与物品（Toys & Things）", "stage": "G1A"},
+    {"id": "EN8", "name": "常用动作（Actions）", "stage": "G1A"},
+    {"id": "EN9", "name": "天气与自然（Nature）", "stage": "G1A"},
+    {"id": "EN10", "name": "日常短语：礼貌魔法词与课堂口语", "stage": "G1B"},
+    {"id": "EN11", "name": "日常短语：早晚作息与伙伴互动口语", "stage": "G1B"}
   ]},
-  {"sector": "general", "subject": "科学", "basis": "小学科学课标第一学段", "skills": [
-    {"id": "SC1", "name": "四季与天气"},
-    {"id": "SC2", "name": "认识太阳系"},
-    {"id": "SC3", "name": "动物与栖息地"},
-    {"id": "SC4", "name": "我们的身体"},
-    {"id": "SC5", "name": "水的三态与循环"},
-    {"id": "SC6", "name": "恐龙时代与化石"},
-    {"id": "SC7", "name": "种子发芽与植物结构"}
+  {"sector": "literacy", "group": "音乐美术", "subject": "音乐与美术", "basis": "艺术课标第一学段", "skills": [
+    {"id": "AR1", "name": "认识乐器", "stage": "G1A"},
+    {"id": "AR2", "name": "三原色与混色", "stage": "G1A"},
+    {"id": "AR3", "name": "节奏快慢与声音高低", "stage": "G1A"},
+    {"id": "AR4", "name": "暖色与冷色配色", "stage": "G1A"},
+    {"id": "AR5", "name": "对称剪纸与创意手工", "stage": "G1A"},
+    {"id": "AR6", "name": "中国传统民族乐器", "stage": "G1A"}
   ]},
-  {"sector": "general", "subject": "文化", "basis": "百科与中华优秀传统文化", "skills": [
-    {"id": "CU1", "name": "中国传统节日"},
-    {"id": "CU2", "name": "二十四节气与中华地标"}
+  {"sector": "literacy", "group": "自然&社会", "subject": "科学", "basis": "小学科学课标第一学段", "skills": [
+    {"id": "SC1", "name": "四季与天气", "stage": "G1A"},
+    {"id": "SC2", "name": "认识太阳系", "stage": "G1A"},
+    {"id": "SC3", "name": "动物与栖息地", "stage": "G1B"},
+    {"id": "SC4", "name": "我们的身体", "stage": "G1A"},
+    {"id": "SC5", "name": "水的三态与循环", "stage": "G1A"},
+    {"id": "SC6", "name": "恐龙时代与化石", "stage": "G1A"},
+    {"id": "SC7", "name": "种子发芽与植物结构", "stage": "G1A"}
   ]},
-  {"sector": "exp", "subject": "安全", "basis": "道德与法治课标 + 中小学安全教育", "skills": [
-    {"id": "SA1", "name": "交通安全：过马路"},
-    {"id": "SA2", "name": "居家安全：陌生人敲门"},
-    {"id": "SA3", "name": "防走失"},
-    {"id": "SA4", "name": "用火用电安全"},
-    {"id": "SA5", "name": "防溺水"},
-    {"id": "SA6", "name": "地震与雷雨防灾演练"}
+  {"sector": "literacy", "group": "自然&社会", "subject": "文化", "basis": "百科与中华优秀传统文化", "skills": [
+    {"id": "CU1", "name": "中国传统节日", "stage": "G1A"},
+    {"id": "CU2", "name": "二十四节气与中华地标", "stage": "G1B"}
   ]},
-  {"sector": "exp", "subject": "自我成长", "basis": "道德与法治课标第一学段", "skills": [
-    {"id": "EQ1", "name": "情绪管理：生气了怎么办"},
-    {"id": "MO1", "name": "文明礼貌用语"},
-    {"id": "SL1", "name": "整理书包与时间管理"},
-    {"id": "MO2", "name": "友好相处与轮流分享"}
+  {"sector": "literacy", "group": "自然&社会", "subject": "安全", "basis": "道德与法治课标 + 防灾安全素养", "skills": [
+    {"id": "SA4", "name": "用火用电安全", "stage": "G1A"},
+    {"id": "SA5", "name": "防溺水", "stage": "G1B"},
+    {"id": "SA6", "name": "地震与雷雨防灾演练", "stage": "G1B"}
   ]},
-  {"sector": "quality", "subject": "音乐与美术", "basis": "艺术课标第一学段", "skills": [
-    {"id": "AR1", "name": "认识乐器"},
-    {"id": "AR2", "name": "三原色与混色"},
-    {"id": "AR3", "name": "节奏快慢与声音高低"},
-    {"id": "AR4", "name": "暖色与冷色配色"},
-    {"id": "AR5", "name": "对称剪纸与创意手工"},
-    {"id": "AR6", "name": "中国传统民族乐器"}
+  {"sector": "literacy", "group": "自然&社会", "subject": "自我成长", "basis": "道德与法治课标第一学段（情绪与自理）", "skills": [
+    {"id": "EQ1", "name": "情绪管理：生气了怎么办", "stage": "G1A"},
+    {"id": "SL1", "name": "整理书包与时间管理", "stage": "G1A"}
   ]},
-  {"sector": "quality", "subject": "运动与健康", "basis": "体育与健康课标第一学段", "skills": [
-    {"id": "PE1", "name": "运动前热身"},
-    {"id": "PE2", "name": "护眼坐姿与日常体能"},
-    {"id": "PE3", "name": "跳绳、拍球与平衡敏捷"}
+  {"sector": "hoops", "group": "身体素质", "subject": "运动", "basis": "体育与健康课标第一学段 + 青少年篮球身体基础", "skills": [
+    {"id": "PE1", "name": "运动前热身", "stage": "G1A"},
+    {"id": "PE2", "name": "护眼坐姿与日常体能", "stage": "G1A"},
+    {"id": "PE3", "name": "跳绳、拍球与平衡敏捷", "stage": "G1B"}
+  ]},
+  {"sector": "social", "group": "社会交际", "subject": "安全", "basis": "道德与法治课标 + 社会安全自护实操", "skills": [
+    {"id": "SA1", "name": "交通安全：过马路", "stage": "G1A"},
+    {"id": "SA2", "name": "居家安全：陌生人敲门", "stage": "G1A"},
+    {"id": "SA3", "name": "防走失", "stage": "G1A"}
+  ]},
+  {"sector": "social", "group": "社会交际", "subject": "自我成长", "basis": "道德与法治课标第一学段（礼仪与合作）", "skills": [
+    {"id": "MO1", "name": "文明礼貌用语", "stage": "G1A"},
+    {"id": "MO2", "name": "友好相处与轮流分享", "stage": "G1B"}
   ]}
 ]

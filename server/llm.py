@@ -23,9 +23,9 @@ from typing import Any, Callable
 
 from pydantic import ValidationError
 
-from .content import SECTORS, Lesson
+from .content import SECTOR_GROUPS, SECTORS, STAGE_NAMES, Lesson
 from .db import Database
-from .learning import today_str
+from .learning import current_stage, growth_stage_settings, today_str
 
 DEFAULT_AI_LIMITS: dict[str, Any] = {
     "daily_calls": 20,
@@ -45,7 +45,7 @@ SAFETY_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 PII_INPUT_PATTERNS = re.compile(
-    r"(我叫|真名叫|住在|家庭住址|手机号|电话号码|身份证|银行卡|家长密码|密码是|学校地址|在.{1,10}小学|\b1[3-9]\d{9}\b)",
+    r"(我叫|真名叫|住在|家庭住址|手机号|电话号码|身份证|银行卡|家长密码|密码是|学校地址|生日是|出生日期|出生于|在.{1,10}小学|\b1[3-9]\d{9}\b)",
     re.IGNORECASE,
 )
 PII_OUTPUT_PATTERNS = re.compile(
@@ -289,6 +289,9 @@ def ask_coach(
         raise LLMError("请先输入你的问题")
     if len(text) > 120:
         raise LLMError("问题太长啦，请精简到 120 字以内")
+    birth_secret = growth_stage_settings(db).get("birth_date", "")
+    if birth_secret and birth_secret in text:
+        text = text.replace(birth_secret, "[已脱敏]")
 
     allowed, reason, block_reply = check_child_input(text)
     if not allowed:
@@ -311,10 +314,12 @@ def ask_coach(
     if lesson_id and lesson_id in lessons:
         L = lessons[lesson_id]
         ctx = f"当前课程：《{L.title}》（{L.subject}），要点：" + "；".join(f"{c.title}-{c.text}" for c in L.learn[:4])
+    stg = current_stage(db)
+    stg_label = STAGE_NAMES.get(stg, "一年级")
     system = (
-        "你是「云学堂特攻队」的机甲教官，面对 7 岁一年级小朋友。"
-        "严格遵守：1) 每次回答不超过 70 字，用一年级能懂的温暖鼓励语气；"
-        "2) 绝不询问姓名、学校、住址、电话等隐私；"
+        f"你是「云学堂特攻队」的机甲教官，面对 {stg_label} 小朋友。"
+        "严格遵守：1) 每次回答不超过 70 字，用孩子能懂的温暖鼓励语气；"
+        "2) 绝不询问姓名、出生日期、学校、住址、电话等隐私；"
         "3) 遇到危险、身体不适或家庭矛盾统一引导去找爸爸妈妈；"
         "4) 不使用 Markdown 符号。"
         + (f"\n{ctx}" if ctx else "")
@@ -352,7 +357,7 @@ def validate_draft_lesson(
     except (json.JSONDecodeError, ValidationError, TypeError) as e:
         raise LLMError(f"课程格式校验未通过：{e}") from e
 
-    used_skills = list(lesson.skills)
+    used_skills = list(lesson.skills) + list(lesson.prereq)
     if lesson.practice.skill:
         used_skills.append(lesson.practice.skill)
     used_skills.extend(q.skill for q in lesson.practice.questions)
@@ -414,6 +419,8 @@ def generate_draft(
     topic_hint: str,
     existing_lessons: dict[str, Lesson],
     skills: dict[str, str],
+    group: str = "",
+    stage: str = "G1A",
     day: str | None = None,
     transport: TransportFn | None = None,
     providers: list[dict[str, str]] | None = None,
@@ -425,19 +432,22 @@ def generate_draft(
         raise LLMError(f"能力点 {skill_id} 不存在")
     if game_type not in ("choice", "listen", "match", "sort", "speed", "scenario"):
         raise LLMError("不支持的游戏类型")
+    allowed_groups = SECTOR_GROUPS.get(sector, ("",))
+    if not group or group not in allowed_groups:
+        group = next((g for g in allowed_groups if g), allowed_groups[0] if allowed_groups else "")
     next_order = max((x.order for x in existing_lessons.values() if x.sector == sector), default=0) + 1
-    prefix = {"general": "gen", "exp": "exp", "pro": "pro", "quality": "q"}[sector]
+    prefix = {"literacy": "lit", "tech": "tech", "hoops": "hoop", "social": "soc", "family": "fam"}.get(sector, "les")
     suggested_id = f"{prefix}-{next_order:02d}"
     while suggested_id in existing_lessons:
         next_order += 1
         suggested_id = f"{prefix}-{next_order:02d}"
 
     prompt = (
-        f"请为 7 岁一年级孩子设计一节“云学堂特攻队”机甲主题课程，严格输出单个合法 JSON（不要附加解释）：\n"
-        f"- id: \"{suggested_id}\", sector: \"{sector}\", subject: \"{subject}\", order: {next_order}\n"
+        f"请为小学阶段孩子设计一节“云学堂特攻队”主题课程，严格输出单个合法 JSON（不要附加解释）：\n"
+        f"- id: \"{suggested_id}\", sector: \"{sector}\", group: \"{group}\", subject: \"{subject}\", stage: \"{stage}\", order: {next_order}\n"
         f"- skills: [\"{skill_id}\"]（能力点：{skill_name}）\n"
         f"- 主题方向：{topic_hint or skill_name}\n"
-        f"- learn: 3-4 张卡片，每张含 emoji, title, text（准确、一年级易懂）\n"
+        f"- learn: 3-4 张卡片，每张含 emoji, title, text（准确、好懂）\n"
         f"- practice: type=\"{game_type}\"，带齐该模板字段及 skill=\"{skill_id}\"（choice/listen 含 3-4 道 questions，每题含 q/options/answer/explain/skill，listen 额外含 say；match 含 >=4 对 pairs；sort 含 >=4 个有序 items；speed 含 mode/max/count）\n"
         f"- battle: time_limit=90，含 4-5 道 questions（每题含 q/options/answer/explain/skill）\n"
         f"- reward: 唯一原创 part/part_name/card/card_name/card_text（id 请带 {suggested_id.replace('-', '_')} 后缀防重复）\n"

@@ -1,10 +1,10 @@
 // 言午数学思维特训营（6 大真互动益智挑战舱，纯原生 SVG/DOM + Web Audio，100% CSP 合规）
 // 包含：1.舒尔特专注方格  2.七巧板空间工坊  3.数感算式配对翻牌  4.星际数字迷宫  5.找规律侦探社  6.能量汉诺塔
 
-import { api } from "./api.js?v=20261216e";
-import { speak, stopSpeak } from "./speech.js?v=20261216e";
-import { playSfx, playPianoNote } from "./sfx.js?v=20261216e";
-import { esc } from "./games.js?v=20261216e";
+import { api } from "./api.js?v=20261217p1";
+import { speak, stopSpeak } from "./speech.js?v=20261217p1";
+import { playSfx, playPianoNote } from "./sfx.js?v=20261217p1";
+import { esc } from "./games.js?v=20261217p1";
 
 const STORE_KEY = "ys_math_gym_v1";
 const DEF_SAVE = {
@@ -251,7 +251,7 @@ export function mountMathGym(root, opts = {}) {
     <div class="row spread" style="margin-bottom:10px">
       <button type="button" class="btn small ghost" data-mg-back>◀ 返回特训营</button>
       <h2 style="margin:0;color:var(--cyan)">${title}</h2>
-      <a class="btn small ghost" href="${isPreview ? "#/parent" : "#/sector/pro?sub=%E6%95%B0%E5%AD%A6"}">${isPreview ? "回家长页" : "数学目录"}</a>
+      <a class="btn small ghost" href="${isPreview ? "#/parent" : "#/camp"}">${isPreview ? "回家长页" : "回训练营"}</a>
     </div>${previewBanner()}`;
 
   const bindNav = (onBack) => {
@@ -283,7 +283,7 @@ export function mountMathGym(root, opts = {}) {
           <h2 style="margin:0;color:var(--gold)">🧠 言午数学思维特训营</h2>
           <p class="muted" style="margin:4px 0 0">6 大无限重玩互动挑战舱 · 每次通关自动充能机甲 ⚡</p>
         </div>
-        <a class="btn small ghost" href="${isPreview ? "#/parent" : "#/sector/pro?sub=%E6%95%B0%E5%AD%A6"}">◀ ${isPreview ? "回家长页" : "返回数学"}</a>
+        <a class="btn small ghost" href="${isPreview ? "#/parent" : "#/camp"}">◀ ${isPreview ? "回家长页" : "回训练营"}</a>
       </div>
       ${previewBanner()}
       <div class="grid2" style="margin-top:12px">

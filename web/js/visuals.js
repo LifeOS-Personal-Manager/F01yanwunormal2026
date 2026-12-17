@@ -5,9 +5,9 @@
 // 3. 科学 gen-01 提供「同一棵树的四季变化」可交互绘本观察台；
 // 4. 英语启蒙真实课程页内嵌单句示范 + 分短语慢听 + 开口跟读回放卡（麦克风拒绝时自动切换听读自评）。
 
-import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261216e";
-import { speak } from "./speech.js?v=20261216e";
-import { mountInlineFollowRead } from "./sound_check.js?v=20261216e";
+import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261217p1";
+import { speak } from "./speech.js?v=20261217p1";
+import { mountInlineFollowRead } from "./sound_check.js?v=20261217p1";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -820,26 +820,31 @@ export function bindVisualInteractions(root) {
   return () => cleanups.forEach((fn) => { try { fn(); } catch { /* 忽略 */ } });
 }
 
-// ---------- 8. 星际闯关航线图 ----------
+// ---------- 8. 星际闯关航线图（含学段标签与毕业勋章） ----------
 export function renderStarRouteMap(list, sectorColor, isParent, gameNameMap, extraQuery = "") {
   const offsets = ["left", "center", "right", "center"];
   return `<div class="star-map" style="--sc:${sectorColor}">
     ${list.map((l, i) => {
       const open = l.unlocked || isParent;
-      const isCurrent = open && l.stars === 0 && (i === 0 || list[i - 1].stars > 0);
+      const isCurrent = open && !l.graduated && l.stars === 0 && (i === 0 || list[i - 1].stars > 0);
       const isBoss = i === list.length - 1 && list.length >= 3;
       const pos = offsets[i % offsets.length];
       const starStr = "★".repeat(l.stars) + "☆".repeat(3 - l.stars);
       const tag = isBoss ? "👑 章节收官关" : `第 ${i + 1} 关 · ${gameNameMap[l.game] || "互动练习"}`;
+      const stageTag = l.stage ? `<span class="stage-pill ${l.stage === "G1B" ? "g1b" : ""}">${esc(l.stage)}</span>` : "";
+      const gradTag = l.graduated ? `<span class="grad-pill">🎓 已毕业</span>` : "";
+      const lockHint = (!open && l.prereq && l.prereq.length)
+        ? `掌握前置能力（${l.prereq.join("、")}）或升入 ${l.stage_name || l.stage} 解锁`
+        : "学完上一课后开启";
       const inner = `
         <div class="snode-orb ${l.stars > 0 ? "cleared" : ""} ${isCurrent ? "current" : ""} ${!open ? "locked" : ""}">
-          <span class="snode-num">${!open ? "🔒" : isBoss ? "👑" : i + 1}</span>
+          <span class="snode-num">${!open ? "🔒" : l.graduated ? "🎓" : isBoss ? "👑" : i + 1}</span>
           ${open ? `<span class="snode-stars">${starStr}</span>` : ""}
         </div>
         <div class="snode-card ${isCurrent ? "current" : ""}">
-          <div class="snode-meta">${esc(tag)}${isCurrent && !isParent ? ` <b class="snode-now">今天可学</b>` : ""}</div>
+          <div class="snode-meta">${stageTag}${gradTag}<span>${esc(tag)}</span>${isCurrent && !isParent ? ` <b class="snode-now">今天可学</b>` : ""}</div>
           <div class="snode-title">${esc(l.title)}</div>
-          <div class="snode-desc">${esc(open ? l.intro : "学完上一课后开启")}</div>
+          <div class="snode-desc">${esc(open ? (l.graduated ? "已毕业（可自愿重玩，不计任务）" : l.intro) : lockHint)}</div>
         </div>`;
       return `<div class="snode-row pos-${pos}">
         ${i > 0 ? `<div class="snode-link ${open ? "lit" : ""}"></div>` : ""}
@@ -856,19 +861,24 @@ export function renderAchievementBadges(st, totalPartsOwned, totalCardsOwned) {
   const lv = st.level || 1;
   const energy = st.energy || 0;
   const streak = st.streak_days || 0;
+  const gradCount = st.graduated_lessons || 0;
   const badges = [
     { icon: "🌟", name: "第一颗星", desc: "完成第 1 节课程", ok: totalCardsOwned >= 1 },
+    { icon: "🎓", name: "首课毕业", desc: "第 1 节课达成三星掌握毕业", ok: gradCount >= 1 },
     { icon: "🔥", name: "三天同行", desc: "连续学习满 3 天", ok: streak >= 3 },
     { icon: "⚡", name: "百能收集", desc: "累计获得 100 点能量", ok: energy >= 100 },
     { icon: "🔩", name: "小小改装师", desc: "收集满 5 个机甲零件", ok: totalPartsOwned >= 5 },
     { icon: "🛡️", name: "强化形态", desc: "机甲升至 LV.3 强化形态", ok: lv >= 3 },
     { icon: "🃏", name: "十卡收藏家", desc: "点亮 10 张知识卡", ok: totalCardsOwned >= 10 },
-    { icon: "📚", name: "半程探索者", desc: "累计点亮 25 张知识卡", ok: totalCardsOwned >= 25 },
+    { icon: "📚", name: "十课荣休", desc: "累计 10 节课达成掌握毕业", ok: gradCount >= 10 },
     { icon: "👑", name: "终极形态", desc: "机甲进化至 LV.5 终极形态", ok: lv >= 5 },
   ];
   const unlockedCount = badges.filter((b) => b.ok).length;
   return `<div class="panel">
-    <div class="row spread"><h2>荣誉勋章册</h2><span class="chip">已点亮 ${unlockedCount} / ${badges.length} 枚</span></div>
+    <div class="row spread">
+      <h2>荣誉勋章册</h2>
+      <span class="chip">已点亮 ${unlockedCount} / ${badges.length} 枚 · 🎓 已毕业 ${gradCount} 课</span>
+    </div>
     <div class="badge-grid">${badges.map((b) => `
       <div class="badge-item ${b.ok ? "on" : "off"}">
         <div class="badge-medal">${b.icon}</div>
@@ -879,46 +889,49 @@ export function renderAchievementBadges(st, totalPartsOwned, totalCardsOwned) {
   </div>`;
 }
 
-// ---------- 10. 家长学习报告：六维学科雷达图（零数据不臆断能力） ----------
+// ---------- 10. 家长学习报告：五维探索模块能力雷达图（五模块口径，零数据不臆断） ----------
 export function renderParentRadarSVG(d) {
-  const skillAcc = Object.fromEntries((d.skills || []).map((s) => [s.id, s]));
-  const totalQuestions = (d.skills || []).reduce((acc, s) => acc + (Number(s.n) || 0), 0);
+  const sectorMap = Object.fromEntries((d.sectors || []).map((s) => [s.key, s]));
+  const totalQuestions = (d.sectors || []).reduce((acc, s) => acc + (Number(s.questions_answered) || 0), 0)
+    || (d.skills || []).reduce((acc, s) => acc + (Number(s.n) || 0), 0);
   if (!totalQuestions) {
     return `<div class="radar-wrap">
       <div class="radar-title">尚无历史答题样本</div>
-      <p class="muted" style="margin-top:4px">孩子完成任意一节课程练习后，这里会按实际题量与正确率展示六维学习概况（零数据不做能力推断）。</p>
+      <p class="muted" style="margin-top:4px">孩子完成任意一节课程练习后，这里会按五大探索模块的真实题量与正确率展示五维能力概况（零数据不做能力推断）。</p>
     </div>`;
   }
 
   const dims = [
-    { label: "数学思维", match: (g) => g.subject === "数学" },
-    { label: "语文表达", match: (g) => g.subject === "语文" },
-    { label: "英语启蒙", match: (g) => g.subject === "英语启蒙" },
-    { label: "科学百科", match: (g) => g.sector === "general" },
-    { label: "安全自我", match: (g) => g.sector === "exp" },
-    { label: "艺体创造", match: (g) => g.sector === "quality" },
+    { key: "literacy", label: "通识素质" },
+    { key: "tech", label: "科技特长" },
+    { key: "hoops", label: "篮球特长" },
+    { key: "social", label: "社会交际" },
+    { key: "family", label: "家庭探险" },
   ];
 
   const scores = dims.map((dim) => {
-    const groups = (d.skill_groups || []).filter(dim.match);
-    const ids = groups.flatMap((g) => g.skills.map((s) => s.id));
-    const answered = ids.map((id) => skillAcc[id]).filter(Boolean);
-    if (!answered.length) return { label: dim.label, val: 20, raw: null, count: 0 };
-    const totalN = answered.reduce((a, x) => a + (x.n || 0), 0);
-    const avg = Math.round(answered.reduce((a, x) => a + x.accuracy, 0) / answered.length);
-    return { label: dim.label, val: Math.max(18, avg), raw: avg, count: totalN };
+    const sec = sectorMap[dim.key] || {};
+    const totalLessons = Number(sec.total) || 0;
+    const nAns = Number(sec.questions_answered) || 0;
+    const acc = sec.accuracy;
+    if (totalLessons === 0) return { label: dim.label, val: 18, raw: null, count: 0, tag: "即将开放" };
+    if (acc === null || acc === undefined || !nAns) return { label: dim.label, val: 20, raw: null, count: 0, tag: "未答" };
+    return { label: dim.label, val: Math.max(18, Number(acc)), raw: Number(acc), count: nAns, tag: `${acc}%` };
   });
 
   const withData = scores.filter((s) => s.raw !== null);
-  const best = [...withData].sort((a, b) => b.raw - a.raw)[0];
-  const weak = [...withData].sort((a, b) => a.raw - b.raw)[0];
-  const headline = best.label === weak.label
-    ? `${best.label}当前正确率 ${best.raw}%（共 ${best.count} 题），其余学科尚未作答`
-    : `${best.label}表现稳定（${best.raw}%，${best.count} 题），${weak.label}可适当多陪练（${weak.raw}%，${weak.count} 题）`;
+  let headline = `累计有效作答 ${totalQuestions} 题`;
+  if (withData.length === 1) {
+    headline = `${withData[0].label}当前正确率 ${withData[0].raw}%（共 ${withData[0].count} 题），其余已开放模块尚未作答`;
+  } else if (withData.length > 1) {
+    const best = [...withData].sort((a, b) => b.raw - a.raw)[0];
+    const weak = [...withData].sort((a, b) => a.raw - b.raw)[0];
+    headline = `${best.label}表现稳定（${best.raw}%，${best.count} 题），${weak.label}可适当多巩固（${weak.raw}%，${weak.count} 题）`;
+  }
 
-  const cx = 155, cy = 122, R = 76;
+  const cx = 165, cy = 126, R = 74;
   const pt = (idx, ratio) => {
-    const ang = ((-90 + idx * 60) * Math.PI) / 180;
+    const ang = ((-90 + idx * 72) * Math.PI) / 180;
     return [cx + Math.cos(ang) * R * ratio, cy + Math.sin(ang) * R * ratio];
   };
   const rings = [0.33, 0.66, 1].map((r) => {
@@ -931,18 +944,18 @@ export function renderParentRadarSVG(d) {
   }).join("");
   const dataPoly = scores.map((s, i) => pt(i, s.val / 100).map((n) => n.toFixed(1)).join(",")).join(" ");
   const labels = scores.map((s, i) => {
-    const [x, y] = pt(i, 1.28);
+    const [x, y] = pt(i, 1.32);
     const [dx, dy] = pt(i, s.val / 100);
     return `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4" fill="#13665f"/>
-      <text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" fill="#173e45" font-size="11.5" font-weight="700">
-        ${esc(s.label)} ${s.raw !== null ? `${s.raw}%` : "未答"}
+      <text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" fill="#173e45" font-size="11.2" font-weight="700">
+        ${esc(s.label)} ${esc(s.tag)}
       </text>`;
   }).join("");
 
   return `<div class="radar-wrap">
     <div class="radar-title">${esc(headline)}</div>
-    <div class="muted" style="font-size:13px;margin-bottom:6px">累计有效作答 ${totalQuestions} 题 · 各学科能力点平均正确率</div>
-    <svg viewBox="0 0 310 244" class="vis-svg" style="max-width:320px">
+    <div class="muted" style="font-size:13px;margin-bottom:6px">五大探索模块口径 · 累计有效作答 ${totalQuestions} 题</div>
+    <svg viewBox="0 0 330 250" class="vis-svg" style="max-width:336px">
       ${rings}${axes}
       <polygon points="${dataPoly}" fill="rgba(19,102,95,.18)" stroke="#13665f" stroke-width="2.4"/>
       ${labels}

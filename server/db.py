@@ -31,6 +31,22 @@ CREATE TABLE IF NOT EXISTS lesson_progress (
     last_at REAL NOT NULL,
     first_day TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS lesson_graduations (
+    lesson_id TEXT PRIMARY KEY,
+    graduated_day TEXT NOT NULL,
+    spot_stage INTEGER NOT NULL DEFAULT 0,     -- 0: 待30天抽查, 1: 待90天抽查, 2: 待180天抽查, 3: 抽查全部通过
+    last_spot_day TEXT NOT NULL DEFAULT '',
+    source TEXT NOT NULL DEFAULT 'auto',       -- auto / parent / migration
+    updated_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS spot_check_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lesson_id TEXT NOT NULL,
+    qkey TEXT NOT NULL,
+    day TEXT NOT NULL,
+    correct INTEGER NOT NULL,
+    at REAL NOT NULL
+);
 CREATE TABLE IF NOT EXISTS answers (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     lesson_id TEXT NOT NULL,
@@ -128,6 +144,7 @@ CREATE INDEX IF NOT EXISTS idx_offline_day_status ON offline_log(day, status);
 CREATE INDEX IF NOT EXISTS idx_sessions_exp ON sessions(expires_at);
 CREATE INDEX IF NOT EXISTS idx_ai_usage_day ON ai_usage(day);
 CREATE INDEX IF NOT EXISTS idx_ai_logs_day ON ai_logs(day);
+CREATE INDEX IF NOT EXISTS idx_spot_check_day ON spot_check_log(day);
 """
 
 
@@ -152,6 +169,9 @@ class Database:
             cols = {r["name"] for r in self._conn.execute("PRAGMA table_info(lesson_progress)").fetchall()}
             if "first_day" not in cols:
                 self._conn.execute("ALTER TABLE lesson_progress ADD COLUMN first_day TEXT NOT NULL DEFAULT ''")
+            gcols = {r["name"] for r in self._conn.execute("PRAGMA table_info(lesson_graduations)").fetchall()}
+            if "last_spot_day" not in gcols:
+                self._conn.execute("ALTER TABLE lesson_graduations ADD COLUMN last_spot_day TEXT NOT NULL DEFAULT ''")
             self._conn.commit()
 
     @contextmanager

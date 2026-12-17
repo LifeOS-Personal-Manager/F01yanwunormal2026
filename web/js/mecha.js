@@ -101,17 +101,27 @@ export function xiaoyunStorySceneSVG() {
 }
 
 /**
- * 生成五级成长机甲与四座星球守护机甲 SVG（保留全部原有机甲进化形态，去除持续闪烁）。
- * @param {{color?: string, level?: number, variant?: "hero"|"general"|"exp"|"pro"|"quality", cls?: string}} o
+ * 生成五级成长机甲与五大探索模块原创机甲 SVG（星图号 / 创构号 / 疾风号 / 守护号 / 远航号）。
+ * @param {{color?: string, level?: number, variant?: string, cls?: string}} o
  * @returns {string}
  */
 export function mechaSVG({ color = "#38b6d6", level = 1, variant = "hero", cls = "" } = {}) {
   const dark = shade(color, -68), light = shade(color, 55), steel = "#d7e2ee", steelD = "#7e92aa";
-  const accent = { general: "#2b7fd9", exp: "#259b63", pro: "#e05a47", quality: "#e09b1b" }[variant] || "#f08a38";
+  const accent = {
+    literacy: "#2374c7",
+    tech: "#6c5ce7",
+    hoops: "#e06236",
+    social: "#1f8f5a",
+    family: "#d48a17",
+    general: "#2b7fd9",
+    exp: "#259b63",
+    pro: "#e05a47",
+    quality: "#e09b1b",
+  }[variant] || "#f08a38";
   const L = variant === "hero" ? level : 3;
   let back = "", front = "", head = "";
 
-  if (L >= 4 || variant === "quality") {
+  if (L >= 4 || variant === "quality" || variant === "hoops" || variant === "family") {
     const w = variant === "quality"
       ? ["#e05a47", "#f2b830", "#259b63", "#2b7fd9"].map((c, i) =>
           `<path d="M70 ${78 + i * 8} L${22 - i * 3} ${50 + i * 16} L64 ${96 + i * 6}Z" fill="${c}" opacity=".9"/>
@@ -142,9 +152,21 @@ export function mechaSVG({ color = "#38b6d6", level = 1, variant = "hero", cls =
     <path d="M86 52 L114 52 L111 57 L89 57Z" fill="#aff9e7"/>
     <path d="M96 36 L100 22 L104 36Z" fill="${color}"/>`;
   if (L >= 5) head += `<path d="M80 38 L70 18 L90 34Z M120 38 L130 18 L110 34Z" fill="${accent}"/>`;
-  if (variant === "general") head += `<path d="M118 40 L138 22" stroke="${steel}" stroke-width="3"/><path d="M128 14 a14 14 0 0 1 18 18z" fill="${accent}" stroke="${light}" stroke-width="2"/>`;
-  if (variant === "exp") front += `<path d="M30 92 L52 86 L56 122 L36 134 L26 118Z" fill="${accent}" stroke="${light}" stroke-width="3"/><path d="M34 104 L48 100 M34 114 L48 110" stroke="#173e45" stroke-width="3"/>`;
-  if (variant === "pro") head += `<path d="M78 40 L64 20 L74 22 L68 8 L86 30 L76 28Z M122 40 L136 20 L126 22 L132 8 L114 30 L124 28Z" fill="${accent}"/>`;
+  if (variant === "general" || variant === "literacy") {
+    head += `<path d="M118 40 L138 22" stroke="${steel}" stroke-width="3"/><path d="M128 14 a14 14 0 0 1 18 18z" fill="${accent}" stroke="${light}" stroke-width="2"/>`;
+  }
+  if (variant === "tech") {
+    head += `<circle cx="72" cy="28" r="6" fill="${accent}" stroke="${light}" stroke-width="2"/><circle cx="128" cy="28" r="6" fill="${accent}" stroke="${light}" stroke-width="2"/><path d="M78 36 L72 30 M122 36 L128 30" stroke="${steel}" stroke-width="2.5"/>`;
+  }
+  if (variant === "exp" || variant === "social") {
+    front += `<path d="M30 92 L52 86 L56 122 L36 134 L26 118Z" fill="${accent}" stroke="${light}" stroke-width="3"/><path d="M34 104 L48 100 M34 114 L48 110" stroke="#173e45" stroke-width="3"/>`;
+  }
+  if (variant === "pro" || variant === "hoops") {
+    head += `<path d="M78 40 L64 20 L74 22 L68 8 L86 30 L76 28Z M122 40 L136 20 L126 22 L132 8 L114 30 L124 28Z" fill="${accent}"/>`;
+  }
+  if (variant === "family") {
+    head += `<circle cx="100" cy="20" r="7" fill="#ffd166" stroke="${dark}" stroke-width="2"/>`;
+  }
 
   return `<svg class="mecha ${cls}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="成长机甲">
     <ellipse cx="100" cy="186" rx="52" ry="6" fill="#193f48" opacity=".16"/>${back}${front}${head}</svg>`;
@@ -162,4 +184,14 @@ export function virusSVG(hp = 100) {
     </g></svg>`;
 }
 
-export const SECTOR_VARIANT = { general: "general", exp: "exp", pro: "pro", quality: "quality" };
+export const SECTOR_VARIANT = {
+  literacy: "literacy",
+  tech: "tech",
+  hoops: "hoops",
+  social: "social",
+  family: "family",
+  general: "literacy",
+  exp: "social",
+  pro: "literacy",
+  quality: "literacy",
+};

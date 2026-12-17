@@ -1,26 +1,26 @@
-// 言午的云学堂 · 前端主程序（v3.4 第一批改版）：
-// 1. 暖色绘本布局 + 小云陪伴角色 + 机库保留五级成长机甲；
-// 2. 孩子端「今日 · 探索 · 复习 · 机库」四项清晰导航 + 顶栏「♫ 试试声音」；
-// 3. 今日主动作唯一化：严格按「锁定/休息 > 未完成新课 > 到期复习 > 未提交线下任务 > 安静收尾」顺序决定；
-// 4. 板块与课堂记住学科筛选（?sub=）与滚动位置，退出课堂精准回到原学科与原关卡位置；
-// 5. 家长独立分区总览（总览与待办、学习报告、课程与工坊、作息守护、账号与隐私、声音自检），预览全程零污染。
+// 言午的云学堂 · 前端主程序（v3.5 P1 改版）：
+// 1. 顶部五项导航「今日 · 探索 · 训练营 · 任务 · 机库」（390px 手机单行容纳，「试试声音」移至家长端）；
+// 2. 「复习」并入「今日」：今日页常驻复习卡片，有到期题（含毕业抽查）时高亮并显示题数；
+// 3. 「探索」重组为五大模块：通识素质（四组 50 课）/ 科技特长（即将开放）/ 篮球特长（3 课）/ 社会交际（5 课）/ 家庭探险（即将开放），旧链接自动重定向；
+// 4. 学段标签（G1A/G1B…）与五态掌握毕业勋章（已毕业课探索页展示勋章、可自愿重玩不计任务）；
+// 5. 家长端：本机出生年月与学段推算/手动覆盖、五模块能力雷达、手动标记毕业与重新学习。
 
-import { api, ApiError } from "./api.js?v=20261216e";
-import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261216e";
-import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261216e";
-import { stopAllAudio } from "./audio.js?v=20261216e";
-import { runPractice, runBattle, esc } from "./games.js?v=20261216e";
-import { playSfx, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261216e";
-import { mountEnglishQuest } from "./english_quest.js?v=20261216e";
-import { mountMathGym } from "./math_gym.js?v=20261216e";
-import { mountSoundCheckPanel } from "./sound_check.js?v=20261216e";
+import { api, ApiError } from "./api.js?v=20261217p1";
+import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261217p1";
+import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261217p1";
+import { stopAllAudio } from "./audio.js?v=20261217p1";
+import { runPractice, runBattle, esc } from "./games.js?v=20261217p1";
+import { playSfx, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261217p1";
+import { mountEnglishQuest } from "./english_quest.js?v=20261217p1";
+import { mountMathGym } from "./math_gym.js?v=20261217p1";
+import { mountSoundCheckPanel } from "./sound_check.js?v=20261217p1";
 import {
   renderLessonVisual,
   bindVisualInteractions,
   renderStarRouteMap,
   renderAchievementBadges,
   renderParentRadarSVG,
-} from "./visuals.js?v=20261216e";
+} from "./visuals.js?v=20261217p1";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");
@@ -35,19 +35,38 @@ const S = {
   restActive: false,
   locked: false,
   restTimer: null,
-  mapMode: "compact",       // 默认短目录露出当前可学关，支持一键切航线图
+  mapMode: "compact",
   hangarTab: "badges",
   hangarShowAll: false,
   parentTab: "overview",
   parentDirty: false,
   priorHash: "#/",
-  sectorScrollMap: {},      // key: "#/sector/pro?sub=..." -> scrollY
-  lessonOrigin: null,       // { hash, scrollY, lessonId }
+  sectorScrollMap: {},
+  lessonOrigin: null,
   lastHomeDay: "",
   cache: { home: null, sectors: {}, lessons: {}, eq: null, hangar: null, offline: null },
 };
 
-const SECTOR_EMOJI = { general: "🛰️", exp: "🛡️", pro: "⚡", quality: "🌈" };
+const SECTOR_EMOJI = {
+  literacy: "📘",
+  tech: "🧩",
+  hoops: "🏀",
+  social: "🤝",
+  family: "🏕️",
+  general: "🛰️",
+  exp: "🛡️",
+  pro: "⚡",
+  quality: "🌈",
+};
+
+const SECTOR_SHORT = {
+  literacy: "通识素质",
+  tech: "科技特长",
+  hoops: "篮球特长",
+  social: "社会交际",
+  family: "家庭探险",
+};
+
 const GAME_NAME = {
   choice: "问答选择",
   listen: "听音辨识",
@@ -56,6 +75,7 @@ const GAME_NAME = {
   speed: "口算闯关",
   scenario: "故事模拟",
 };
+
 const MECHA_PRESETS = [
   ["#38b6d6", "晴空青"],
   ["#8fa6bf", "星航银"],
@@ -64,6 +84,30 @@ const MECHA_PRESETS = [
   ["#e09b1b", "杏仁金"],
   ["#8b68d9", "星云紫"],
 ];
+
+const LEGACY_SECTORS = new Set(["pro", "general", "exp", "quality"]);
+
+/** 将旧版四基地 hash 参数映射为新版五模块链接。 */
+export function buildLegacySectorRedirect(oldKey, sub = "") {
+  if (oldKey === "pro") {
+    if (sub === "数学") return `#/sector/literacy?group=${encodeURIComponent("自然数理")}&sub=${encodeURIComponent("数学")}`;
+    if (sub === "语文" || sub === "英语启蒙") {
+      return `#/sector/literacy?group=${encodeURIComponent("语言表达")}&sub=${encodeURIComponent(sub)}`;
+    }
+    return "#/sector/literacy";
+  }
+  if (oldKey === "general") {
+    return `#/sector/literacy?group=${encodeURIComponent("自然&社会")}${sub ? `&sub=${encodeURIComponent(sub)}` : ""}`;
+  }
+  if (oldKey === "exp") {
+    return `#/sector/social${sub ? `?sub=${encodeURIComponent(sub)}` : ""}`;
+  }
+  if (oldKey === "quality") {
+    if (sub === "运动") return "#/sector/hoops";
+    return `#/sector/literacy?group=${encodeURIComponent("音乐美术")}${sub ? `&sub=${encodeURIComponent(sub)}` : ""}`;
+  }
+  return "#/explore";
+}
 
 function localDayStr() {
   const d = new Date();
@@ -75,6 +119,7 @@ function invalidateProgressCache() {
   S.cache.sectors = {};
   S.cache.hangar = null;
   S.cache.offline = null;
+  S.cache.lessons = {};
 }
 
 function resetSessionState() {
@@ -98,31 +143,34 @@ function prefetchLesson(id) {
   }, 120);
 }
 
-// ---------- 统一今日主任务决策函数（预取与首页展示严格共用，杜绝已完成仍推荐首课） ----------
+// ---------- 统一今日主任务决策函数 ----------
 export function selectTodayAction(today, screen) {
   if (screen && screen.allowed === false) {
     return { kind: "locked", reason: screen.reason || "现在是休息时间" };
   }
   const lessons = Array.isArray(today?.lessons) ? today.lessons : [];
   const nextLesson = lessons.find((l) => !l.done) || null;
-  const doneLessons = lessons.filter((l) => l.done);
+  const doneLessons = Array.isArray(today?.done_today) && today.done_today.length
+    ? today.done_today
+    : lessons.filter((l) => l.done);
   const otherUnfinished = lessons.filter((l) => !l.done && (!nextLesson || l.id !== nextLesson.id));
   const reviewDue = Number(today?.review_due) || 0;
+  const spotCheckDue = Number(today?.spot_check_due) || 0;
   const offline = today?.offline || null;
 
   if (nextLesson) {
-    return { kind: "lesson", lesson: nextLesson, otherUnfinished, doneLessons, reviewDue, offline };
+    return { kind: "lesson", lesson: nextLesson, otherUnfinished, doneLessons, reviewDue, spotCheckDue, offline };
   }
   if (reviewDue > 0) {
-    return { kind: "review", reviewDue, doneLessons, offline };
+    return { kind: "review", reviewDue, spotCheckDue, doneLessons, offline };
   }
   if (offline && (!offline.status || offline.status === "rejected")) {
-    return { kind: "offline", offline, doneLessons };
+    return { kind: "offline", reviewDue, spotCheckDue, offline, doneLessons };
   }
-  return { kind: "done", offline, doneLessons };
+  return { kind: "done", reviewDue, spotCheckDue, offline, doneLessons };
 }
 
-// ---------- 提示与顶部壳 ----------
+// ---------- 提示与顶部壳（D31 五项导航） ----------
 function toast(msg, ms = 2600) {
   if (!msg) return;
   $toast.textContent = msg;
@@ -149,7 +197,8 @@ function childHeader(activeNav) {
   const navItems = [
     ["#/", "今日"],
     ["#/explore", "探索"],
-    ["#/review", "复习"],
+    ["#/camp", "训练营"],
+    ["#/offline", "任务"],
     ["#/hangar", "机库"],
   ];
   return `<header class="top-header">
@@ -160,7 +209,6 @@ function childHeader(activeNav) {
     <div class="top-tools">
       ${leftMin !== null && S.role === "child" ? `<span class="time-pill" title="今日剩余学习时间">⏳ 剩 ${leftMin} 分钟</span>` : ""}
       ${S.role === "parent" ? `<a class="btn small orange" href="#/parent">家长总览</a>` : ""}
-      <button type="button" class="hud-btn" data-open-sound title="测试声音">♫ 试试声音</button>
       <button type="button" class="hud-btn" data-sfx title="切换提示音" aria-label="切换提示音">${sfxEnabled() ? "🔔" : "🔕"}</button>
       <button type="button" class="hud-btn" data-switch title="切换身份">切换</button>
     </div>
@@ -198,7 +246,7 @@ function render(html, activeNav = "#/", { shell = "child", preserveScroll = null
   if (soundBtn) {
     soundBtn.onclick = () => {
       if (!location.hash.startsWith("#/sound-check")) {
-        S.priorHash = location.hash || "#/";
+        S.priorHash = location.hash || "#/parent";
       }
       go("#/sound-check");
     };
@@ -264,7 +312,7 @@ function errorView(e) {
   if (retry) retry.onclick = () => route();
 }
 
-// ---------- 使用时长与护眼休息守护（始终最高优先） ----------
+// ---------- 使用时长与护眼休息守护 ----------
 let restStart = Date.now();
 
 function lockScreen(reason) {
@@ -329,7 +377,6 @@ setInterval(async () => {
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && S.role) {
     if (Date.now() - restStart > 10 * 60000 && !S.restActive && !S.locked) restStart = Date.now();
-    // 跨日或从后台恢复时静默刷新时长与今日任务状态
     const nowDay = localDayStr();
     if (nowDay !== S.lastHomeDay || location.hash === "#/" || !location.hash) {
       loadBootstrap().then((d) => {
@@ -340,7 +387,7 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-// ---------- 登录视图（紧凑同屏 + 独立家长入口） ----------
+// ---------- 登录视图 ----------
 function loginView() {
   clearOverlay();
   resetSessionState();
@@ -415,7 +462,7 @@ function loginView() {
   S.cleanup = () => document.removeEventListener("keydown", onKey);
 }
 
-// ---------- 一站式数据预加载（使用 selectTodayAction 统一选课） ----------
+// ---------- 一站式数据预加载 ----------
 async function loadBootstrap() {
   const b = await api("/api/bootstrap");
   S.cache.home = b.home;
@@ -432,7 +479,7 @@ async function loadBootstrap() {
   return d;
 }
 
-// ---------- 今日首页（暖色故事书单主动作 + 横屏左问右图 / 竖屏上问下图） ----------
+// ---------- 今日首页（D31：复习并入今日作为常驻卡片，有到期题高亮） ----------
 function paintHome(d) {
   Object.assign(S, { profile: d.profile, status: d.status, screen: d.screen, role: d.role });
   const decision = selectTodayAction(d.today, S.role === "child" ? d.screen : null);
@@ -444,7 +491,11 @@ function paintHome(d) {
   }
 
   const nick = d.profile?.nickname || "小朋友";
-  let eyebrow = `${greeting()}，${nick}　·　小云陪你学`;
+  const stageTag = d.profile?.stage ? `${d.profile.stage_name || d.profile.stage}（${d.profile.stage}）` : "一年级上（G1A）";
+  const reviewDue = Number(d.today?.review_due) || 0;
+  const spotDue = Number(d.today?.spot_check_due) || 0;
+
+  let eyebrow = `${greeting()}，${nick}　·　${stageTag}`;
   let headline = "";
   let desc = "";
   let primaryBtnHtml = "";
@@ -452,7 +503,7 @@ function paintHome(d) {
 
   if (decision.kind === "lesson") {
     const L = decision.lesson;
-    eyebrow = `今天的${L.subject}故事　·　${L.title}`;
+    eyebrow = `今天的${L.subject}故事（${L.stage || "G1A"}）　·　${L.title}`;
     if (L.id === "pro-01") {
       headline = "还差几颗星星？";
       desc = "小云捡到了八颗星星，陪它把十个小口袋装满吧。";
@@ -465,47 +516,54 @@ function paintHome(d) {
     primaryBtnHtml = `<a class="btn go" data-start-primary href="#/lesson/${esc(L.id)}">开始学习　→</a>`;
   } else if (decision.kind === "review") {
     eyebrow = `今日新课已完成　·　温故知新`;
-    headline = `再试 ${decision.reviewDue} 道熟悉的小题`;
-    desc = "今天的新故事都学完啦！把之前做过的几道题再看一眼，记得更牢。";
-    sayLine = `今天的新课都完成啦！去复习里再试${decision.reviewDue}道小题吧。`;
-    primaryBtnHtml = `<a class="btn go" data-start-primary href="#/review">去复习 ${decision.reviewDue} 题　→</a>`;
+    headline = `再试 ${reviewDue} 道熟悉的小题`;
+    desc = spotDue > 0
+      ? `包含 ${spotDue} 道毕业长期抽查题，做完今天的学习就轻松收官啦。`
+      : "今天的新故事都学完啦！把之前做过的几道题再看一眼，记得更牢。";
+    sayLine = `今天的新课都完成啦！去复习里再试${reviewDue}道小题吧。`;
+    primaryBtnHtml = `<a class="btn go" data-start-primary href="#/review">去复习 ${reviewDue} 题　→</a>`;
   } else if (decision.kind === "offline") {
     const off = decision.offline;
     eyebrow = `屏幕学习完成啦　·　去现实里动一动`;
     headline = "今天学完啦！";
-    desc = `合上平板，去试试今天的线下活动：「${off.title}」（完成后有 ⚡+${off.energy} 能量）。`;
+    desc = `合上平板，去试试今天的线下任务：「${off.title}」（完成后有 ⚡+${off.energy} 能量）。`;
     sayLine = `今天学完啦！合上屏幕，去完成${off.title}吧。`;
-    primaryBtnHtml = `<a class="btn go" data-start-primary href="#/offline">去看线下活动：${esc(off.title)}　→</a>`;
+    primaryBtnHtml = `<a class="btn go" data-start-primary href="#/offline">去完成任务：${esc(off.title)}　→</a>`;
   } else {
     const off = decision.offline;
-    eyebrow = `今天学完啦　·　安静收尾`;
+    eyebrow = `今日通关　·　安静收尾`;
     headline = "今天做得真棒！";
     desc = off && off.status === "pending"
       ? `「${off.title}」已提交，等爸爸妈妈确认。现在放下屏幕去玩吧！`
-      : "今天的学习和复习都已经完成啦，合上屏幕去休息或者找家里能凑成十的东西吧。";
+      : "今天的新课、复习和任务都已经完成啦，合上屏幕去休息一会儿吧。";
     sayLine = "今天就到这里啦，放下屏幕去玩或者休息一会儿吧！";
     primaryBtnHtml = `<a class="btn milk" href="#/explore">去探索看看</a>`;
   }
 
-  // 次要入口卡片（不重复主按钮课程）
-  let secondaryLeftHtml = "";
+  // 常驻“今日复习”卡片：有到期题时高亮并显示题数
+  const reviewCardHtml = `<a class="path-card ${reviewDue > 0 ? "review-due" : ""}" data-home-review-card href="#/review">
+    <div class="path-icon">🔁</div>
+    <div class="path-body">
+      <b>今日复习${reviewDue > 0 ? `<span class="due-pill">${reviewDue} 题到期</span>` : " · 0 题到期"}</b>
+      <small>${reviewDue > 0
+        ? `${spotDue > 0 ? `含毕业抽查 ${spotDue} 题 · ` : ""}点此进入复习舱巩固熟悉度`
+        : "暂无到期复习题（已毕业课在第 30/90/180 天抽查）"}</small>
+    </div>
+    <span class="path-arrow">›</span>
+  </a>`;
+
+  let companionCardHtml = "";
   if (decision.kind === "lesson" && decision.otherUnfinished?.length) {
     const l2 = decision.otherUnfinished[0];
-    secondaryLeftHtml = `<a class="path-card" href="#/lesson/${esc(l2.id)}">
+    companionCardHtml = `<a class="path-card mint" href="#/lesson/${esc(l2.id)}">
       <div class="path-icon">${SECTOR_EMOJI[l2.sector] || "📘"}</div>
-      <div class="path-body"><b>下一节：${esc(l2.title)}</b><small>${esc(l2.subject)} · 学完第一课再来</small></div>
-      <span class="path-arrow">›</span>
-    </a>`;
-  } else if (decision.kind === "lesson" && decision.reviewDue > 0) {
-    secondaryLeftHtml = `<a class="path-card" href="#/review">
-      <div class="path-icon">🔁</div>
-      <div class="path-body"><b>待复习 ${decision.reviewDue} 题</b><small>按记忆间隔巩固熟悉度</small></div>
+      <div class="path-body"><b>下一节：${esc(l2.title)}</b><small>${esc(l2.subject)}（${esc(l2.stage || "G1A")}） · 学完第一课再来</small></div>
       <span class="path-arrow">›</span>
     </a>`;
   } else {
-    secondaryLeftHtml = `<a class="path-card" href="#/lesson/gen-01">
-      <div class="path-icon">🌳</div>
-      <div class="path-body"><b>四季里的树</b><small>科学 · 看看同一棵树的树叶怎么变颜色</small></div>
+    companionCardHtml = `<a class="path-card mint" href="#/camp">
+      <div class="path-icon">🎮</div>
+      <div class="path-body"><b>训练营小游戏</b><small>数学思维馆 · 英语短语馆自由练熟</small></div>
       <span class="path-arrow">›</span>
     </a>`;
   }
@@ -515,7 +573,7 @@ function paintHome(d) {
     ? `<details class="done-shelf">
         <summary>今日已完成 ${doneLessons.length} 节课（点击可回看）</summary>
         <div class="chips-wrap" style="margin-top:8px">
-          ${doneLessons.map((l) => `<a class="chip-btn" href="#/lesson/${esc(l.id)}">✓ ${esc(l.subject)} · ${esc(l.title)}</a>`).join("")}
+          ${doneLessons.map((l) => `<a class="chip-btn" href="#/lesson/${esc(l.id)}">${l.graduated ? "🎓 已毕业" : "✓"} ${esc(l.subject)} · ${esc(l.title)}</a>`).join("")}
         </div>
       </details>`
     : "";
@@ -537,22 +595,19 @@ function paintHome(d) {
     </section>
 
     <div class="home-paths">
-      ${secondaryLeftHtml}
-      <a class="path-card mint" href="#/explore">
-        <div class="path-icon">🗺️</div>
-        <div class="path-body"><b>自己挑一课</b><small>四座小星球 · 数学特训 · 英语跟读</small></div>
-        <span class="path-arrow">›</span>
-      </a>
+      ${reviewCardHtml}
+      ${companionCardHtml}
     </div>
 
     ${doneShelfHtml}
 
     <div class="chips-wrap" style="margin-top:14px;justify-content:space-between">
       <div class="row" style="gap:8px">
+        <a class="chip-btn" href="#/explore">🗺️ 探索五模块</a>
+        <a class="chip-btn" href="#/offline">🏃 现实任务${d.today?.offline?.status === "pending" ? "（待家长确认）" : ""}</a>
         <a class="chip-btn" href="#/coach">💬 问问小云教官</a>
-        <a class="chip-btn" href="#/offline">🏃 线下活力任务${d.today?.offline?.status === "pending" ? "（待家长确认）" : ""}</a>
       </div>
-      <span class="muted" style="font-size:14px">今日已用 ${d.screen.used_min} / ${d.screen.limit_min} 分钟 · 机甲 LV.${d.status.level}（机库查看）</span>
+      <span class="muted" style="font-size:14px">今日已用 ${d.screen.used_min} / ${d.screen.limit_min} 分钟 · 🎓 已毕业 ${d.status.graduated_lessons || 0} 课 · 机甲 LV.${d.status.level}</span>
     </div>
   `, "#/");
 
@@ -586,205 +641,347 @@ async function homeView() {
   paintHome(d);
 }
 
-// ---------- 探索页（聚合四座星球、各学科直达、数学特训营、英语大冒险、教官与线下） ----------
+// ---------- 训练营页（D31 新增导航入口：汇集数学思维馆与英语短语馆） ----------
+async function campView() {
+  let d = S.cache.home;
+  if (!d) d = await loadBootstrap();
+  const stageLabel = d.profile?.stage ? `${d.profile.stage_name || d.profile.stage}（${d.profile.stage}）` : "一年级上（G1A）";
+
+  render(`
+    <section class="panel">
+      <div class="row spread">
+        <div class="row" style="gap:12px">
+          <div style="width:64px">${xiaoyunSVG({ mood: "cheer" })}</div>
+          <div>
+            <span class="story-badge">自由练习游乐场 · 当前学段 ${esc(stageLabel)}</span>
+            <h2 style="margin:6px 0 2px">训练营 · 想玩哪一个？</h2>
+            <p class="muted">不教新课、不限顺序、只记最好成绩，每次通关都能赚取机甲能量 ⚡</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="panel" style="background:#f6fbf8;border-top:5px solid #2374c7">
+        <div class="row spread">
+          <span class="story-badge">6 种动手益智棋盘</span>
+          <span class="chip">⚡ 每次通关奖励能量</span>
+        </div>
+        <h2 style="margin:8px 0 4px">🧠 数学思维馆</h2>
+        <p class="muted" style="margin-bottom:12px">舒尔特专注方格、七巧板旋转拼图、数感算式翻牌、星际规律迷宫、找规律侦探社与能量汉诺塔。</p>
+        <div class="chips-wrap" style="margin-bottom:14px">
+          <a class="chip-btn" href="#/math-gym/schulte">🔢 舒尔特方格</a>
+          <a class="chip-btn" href="#/math-gym/tangram">📐 七巧板工坊</a>
+          <a class="chip-btn" href="#/math-gym/match">🃏 算式翻牌</a>
+          <a class="chip-btn" href="#/math-gym/maze">🧭 数字迷宫</a>
+          <a class="chip-btn" href="#/math-gym/pattern">🔍 找规律</a>
+          <a class="chip-btn" href="#/math-gym/hanoi">🗼 汉诺塔</a>
+        </div>
+        <a class="btn go" href="#/math-gym">进入数学思维馆　→</a>
+      </section>
+
+      <section class="panel" style="background:#fdf9ed;border-top:5px solid #d48a17">
+        <div class="row spread">
+          <span class="story-badge">48 句日常口语 + 111 张词卡</span>
+          <span class="chip">⚡ 听读拼练合一</span>
+        </div>
+        <h2 style="margin:8px 0 4px">🃏 英语短语与卡牌馆</h2>
+        <p class="muted" style="margin-bottom:12px">6 大生活主题日常短语点读闯关、单词卡牌对战、拼句子追奶酪、38 个情景世界对话与开口跟读。</p>
+        <div class="chips-wrap" style="margin-bottom:14px">
+          <a class="chip-btn" href="#/english-quest/phrases">💬 48句日常短语</a>
+          <a class="chip-btn" href="#/english-quest/battle">⚔️ 单词对战</a>
+          <a class="chip-btn" href="#/english-quest/chase">🧀 拼句子</a>
+          <a class="chip-btn" href="#/english-quest/talk">🎭 情景对话</a>
+          <a class="chip-btn" href="#/english-quest/speak">🎤 跟我说</a>
+          <a class="chip-btn" href="#/english-quest/album">📒 词卡收藏册</a>
+        </div>
+        <a class="btn go" href="#/english-quest">进入英语短语馆　→</a>
+      </section>
+    </div>
+  `, "#/camp");
+}
+
+// ---------- 探索页（D32/D37 五大模块 + D33 学段标签 + D34 毕业统计） ----------
 async function exploreView() {
   let d = S.cache.home;
   if (!d) d = await loadBootstrap();
   const sectors = d.sectors || [];
-  const quickSubjects = [
-    ["pro", "数学", "🔢 数学（凑十法/思维）"],
-    ["pro", "语文", "📖 语文（拼音/识字/古诗）"],
-    ["pro", "英语启蒙", "🗣️ 英语启蒙（颜色/日常口语）"],
-    ["general", "科学", "🌳 科学（四季/太空/植物）"],
-    ["general", "文化", "🏮 中华文化（节日/节气）"],
-    ["exp", "安全", "🛡️ 安全自护"],
-    ["exp", "自我成长", "🌱 情绪与习惯"],
-    ["quality", "音乐", "🎹 音乐（真声彩虹琴）"],
-    ["quality", "美术", "🎨 美术创意"],
-    ["quality", "运动", "🏃 运动与护眼"],
+  const totalLessons = sectors.reduce((a, s) => a + s.total, 0);
+  const totalDone = sectors.reduce((a, s) => a + s.done, 0);
+  const totalGrad = sectors.reduce((a, s) => a + (s.graduated || 0), 0);
+  const stageCode = d.profile?.stage || "G1A";
+  const stageName = d.profile?.stage_name || "一年级上";
+
+  const literacyGroups = [
+    ["语言表达", "📖 语言表达（语文·英语 17 课）"],
+    ["自然数理", "🔢 自然数理（数学·思维 13 课）"],
+    ["音乐美术", "🎨 音乐美术（音乐·美术 6 课）"],
+    ["自然&社会", "🌳 自然&社会（科学·文化·自护 14 课）"],
   ];
 
   render(`
     <section class="panel">
       <div class="row spread">
         <div>
-          <span class="story-badge">四座成长小星球 · 58 节绘本互动课</span>
-          <h2 style="margin-top:6px">今天想去哪座星球看看？</h2>
+          <div class="row" style="gap:8px;margin-bottom:4px">
+            <span class="story-badge">五大成长探索模块</span>
+            <span class="stage-pill">当前学段：${esc(stageName)}（${esc(stageCode)}）</span>
+          </div>
+          <h2>今天想去哪个模块探索新知识？</h2>
         </div>
-        <span class="chip">已学 ${sectors.reduce((a, s) => a + s.done, 0)} / ${sectors.reduce((a, s) => a + s.total, 0)} 课</span>
+        <div class="row" style="gap:6px">
+          <span class="chip">已学 ${totalDone} / ${totalLessons} 课</span>
+          <span class="grad-pill">🎓 已毕业 ${totalGrad} 课</span>
+        </div>
       </div>
-      <div class="grid2" style="margin-top:12px">
+
+      <div class="grid2" style="margin-top:14px">
         ${sectors.map((s) => {
-          const pct = Math.round((s.done / Math.max(1, s.total)) * 100);
+          const isSoon = s.total === 0 || s.coming_soon;
+          const pct = isSoon ? 0 : Math.round((s.done / Math.max(1, s.total)) * 100);
           return `<a class="planet-card" style="--c:${s.color}" href="#/sector/${s.key}">
             <div class="planet-orb">${mechaSVG({ variant: s.key, color: s.color })}</div>
             <div style="flex:1;min-width:0">
-              <div class="row spread"><b style="font-size:19px">${esc(s.name)}</b><span class="stars">★ ${s.stars ?? 0}</span></div>
-              <div class="muted">${esc(s.desc || "")}</div>
-              <div class="muted" style="font-size:13.5px;margin-top:2px">已学 ${s.done} / ${s.total} 课</div>
-              <div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div>
+              <div class="row spread">
+                <b style="font-size:18.5px">${esc(s.name)}</b>
+                ${isSoon
+                  ? `<span class="coming-soon-pill">即将开放</span>`
+                  : `<span class="stars">★ ${s.stars ?? 0}</span>`}
+              </div>
+              <div class="muted" style="font-size:14px">${esc(s.mecha ? `${s.mecha} · ` : "")}${esc(s.desc || "")}</div>
+              <div class="muted" style="font-size:13.5px;margin-top:3px">
+                ${isSoon
+                  ? "新课程筹备中 · 点击查看模块规划"
+                  : `已学 ${s.done} / ${s.total} 课${s.graduated ? ` · 🎓 已毕业 ${s.graduated} 课` : ""}`}
+              </div>
+              ${isSoon ? "" : `<div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div>`}
             </div>
           </a>`;
         }).join("")}
       </div>
 
-      <h3 style="margin-top:18px">按学科直接进目录</h3>
+      <h3 style="margin-top:18px">求知如渴·通识素质 · 四大分组直达</h3>
       <div class="chips-wrap">
-        ${quickSubjects.map(([sec, sub, label]) =>
-          `<a class="chip-btn" href="#/sector/${sec}?sub=${encodeURIComponent(sub)}">${esc(label)}</a>`
+        ${literacyGroups.map(([grp, label]) =>
+          `<a class="chip-btn" href="#/sector/literacy?group=${encodeURIComponent(grp)}">${esc(label)}</a>`
         ).join("")}
       </div>
     </section>
 
-    <div class="grid2">
-      <section class="panel" style="background:#f6fbf8">
-        <span class="story-badge">6 种动手棋盘</span>
-        <h3 style="margin-top:6px">🧠 数学思维特训营</h3>
-        <p class="muted" style="margin:4px 0 12px">舒尔特方格、七巧板旋转拼图、算式翻牌、规律迷宫、找规律与汉诺塔。</p>
-        <a class="btn small go" href="#/math-gym">去玩数学特训　→</a>
-      </section>
-      <section class="panel" style="background:#fdf9ed">
-        <span class="story-badge">48 句日常口语 + 111 张词卡</span>
-        <h3 style="margin-top:6px">🃏 英语卡牌大冒险</h3>
-        <p class="muted" style="margin:4px 0 12px">日常短语点读、听音闯关、拼句子、38 个情景对话与开口跟读。</p>
-        <a class="btn small go" href="#/english-quest">去英语乐园　→</a>
-      </section>
-    </div>
-
     <div class="home-paths">
+      <a class="path-card mint" href="#/camp">
+        <div class="path-icon">🎮</div>
+        <div class="path-body"><b>去训练营练本领</b><small>数学思维馆 6 大棋盘 · 英语短语与词卡冒险</small></div>
+        <span class="path-arrow">›</span>
+      </a>
       <a class="path-card" href="#/coach">
         <div class="path-icon">💬</div>
         <div class="path-body"><b>小云问答教官</b><small>好奇的课内问题都可以问，简短安全</small></div>
-        <span class="path-arrow">›</span>
-      </a>
-      <a class="path-card mint" href="#/offline">
-        <div class="path-icon">🏃</div>
-        <div class="path-body"><b>线下活力任务</b><small>运动、共读、整理房间也能攒机甲能量</small></div>
         <span class="path-arrow">›</span>
       </a>
     </div>
   `, "#/explore");
 }
 
-// ---------- 板块目录（首屏露出当前可学关 + 学科筛选同步 URL + 特训移到课程之后 + 滚动位置记忆） ----------
-async function sectorView(key, initSub = "") {
+// ---------- 模块目录（支持四分组切换、“即将开放”空状态、学段标签与毕业勋章） ----------
+async function sectorView(key, initSub = "", initGroup = "") {
   let d = S.cache.sectors[key];
   if (!d) {
     d = await api(`/api/sectors/${key}`);
     S.cache.sectors[key] = d;
+    if (d.sector?.key && d.sector.key !== key) {
+      key = d.sector.key;
+      S.cache.sectors[key] = d;
+    }
   }
   const s = d.sector;
   const isParent = S.role === "parent";
-  const subjects = d.subjects && d.subjects.length ? d.subjects : [...new Set(d.lessons.map((l) => l.subject))];
-  // 默认落到第一个有可学关卡的学科（或 URL 传入的 ?sub=），首屏立即看到可学课程
-  let activeSubj = subjects.includes(initSub) ? initSub : (initSub === "ALL" ? "ALL" : subjects[0]);
+  const stageCode = d.stage || S.profile?.stage || "G1A";
+  const stageName = d.stage_name || S.profile?.stage_name || "一年级上";
+
+  // 暂无课程模块（科技特长、家庭探险）：展示“即将开放”友好空状态，不报错
+  if (!d.lessons || d.lessons.length === 0) {
+    const plannedGroups = (d.groups && d.groups.length) ? d.groups : [];
+    render(`
+      <section class="panel" style="padding:18px 22px">
+        <div class="row spread">
+          <div class="row">
+            <a class="btn small ghost" href="${isParent ? "#/parent?tab=courses" : "#/explore"}">‹ ${isParent ? "回家长目录" : "回探索"}</a>
+            <div>
+              <div class="row" style="gap:8px">
+                <h2 style="margin:0">${esc(s.name)}</h2>
+                <span class="coming-soon-pill">即将开放</span>
+                <span class="stage-pill">当前学段：${esc(stageName)}（${esc(stageCode)}）</span>
+              </div>
+              <div class="muted" style="font-size:14px">${esc(s.mecha)} · ${esc(s.desc || "")}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="panel" style="text-align:center;padding:34px 24px">
+        <div class="row" style="justify-content:center;gap:18px">
+          <div style="width:94px">${mechaSVG({ variant: s.key, color: s.color })}</div>
+          <div style="width:88px">${xiaoyunSVG({ mood: "curious" })}</div>
+        </div>
+        <span class="coming-soon-pill" style="margin-top:10px">即将开放 · 敬请期待</span>
+        <h2 style="margin-top:10px">「${esc(s.name)}」课程正在筹备中</h2>
+        <p class="muted" style="max-width:520px;margin:8px auto 14px">
+          ${s.key === "tech"
+            ? "小云和创构号正在准备大颗粒结构搭建、图形化指令编程与机器人探索课；平时在家搭积木可以先去「任务」板块记录哦！"
+            : "小云和远航号正在准备家庭出游前小课、博物馆观察卡与假期探险计划，出发前和爸爸妈妈一起开启！"}
+        </p>
+        ${plannedGroups.length ? `<div class="chips-wrap" style="justify-content:center;margin-bottom:16px">
+          ${plannedGroups.map((g) => `<span class="chip">📌 规划方向：${esc(g)}</span>`).join("")}
+        </div>` : ""}
+        <div class="row" style="justify-content:center;gap:10px">
+          <a class="btn go" href="#/explore">‹ 去其他探索模块看看</a>
+          <a class="btn milk" href="#/offline">去任务板块打卡</a>
+        </div>
+      </section>
+    `, "#/explore");
+    return;
+  }
+
+  // 判断该模块按“四分组”（如通识素质）还是按“学科”组织
+  const validGroups = (d.groups || []).filter((g) => d.lessons.some((l) => l.group === g));
+  const useGroups = key === "literacy" && validGroups.length > 1;
+  const tabsList = useGroups
+    ? validGroups
+    : (d.subjects && d.subjects.length ? d.subjects : [...new Set(d.lessons.map((l) => l.subject))]);
+
+  let activeTab = tabsList[0];
+  if (useGroups) {
+    if (initGroup && tabsList.includes(initGroup)) {
+      activeTab = initGroup;
+    } else if (initGroup === "ALL" || initSub === "ALL") {
+      activeTab = "ALL";
+    } else if (initSub) {
+      const matched = d.lessons.find((l) => l.subject === initSub && tabsList.includes(l.group));
+      if (matched) activeTab = matched.group;
+    }
+  } else {
+    if (initSub && tabsList.includes(initSub)) activeTab = initSub;
+    else if (initSub === "ALL") activeTab = "ALL";
+  }
+
+  let activeSubFilter = (useGroups && initSub && d.lessons.some((l) => l.subject === initSub)) ? initSub : "ALL";
   let showFullCatalog = false;
 
-  const currentSectorHash = () => `#/sector/${key}?sub=${encodeURIComponent(activeSubj)}`;
+  const currentSectorHash = () => {
+    const params = new URLSearchParams();
+    if (useGroups) {
+      params.set("group", activeTab);
+      if (activeSubFilter !== "ALL") params.set("sub", activeSubFilter);
+    } else {
+      params.set("sub", activeTab);
+    }
+    return `#/sector/${key}?${params.toString()}`;
+  };
 
-  const nextOpen = d.lessons.find((l) => (activeSubj === "ALL" || l.subject === activeSubj) && l.unlocked && l.stars === 0)
-    || d.lessons.find((l) => l.unlocked && l.stars === 0)
-    || d.lessons[0];
+  const nextOpen = d.lessons.find((l) =>
+    (activeTab === "ALL" || (useGroups ? l.group === activeTab : l.subject === activeTab)) &&
+    l.unlocked && !l.graduated && l.stars === 0
+  ) || d.lessons.find((l) => l.unlocked && !l.graduated && l.stars === 0) || d.lessons[0];
   if (nextOpen) prefetchLesson(nextOpen.id);
 
   const paint = (restoreScroll = null) => {
-    const groups = activeSubj === "ALL" ? subjects : [activeSubj];
+    const sections = activeTab === "ALL" ? tabsList : [activeTab];
     const originQuery = `?from=${encodeURIComponent(currentSectorHash())}`;
 
-    const body = groups.map((sub) => {
-      const list = d.lessons.filter((l) => l.subject === sub);
-      const doneCnt = list.filter((l) => l.stars > 0).length;
-      const curIdx = list.findIndex((l) => l.unlocked && l.stars === 0);
-      const focusIdx = curIdx >= 0 ? curIdx : Math.max(0, list.length - 1);
-      const currentLesson = list[focusIdx];
+    const body = sections.map((secTab) => {
+      const rawList = d.lessons.filter((l) => (useGroups ? l.group === secTab : l.subject === secTab));
+      const subOptions = useGroups ? [...new Set(rawList.map((l) => l.subject))] : [];
+      const list = (useGroups && activeTab !== "ALL" && activeSubFilter !== "ALL" && subOptions.includes(activeSubFilter))
+        ? rawList.filter((l) => l.subject === activeSubFilter)
+        : rawList;
 
-      // 短列表模式默认露出当前可学关与相邻关卡，可一键展开全部目录或切换航线图
+      const doneCnt = rawList.filter((l) => l.stars > 0 || l.graduated).length;
+      const gradCnt = rawList.filter((l) => l.graduated).length;
+      const curIdx = list.findIndex((l) => l.unlocked && !l.graduated && l.stars === 0);
+      const focusIdx = curIdx >= 0 ? curIdx : Math.max(0, list.findIndex((l) => !l.graduated));
+      const currentLesson = list[focusIdx >= 0 ? focusIdx : 0];
+
       let displayList = list.map((l, idx) => ({ l, idx }));
-      const canTrim = S.mapMode === "compact" && !showFullCatalog && list.length > 6 && activeSubj !== "ALL";
+      const canTrim = S.mapMode === "compact" && !showFullCatalog && list.length > 6 && activeTab !== "ALL";
       if (canTrim) {
-        const start = Math.max(0, focusIdx - 1);
-        const end = Math.min(list.length, start + 5);
+        const anchor = focusIdx >= 0 ? focusIdx : 0;
+        const start = Math.max(0, anchor - 1);
+        const end = Math.min(list.length, start + 6);
         displayList = list.slice(start, end).map((l, offset) => ({ l, idx: start + offset }));
       }
+
+      const subFilterHtml = (useGroups && activeTab !== "ALL" && subOptions.length > 1)
+        ? `<div class="chips-wrap" style="margin:8px 0 4px">
+            <button type="button" class="chip-btn ${activeSubFilter === "ALL" ? "on" : ""}" data-sub-inner="ALL">本组全部（${rawList.length}）</button>
+            ${subOptions.map((sb) => `<button type="button" class="chip-btn ${activeSubFilter === sb ? "on" : ""}" data-sub-inner="${esc(sb)}">${esc(sb)}（${rawList.filter((x) => x.subject === sb).length}）</button>`).join("")}
+          </div>`
+        : "";
 
       const spotlightHtml = currentLesson && (currentLesson.unlocked || isParent)
         ? `<div class="spotlight-lesson">
             <div>
-              <span class="story-badge">${isParent ? "家长预览直达" : (currentLesson.stars === 0 ? "当前可学关卡" : "本学科推荐复习")}</span>
+              <div class="row" style="gap:6px">
+                <span class="story-badge">${isParent
+                  ? "家长预览直达"
+                  : currentLesson.graduated
+                    ? "🎓 已毕业 · 可自愿重玩（不计任务）"
+                    : currentLesson.stars === 0
+                      ? "当前推荐关卡"
+                      : "本组进阶巩固"}</span>
+                <span class="stage-pill ${currentLesson.stage === "G1B" ? "g1b" : ""}">${esc(currentLesson.stage)}${currentLesson.early_unlocked ? " · 提前解锁" : ""}</span>
+              </div>
               <h3 style="margin:6px 0 2px;font-size:21px">${esc(currentLesson.title)}</h3>
-              <div class="muted">${esc(sub)} · 第 ${focusIdx + 1} / ${list.length} 课 · ${esc(currentLesson.intro)}</div>
+              <div class="muted">${esc(currentLesson.subject)} · ${esc(currentLesson.intro)}</div>
             </div>
             <a class="btn go" data-lesson-link="${esc(currentLesson.id)}" href="#/lesson/${esc(currentLesson.id)}${originQuery}">
-              ${currentLesson.stars > 0 ? "再学一次 →" : "开始这一课 →"}
+              ${currentLesson.graduated ? "自愿重玩 →" : currentLesson.stars > 0 ? "再冲三星 →" : "开始这一课 →"}
             </a>
           </div>`
         : "";
 
       const cardsHtml = S.mapMode === "route"
         ? renderStarRouteMap(list, s.color, isParent, GAME_NAME, originQuery)
-        : `<div class="grid">${displayList.map(({ l, idx }) => (l.unlocked || isParent)
-            ? `<a class="card ${l.stars > 0 ? "done" : ""}" data-lesson-link="${esc(l.id)}" style="--c:${s.color}" href="#/lesson/${esc(l.id)}${originQuery}">
-                <div class="row spread"><span class="chip">第 ${idx + 1} 课</span><span class="stars">${stars(l.stars)}</span></div>
-                <div class="t">${esc(l.title)}</div>
-                <div class="muted">${esc(l.subject)} · ${GAME_NAME[l.game] || ""}</div>
-              </a>`
-            : `<div class="card locked">
-                <div class="row spread"><span class="chip">第 ${idx + 1} 课</span><span>🔒</span></div>
-                <div class="t">${esc(l.title)}</div>
-                <div class="muted">学完上一课后解锁</div>
-              </div>`
-          ).join("")}</div>
-          ${canTrim ? `<div style="text-align:center;margin-top:12px">
-            <button type="button" class="btn small milk" data-expand-all>展开全部 ${list.length} 节课目录</button>
-          </div>` : ""}`;
-
-      // 遵照方案：特训营移到主线课程之后，不把第一课挤出首屏
-      const extraHubHtml = key === "pro" && sub === "数学"
-        ? `<div class="panel" style="background:#f6fbf8;margin-top:14px">
-            <div class="row spread">
-              <div>
-                <h3 style="margin:0">🧠 数学思维特训营（6 种动手益智游戏）</h3>
-                <p class="muted">舒尔特方格 · 七巧板工坊 · 算式翻牌 · 数字迷宫 · 找规律 · 汉诺塔</p>
-              </div>
-              <a class="btn small orange" href="#/math-gym">进入特训 ▶</a>
-            </div>
-            <div class="chips-wrap" style="margin-top:8px">
-              <a class="chip-btn" href="#/math-gym/schulte">🔢 舒尔特</a>
-              <a class="chip-btn" href="#/math-gym/tangram">📐 七巧板</a>
-              <a class="chip-btn" href="#/math-gym/match">🃏 算式翻牌</a>
-              <a class="chip-btn" href="#/math-gym/maze">🧭 数字迷宫</a>
-              <a class="chip-btn" href="#/math-gym/pattern">🔍 找规律</a>
-              <a class="chip-btn" href="#/math-gym/hanoi">🗼 汉诺塔</a>
-            </div>
-          </div>`
-        : key === "pro" && sub === "英语启蒙"
-          ? `<div class="panel" style="background:#fdf9ed;margin-top:14px">
-              <div class="row spread">
-                <div>
-                  <h3 style="margin:0">🃏 英语卡牌大冒险 & 48 句日常口语</h3>
-                  <p class="muted">日常短语互动 · 111 词卡牌对战 · 拼句子追奶酪 · 38 场情景对话 · 开口跟读</p>
+        : `<div class="grid">${displayList.map(({ l, idx }) => {
+            const stBadge = `<span class="stage-pill ${l.stage === "G1B" ? "g1b" : ""}">${esc(l.stage)}${l.early_unlocked ? " · 提前解锁" : ""}</span>`;
+            if (l.unlocked || isParent) {
+              const cls = l.graduated ? "graduated" : (l.stars > 0 ? "done" : "");
+              return `<a class="card ${cls}" data-lesson-link="${esc(l.id)}" style="--c:${s.color}" href="#/lesson/${esc(l.id)}${originQuery}">
+                <div class="row" style="gap:6px;padding-right:${l.graduated || l.stars > 0 ? "76px" : "0"}">
+                  <span class="chip">第 ${idx + 1} 课</span>
+                  ${stBadge}
                 </div>
-                <a class="btn small orange" href="#/english-quest">开始冒险 ▶</a>
+                <div class="t" style="margin-top:6px">${esc(l.title)}</div>
+                <div class="row spread" style="margin-top:4px">
+                  <span class="muted">${esc(l.subject)} · ${GAME_NAME[l.game] || ""}</span>
+                  <span class="stars">${stars(l.stars)}</span>
+                </div>
+                ${l.graduated ? `<div class="muted" style="font-size:12.5px;margin-top:4px;color:#7c4a05">可自愿重玩 · 不计每日任务</div>` : ""}
+              </a>`;
+            }
+            const lockReason = (l.prereq && l.prereq.length && l.stage !== stageCode)
+              ? `掌握前置能力（${l.prereq.join("、")}）后可提前解锁`
+              : "学完同科上一课后解锁";
+            return `<div class="card locked">
+              <div class="row spread">
+                <div class="row" style="gap:6px"><span class="chip">第 ${idx + 1} 课</span>${stBadge}</div>
+                <span>🔒</span>
               </div>
-              <div class="chips-wrap" style="margin-top:8px">
-                <a class="chip-btn" href="#/english-quest/phrases">💬 48句日常短语</a>
-                <a class="chip-btn" href="#/english-quest/battle">⚔️ 单词对战</a>
-                <a class="chip-btn" href="#/english-quest/chase">🧀 拼句子</a>
-                <a class="chip-btn" href="#/english-quest/talk">🎭 情景对话</a>
-                <a class="chip-btn" href="#/english-quest/speak">🎤 跟我说</a>
-                <a class="chip-btn" href="#/english-quest/album">📒 词卡册</a>
-              </div>
-            </div>`
-          : "";
+              <div class="t" style="margin-top:6px">${esc(l.title)}</div>
+              <div class="muted">${esc(l.subject)} · ${esc(lockReason)}</div>
+            </div>`;
+          }).join("")}</div>
+          ${canTrim ? `<div style="text-align:center;margin-top:12px">
+            <button type="button" class="btn small milk" data-expand-all>展开本组全部 ${list.length} 节课目录</button>
+          </div>` : ""}`;
 
       return `<section class="panel">
         <div class="row spread">
-          <h3 style="margin:0">${esc(sub)} · 已完成 ${doneCnt} / ${list.length} 课</h3>
-          <span class="chip">★ ${list.reduce((a, x) => a + x.stars, 0)} / ${list.length * 3}</span>
+          <h3 style="margin:0">${esc(secTab)} · 已学 ${doneCnt} / ${rawList.length} 课${gradCnt ? `（🎓 已毕业 ${gradCnt} 课）` : ""}</h3>
+          <span class="chip">★ ${rawList.reduce((a, x) => a + x.stars, 0)} / ${rawList.length * 3}</span>
         </div>
+        ${subFilterHtml}
         ${spotlightHtml}
         ${cardsHtml}
-        ${extraHubHtml}
       </section>`;
     }).join("");
 
@@ -794,28 +991,43 @@ async function sectorView(key, initSub = "") {
           <div class="row">
             <a class="btn small ghost" href="${isParent ? "#/parent?tab=courses" : "#/explore"}">‹ ${isParent ? "回家长目录" : "回探索"}</a>
             <div>
-              <h2 style="margin:0">${esc(s.name)}</h2>
-              <div class="muted" style="font-size:14px">${isParent ? "家长只读预览：所有关卡直接可进，不记入孩子成绩" : esc(s.desc || "")}</div>
+              <div class="row" style="gap:8px">
+                <h2 style="margin:0">${esc(s.name)}</h2>
+                <span class="stage-pill">当前学段：${esc(stageName)}（${esc(stageCode)}）</span>
+              </div>
+              <div class="muted" style="font-size:14px">${isParent ? "家长只读预览：所有关卡直接可进，不记入孩子成绩" : `${esc(s.mecha)} · ${esc(s.desc || "")}`}</div>
             </div>
           </div>
           <button type="button" class="chip-btn" data-toggle-map>${S.mapMode === "route" ? "📋 切换卡片目录" : "🗺️ 切换闯关航线图"}</button>
         </div>
-        ${subjects.length > 1 ? `<div class="chips-wrap" style="margin-top:10px">
-          ${subjects.map((sub) => `<button type="button" class="chip-btn ${activeSubj === sub ? "on" : ""}" data-sub="${esc(sub)}">${esc(sub)}</button>`).join("")}
-          <button type="button" class="chip-btn ${activeSubj === "ALL" ? "on" : ""}" data-sub="ALL">全部（${d.lessons.length}）</button>
+        ${tabsList.length > 1 ? `<div class="chips-wrap" style="margin-top:10px">
+          ${tabsList.map((tb) => {
+            const cnt = d.lessons.filter((l) => (useGroups ? l.group === tb : l.subject === tb)).length;
+            return `<button type="button" class="chip-btn ${activeTab === tb ? "on" : ""}" data-sec-tab="${esc(tb)}">${esc(tb)}（${cnt}）</button>`;
+          }).join("")}
+          <button type="button" class="chip-btn ${activeTab === "ALL" ? "on" : ""}" data-sec-tab="ALL">全部（${d.lessons.length}）</button>
         </div>` : ""}
       </section>
       ${body}
     `, "#/explore", { preserveScroll: restoreScroll });
 
-    $app.querySelectorAll("[data-sub]").forEach((b) => {
+    $app.querySelectorAll("[data-sec-tab]").forEach((b) => {
       b.onclick = () => {
-        activeSubj = b.dataset.sub;
+        activeTab = b.dataset.secTab;
+        activeSubFilter = "ALL";
         showFullCatalog = false;
         const newHash = currentSectorHash();
-        if (location.hash !== newHash) {
-          history.replaceState(null, "", newHash);
-        }
+        if (location.hash !== newHash) history.replaceState(null, "", newHash);
+        paint(0);
+      };
+    });
+
+    $app.querySelectorAll("[data-sub-inner]").forEach((b) => {
+      b.onclick = () => {
+        activeSubFilter = b.dataset.subInner;
+        showFullCatalog = false;
+        const newHash = currentSectorHash();
+        if (location.hash !== newHash) history.replaceState(null, "", newHash);
         paint(0);
       };
     });
@@ -835,7 +1047,6 @@ async function sectorView(key, initSub = "") {
     });
   };
 
-  // URL 同步当前学科筛选，确保浏览器后退与刷新不丢学科
   const targetHash = currentSectorHash();
   if (location.hash !== targetHash && location.hash.startsWith(`#/sector/${key}`)) {
     history.replaceState(null, "", targetHash);
@@ -844,7 +1055,7 @@ async function sectorView(key, initSub = "") {
   paint(savedScroll);
 }
 
-// ---------- 绘本课堂：学（横屏左问右图 · 竖屏上问下图） → 练 → 挑战 → 收获 ----------
+// ---------- 绘本课堂：学 → 练 → 挑战 → 收获 ----------
 async function lessonView(id, fromParam = "") {
   let L = S.cache.lessons[id];
   if (!L) {
@@ -854,7 +1065,9 @@ async function lessonView(id, fromParam = "") {
   const isParent = S.role === "parent";
   const defaultExit = isParent
     ? "#/parent?tab=courses"
-    : `#/sector/${L.sector}?sub=${encodeURIComponent(L.subject)}`;
+    : L.sector === "literacy" && L.group
+      ? `#/sector/${L.sector}?group=${encodeURIComponent(L.group)}&sub=${encodeURIComponent(L.subject)}`
+      : `#/sector/${L.sector}?sub=${encodeURIComponent(L.subject)}`;
   const exitHash = fromParam || S.lessonOrigin?.hash || defaultExit;
 
   const results = [];
@@ -873,16 +1086,29 @@ async function lessonView(id, fromParam = "") {
     render(`<section class="classroom-card">
       <div class="classroom-top">
         <a class="btn small milk" data-exit-lesson href="${esc(exitHash)}">‹ 退出课堂</a>
-        <span class="classroom-crumb">${esc(L.subject)}　/　${esc(L.title)}</span>
+        <span class="classroom-crumb">${esc(L.subject)}（${esc(L.stage || "G1A")}）　/　${esc(L.title)}</span>
         <div class="row" style="gap:6px">
           ${topRightHtml}
           <button type="button" class="hud-btn" data-sfx title="切换提示音">${sfxEnabled() ? "🔔" : "🔕"}</button>
         </div>
       </div>
-      ${isParent ? `<div class="preview-bar">🧭 家长只读预览：可点击上方步骤自由跳步，所有作答不会写入孩子的成绩、能量或错题本。</div>` : ""}
+      ${isParent
+        ? `<div class="preview-bar">🧭 家长只读预览：可点击上方步骤自由跳步，所有作答不会写入孩子的成绩、能量或错题本。</div>`
+        : L.graduated
+          ? `<div class="preview-bar">🎓 本课已达成掌握毕业！本次为自愿重玩，不计入今日任务。</div>`
+          : ""}
       ${tabs(on)}
       <div data-stage>${inner}</div>
     </section>`, null, { shell: "classroom" });
+
+    const sfxInner = $app.querySelector(".classroom-top [data-sfx]");
+    if (sfxInner) {
+      sfxInner.onclick = () => {
+        const onSfx = toggleSfx();
+        sfxInner.textContent = onSfx ? "🔔" : "🔕";
+        toast(onSfx ? "答题提示音已开启" : "答题提示音已静音", 1800);
+      };
+    }
 
     if (isParent) {
       $app.querySelectorAll("[data-jump]").forEach((b) => (b.onclick = () => {
@@ -992,7 +1218,6 @@ async function lessonView(id, fromParam = "") {
       res = await api(`/api/lessons/${L.id}/complete`, { results });
     } catch (e) {
       submitting = false;
-      // 保留本次答题结果供手动重试，不自动盲目重发
       if (e instanceof ApiError && (e.status === 401 || e.status === 423)) { errorView(e); return; }
       frame(3, `<div class="learn-card">
         <div class="t">保存学习记录时网络没连上</div>
@@ -1009,25 +1234,28 @@ async function lessonView(id, fromParam = "") {
 
     S.status = res.status;
     invalidateProgressCache();
-    if (res.stars === 3 || res.level_up) void playSfx("win");
+    if (res.stars === 3 || res.level_up || res.newly_graduated) void playSfx("win");
 
     frame(3, `<div class="reward">
       ${res.preview ? `<div class="preview-bar">家长预览完成：本次模拟得分未写入孩子的星级、零件、能量或复习题库。</div>` : ""}
+      ${res.newly_graduated ? `<div class="grad-pill pop" style="font-size:15px;padding:5px 14px;margin-bottom:8px">🎓 恭喜本课达成「已毕业」！</div>` : ""}
+      ${res.replayed_graduated ? `<div class="preview-bar">🎓 已毕业课程自愿重温完成（不计入今日必做任务）。</div>` : ""}
       <span class="story-badge">今天学会了什么</span>
       <h2 style="margin-top:8px">${esc(L.title)}</h2>
       <p style="max-width:540px;margin:6px auto 12px;font-size:18px;color:#235057">${esc(L.reward.card_text || L.intro)}</p>
       <div class="stars pop">${stars(res.stars)}</div>
-      <p style="font-size:17.5px;font-weight:700;margin:4px 0 10px">答对 ${res.correct} / ${res.total} 题${res.preview ? "" : ` · 机甲能量 +⚡${res.energy_gained}`}</p>
+      <p style="font-size:17.5px;font-weight:700;margin:4px 0 10px">答对 ${res.correct} / ${res.total} 题${res.preview || res.replayed_graduated ? "" : ` · 机甲能量 +⚡${res.energy_gained}`}</p>
       ${mechaSVG({ color: S.profile?.color, level: res.status.level })}
       ${res.level_up ? `<h3 class="pop" style="color:var(--good)">🎉 机库里的机甲升级啦！解锁「${esc(res.status.form)}」</h3>` : ""}
       <div class="grid2" style="max-width:560px;margin:10px auto;text-align:left">
         ${res.new_part ? `<div class="tcard pop">🔩 收入机库新零件：<b>${esc(res.new_part)}</b></div>` : ""}
         ${res.new_card ? `<div class="tcard pop" style="--c:#d9911a">🃏 点亮知识卡：<b>${esc(res.new_card)}</b><div class="muted">${esc(L.reward.card_text)}</div></div>` : ""}
       </div>
-      ${!res.preview && res.correct < res.total ? `<p class="muted">没答对的题小云已经收进「复习」里，过几天再陪你温习一遍。</p>` : ""}
+      ${!res.preview && !res.replayed_graduated && res.correct < res.total ? `<p class="muted">没答对的题小云已经收进「今日 → 复习」里，过几天再陪你温习一遍。</p>` : ""}
+      ${res.newly_graduated ? `<p class="muted">已毕业的课不再每天重复占用时间，只会在第 30、90、180 天抽查 1 题哦。</p>` : ""}
       <div class="row" style="justify-content:center;margin-top:16px">
         <a class="btn go" href="${isParent ? "#/parent?tab=courses" : "#/"}">${isParent ? "返回家长课程目录" : "回今日首页"}</a>
-        <a class="btn milk" href="${esc(exitHash)}">回${esc(L.subject)}目录</a>
+        <a class="btn milk" href="${esc(exitHash)}">回模块目录</a>
       </div>
     </div>`);
 
@@ -1045,7 +1273,7 @@ function videoBlock(url) {
   return `<div style="position:relative;padding-top:56%;border-radius:16px;overflow:hidden"><iframe src="${esc(url)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>`;
 }
 
-// ---------- 试试声音独立视图（首页与家长页一键直达） ----------
+// ---------- 试试声音视图（家长端入口） ----------
 function soundCheckView() {
   const backTarget = S.priorHash && S.priorHash !== "#/sound-check"
     ? S.priorHash
@@ -1059,32 +1287,38 @@ function soundCheckView() {
   });
 }
 
-// ---------- 复习视图 ----------
+// ---------- 复习视图（页面保留，归属「今日」入口，兼容长期稀疏抽查） ----------
 async function reviewView() {
   const d = await api("/api/review");
   if (!d.items.length) {
     render(`<section class="panel" style="text-align:center;padding:30px 24px">
       <div style="width:96px;margin:0 auto">${xiaoyunSVG({ mood: "happy" })}</div>
       <h2 style="margin-top:10px">今天没有需要复习的题</h2>
-      <p class="muted" style="max-width:420px;margin:8px auto 18px">合上屏幕去休息一会儿，或者找找家里有什么东西也能凑成十吧。</p>
+      <p class="muted" style="max-width:440px;margin:8px auto 18px">已学会并毕业的内容不会天天重复，只会在第 30、90、180 天抽查 1 道题保住记忆。</p>
       <a class="btn go" href="#/">回今日首页</a>
-    </section>`, "#/review");
+    </section>`, "#/");
     return;
   }
   const isParent = S.role === "parent";
+  const spotCount = d.items.filter((it) => it.spot_check).length;
   let submitting = false;
   render(`<section class="panel">
     <div class="row spread">
-      <h2>温故知新 · 共 ${d.items.length} 道题</h2>
+      <h2>温故知新 · 共 ${d.items.length} 道题${spotCount ? `（含 ${spotCount} 道毕业抽查）` : ""}</h2>
       <a class="btn small milk" href="#/">‹ 回今日</a>
     </div>
-    ${isParent ? `<div class="preview-bar">🧭 家长预览模式：复习作答不会修改孩子的间隔复习轮次。</div>` : ""}
-    <p class="muted" style="margin-bottom:10px">以前不熟的题会按 1、2、4、7、15 天回来打招呼，连对 5 次就彻底掌握啦。</p>
+    ${isParent ? `<div class="preview-bar">🧭 家长预览模式：复习作答不会修改孩子的间隔复习轮次或毕业状态。</div>` : ""}
+    <p class="muted" style="margin-bottom:10px">常规错题按 1、2、4、7、15 天复习满 5 轮即掌握；已毕业课程在第 30/90/180 天抽查，答错会退回复习第 1 轮。</p>
     <div data-game></div>
-  </section>`, "#/review");
+  </section>`, "#/");
 
   const qs = d.items.map((it) => it.question);
-  const meta = d.items.map((it) => ({ lesson_title: it.lesson_title, stage: it.stage }));
+  const meta = d.items.map((it) => ({
+    lesson_title: it.lesson_title,
+    stage: it.stage,
+    spot_check: Boolean(it.spot_check),
+    spot_days: it.spot_days || 30,
+  }));
   const el = $app.querySelector("[data-game]");
   S.cleanup = runPractice(el, { type: "choice", questions: qs, meta }, async (r) => {
     if (submitting) return;
@@ -1097,7 +1331,8 @@ async function reviewView() {
       el.innerHTML = `<div class="learn-card">
         <div style="width:88px;margin:0 auto">${xiaoyunSVG({ mood: "cheer" })}</div>
         <div class="t" style="margin-top:8px">${res.preview ? "预览完成" : "今天的复习完成啦！"}</div>
-        <p>答对 ${res.correct} / ${res.total} 题${res.preview ? "（未改动孩子复习记录）" : ` · 能量 +⚡${res.energy_gained}${res.mastered ? ` · 彻底掌握 ${res.mastered} 题` : ""}`}</p>
+        <p>答对 ${res.correct} / ${res.total} 题${res.preview ? "（未改动孩子复习记录）" : ` · 能量 +⚡${res.energy_gained}${res.mastered ? ` · 彻底掌握 ${res.mastered} 题` : ""}${res.graduated ? ` · 🎓 新毕业 ${res.graduated} 课` : ""}`}</p>
+        ${!res.preview && res.demoted ? `<p class="muted" style="margin-top:6px">有 ${res.demoted} 道毕业抽查题没答对，已退回「复习中」第 1 轮，明天小云再陪你巩固一遍。</p>` : ""}
         <div style="margin-top:14px"><a class="btn go" href="#/">回今日首页</a></div>
       </div>`;
     } catch (e) {
@@ -1107,7 +1342,7 @@ async function reviewView() {
   });
 }
 
-// ---------- 机库（保留五级成长机甲 + 分册浏览 + 已获得优先 + 未获得限量展开防万像素长滚） ----------
+// ---------- 机库 ----------
 async function hangarView() {
   let d = S.cache.hangar;
   if (!d) {
@@ -1136,7 +1371,7 @@ async function hangarView() {
         ${ownedPartsList.length ? `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:10px">
           ${ownedPartsList.map((p) => `<div class="part" style="border-color:var(--${p.sector})">
             <b>🔩</b><div style="font-weight:700">${esc(p.name)}</div>
-            <div class="muted" style="font-size:12px">${esc(p.lesson_title)}</div>
+            <div class="muted" style="font-size:12px">${esc(p.lesson_title)}${p.graduated ? " · 🎓" : ""}</div>
           </div>`).join("")}
         </div>` : `<p class="muted" style="margin:10px 0">还没有零件哦，完成任意一节课的小挑战就能拿到第 1 个机甲零件！</p>`}
         ${lockedPartsList.length ? `<details class="done-shelf" ${ownedPartsList.length === 0 ? "open" : ""}>
@@ -1160,7 +1395,7 @@ async function hangarView() {
         </div>
         ${ownedCardsList.length ? `<div class="grid" style="margin-top:10px">
           ${ownedCardsList.map((c) => `<div class="tcard" style="--c:var(--${c.sector})">
-            <div class="t">🃏 ${esc(c.name)}</div>
+            <div class="t">🃏 ${esc(c.name)}${c.graduated ? " 🎓" : ""}</div>
             <div class="muted" style="margin-top:4px">${esc(c.text)}</div>
           </div>`).join("")}
         </div>` : `<p class="muted" style="margin:10px 0">完成第一节课后，第一张知识卡就会亮起来啦！</p>`}
@@ -1183,8 +1418,11 @@ async function hangarView() {
       <section class="panel" style="text-align:center">
         <div class="row" style="justify-content:center;gap:24px">
           <div style="width:150px">${mechaSVG({ color: d.profile.color, level: st.level })}</div>
-          <div style="text-align:left;max-width:420px">
-            <span class="story-badge">成长机甲收藏室 · ⚡ 能量 ${st.energy ?? 0}</span>
+          <div style="text-align:left;max-width:440px">
+            <div class="row" style="gap:6px">
+              <span class="story-badge">成长机甲收藏室 · ⚡ 能量 ${st.energy ?? 0}</span>
+              <span class="grad-pill">🎓 已毕业 ${st.graduated_lessons ?? 0} 课</span>
+            </div>
             <h2 style="margin-top:6px">${esc(d.profile.nickname)}号 · LV.${st.level} ${esc(st.form)}</h2>
             <p class="muted">${st.next_level_parts
               ? `已收集 ${st.parts} 个零件，再集齐 ${st.next_level_parts - st.parts} 个即可进化下一形态！`
@@ -1219,7 +1457,7 @@ async function hangarView() {
   paint();
 }
 
-// ---------- 线下活力任务 ----------
+// ---------- 任务（线下活力任务，D31 顶级导航入口） ----------
 async function offlineView() {
   let d = S.cache.offline;
   if (!d) {
@@ -1231,7 +1469,6 @@ async function offlineView() {
     approved: "✓ 已完成并获得能量",
     rejected: "↩️ 爸爸妈妈退回了，做好可以再提交一次",
   };
-  // 当前进行中或待确认任务置顶
   const sorted = [...d.tasks].sort((a, b) => {
     const rank = (s) => (s === "pending" ? 0 : !s || s === "rejected" ? 1 : 2);
     return rank(a.status) - rank(b.status);
@@ -1240,12 +1477,12 @@ async function offlineView() {
   render(`<section class="panel">
     <div class="row spread">
       <div>
-        <span class="story-badge">离开屏幕动一动</span>
-        <h2 style="margin-top:6px">线下活力小任务</h2>
+        <span class="story-badge">屏幕内外同样算数</span>
+        <h2 style="margin-top:6px">现实生活小任务</h2>
       </div>
       <a class="btn small milk" href="#/">‹ 回今日</a>
     </div>
-    <p class="muted" style="margin-bottom:12px">放下平板去运动、共读或整理房间，做完点「我完成了」，爸爸妈妈确认后发放机甲能量。</p>
+    <p class="muted" style="margin-bottom:12px">放下平板去运动、搭积木、练球、共读或整理房间，做完点「我完成了」，爸爸妈妈确认后发放机甲能量 ⚡。</p>
     <div class="grid">${sorted.map((t) => `<div class="card" style="--c:var(--good);cursor:default">
       <div class="row spread"><span class="big">${esc(t.emoji)}</span><span class="chip">⚡ +${t.energy}</span></div>
       <div class="t" style="margin-top:6px">${esc(t.title)}</div>
@@ -1253,7 +1490,7 @@ async function offlineView() {
         ? `<p class="muted" style="margin-top:8px;font-weight:700">${label[t.status]}</p>`
         : `${t.status ? `<p class="muted" style="margin:6px 0">${label[t.status]}</p>` : ""}<button type="button" class="btn small go" style="margin-top:10px" data-t="${esc(t.id)}">我完成了</button>`}
     </div>`).join("")}</div>
-  </section>`, "#/explore");
+  </section>`, "#/offline");
 
   $app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = async () => {
     b.disabled = true;
@@ -1270,7 +1507,7 @@ async function offlineView() {
   }));
 }
 
-// ---------- 英语卡牌大冒险 & 数学思维特训营（显式传入 preview 零污染隔离） ----------
+// ---------- 英语卡牌大冒险 & 数学思维特训营 ----------
 async function englishQuestView(mode = "hub") {
   let data = S.cache.eq;
   if (!data) {
@@ -1308,7 +1545,7 @@ async function mathGymView(mode = "hub") {
   });
 }
 
-// ---------- 小云问答教官（原 AI 机甲教官） ----------
+// ---------- 小云问答教官（本期按任务单保持不变） ----------
 const COACH_STARTERS = [
   "破十法怎么算退位减法？",
   "太阳系有哪八大行星？",
@@ -1384,7 +1621,7 @@ async function coachView() {
   $app.querySelectorAll("[data-quick]").forEach((b) => (b.onclick = () => ask(b.dataset.quick)));
 }
 
-// ---------- 家长独立管理总览（5 大分区 + 待办与时长置顶 + 检索工坊 + 离开未保存提醒 + 危险操作二次确认） ----------
+// ---------- 家长独立管理总览（五模块统计 + 出生年月/学段设置 + 手动毕业/重新学习） ----------
 async function parentView(initTab = "") {
   if (S.role !== "parent") {
     render(`<div class="panel"><h2>需要家长登录</h2><a class="btn go" href="#/login">去登录</a></div>`, null, { shell: "none" });
@@ -1402,7 +1639,7 @@ async function parentView(initTab = "") {
   const todoCount = d.pending_offline.length + pendingDrafts.length;
 
   let courseQuery = "";
-  let courseSubject = "ALL";
+  let courseSector = "ALL";
 
   const paintParent = () => {
     S.parentDirty = false;
@@ -1411,9 +1648,9 @@ async function parentView(initTab = "") {
     const navDefs = [
       ["overview", "📋 总览与待办", todoCount],
       ["report", "📊 学习报告", 0],
-      ["courses", "📚 课程与工坊", pendingDrafts.length],
+      ["courses", "📚 课程与毕业", pendingDrafts.length],
       ["schedule", "⏰ 作息与时长", 0],
-      ["account", "🔐 账号与隐私", d.has_initial_password_file ? 1 : 0],
+      ["account", "🔐 档案与隐私", d.has_initial_password_file ? 1 : 0],
       ["sound", "♫ 试试声音", 0],
     ];
 
@@ -1423,7 +1660,7 @@ async function parentView(initTab = "") {
       const pendingPanelHtml = `
         <section class="panel parent-todo-panel">
           <div class="row spread">
-            <h3>待确认的线下活力任务（${d.pending_offline.length}）</h3>
+            <h3>待确认的线下任务（${d.pending_offline.length}）</h3>
             ${d.pending_offline.length ? `<span class="chip">待处理</span>` : ""}
           </div>
           ${d.pending_offline.length ? d.pending_offline.map((o) => `
@@ -1447,14 +1684,14 @@ async function parentView(initTab = "") {
             </div>
           </div>
           <div class="pkpi-card">
-            <small>待确认任务 / 草稿</small>
-            <b>${d.pending_offline.length} 项 · ${pendingDrafts.length} 节</b>
-            <button type="button" class="chip-btn" data-go-ptab="courses" style="margin-top:6px">课程与工坊</button>
+            <small>当前学段 / 已毕业</small>
+            <b>${esc(p.stage || "G1A")} · ${d.graduated_count || 0} 课</b>
+            <button type="button" class="chip-btn" data-go-ptab="account" style="margin-top:6px">${esc(p.stage_name || "一年级上")} · 档案设置</button>
           </div>
           <div class="pkpi-card">
             <small>待复习题 / 连学</small>
             <b>${d.review_items} 题 · ${d.status.streak_days || 0} 天</b>
-            <span class="muted" style="font-size:12.5px">机甲 LV.${d.status.level}（⚡${d.status.energy}）</span>
+            <span class="muted" style="font-size:12.5px">待审任务 ${d.pending_offline.length} · 草稿 ${pendingDrafts.length}</span>
           </div>
         </div>`;
 
@@ -1468,42 +1705,47 @@ async function parentView(initTab = "") {
 
         <div class="grid2">
           <section class="panel">
-            <h3>快速预览示范课与互动舱（只读零污染）</h3>
-            <p class="muted" style="margin-bottom:10px">在家长模式下体验课程或特训不会写入孩子成绩，也不会改动本机最佳纪录。</p>
+            <h3>快速预览示范课与训练营（只读零污染）</h3>
+            <p class="muted" style="margin-bottom:10px">在家长模式下体验课程或训练营不会写入孩子成绩，也不会改动本机最佳纪录。</p>
             <div class="chips-wrap">
               <a class="chip-btn" href="#/lesson/pro-01?from=%23%2Fparent">⭐ 数学：凑十法全课</a>
               <a class="chip-btn" href="#/lesson/pro-29?from=%23%2Fparent">🗣️ 英语：跟读口语课</a>
               <a class="chip-btn" href="#/lesson/gen-01?from=%23%2Fparent">🌳 科学：四季里的树</a>
-              <a class="chip-btn" href="#/math-gym">🧠 数学思维特训营</a>
-              <a class="chip-btn" href="#/english-quest">🃏 英语卡牌大冒险</a>
+              <a class="chip-btn" href="#/math-gym">🧠 数学思维馆</a>
+              <a class="chip-btn" href="#/english-quest">🃏 英语短语馆</a>
             </div>
           </section>
           <section class="panel">
             <h3>设备声音与 iPad 播放自检</h3>
-            <p class="muted" style="margin-bottom:10px">若孩子反馈平板无声，可逐项测试静态短音、合成琴音、C1/E3 样音、本机朗读与跟读回放。</p>
+            <p class="muted" style="margin-bottom:10px">排障工具已集中至家长端：可逐项测试静态短音、合成琴音、C1/E3 样音、本机朗读与跟读回放。</p>
             <button type="button" class="btn small milk" data-go-ptab="sound">♫ 打开五路声音诊断面板</button>
           </section>
         </div>`;
     } else if (S.parentTab === "report") {
       const maxMin = Math.max(lim.daily_limit_min, ...d.screen.map((x) => x.minutes), 10);
       const skillAcc = Object.fromEntries(d.skills.map((s) => [s.id, s]));
+      const skStates = d.skill_states || {};
+      const stateZh = { not_started: "未开始", learning: "学习中", reviewing: "复习中", mastered: "已掌握", graduated: "已毕业" };
       const covered = new Set(d.covered_skills || []);
       const skillMapHtml = (d.skill_groups || []).map((g) => `
         <div style="margin-bottom:8px">
-          <div class="muted"><b>${esc(g.subject)}</b> · ${esc(g.basis)}</div>
+          <div class="muted"><b>${esc(SECTOR_SHORT[g.sector] || g.sector)}${g.group ? ` · ${esc(g.group)}` : ""} · ${esc(g.subject)}</b>（${esc(g.basis)}）</div>
           <div class="skill-grid">${g.skills.map((sk) => {
             const rec = skillAcc[sk.id];
+            const stCode = skStates[sk.id] || "not_started";
             const hasLesson = covered.has(sk.id);
-            let cls = "", tag = "未作答";
+            let cls = "", tag = stateZh[stCode] || "未开始";
             if (!hasLesson) { cls = "planned"; tag = "规划中"; }
-            else if (rec) { cls = rec.accuracy >= 80 ? "mastered" : "weak"; tag = `${rec.accuracy}%（${rec.n}题）`; }
-            return `<span class="skill-pill ${cls}">${esc(sk.id)} ${esc(sk.name)} · ${tag}</span>`;
+            else if (stCode === "graduated" || stCode === "mastered") { cls = "mastered"; tag = `${stateZh[stCode]}${rec ? ` · ${rec.accuracy}%` : ""}`; }
+            else if (stCode === "reviewing" || (rec && rec.accuracy < 80)) { cls = "weak"; tag = `${stateZh[stCode]}${rec ? ` · ${rec.accuracy}%（${rec.n}题）` : ""}`; }
+            else if (rec) { tag = `${stateZh[stCode]} · ${rec.accuracy}%（${rec.n}题）`; }
+            return `<span class="skill-pill ${cls}">${esc(sk.id)} ${esc(sk.name)}（${esc(sk.stage || "G1A")}）· ${tag}</span>`;
           }).join("")}</div>
         </div>`).join("");
 
       sectionHtml = `
         <section class="panel">
-          <h3>学习概况与学科完成度</h3>
+          <h3>五大探索模块学习概况</h3>
           ${renderParentRadarSVG(d)}
           <div class="grid2" style="margin-top:14px">
             <div>
@@ -1511,24 +1753,34 @@ async function parentView(initTab = "") {
               <div class="bars">${d.screen.map((x) => `<div><span>${x.minutes}</span><i style="height:${(x.minutes / maxMin) * 90}%"></i>${x.day.slice(5)}</div>`).join("")}</div>
             </div>
             <div>
-              <h3>四大星球进度与历史正确率</h3>
+              <h3>五大探索模块进度与历史正确率</h3>
               <div class="table-wrap"><table>
-                <tr><th>星球</th><th>已通关卡</th><th>正确率</th></tr>
-                ${d.sectors.map((s) => `<tr><td>${esc(s.name)}</td><td>${s.done} / ${s.total}</td><td>${s.accuracy === null ? "未作答" : `${s.accuracy}%`}</td></tr>`).join("")}
+                <tr><th>探索模块</th><th>已学/总课</th><th>已毕业</th><th>正确率</th></tr>
+                ${d.sectors.map((s) => `<tr>
+                  <td>${esc(s.name)}</td>
+                  <td>${s.total === 0 ? "即将开放" : `${s.done} / ${s.total}`}</td>
+                  <td>${s.total === 0 ? "—" : `${s.graduated || 0} 课`}</td>
+                  <td>${s.accuracy === null ? "未作答" : `${s.accuracy}%`}</td>
+                </tr>`).join("")}
               </table></div>
             </div>
           </div>
         </section>
 
         <section class="panel">
-          <h3>已作答能力点明细（同时标注题量）</h3>
+          <h3>已作答能力点五态明细（同时标注题量）</h3>
           ${d.skills.length
             ? `<div class="table-wrap"><table>
-                <tr><th>能力点</th><th style="width:38%">掌握度</th><th>正确率与题量</th></tr>
-                ${d.skills.map((s) => `<tr><td>${esc(s.id)} ${esc(s.name)}</td><td><div class="bar ${s.accuracy < 70 ? "orange" : ""}"><i style="width:${s.accuracy}%"></i></div></td><td>${s.accuracy}%（共 ${s.n} 题）</td></tr>`).join("")}
+                <tr><th>能力点</th><th>状态</th><th style="width:32%">掌握度</th><th>正确率与题量</th></tr>
+                ${d.skills.map((s) => `<tr>
+                  <td>${esc(s.id)} ${esc(s.name)}</td>
+                  <td><span class="state-pill st-${esc(s.state || "learning")}">${esc(s.state_label || "学习中")}</span></td>
+                  <td><div class="bar ${s.accuracy < 70 ? "orange" : ""}"><i style="width:${s.accuracy}%"></i></div></td>
+                  <td>${s.accuracy}%（共 ${s.n} 题）</td>
+                </tr>`).join("")}
               </table></div>`
             : `<p class="muted">目前还没有答题记录，零数据不做能力强弱推断。</p>`}
-          <details style="margin-top:12px"><summary class="muted" style="cursor:pointer;font-weight:700">展开全部 58 项课标能力点覆盖表</summary><div style="margin-top:8px">${skillMapHtml}</div></details>
+          <details style="margin-top:12px"><summary class="muted" style="cursor:pointer;font-weight:700">展开全部 58 项课标能力点五态覆盖表</summary><div style="margin-top:8px">${skillMapHtml}</div></details>
         </section>
 
         <section class="panel">
@@ -1538,7 +1790,7 @@ async function parentView(initTab = "") {
             <div><label>体重（kg）</label><input type="number" step="0.1" data-g="weight_kg"></div>
           </div>
           <label>成长备注</label>
-          <input data-g="note" maxlength="200" placeholder="例如：一年级上学期体检">
+          <input data-g="note" maxlength="200" placeholder="例如：新学期体检记录">
           <button type="button" class="btn small go" data-save-g style="margin-top:10px">添加成长记录</button>
           ${d.growth.length ? `<div class="table-wrap" style="margin-top:12px"><table>
             <tr><th>日期</th><th>身高(cm)</th><th>体重(kg)</th><th>备注</th><th>操作</th></tr>
@@ -1546,9 +1798,8 @@ async function parentView(initTab = "") {
           </table></div>` : ""}
         </section>`;
     } else if (S.parentTab === "courses") {
-      const allSubjects = [...new Set(d.lessons.map((l) => l.subject))];
       const skillOpts = (d.skill_groups || []).flatMap((g) => g.skills.map((s) =>
-        `<option value="${esc(s.id)}">${esc(g.subject)} · ${esc(s.id)} ${esc(s.name)}</option>`
+        `<option value="${esc(s.id)}">${esc(SECTOR_SHORT[g.sector] || g.sector)} · ${esc(g.subject)} · ${esc(s.id)} ${esc(s.name)}</option>`
       )).join("");
       const draftRows = (ai.drafts || []).map((dr) => `
         <tr>
@@ -1573,7 +1824,7 @@ async function parentView(initTab = "") {
             <button type="button" class="btn small orange" data-gen-draft>✨ AI 生成待审课程草稿</button>
           </div>
           <details style="margin-top:10px"><summary class="muted" style="cursor:pointer;font-weight:700">或手动粘贴课程 JSON 导入草稿</summary>
-            <textarea data-manual-json rows="5" placeholder="粘贴符合 Lesson 模型的 JSON…" style="margin-top:6px"></textarea>
+            <textarea data-manual-json rows="5" placeholder="粘贴符合 Lesson 模型的 JSON（含 sector / group / stage）…" style="margin-top:6px"></textarea>
             <button type="button" class="btn small milk" data-save-manual style="margin-top:8px">校验并保存草稿</button>
           </details>
           <div data-draft-preview></div>
@@ -1582,17 +1833,20 @@ async function parentView(initTab = "") {
 
         <section class="panel">
           <div class="row spread">
-            <h3>全部课程目录与只读预览（共 ${d.lessons.length} 节）</h3>
+            <div>
+              <h3>全部课程目录、毕业状态管理与只读预览（共 ${d.lessons.length} 节）</h3>
+              <p class="muted" style="font-size:13.5px">孩子在学校已学会的课程可手动「标记毕业」（不再进今日必做，仅按 30/90/180 天稀疏抽查），也可随时点「重新学习」。</p>
+            </div>
             <div class="row" style="gap:6px">
-              <a class="chip-btn" href="#/math-gym">预览数学特训</a>
-              <a class="chip-btn" href="#/english-quest">预览英语冒险</a>
+              <a class="chip-btn" href="#/math-gym">预览数学馆</a>
+              <a class="chip-btn" href="#/english-quest">预览英语馆</a>
             </div>
           </div>
           <div class="grid2" style="margin:8px 0 12px">
-            <input data-course-q placeholder="搜索课名或编号（如：凑十、四季、pro-01）…" value="${esc(courseQuery)}">
-            <select data-course-sub>
-              <option value="ALL">全部学科（${d.lessons.length} 节）</option>
-              ${allSubjects.map((sub) => `<option value="${esc(sub)}" ${courseSubject === sub ? "selected" : ""}>${esc(sub)}</option>`).join("")}
+            <input data-course-q placeholder="搜索课名、分组或编号（如：凑十、自然数理、G1B、pro-01）…" value="${esc(courseQuery)}">
+            <select data-course-sec>
+              <option value="ALL">全部探索模块（${d.lessons.length} 节）</option>
+              ${d.sectors.map((sec) => `<option value="${esc(sec.key)}" ${courseSector === sec.key ? "selected" : ""}>${esc(sec.name)}（${sec.total} 节）</option>`).join("")}
             </select>
           </div>
           <div class="table-wrap" data-course-table></div>
@@ -1613,6 +1867,9 @@ async function parentView(initTab = "") {
         </section>`;
     } else if (S.parentTab === "account") {
       const st = ai.status || {}, alim = ai.limits || {}, u = ai.usage || {};
+      const stageOpts = (d.stages || []).map((sg) =>
+        `<option value="${esc(sg.code)}" ${p.stage_override === sg.code ? "selected" : ""}>手动指定：${esc(sg.name)}（${esc(sg.code)}）</option>`
+      ).join("");
       const logRows = (ai.logs || []).map((l) => `
         <tr><td>${esc(l.day)}</td><td>${esc(l.prompt)}</td><td>${esc(l.reply)}</td>
           <td>${l.blocked ? "🛡️ 护栏拦截" : esc(l.provider || "正常")}</td></tr>`).join("");
@@ -1621,10 +1878,25 @@ async function parentView(initTab = "") {
         ${d.has_initial_password_file ? `<div class="notice-bar">🔐 本机 <code>data/初始密码.txt</code> 尚未删除。请在下方修改口令后手动删除该明文文件。</div>` : ""}
 
         <section class="panel" data-dirty-scope>
-          <h3>孩子昵称与机甲涂装档案</h3>
+          <div class="row spread">
+            <h3>孩子成长档案与学段设置（D33）</h3>
+            <span class="stage-pill">当前生效学段：${esc(p.stage_name || "一年级上")}（${esc(p.stage || "G1A")}）</span>
+          </div>
+          <p class="muted" style="margin-bottom:8px">隐私保护：出生年月仅保存在本机 <code>data/yanwustudy.db</code>，绝不写入日志、外发接口或返回给孩子端。学段规则：9 月 1 日前满 6 周岁入一年级，每年 9 月升学年、2 月切换下学期。</p>
           <div class="grid2">
             <div><label>昵称</label><input data-p="nickname" value="${esc(p.nickname)}" maxlength="12"></div>
             <div><label>英文名</label><input data-p="en_name" value="${esc(p.en_name)}" maxlength="20"></div>
+            <div>
+              <label>出生年月（仅存本机，如 YYYY-MM）</label>
+              <input type="month" data-p="birth_date" value="${esc((p.birth_date || "").slice(0, 7))}" placeholder="YYYY-MM">
+            </div>
+            <div>
+              <label>学段模式（自动推算 / 家长手动覆盖）</label>
+              <select data-p="stage_override">
+                <option value="" ${!p.stage_override ? "selected" : ""}>按出生年月自动推算（推算值：${esc(p.auto_stage_name || "一年级上")} ${esc(p.auto_stage || "G1A")}）</option>
+                ${stageOpts}
+              </select>
+            </div>
             <div>
               <label>机库机甲主色</label>
               <input type="color" data-p="color" value="${esc(p.color)}">
@@ -1636,7 +1908,7 @@ async function parentView(initTab = "") {
           </div>
           <label>阶段小目标（展示在机库）</label>
           <input data-p="goal" value="${esc(p.goal)}" maxlength="100">
-          <button type="button" class="btn small go" data-save-p style="margin-top:12px">保存档案</button>
+          <button type="button" class="btn small go" data-save-p style="margin-top:12px">保存档案与学段设置</button>
         </section>
 
         <section class="panel">
@@ -1657,7 +1929,7 @@ async function parentView(initTab = "") {
 
         <section class="panel">
           <h3>只读成就分享卡</h3>
-          <p class="muted">生成 7 天有效的只读页面，仅展示昵称、机甲等级与通关星数，不含任何个人档案。当前有效链接：<b>${d.active_shares ?? 0}</b> 条。</p>
+          <p class="muted">生成 7 天有效的只读页面，仅展示昵称、机甲等级与通关星数，不含任何个人档案与出生年月。当前有效链接：<b>${d.active_shares ?? 0}</b> 条。</p>
           <div class="row" style="margin-top:10px">
             <button type="button" class="btn small orange" data-share>生成分享链接</button>
             ${d.active_shares ? `<button type="button" class="btn small ghost" data-revoke-share>作废全部已发链接</button>` : ""}
@@ -1700,9 +1972,9 @@ async function parentView(initTab = "") {
       </div>
     `, null, { shell: "parent" });
 
-    // 监听表单脏状态，防止未保存误切分区
     $app.querySelectorAll("[data-dirty-scope] input, [data-dirty-scope] select, [data-dirty-scope] textarea").forEach((inp) => {
       inp.addEventListener("input", () => { S.parentDirty = true; });
+      inp.addEventListener("change", () => { S.parentDirty = true; });
     });
 
     const switchTab = (nextTab) => {
@@ -1770,29 +2042,57 @@ async function parentView(initTab = "") {
       const renderCourseRows = () => {
         const q = courseQuery.trim().toLowerCase();
         const filtered = d.lessons.filter((l) => {
-          if (courseSubject !== "ALL" && l.subject !== courseSubject) return false;
+          if (courseSector !== "ALL" && l.sector !== courseSector) return false;
           if (!q) return true;
-          return `${l.id} ${l.title} ${l.subject}`.toLowerCase().includes(q);
+          return `${l.id} ${l.title} ${l.subject} ${l.group || ""} ${l.stage || ""}`.toLowerCase().includes(q);
         });
         const tbl = $app.querySelector("[data-course-table]");
         if (!tbl) return;
         tbl.innerHTML = filtered.length
           ? `<table>
-              <tr><th>板块</th><th>课名</th><th>学科与玩法</th><th>只读操作</th></tr>
+              <tr><th>模块与分组</th><th>课名与学段</th><th>状态</th><th>管理与预览</th></tr>
               ${filtered.map((l) => `<tr>
-                <td>${SECTOR_EMOJI[l.sector]}</td>
-                <td><b>${esc(l.title)}</b> <span class="muted" style="font-size:12.5px">${esc(l.id)}</span></td>
-                <td class="muted">${esc(l.subject)} · ${esc(GAME_NAME[l.game] || l.game)}</td>
-                <td><a class="chip-btn" href="#/lesson/${esc(l.id)}?from=${encodeURIComponent("#/parent?tab=courses")}">只读预览</a></td>
+                <td>${SECTOR_EMOJI[l.sector] || "📘"} ${esc(SECTOR_SHORT[l.sector] || l.sector)}${l.group ? `<div class="muted" style="font-size:12px">${esc(l.group)} · ${esc(l.subject)}</div>` : `<div class="muted" style="font-size:12px">${esc(l.subject)}</div>`}</td>
+                <td>
+                  <b>${esc(l.title)}</b>
+                  <span class="stage-pill ${l.stage === "G1B" ? "g1b" : ""}">${esc(l.stage)}</span>
+                  <div class="muted" style="font-size:12.5px">${esc(l.id)} · ${esc(GAME_NAME[l.game] || l.game)}</div>
+                </td>
+                <td><span class="state-pill st-${esc(l.state || "not_started")}">${l.graduated ? "🎓 " : ""}${esc(l.state_label || "未开始")}</span></td>
+                <td>
+                  <div class="row" style="gap:6px">
+                    <a class="chip-btn" href="#/lesson/${esc(l.id)}?from=${encodeURIComponent("#/parent?tab=courses")}">只读预览</a>
+                    ${l.graduated
+                      ? `<button type="button" class="chip-btn" data-grad-act="relearn" data-grad-id="${esc(l.id)}">↺ 重新学习</button>`
+                      : `<button type="button" class="chip-btn" data-grad-act="graduate" data-grad-id="${esc(l.id)}">🎓 标记毕业</button>`}
+                    ${!l.graduated && l.state !== "not_started"
+                      ? `<button type="button" class="chip-btn" data-grad-act="relearn" data-grad-id="${esc(l.id)}">重置</button>`
+                      : ""}
+                  </div>
+                </td>
               </tr>`).join("")}
             </table>`
           : `<p class="muted">没有找到匹配的课程。</p>`;
+
+        tbl.querySelectorAll("[data-grad-act]").forEach((btn) => {
+          btn.onclick = () => {
+            const lid = btn.dataset.gradId;
+            const action = btn.dataset.gradAct;
+            if (action === "relearn" && !window.confirm("重新学习将清除该课的已毕业标记与进度，让课程重新回到孩子可学列表，确定吗？")) {
+              return;
+            }
+            act(
+              () => api(`/api/parent/lessons/${encodeURIComponent(lid)}/graduation`, { action }),
+              action === "graduate" ? "已标记为毕业，不再占用今日必做" : "已重置为重新学习状态"
+            );
+          };
+        });
       };
       renderCourseRows();
       const qInp = $app.querySelector("[data-course-q]");
-      const subSel = $app.querySelector("[data-course-sub]");
+      const secSel = $app.querySelector("[data-course-sec]");
       if (qInp) qInp.oninput = () => { courseQuery = qInp.value; renderCourseRows(); };
-      if (subSel) subSel.onchange = () => { courseSubject = subSel.value; renderCourseRows(); };
+      if (secSel) secSel.onchange = () => { courseSector = secSel.value; renderCourseRows(); };
       bindParentWorkshopHandlers(act);
     }
 
@@ -1803,9 +2103,10 @@ async function parentView(initTab = "") {
         S.parentDirty = true;
         $app.querySelectorAll("[data-swatch]").forEach((x) => x.classList.toggle("on", x === b));
       }));
-      $app.querySelector("[data-save-p]").onclick = () => act(() => api("/api/parent/profile",
+      $app.querySelector("[data-save-p]").onclick = () => act(() => api(
+        "/api/parent/profile",
         Object.fromEntries(val("[data-p]").map((i) => [i.dataset.p, i.value.trim()]))
-      ), "档案已保存");
+      ), "档案与学段设置已保存");
       $app.querySelector("[data-save-pin]").onclick = () => {
         const secret = $app.querySelector("[data-pin]").value.trim();
         if (!/^\d{4}$/.test(secret)) { toast("请输入 4 位数字口令"); return; }
@@ -1892,7 +2193,7 @@ function bindParentWorkshopHandlers(act) {
   )));
 }
 
-// ---------- 独立只读分享页（无孩子或家长导航，不暴露私人档案） ----------
+// ---------- 独立只读分享页 ----------
 async function shareView(token) {
   try {
     const d = await api(`/api/share/${encodeURIComponent(token)}`);
@@ -1903,7 +2204,7 @@ async function shareView(token) {
         <h1>${esc(d.nickname)}号</h1>
         <p class="muted">LV.${d.status.level} · ${esc(d.status.form)}</p>
         <p style="margin-top:12px;font-weight:700">已完成 <b>${d.lessons_done}</b> / ${d.lessons_total} 课 · ★ ${d.stars} 颗星</p>
-        <p class="muted" style="margin-top:4px">🔩 零件 ${d.status.parts} 个 · 🃏 知识卡 ${d.status.cards} 张 · ⚡ 能量 ${d.status.energy}</p>
+        <p class="muted" style="margin-top:4px">🎓 已毕业 ${d.status.graduated_lessons ?? 0} 课 · 🔩 零件 ${d.status.parts} 个 · 🃏 知识卡 ${d.status.cards} 张 · ⚡ 能量 ${d.status.energy}</p>
       </div>
     </div>`, null, { shell: "none" });
   } catch {
@@ -1914,7 +2215,7 @@ async function shareView(token) {
   }
 }
 
-// ---------- 路由分发 ----------
+// ---------- 路由分发（含旧版四基地链接兼容重定向） ----------
 function parseQuery(qs = "") {
   const params = new URLSearchParams(qs);
   return Object.fromEntries(params.entries());
@@ -1934,8 +2235,18 @@ async function route() {
     let m;
     if (pathPart === "#/" || pathPart === "#") await homeView();
     else if (pathPart === "#/explore") await exploreView();
+    else if (pathPart === "#/camp") await campView();
     else if (pathPart === "#/sound-check") soundCheckView();
-    else if ((m = pathPart.match(/^#\/sector\/(\w+)$/))) await sectorView(m[1], q.sub || "");
+    else if ((m = pathPart.match(/^#\/sector\/([\w-]+)$/))) {
+      const secKey = m[1];
+      if (LEGACY_SECTORS.has(secKey)) {
+        const target = buildLegacySectorRedirect(secKey, q.sub || "");
+        history.replaceState(null, "", target);
+        await route();
+        return;
+      }
+      await sectorView(secKey, q.sub || "", q.group || "");
+    }
     else if ((m = pathPart.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1], q.from || "");
     else if ((m = pathPart.match(/^#\/english-quest(?:\/(\w+))?$/))) await englishQuestView(m[1] || "hub");
     else if ((m = pathPart.match(/^#\/math-gym(?:\/(\w+))?$/))) await mathGymView(m[1] || "hub");
