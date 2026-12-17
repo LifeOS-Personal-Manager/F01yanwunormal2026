@@ -264,6 +264,127 @@ class OfflineTask(BaseModel):
     energy: int = 10
 
 
+class FeihuaQuestion(BaseModel):
+    """飞花令单回合题目：支持关键词飞花接句（keyword）与上下句对答（couplet）。"""
+
+    kind: Literal["keyword", "couplet"] = "keyword"
+    bot_line: str
+    bot_poem: str
+    prompt: str
+    options: list[str] = Field(min_length=3, max_length=4)
+    answer: int
+    poem: str
+    full_couplet: str
+    explain: str
+
+    @model_validator(mode="after")
+    def _check_answer(self) -> "FeihuaQuestion":
+        """答案下标必须落在选项范围内。"""
+        if not 0 <= self.answer < len(self.options):
+            raise ValueError(f"飞花令答案下标 {self.answer} 超出选项范围：{self.prompt}")
+        return self
+
+
+class FeihuaTheme(BaseModel):
+    """飞花令主题令字（如月、花、春、风、山、水、日、云）。"""
+
+    id: str
+    token: str = Field(min_length=1, max_length=2)
+    title: str
+    icon: str
+    color: str
+    intro: str
+    rounds: list[FeihuaQuestion] = Field(min_length=4)
+
+    @model_validator(mode="after")
+    def _check_token_in_keyword_rounds(self) -> "FeihuaTheme":
+        """关键词飞花题的正确诗句必须且只能有唯一正确项包含本局令字，避免多解歧义。"""
+        for idx, rd in enumerate(self.rounds):
+            if rd.kind == "keyword":
+                ans_text = rd.options[rd.answer]
+                if self.token not in ans_text:
+                    raise ValueError(f"飞花令主题 {self.id} 第 {idx + 1} 题正确选项不含令字「{self.token}」：{ans_text}")
+                hits = [opt for opt in rd.options if self.token in opt]
+                if len(hits) != 1:
+                    raise ValueError(f"飞花令主题 {self.id} 第 {idx + 1} 题存在多个含「{self.token}」的选项：{hits}")
+        return self
+
+
+class CoupletDrill(BaseModel):
+    """古诗上下句专项对答题目。"""
+
+    id: str
+    direction: Literal["next", "prev"] = "next"
+    given: str
+    options: list[str] = Field(min_length=3, max_length=4)
+    answer: int
+    poem: str
+    full_couplet: str
+    explain: str
+
+    @model_validator(mode="after")
+    def _check_answer(self) -> "CoupletDrill":
+        """答案下标必须落在选项范围内。"""
+        if not 0 <= self.answer < len(self.options):
+            raise ValueError(f"古诗对答答案下标 {self.answer} 超出选项范围：{self.id}")
+        return self
+
+
+class PicturePromptStep(BaseModel):
+    """看图说话四步观察引导线索。"""
+
+    label: str
+    question: str
+    chips: list[str] = Field(min_length=2, max_length=4)
+
+
+class PictureScene(BaseModel):
+    """看图说话绘本场景、观察线索与参考句式范文。"""
+
+    id: str
+    scene_key: str
+    title: str
+    tag: str
+    steps: list[PicturePromptStep] = Field(min_length=4, max_length=4)
+    template: str
+    good_words: list[str] = Field(min_length=4)
+    sample_title: str
+    sample_text: str = Field(min_length=20, max_length=260)
+
+
+class CharRiddle(BaseModel):
+    """儿童简单汉字字谜题目。"""
+
+    id: str
+    level: Literal["easy", "fun"] = "easy"
+    rhyme: str = Field(min_length=6, max_length=120)
+    hint: str
+    options: list[str] = Field(min_length=4, max_length=4)
+    pinyins: list[str] = Field(min_length=4, max_length=4)
+    answer: int
+    formula: str
+    words: str
+    explain: str
+
+    @model_validator(mode="after")
+    def _check_riddle(self) -> "CharRiddle":
+        """答案下标合法且四个候选字互不重复。"""
+        if not 0 <= self.answer < len(self.options):
+            raise ValueError(f"字谜 {self.id} 答案下标 {self.answer} 超出范围")
+        if len(set(self.options)) != len(self.options):
+            raise ValueError(f"字谜 {self.id} 存在重复选项：{self.options}")
+        return self
+
+
+class LiteratureHall(BaseModel):
+    """文思文学馆完整题库模型（飞花令、古诗对答、看图说话、简单猜字谜）。"""
+
+    feihua_themes: list[FeihuaTheme] = Field(min_length=6)
+    couplet_drills: list[CoupletDrill] = Field(min_length=12)
+    pictures: list[PictureScene] = Field(min_length=6)
+    riddles: list[CharRiddle] = Field(min_length=20)
+
+
 def load_lessons(content_dir: Path) -> dict[str, Lesson]:
     """加载并校验全部课程，返回 id→Lesson；任一文件出错或冲突时抛 ContentError 并指出文件名。"""
     lessons: dict[str, Lesson] = {}
@@ -309,6 +430,15 @@ def load_offline_tasks(content_dir: Path) -> list[OfflineTask]:
         return [OfflineTask.model_validate(x) for x in data]  # type: ignore[union-attr]
     except ValidationError as e:
         raise ContentError(f"offline_tasks.json 格式错误：{e}") from e
+
+
+def load_literature_hall(content_dir: Path) -> LiteratureHall:
+    """加载并校验文思文学馆题库（literature_hall.json），格式错误时抛 ContentError。"""
+    data = load_json(content_dir, "literature_hall.json")
+    try:
+        return LiteratureHall.model_validate(data)
+    except ValidationError as e:
+        raise ContentError(f"literature_hall.json 格式错误：{e}") from e
 
 
 def question_bank(lesson: Lesson) -> dict[str, Question]:

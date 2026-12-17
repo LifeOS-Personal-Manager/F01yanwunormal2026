@@ -6,21 +6,21 @@
 // 4. 英语朗读（E3 Jenny 已审听样音 + 实时英语本机回退对照，如实标注音源）
 // 5. 麦克风跟读录音与统一播放器回放 + 设备本地普通话音色验证
 
-import { api } from "./api.js?v=20261217p1";
+import { api } from "./api.js?v=20261217lit1";
 import {
   getAudioDiagnostics,
   getEmbeddedSoftChimeUri,
   playNativeMedia,
   stopAllAudio,
   onAudioInterrupt,
-} from "./audio.js?v=20261217p1";
+} from "./audio.js?v=20261217lit1";
 import {
   speakAsync,
   playBrowserTts,
   listLocalDeviceVoices,
   resetSpeechCooldown,
-} from "./speech.js?v=20261217p1";
-import { playPianoNote, playDrumBeat, sfxEnabled } from "./sfx.js?v=20261217p1";
+} from "./speech.js?v=20261217lit1";
+import { playPianoNote, playDrumBeat, sfxEnabled } from "./sfx.js?v=20261217lit1";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
