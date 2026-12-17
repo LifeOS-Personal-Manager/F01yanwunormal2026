@@ -210,7 +210,7 @@ function childHeader(activeNav) {
     <div class="top-tools">
       ${leftMin !== null && S.role === "child" ? `<span class="time-pill" title="今日剩余学习时间">⏳ 剩 ${leftMin} 分钟</span>` : ""}
       ${S.role === "parent" ? `<a class="btn small orange" href="#/parent">家长总览</a>` : ""}
-      <button type="button" class="hud-btn" data-sfx title="切换提示音" aria-label="切换提示音">${sfxEnabled() ? "🔔" : "🔕"}</button>
+      <button type="button" class="hud-btn" data-sfx title="切换提示音" aria-label="切换提示音">${sfxEnabled() ? "🔊" : "🔇"}</button>
       <button type="button" class="hud-btn" data-switch title="切换身份">切换</button>
     </div>
   </header>`;
@@ -257,7 +257,7 @@ function render(html, activeNav = "#/", { shell = "child", preserveScroll = null
   if (sfxBtn) {
     sfxBtn.onclick = () => {
       const on = toggleSfx();
-      sfxBtn.textContent = on ? "🔔" : "🔕";
+      sfxBtn.textContent = on ? "🔊" : "🔇";
       toast(on ? "答题提示音已开启" : "答题提示音已静音（课程朗读与琴键不受影响）", 1800);
     };
   }
@@ -1110,7 +1110,7 @@ async function lessonView(id, fromParam = "") {
         <span class="classroom-crumb">${esc(L.subject)}（${esc(L.stage || "G1A")}）　/　${esc(L.title)}</span>
         <div class="row" style="gap:6px">
           ${topRightHtml}
-          <button type="button" class="hud-btn" data-sfx title="切换提示音">${sfxEnabled() ? "🔔" : "🔕"}</button>
+          <button type="button" class="hud-btn" data-sfx title="切换提示音">${sfxEnabled() ? "🔊" : "🔇"}</button>
         </div>
       </div>
       ${isParent
@@ -1126,7 +1126,7 @@ async function lessonView(id, fromParam = "") {
     if (sfxInner) {
       sfxInner.onclick = () => {
         const onSfx = toggleSfx();
-        sfxInner.textContent = onSfx ? "🔔" : "🔕";
+        sfxInner.textContent = onSfx ? "🔊" : "🔇";
         toast(onSfx ? "答题提示音已开启" : "答题提示音已静音", 1800);
       };
     }
