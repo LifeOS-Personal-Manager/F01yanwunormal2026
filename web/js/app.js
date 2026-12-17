@@ -5,15 +5,16 @@
 // 4. 学段标签（G1A/G1B…）与五态掌握毕业勋章（已毕业课探索页展示勋章、可自愿重玩不计任务）；
 // 5. 家长端：本机出生年月与学段推算/手动覆盖、五模块能力雷达、手动标记毕业与重新学习。
 
-import { api, ApiError } from "./api.js?v=20261217p2";
-import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261217p2";
-import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261217p2";
-import { stopAllAudio } from "./audio.js?v=20261217p2";
-import { runPractice, runBattle, esc } from "./games.js?v=20261217p2";
-import { playSfx, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261217p2";
-import { mountEnglishQuest } from "./english_quest.js?v=20261217p2";
-import { mountMathGym } from "./math_gym.js?v=20261217p2";
-import { mountSoundCheckPanel } from "./sound_check.js?v=20261217p2";
+import { api, ApiError } from "./api.js?v=20261217p2lit";
+import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261217p2lit";
+import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261217p2lit";
+import { stopAllAudio } from "./audio.js?v=20261217p2lit";
+import { runPractice, runBattle, esc } from "./games.js?v=20261217p2lit";
+import { playSfx, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261217p2lit";
+import { mountEnglishQuest } from "./english_quest.js?v=20261217p2lit";
+import { mountMathGym } from "./math_gym.js?v=20261217p2lit";
+import { mountLiteratureHall } from "./literature_hall.js?v=20261217p2lit";
+import { mountSoundCheckPanel } from "./sound_check.js?v=20261217p2lit";
 import {
   renderLessonVisual,
   bindVisualInteractions,
@@ -21,7 +22,7 @@ import {
   renderAchievementBadges,
   renderParentRadarSVG,
   renderTechRoadmapPanel,
-} from "./visuals.js?v=20261217p2";
+} from "./visuals.js?v=20261217p2lit";
 
 const $app = document.getElementById("app");
 const $overlay = document.getElementById("overlay");
@@ -45,7 +46,7 @@ const S = {
   sectorScrollMap: {},
   lessonOrigin: null,
   lastHomeDay: "",
-  cache: { home: null, sectors: {}, lessons: {}, eq: null, hangar: null, offline: null },
+  cache: { home: null, sectors: {}, lessons: {}, eq: null, lit: null, hangar: null, offline: null },
 };
 
 const SECTOR_EMOJI = {
@@ -126,6 +127,7 @@ function invalidateProgressCache() {
 function resetSessionState() {
   invalidateProgressCache();
   S.cache.eq = null;
+  S.cache.lit = null;
   S.role = null;
   S.profile = null;
   S.status = null;
@@ -642,7 +644,7 @@ async function homeView() {
   paintHome(d);
 }
 
-// ---------- 训练营页（D31 新增导航入口：汇集数学思维馆与英语短语馆） ----------
+// ---------- 训练营页（D31 新增导航入口：汇集数学思维馆、英语短语馆与文思文学馆） ----------
 async function campView() {
   let d = S.cache.home;
   if (!d) d = await loadBootstrap();
@@ -662,11 +664,11 @@ async function campView() {
       </div>
     </section>
 
-    <div class="grid2">
-      <section class="panel" style="background:#f6fbf8;border-top:5px solid #2374c7">
+    <div class="camp-grid">
+      <section class="panel camp-card" style="background:#f6fbf8;border-top:5px solid #2374c7">
         <div class="row spread">
           <span class="story-badge">6 种动手益智棋盘</span>
-          <span class="chip">⚡ 每次通关奖励能量</span>
+          <span class="chip">⚡ 通关奖能量</span>
         </div>
         <h2 style="margin:8px 0 4px">🧠 数学思维馆</h2>
         <p class="muted" style="margin-bottom:12px">舒尔特专注方格、七巧板旋转拼图、数感算式翻牌、星际规律迷宫、找规律侦探社与能量汉诺塔。</p>
@@ -678,12 +680,12 @@ async function campView() {
           <a class="chip-btn" href="#/math-gym/pattern">🔍 找规律</a>
           <a class="chip-btn" href="#/math-gym/hanoi">🗼 汉诺塔</a>
         </div>
-        <a class="btn go" href="#/math-gym">进入数学思维馆　→</a>
+        <a class="btn go camp-cta" href="#/math-gym">进入数学思维馆　→</a>
       </section>
 
-      <section class="panel" style="background:#fdf9ed;border-top:5px solid #d48a17">
+      <section class="panel camp-card" style="background:#fdf9ed;border-top:5px solid #d48a17">
         <div class="row spread">
-          <span class="story-badge">48 句日常口语 + 111 张词卡</span>
+          <span class="story-badge">48 句日常口语 + 111 词卡</span>
           <span class="chip">⚡ 听读拼练合一</span>
         </div>
         <h2 style="margin:8px 0 4px">🃏 英语短语与卡牌馆</h2>
@@ -696,7 +698,23 @@ async function campView() {
           <a class="chip-btn" href="#/english-quest/speak">🎤 跟我说</a>
           <a class="chip-btn" href="#/english-quest/album">📒 词卡收藏册</a>
         </div>
-        <a class="btn go" href="#/english-quest">进入英语短语馆　→</a>
+        <a class="btn go camp-cta" href="#/english-quest">进入英语短语馆　→</a>
+      </section>
+
+      <section class="panel camp-card" style="background:#fff7f4;border-top:5px solid #c95f49">
+        <div class="row spread">
+          <span class="story-badge">古诗对决 · 看图说话 · 字谜</span>
+          <span class="chip">⚡ 吟诗表达闯关</span>
+        </div>
+        <h2 style="margin:8px 0 4px">📖 文思文学馆</h2>
+        <p class="muted" style="margin-bottom:12px">8 大令字飞花令与古诗上下句对答、6 幅绘本看图说话（附填空参考模板与范文朗读）、26 道趣味简单猜字谜。</p>
+        <div class="chips-wrap" style="margin-bottom:14px">
+          <a class="chip-btn" href="#/literature-hall/feihua">🌸 飞花令对决</a>
+          <a class="chip-btn" href="#/literature-hall/couplet">🎭 古诗对答</a>
+          <a class="chip-btn" href="#/literature-hall/picture">🖼️ 给你一幅图</a>
+          <a class="chip-btn" href="#/literature-hall/riddle">🏮 猜字谜</a>
+        </div>
+        <a class="btn go camp-cta" href="#/literature-hall">进入文思文学馆　→</a>
       </section>
     </div>
   `, "#/camp");
@@ -780,7 +798,7 @@ async function exploreView() {
     <div class="home-paths" style="grid-template-columns:1fr">
       <a class="path-card mint" href="#/camp">
         <div class="path-icon">🎮</div>
-        <div class="path-body"><b>去训练营练本领</b><small>数学思维馆 6 大棋盘 · 英语短语与词卡冒险</small></div>
+        <div class="path-body"><b>去训练营练本领</b><small>数学思维馆 6 大棋盘 · 英语短语与词卡冒险 · 文思文学馆诗词看图字谜</small></div>
         <span class="path-arrow">›</span>
       </a>
     </div>
@@ -1566,6 +1584,27 @@ async function mathGymView(mode = "hub") {
   });
 }
 
+async function literatureHallView(mode = "hub") {
+  let data = S.cache.lit;
+  if (!data) {
+    data = await api("/api/literature-hall");
+    S.cache.lit = data;
+  }
+  const isParent = S.role === "parent";
+  render(`<div data-lh-root></div>`, null, { shell: "classroom" });
+  S.cleanup = mountLiteratureHall($app.querySelector("[data-lh-root]"), data, {
+    initialMode: mode,
+    preview: isParent,
+    onReward: (r) => {
+      if (!isParent && r.status) {
+        S.status = r.status;
+        invalidateProgressCache();
+      }
+    },
+    onToast: (msg) => toast(msg, 2600),
+  });
+}
+
 // ---------- 小云问答教官（本期按任务单保持不变） ----------
 const COACH_STARTERS = [
   "破十法怎么算退位减法？",
@@ -1736,6 +1775,7 @@ async function parentView(initTab = "") {
               <a class="chip-btn" href="#/lesson/tech-13?from=%23%2Fparent">🤖 科技：双轮智能车</a>
               <a class="chip-btn" href="#/math-gym">🧠 数学思维馆</a>
               <a class="chip-btn" href="#/english-quest">🃏 英语短语馆</a>
+              <a class="chip-btn" href="#/literature-hall">📖 文思文学馆</a>
             </div>
           </section>
           <section class="panel">
@@ -1863,6 +1903,7 @@ async function parentView(initTab = "") {
             <div class="row" style="gap:6px">
               <a class="chip-btn" href="#/math-gym">预览数学馆</a>
               <a class="chip-btn" href="#/english-quest">预览英语馆</a>
+              <a class="chip-btn" href="#/literature-hall">预览文学馆</a>
             </div>
           </div>
           <div class="grid2" style="margin:8px 0 12px">
@@ -2273,6 +2314,7 @@ async function route() {
     else if ((m = pathPart.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1], q.from || "");
     else if ((m = pathPart.match(/^#\/english-quest(?:\/(\w+))?$/))) await englishQuestView(m[1] || "hub");
     else if ((m = pathPart.match(/^#\/math-gym(?:\/(\w+))?$/))) await mathGymView(m[1] || "hub");
+    else if ((m = pathPart.match(/^#\/literature-hall(?:\/(\w+))?$/))) await literatureHallView(m[1] || "hub");
     else if (pathPart === "#/review") await reviewView();
     else if (pathPart === "#/coach") await coachView();
     else if (pathPart === "#/hangar") await hangarView();

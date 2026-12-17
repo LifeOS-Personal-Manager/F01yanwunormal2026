@@ -26,6 +26,7 @@ from .content import (
     Lesson,
     load_json,
     load_lessons,
+    load_literature_hall,
     load_offline_tasks,
     resolve_legacy_sector,
 )
@@ -48,6 +49,7 @@ class State:
         self.offline = load_offline_tasks(content_dir)
         self.offline_map = {t.id: t for t in self.offline}
         self.english_quest = load_json(content_dir, "english_quest.json")
+        self.literature_hall = load_literature_hall(content_dir)
         skills_data = load_json(content_dir, "skills.json")
         self.skills: dict[str, str] = {s["id"]: s["name"] for g in skills_data for s in g["skills"]}  # type: ignore[union-attr]
         self.skill_meta: dict[str, dict[str, str]] = {
@@ -184,6 +186,14 @@ class MathGymRewardIn(BaseModel):
     """数学思维特训营 6 大挑战通关奖励同步。"""
 
     mode: str = Field(pattern=r"^(schulte|tangram|match|maze|pattern|hanoi)$")
+    energy: int = Field(ge=1, le=15)
+    label: str = Field(default="", max_length=40)
+
+
+class LiteratureRewardIn(BaseModel):
+    """文思文学馆 3 大互动游戏通关奖励同步。"""
+
+    mode: str = Field(pattern=r"^(feihua|picture|riddle)$")
     energy: int = Field(ge=1, le=15)
     label: str = Field(default="", max_length=40)
 
@@ -524,6 +534,23 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         if role == "parent":
             return {"preview": True, "energy_gained": 0, "status": learning.status(st.db)}
         reason = f"数学思维特训营 · {body.label or body.mode}"
+        st.db.execute("INSERT INTO energy_log(amount, reason, at) VALUES(?,?,?)", (body.energy, reason, learning.time.time()))
+        return {"preview": False, "energy_gained": body.energy, "status": learning.status(st.db)}
+
+    @app.get("/api/literature-hall")
+    def api_literature_hall(_: str = Depends(need_open)) -> dict[str, Any]:
+        cur_stg = learning.current_stage(st.db)
+        return {
+            "stage": cur_stg,
+            "stage_name": STAGE_NAMES.get(cur_stg, cur_stg),
+            **st.literature_hall.model_dump(),
+        }
+
+    @app.post("/api/literature-hall/reward")
+    def api_literature_hall_reward(body: LiteratureRewardIn, role: str = Depends(need_login)) -> dict[str, Any]:
+        if role == "parent":
+            return {"preview": True, "energy_gained": 0, "status": learning.status(st.db)}
+        reason = f"文思文学馆 · {body.label or body.mode}"
         st.db.execute("INSERT INTO energy_log(amount, reason, at) VALUES(?,?,?)", (body.energy, reason, learning.time.time()))
         return {"preview": False, "energy_gained": body.energy, "status": learning.status(st.db)}
 

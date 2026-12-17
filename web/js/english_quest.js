@@ -1,11 +1,11 @@
 // 安迪英语卡牌大冒险（移植自 card-quest-english 并扩充日常短语特训，100% CSP 合规原生模块）
 // 包含：9 大词组 111 词卡牌对战、6 大主题 48 条日常短语互动、36 句奶酪大追逐、7 大情景世界 38 场对话、跟我说、111 张词卡册。
 
-import { api } from "./api.js?v=20261217p2";
-import { speak, speakAsync, stopSpeak, prefetchSpeech } from "./speech.js?v=20261217p2";
-import { playSfx } from "./sfx.js?v=20261217p2";
-import { esc } from "./games.js?v=20261217p2";
-import { playNativeMedia, onAudioInterrupt } from "./audio.js?v=20261217p2";
+import { api } from "./api.js?v=20261217p2lit";
+import { speak, speakAsync, stopSpeak, prefetchSpeech } from "./speech.js?v=20261217p2lit";
+import { playSfx } from "./sfx.js?v=20261217p2lit";
+import { esc } from "./games.js?v=20261217p2lit";
+import { playNativeMedia, onAudioInterrupt } from "./audio.js?v=20261217p2lit";
 
 const STORE_KEY = "ys_english_quest_v1";
 const DEF_SAVE = { cards: {}, wrongMap: {}, scenes: {}, phrases: {}, daily: {}, zh: true, spoken: 0, chase: 0 };
