@@ -635,6 +635,115 @@
           "z": "风"
         }
       ]
+    },
+    {
+      "id": "clothes",
+      "name": "衣物服饰",
+      "en": "Clothes",
+      "icon": "🧥",
+      "color": "#e67700",
+      "words": [
+        {
+          "w": "coat",
+          "e": "🧥",
+          "z": "外套 / 上衣"
+        },
+        {
+          "w": "scarf",
+          "e": "🧣",
+          "z": "围巾"
+        },
+        {
+          "w": "jacket",
+          "e": "🧥",
+          "z": "夹克衫"
+        },
+        {
+          "w": "shirt",
+          "e": "👔",
+          "z": "衬衫"
+        },
+        {
+          "w": "T-shirt",
+          "e": "👕",
+          "z": "T 恤衫"
+        },
+        {
+          "w": "sweater",
+          "e": "🧶",
+          "z": "毛衣"
+        },
+        {
+          "w": "raincoat",
+          "e": "☔",
+          "z": "雨衣"
+        },
+        {
+          "w": "skirt",
+          "e": "👗",
+          "z": "短裙子"
+        },
+        {
+          "w": "dress",
+          "e": "👗",
+          "z": "连衣裙"
+        },
+        {
+          "w": "jeans",
+          "e": "👖",
+          "z": "牛仔裤"
+        },
+        {
+          "w": "pants",
+          "e": "👖",
+          "z": "长裤"
+        },
+        {
+          "w": "shorts",
+          "e": "🩳",
+          "z": "短裤"
+        },
+        {
+          "w": "socks",
+          "e": "🧦",
+          "z": "袜子"
+        },
+        {
+          "w": "shoes",
+          "e": "👟",
+          "z": "鞋子"
+        },
+        {
+          "w": "sneakers",
+          "e": "👟",
+          "z": "网球鞋 / 运动鞋"
+        },
+        {
+          "w": "slippers",
+          "e": "🩴",
+          "z": "拖鞋"
+        },
+        {
+          "w": "sandals",
+          "e": "👡",
+          "z": "凉鞋"
+        },
+        {
+          "w": "boots",
+          "e": "🥾",
+          "z": "靴子"
+        },
+        {
+          "w": "hat",
+          "e": "👒",
+          "z": "有沿的帽子"
+        },
+        {
+          "w": "cap",
+          "e": "🧢",
+          "z": "便帽 / 鸭舌帽"
+        }
+      ]
     }
   ],
   "sentences": [
@@ -817,6 +926,36 @@
       "en": "Go, go, go!",
       "zh": "冲冲冲！",
       "e": "🔥"
+    },
+    {
+      "en": "Put on your coat.",
+      "zh": "穿上你的外套。",
+      "e": "🧥"
+    },
+    {
+      "en": "Put on your scarf.",
+      "zh": "戴上你的围巾。",
+      "e": "🧣"
+    },
+    {
+      "en": "Oh, it is cold.",
+      "zh": "哦，天气真冷。",
+      "e": "❄️"
+    },
+    {
+      "en": "This is my yellow raincoat.",
+      "zh": "这是我的黄雨衣。",
+      "e": "☔"
+    },
+    {
+      "en": "I have blue jeans.",
+      "zh": "我有蓝色牛仔裤。",
+      "e": "👖"
+    },
+    {
+      "en": "Put on your red boots.",
+      "zh": "穿上你的红靴子。",
+      "e": "🥾"
     }
   ],
   "worlds": [
@@ -922,6 +1061,233 @@
                 {
                   "en": "It is a ball.",
                   "zh": "这是一个球。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "snowcoat",
+          "title": "Put On Your Coat",
+          "zh": "下雪穿外套（Unit 8）",
+          "bg": "❄️🧥🧣",
+          "who": "👩",
+          "whoName": "Mum",
+          "lines": [
+            {
+              "en": "Look out of the window, {N}! Oh, it's cold!",
+              "zh": "看看窗外，{N}！哦，真冷呀！",
+              "options": [
+                {
+                  "en": "Look, Mum! White snow!",
+                  "zh": "看，妈妈！白白的雪花！",
+                  "good": true
+                },
+                {
+                  "en": "It is very hot.",
+                  "zh": "天气非常热。",
+                  "good": false
+                },
+                {
+                  "en": "I am a fish.",
+                  "zh": "我是一条鱼。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Put on your sweater and your coat, please.",
+              "zh": "请穿上你的毛衣和外套吧。",
+              "options": [
+                {
+                  "en": "OK, Mum! My coat is so warm.",
+                  "zh": "好的，妈妈！我的外套真暖和。",
+                  "good": true
+                },
+                {
+                  "en": "All right, Mum!",
+                  "zh": "好哒，妈妈！",
+                  "good": true
+                },
+                {
+                  "en": "Put on my sandals.",
+                  "zh": "穿上我的凉鞋。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Put on your scarf and your hat, too.",
+              "zh": "把你的围巾和有沿帽子也戴上吧。",
+              "options": [
+                {
+                  "en": "Thank you, Mum! I love my blue scarf.",
+                  "zh": "谢谢妈妈！我喜欢我的蓝围巾。",
+                  "good": true
+                },
+                {
+                  "en": "Open your book.",
+                  "zh": "打开你的书。",
+                  "good": false
+                },
+                {
+                  "en": "Good night!",
+                  "zh": "晚安！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Don't wear slippers outside! Put on your socks and boots.",
+              "zh": "出门别穿拖鞋哦！穿上你的袜子和靴子。",
+              "options": [
+                {
+                  "en": "OK! Socks first, then my boots!",
+                  "zh": "好的！先穿袜子，再穿靴子！",
+                  "good": true
+                },
+                {
+                  "en": "I eat my boots.",
+                  "zh": "我吃掉靴子。",
+                  "good": false
+                },
+                {
+                  "en": "It's a banana.",
+                  "zh": "它是一根香蕉。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "You look warm and ready! Let's go!",
+              "zh": "穿得暖洋洋的准备好了！我们出发吧！",
+              "options": [
+                {
+                  "en": "Hooray! Let's play in the snow!",
+                  "zh": "太棒啦！我们去雪地里玩吧！",
+                  "good": true
+                },
+                {
+                  "en": "Time for bed.",
+                  "zh": "该睡觉了。",
+                  "good": false
+                },
+                {
+                  "en": "I'm sorry.",
+                  "zh": "对不起。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
+          "id": "rainyday",
+          "title": "Raincoat & Slippers",
+          "zh": "雨天与回家换鞋",
+          "bg": "🌧️☔🩴",
+          "who": "👨",
+          "whoName": "Dad",
+          "lines": [
+            {
+              "en": "Listen, {N}! It's raining outside.",
+              "zh": "听，{N}！外面下雨啦。",
+              "options": [
+                {
+                  "en": "Oh! Let me put on my raincoat!",
+                  "zh": "哦！让我穿上我的雨衣！",
+                  "good": true
+                },
+                {
+                  "en": "Let me put on my T-shirt and shorts.",
+                  "zh": "让我穿短袖T恤和短裤。",
+                  "good": false
+                },
+                {
+                  "en": "I see a tiger.",
+                  "zh": "我看见一只老虎。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Good idea! Put on your jeans and boots, too.",
+              "zh": "好主意！把你的牛仔裤和雨靴也穿上。",
+              "options": [
+                {
+                  "en": "OK, Dad! My boots keep my socks dry.",
+                  "zh": "好的爸爸！靴子能让我的袜子不弄湿。",
+                  "good": true
+                },
+                {
+                  "en": "All right, Dad!",
+                  "zh": "好哒，爸爸！",
+                  "good": true
+                },
+                {
+                  "en": "Happy birthday!",
+                  "zh": "生日快乐！",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Welcome home! Take off your wet raincoat, please.",
+              "zh": "欢迎回家！请脱下湿湿的雨衣吧。",
+              "options": [
+                {
+                  "en": "OK, Dad. Where are my slippers?",
+                  "zh": "好的爸爸。我的拖鞋在哪里？",
+                  "good": true
+                },
+                {
+                  "en": "Put on my raincoat.",
+                  "zh": "穿上我的雨衣。",
+                  "good": false
+                },
+                {
+                  "en": "Good morning, teacher.",
+                  "zh": "老师早上好。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Your slippers are by the door. Put them on!",
+              "zh": "你的拖鞋就在门边，快换上吧！",
+              "options": [
+                {
+                  "en": "Thank you, Dad! My slippers are so comfy.",
+                  "zh": "谢谢爸爸！我的拖鞋真舒服。",
+                  "good": true
+                },
+                {
+                  "en": "I'm a robot.",
+                  "zh": "我是一个机器人。",
+                  "good": false
+                },
+                {
+                  "en": "Goodbye, school!",
+                  "zh": "学校再见！",
                   "good": false
                 }
               ],
@@ -3526,6 +3892,108 @@
           ]
         },
         {
+          "id": "clothesshop",
+          "title": "At the Clothes Shop",
+          "zh": "服装店挑新衣",
+          "bg": "🛍️👕👗👟",
+          "who": "🧑‍💼",
+          "whoName": "Clerk",
+          "lines": [
+            {
+              "en": "Welcome to the clothes shop! What would you like?",
+              "zh": "欢迎光临服装店！你想挑什么衣服呢？",
+              "options": [
+                {
+                  "en": "I'd like a jacket and a shirt, please.",
+                  "zh": "我想要一件夹克衫和一件衬衫。",
+                  "good": true
+                },
+                {
+                  "en": "I'd like a T-shirt and shorts for summer.",
+                  "zh": "我想要夏天穿的T恤衫和短裤。",
+                  "good": true
+                },
+                {
+                  "en": "I'd like some noodles.",
+                  "zh": "我想要一些面条。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Look at this pink dress and this blue skirt!",
+              "zh": "看看这条粉色连衣裙和这条蓝色短裙子！",
+              "options": [
+                {
+                  "en": "Wow! Both the dress and the skirt look nice!",
+                  "zh": "哇！连衣裙和短裙子都很好看！",
+                  "good": true
+                },
+                {
+                  "en": "They are yummy apples.",
+                  "zh": "它们是好吃的苹果。",
+                  "good": false
+                },
+                {
+                  "en": "Wash your hands.",
+                  "zh": "洗洗手。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Do you need shoes? We have sneakers and sandals.",
+              "zh": "你需要鞋子吗？我们有网球运动鞋和凉鞋。",
+              "options": [
+                {
+                  "en": "I like the sneakers! I can run fast in them.",
+                  "zh": "我喜欢这双网球运动鞋！穿上能跑得很快。",
+                  "good": true
+                },
+                {
+                  "en": "I like the sandals for hot days!",
+                  "zh": "我喜欢大热天穿的这双凉鞋！",
+                  "good": true
+                },
+                {
+                  "en": "It is seven o'clock.",
+                  "zh": "现在七点钟了。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            },
+            {
+              "en": "Here is a cool cap and comfy pants, too!",
+              "zh": "这里还有一顶帅气的便帽和舒服的长裤！",
+              "options": [
+                {
+                  "en": "Awesome! Thank you so much!",
+                  "zh": "太酷啦！非常感谢！",
+                  "good": true
+                },
+                {
+                  "en": "I'm hungry.",
+                  "zh": "我饿了。",
+                  "good": false
+                },
+                {
+                  "en": "See you yesterday.",
+                  "zh": "昨天见。",
+                  "good": false
+                }
+              ],
+              "who": "",
+              "whoName": ""
+            }
+          ]
+        },
+        {
           "id": "restaurant",
           "title": "At the Restaurant",
           "zh": "在餐厅点餐",
@@ -5290,6 +5758,63 @@
           "zh": "祝你快点好起来！",
           "e": "🍀",
           "sit": "好朋友感冒请假了，送上一张小卡片祝他早日康复："
+        }
+      ]
+    },
+    {
+      "id": "dressing",
+      "name": "穿衣与天气",
+      "en": "Put On Your Coat",
+      "icon": "🧣",
+      "color": "#e8590c",
+      "items": [
+        {
+          "en": "Oh, it's cold!",
+          "zh": "哦，天气真冷！",
+          "e": "❄️",
+          "sit": "推开窗发现外面飘着雪花、寒风呼呼吹，感叹一句："
+        },
+        {
+          "en": "Put on your coat",
+          "zh": "穿上你的外套",
+          "e": "🧥",
+          "sit": "冬天早上准备出门上学，妈妈递来暖和的大衣叮嘱你："
+        },
+        {
+          "en": "Put on your scarf",
+          "zh": "戴上你的围巾",
+          "e": "🧣",
+          "sit": "外面风很大，为了不让脖子受凉，妈妈提醒你："
+        },
+        {
+          "en": "Put on your sweater",
+          "zh": "穿上你的毛衣",
+          "e": "🧶",
+          "sit": "降温啦，单穿衬衫有点冷，还要在外面套一件毛衣："
+        },
+        {
+          "en": "Take off your raincoat",
+          "zh": "脱下你的雨衣",
+          "e": "☔",
+          "sit": "冒雨回到温暖的家里，妈妈帮你在门口把湿雨衣脱下来："
+        },
+        {
+          "en": "Put on your slippers",
+          "zh": "换上你的拖鞋",
+          "e": "🩴",
+          "sit": "进家门脱下运动鞋后，换上软软的居家拖鞋："
+        },
+        {
+          "en": "I like your sneakers!",
+          "zh": "我喜欢你的运动鞋！",
+          "e": "👟",
+          "sit": "体育课上看到好朋友穿了一双超酷的新网球鞋，夸奖道："
+        },
+        {
+          "en": "Where are my socks?",
+          "zh": "我的袜子在哪里？",
+          "e": "🧦",
+          "sit": "早上起床准备穿鞋，却只找到一只袜子，开口询问："
         }
       ]
     }

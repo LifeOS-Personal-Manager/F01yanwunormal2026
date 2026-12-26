@@ -1,0 +1,219 @@
+{
+  "id": "yl1b-08",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN12"
+  ],
+  "sync_open": true,
+  "title": "译林1B Unit 8 · What's in your bag?（书包寻宝与收官综合）",
+  "order": 75,
+  "skills": [
+    "EN27"
+  ],
+  "intro": "同步译林一年级下册收官单元 Unit 8：秋游出发清点小书包！学会 “What's in your bag?” 并用 “and” 流畅串联水壶、手帕、贴纸、溜溜球与文具！",
+  "learn": [
+    {
+      "emoji": "🎒",
+      "title": "Story time（上）· 出发前清点：What's in your bag?",
+      "text": "班级出游日到啦！杨玲拍拍鼓鼓的小背包问苏海：“What's in your bag?”（你的包里有什么？）苏海打开拉链一一展示：“A bottle, a hankie and three stickers!”（一个水瓶、一块手帕和三张贴纸！）",
+      "speak": "What's in your bag? A bottle, a hankie and three stickers!"
+    },
+    {
+      "emoji": "🪀",
+      "title": "Story time（下）· 刘涛的惊喜宝贝：A yo-yo!",
+      "text": "大家又好奇地问刘涛：“What's in your bag, Liu Tao?” 刘涛神秘地掏出一个酷炫玩具：“Two books, a pencil and... look! A yo-yo!”（两本书、一支铅笔，还有……看！一个溜溜球！）小伙伴们欢呼：“Cool! It's nice!”",
+      "speak": "What's in your bag, Liu Tao? Two books, a pencil and a yo-yo! Cool! It's nice!"
+    },
+    {
+      "emoji": "🧴",
+      "title": "Words & Fun time · 随身四小宝与连接词 and / 方位词 in",
+      "text": "本课新词：“in”（在……里面）、“What's in your bag?”（你包里有什么？）、“a bottle”（一个水瓶/水壶）、“a hankie”（一块手帕/随身方巾）、“a sticker / stickers”（贴纸）、“a yo-yo”（一个溜溜球），还有串联好帮手 “and”（和）！",
+      "speak": "in. What's in your bag? a bottle. a hankie. a sticker. stickers. a yo-yo. and."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Song / Rhyme time · 一年级收官欢唱《What's in your bag?》",
+      "text": "拍手唱响收官歌谣：“What's in your bag? Let's take a look! A bottle, a hankie and a nice book! Stickers and a yo-yo, one, two, three — Ready to go, happy and free!”",
+      "speak": "What's in your bag? A bottle, a hankie and a nice book! Stickers and a yo-yo, one, two, three!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 一年级大贯通 · 整理真书包用英语报清单",
+      "text": "说三样东西时，前两样中间停顿，最后一样前面加上 “and”（比如 “A bottle, a hankie and two books.”）。今晚整理明天上学书包时，请爸爸妈妈问 “What's in your bag?”，你用英语清点吧！",
+      "speak": "What's in your bag? A bottle, a pencil, a rubber and two books!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语书包清点录音，选出包里的物品或正确意思！",
+    "questions": [
+      {
+        "q": "听一听，杨玲在问苏海什么问题？",
+        "say": "What's in your bag?",
+        "options": [
+          "🎒 你的书包（背包）里有什么？",
+          "📦 这是一个纸盒吗？",
+          "🧥 请穿上你的外套。",
+          "🐑 远处那是什么动物？"
+        ],
+        "answer": 0,
+        "explain": "in 表示“在……里面”，What's in your bag? 就是“你的包里有什么？”。",
+        "skill": "EN27"
+      },
+      {
+        "q": "听一听，苏海的包里装了哪三样东西？",
+        "say": "A bottle, a hankie and three stickers!",
+        "options": [
+          "🧴 一个水瓶、一块手帕和三张贴纸！",
+          "📚 三本书、一把尺子和一块橡皮！",
+          "🍒 一颗樱桃、一个桃子和一根香蕉！",
+          "🪀 一个溜溜球和两只泰迪熊！"
+        ],
+        "answer": 0,
+        "explain": "bottle 是水瓶，hankie 是手帕，three stickers 是三张贴纸。",
+        "skill": "EN27"
+      },
+      {
+        "q": "听一听，刘涛从包里拿出了什么酷炫玩具？",
+        "say": "Look! A yo-yo!",
+        "options": [
+          "🪀 看！一个溜溜球（yo-yo）！",
+          "🔮 看！一颗玻璃弹珠（marble）！",
+          "🎈 看！一个气球（balloon）！",
+          "🪁 看！一只风筝（kite）！"
+        ],
+        "answer": 0,
+        "explain": "a yo-yo 就是一放一收上下转的“溜溜球”。",
+        "skill": "EN27"
+      },
+      {
+        "q": "听一听，口渴喝水要用包里的哪样物品？",
+        "say": "a bottle",
+        "options": [
+          "🧴 一个水瓶 / 水壶（a bottle）",
+          "🧻 一块手帕（a hankie）",
+          "⭐ 一张贴纸（a sticker）",
+          "📦 一个盒子（a box）"
+        ],
+        "answer": 0,
+        "explain": "a bottle 是随身带水喝的“水瓶、水壶”。",
+        "skill": "EN27"
+      },
+      {
+        "q": "听一听，擦汗擦手要用包里的哪样干净小物品？",
+        "say": "a hankie",
+        "options": [
+          "🧻 一块手帕（a hankie）",
+          "🧼 一块橡皮（a rubber）",
+          "📏 一把直尺（a ruler）",
+          "🧣 一条围巾（a scarf）"
+        ],
+        "answer": 0,
+        "explain": "hankie（handkerchief 的儿童亲切口语词）是“小手帕”。",
+        "skill": "EN27"
+      },
+      {
+        "q": "听一听，奖励给表现棒的小朋友的星星图案叫什么？",
+        "say": "three stickers",
+        "options": [
+          "⭐ 三张贴纸（three stickers）",
+          "🪵 三根小木棍（three sticks）",
+          "🔮 三颗弹珠（three marbles）",
+          "🥕 三根胡萝卜（three carrots）"
+        ],
+        "answer": 0,
+        "explain": "sticker / stickers 是孩子们最喜欢的“贴纸”（别和 stick 小木棍混啦）！",
+        "skill": "EN27"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "妈妈检查你整理好的秋游小背包，想问“你的包里有什么？”，英语怎么问？",
+        "options": [
+          "What's in your bag?",
+          "Is this a bag?",
+          "Look at the trees.",
+          "Are you ready?"
+        ],
+        "answer": 0,
+        "explain": "询问某容器/包里有什么，用 “What's in your...?”（比如 What's in your bag / box?）。",
+        "skill": "EN27"
+      },
+      {
+        "q": "想用英语列举包里的三样物品“一个水瓶、两本书和一支铅笔”，最地道的连接方式是？",
+        "options": [
+          "A bottle, two books and a pencil.",
+          "A bottle, two book, a pencil.",
+          "I'm a bottle and a pencil.",
+          "No, thanks."
+        ],
+        "answer": 0,
+        "explain": "列举多项物品时，在最后一项前加上连接词 and，且 two 后面 book 要加复数 s（two books）！",
+        "skill": "EN27"
+      },
+      {
+        "q": "单词 “stickers”（贴纸）和 Unit 1 童谣里的 “sticks”（小木棍）长得很像，哪组区分正确？",
+        "options": [
+          "stickers 是贴纸，sticks 是小木棍/树枝",
+          "stickers 是小木棍，sticks 是贴纸",
+          "两个都是水瓶",
+          "两个都是溜溜球"
+        ],
+        "answer": 0,
+        "explain": "stick（粘贴/木棍）+ er = sticker（贴纸），火眼金睛一眼分清！",
+        "skill": "EN27"
+      },
+      {
+        "q": "“水瓶、手帕、贴纸、溜溜球”四个单词按顺序对应哪一组？",
+        "options": [
+          "bottle · hankie · sticker · yo-yo",
+          "hankie · bottle · yo-yo · sticker",
+          "box · bag · book · balloon",
+          "ruler · rubber · pencil · robot"
+        ],
+        "answer": 0,
+        "explain": "bottle 水瓶、hankie 手帕、sticker 贴纸、yo-yo 溜溜球。",
+        "skill": "EN27"
+      },
+      {
+        "q": "如果同桌问你 “What's in your box?”，它是问你什么里面有什么？",
+        "options": [
+          "📦 你的盒子里有什么？",
+          "🎒 你的书包里有什么？",
+          "🧥 你的外套是什么颜色？",
+          "🐑 那是一只小羊羔吗？"
+        ],
+        "answer": 0,
+        "explain": "举一反三：bag 换成 box，What's in your box? 就是“你的盒子里有什么？”。",
+        "skill": "EN27"
+      },
+      {
+        "q": "一年级上下册大综合：看到刘涛拿出超酷的 yo-yo，哪两句都可以用来赞叹？",
+        "options": [
+          "Cool! It's nice!",
+          "Ouch! I'm sorry!",
+          "Shh! Good night!",
+          "No, thanks!"
+        ],
+        "answer": 0,
+        "explain": "Cool!（太酷了）和 It's nice!（真好看）都是赞美伙伴宝贝的地道口语！",
+        "skill": "EN27"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1b_u8_pack",
+    "part_name": "星际百宝折叠背包舱",
+    "card": "card_yl1b_u8",
+    "card_name": "一年级满贯通关纪念卡",
+    "card_text": "What's in your bag? 装满译林一年级上下册 16 单元全部口语能量，自信迈向更广阔的英语星海！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

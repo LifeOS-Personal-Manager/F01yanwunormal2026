@@ -1,0 +1,217 @@
+{
+  "id": "yl1a-05",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": true,
+  "title": "译林1A Unit 5 · A cherry, please（水果点单与礼貌致谢）",
+  "order": 65,
+  "skills": [
+    "EN17"
+  ],
+  "intro": "同步译林一年级上册 Unit 5：果盘开席啦！认识樱桃、水蜜桃、香蕉、葡萄，练熟 “..., please.” → “OK.” → “Thank you.” 礼貌三连拍！",
+  "learn": [
+    {
+      "emoji": "🍒",
+      "title": "Story time（上）· 礼貌点单三连拍",
+      "text": "野餐桌上有大果盘！杨玲想吃红樱桃，微笑加上魔法礼貌词：“A cherry, please.”（请给我一颗樱桃。）妈妈递过来：“OK.”（好的。）杨玲双手接过说：“Thank you.”（谢谢你！）",
+      "speak": "A cherry, please. OK. Thank you."
+    },
+    {
+      "emoji": "🍑",
+      "title": "Story time（下）· 分享水蜜桃与红鼻子笑话",
+      "text": "刘涛礼貌点单：“A peach, please.”（请给我一个桃子。）王兵把红红的樱桃轻轻夹在鼻尖上扮小丑：“Look!”（看！）大家开心大笑：“Ha! Ha!”",
+      "speak": "A peach, please. OK. Thank you. Look! Ha! Ha!"
+    },
+    {
+      "emoji": "🍌",
+      "title": "Words & Fun time · 四种香甜水果与小小水果店",
+      "text": "果盘四宝：“a cherry”（一颗樱桃）、“a banana”（一根香蕉）、“a peach”（一个水蜜桃）、“a grape”（一颗葡萄），加上礼貌词 “please”（请）、“OK”（好的）、“Thank you”（谢谢）。",
+      "speak": "a cherry. a banana. a peach. a grape. please. OK. Thank you."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme time · 拍手念《Yummy Fruit》水果歌谣",
+      "text": "打着节拍念起来：“Banana, banana, yellow and sweet! A peach, a cherry, yummy to eat! A grape, please? OK! Thank you!”",
+      "speak": "Banana, banana, yellow and sweet! A peach, a cherry, yummy to eat! A grape, please? OK! Thank you!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 开口迁移 · 在家当“礼貌点餐官”",
+      "text": "今天吃水果时，试试用英语向爸爸妈妈礼貌点单：“A banana, please!” 爸爸妈妈递给你说 “OK.” 时，记得响亮回答 “Thank you!”",
+      "speak": "A banana, please! OK. Thank you!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语点单录音，选出对应的水果或礼貌回应！",
+    "questions": [
+      {
+        "q": "听一听，杨玲礼貌地想要哪一种水果？",
+        "say": "A cherry, please.",
+        "options": [
+          "🍒 请给我一颗樱桃。",
+          "🍑 请给我一个桃子。",
+          "🍌 请给我一根香蕉。",
+          "🍇 请给我一颗葡萄。"
+        ],
+        "answer": 0,
+        "explain": "cherry 是红红的小樱桃，please 表示“请”。",
+        "skill": "EN17"
+      },
+      {
+        "q": "听一听，这次点的是哪种粉嘟嘟的水果？",
+        "say": "A peach, please.",
+        "options": [
+          "🍑 请给我一个桃子。",
+          "🍒 请给我一颗樱桃。",
+          "🍌 请给我一根香蕉。",
+          "🍎 请给我一个苹果。"
+        ],
+        "answer": 0,
+        "explain": "peach 是香甜的水蜜桃。",
+        "skill": "EN17"
+      },
+      {
+        "q": "听一听，录音里读的是弯弯黄黄的什么水果？",
+        "say": "a banana",
+        "options": [
+          "🍌 一根香蕉（a banana）",
+          "🍇 一颗葡萄（a grape）",
+          "🍒 一颗樱桃（a cherry）",
+          "📦 一个盒子（a box）"
+        ],
+        "answer": 0,
+        "explain": "a banana 是香蕉。",
+        "skill": "EN17"
+      },
+      {
+        "q": "听一听，录音里读的是圆圆紫紫的哪种水果？",
+        "say": "a grape",
+        "options": [
+          "🍇 一颗葡萄（a grape）",
+          "🍑 一个桃子（a peach）",
+          "🐶 一只小狗（a puppy）",
+          "🎒 一个书包（a bag）"
+        ],
+        "answer": 0,
+        "explain": "a grape 是一颗葡萄。",
+        "skill": "EN17"
+      },
+      {
+        "q": "听一听，妈妈把水果递给你说 “OK.” 后，你接着说什么？",
+        "say": "Thank you.",
+        "options": [
+          "🙏 谢谢你！（Thank you.）",
+          "👋 再见！（Goodbye.）",
+          "🛌 晚安！（Good night.）",
+          "❌ 不，这不是。"
+        ],
+        "answer": 0,
+        "explain": "接过别人递来的食物要礼貌致谢 Thank you.",
+        "skill": "EN17"
+      },
+      {
+        "q": "听一听，王兵把樱桃顶在鼻尖想让大家看他时喊了哪个词？",
+        "say": "Look! Ha! Ha!",
+        "options": [
+          "👀 看！哈哈哈！",
+          "🤫 嘘！别出声！",
+          "🙇 对不起！",
+          "🧥 穿上外套！"
+        ],
+        "answer": 0,
+        "explain": "单独吸引大家注意喊 “Look!”（看！）。",
+        "skill": "EN17"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "想礼貌地请妈妈拿一根香蕉，最地道的说法是？",
+        "options": [
+          "A banana, please.",
+          "I'm a banana.",
+          "Is this a teddy?",
+          "Goodbye, banana."
+        ],
+        "answer": 0,
+        "explain": "“某物 + , please.” 是既简洁又非常有礼貌的点单句型！",
+        "skill": "EN17"
+      },
+      {
+        "q": "朋友对你说 “A grape, please.”，你把葡萄递给他时说 “OK.”，朋友应该回答？",
+        "options": [
+          "Thank you!",
+          "I'm sorry.",
+          "Good night.",
+          "No!"
+        ],
+        "answer": 0,
+        "explain": "“..., please.” → “OK.” → “Thank you!” 是黄金礼貌三连拍。",
+        "skill": "EN17"
+      },
+      {
+        "q": "下面哪一组单词和中文水果完全对应？",
+        "options": [
+          "cherry 樱桃 · peach 桃子 · grape 葡萄 · banana 香蕉",
+          "cherry 香蕉 · peach 葡萄 · grape 樱桃 · banana 桃子",
+          "cherry 泰迪 · peach 小狗 · grape 书包 · banana 盒子",
+          "cherry 外套 · peach 围巾 · grape 毛衣 · banana 靴子"
+        ],
+        "answer": 0,
+        "explain": "cherry 樱桃、peach 桃子、grape 葡萄、banana 香蕉，四个果盘好朋友全对！",
+        "skill": "EN17"
+      },
+      {
+        "q": "别心急！“我是桃子”和“请给我一个桃子”差得可远啦，哪句才是要吃桃子？",
+        "options": [
+          "A peach, please.",
+          "I'm a peach.",
+          "Hello, Miss Li.",
+          "Good morning!"
+        ],
+        "answer": 0,
+        "explain": "A peach, please. 是“请给我一个桃子”；I'm a peach 就变成“我是一颗桃子精”啦！",
+        "skill": "EN17"
+      },
+      {
+        "q": "想让大家都转头看你的搞笑表演，应该大声说哪个词？",
+        "options": [
+          "Look!",
+          "Thank!",
+          "Yes!",
+          "Night!"
+        ],
+        "answer": 0,
+        "explain": "单独使用感叹词 “Look!” 表示“快看！”。",
+        "skill": "EN17"
+      },
+      {
+        "q": "哪一个魔法单词加在句尾，能让请求立刻变得超级有礼貌？",
+        "options": [
+          "please（请）",
+          "box（盒子）",
+          "cold（冷的）",
+          "woof（汪汪）"
+        ],
+        "answer": 0,
+        "explain": "please 是礼貌魔法词“请”！",
+        "skill": "EN17"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1a_u5_capsule",
+    "part_name": "鲜果维C能量补给舱",
+    "card": "card_yl1a_u5",
+    "card_name": "礼貌点单卡",
+    "card_text": "句尾带一句温柔的 please，接手回一句明亮的 Thank you，走到哪里都自带光芒！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

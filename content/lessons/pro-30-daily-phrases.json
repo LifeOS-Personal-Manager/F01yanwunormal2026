@@ -12,25 +12,31 @@
   "skills": [
     "EN11"
   ],
-  "intro": "从起床刷牙、餐桌分享到操场给小伙伴加油击掌，把地道英语短语用进每一天！",
+  "intro": "贯通译林全册日常交际：从清晨起床洗漱、营养餐桌点单到操场合作击掌鼓励，每天在家里就能跟爸妈开口对答！",
   "learn": [
     {
       "emoji": "🌅",
-      "title": "早晚好习惯：Brush my teeth / Time for bed",
-      "text": "早上起床 “Wake up!”，刷牙洗脸 “Brush my teeth, wash my face”；晚上睡觉时间到 “Time for bed. Sweet dreams!”！",
-      "speak": "Wake up! Brush my teeth. Time for bed. Sweet dreams!"
+      "title": "早晚独立好习惯：Wake up / Brush my teeth / Time for bed",
+      "text": "早晨阳光照进来 “Wake up! Good morning!”，自己刷牙洗脸 “Brush my teeth, wash my face.”；夜晚九点 “Time for bed. Good night! Sweet dreams!”（晚安，做个好梦！）",
+      "speak": "Wake up! Brush my teeth. Time for bed. Good night! Sweet dreams!"
     },
     {
       "emoji": "🍽️",
-      "title": "餐桌小口语：Some water, please / So yummy",
-      "text": "饭前洗手 “Wash your hands”，口渴想喝水说 “Some water, please”，夸饭菜香喷喷说 “So yummy! I'm full!”！",
-      "speak": "Wash your hands. Some water, please. So yummy!"
+      "title": "餐桌美德口语：Wash your hands / Some water, please / So yummy",
+      "text": "开饭前 “Wash your hands.”，想要水礼貌说 “Some water, please.”，夸爸爸妈妈做的菜太香了说 “So yummy! I'm full!”（太好吃啦！我吃饱啦！）",
+      "speak": "Wash your hands. Some water, please. So yummy! I'm full!"
     },
     {
       "emoji": "🙌",
-      "title": "一起玩与鼓励：Watch out / High five / Don't worry",
-      "text": "提醒伙伴小心说 “Watch out!”，轮流玩说 “My turn / Your turn”，赢了比赛击掌 “High five!”，安慰朋友说 “Don't worry!”！",
-      "speak": "Watch out! Your turn! High five! Don't worry!"
+      "title": "同伴协作与暖心鼓励：Your turn / High five / Don't worry",
+      "text": "发现水坑提醒 “Watch out!”（当心），下棋轮流玩说 “My turn / Your turn!”（轮到你啦），闯关成功击掌 “High five! Well done!”，朋友失误暖心安慰 “Don't worry! Let's try again!”",
+      "speak": "Watch out! Your turn! High five! Well done! Don't worry!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme & 开口迁移 · 快乐一天律动歌《Happy Every Day》",
+      "text": "跟着轻快四拍念：“Wake up, brush my teeth, ready for the day! Wash my hands, so yummy, let's go out and play! High five, don't worry, sweet dreams tonight!”",
+      "speak": "Wake up, brush my teeth! Wash my hands, so yummy! High five, don't worry, sweet dreams!"
     }
   ],
   "practice": {
@@ -88,11 +94,37 @@
         "answer": 0,
         "explain": "Watch out! 是紧急提醒“小心、当心”！",
         "skill": "EN11"
+      },
+      {
+        "q": "听一听，好朋友没投进篮球有点沮丧，你用哪句英语温暖安慰他？",
+        "say": "Don't worry!",
+        "options": [
+          "💛 别担心 / 没关系慢慢来！",
+          "⚠️ 当心前面！",
+          "🍽️ 我吃饱啦！",
+          "🌅 快起床啦！"
+        ],
+        "answer": 0,
+        "explain": "Don't worry! 是超温暖的安慰短语“别担心！”。",
+        "skill": "EN11"
+      },
+      {
+        "q": "听一听，下五子棋你走完一步后，请对方走棋怎么说？",
+        "say": "Your turn!",
+        "options": [
+          "🎲 轮到你啦！（Your turn!）",
+          "🛌 该睡觉啦！（Time for bed!）",
+          "🦷 去刷牙啦！",
+          "🧥 穿上外套！"
+        ],
+        "answer": 0,
+        "explain": "My turn 是轮到我，Your turn 是轮到你啦！",
+        "skill": "EN11"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "晚上九点该上床睡觉了，用英语怎么说？",
@@ -141,6 +173,30 @@
         "answer": 0,
         "explain": "So yummy! 表示“太好吃了”！",
         "skill": "EN11"
+      },
+      {
+        "q": "晚上关灯睡觉时，除了译林 1A Unit 2 学的 “Good night!”，还可以加哪句甜甜的祝福？",
+        "options": [
+          "Sweet dreams!（做个好梦！）",
+          "Watch out!（当心！）",
+          "I'm hungry!（我饿了！）",
+          "Open your book!"
+        ],
+        "answer": 0,
+        "explain": "Good night! Sweet dreams! 是睡前最温馨的黄金搭档“晚安，做个甜甜的好梦！”。",
+        "skill": "EN11"
+      },
+      {
+        "q": "吃晚饭吃得饱饱的，妈妈问还要添饭吗，你可以摸摸肚子笑着说？",
+        "options": [
+          "No, thanks. I'm full!（不了谢谢，我吃饱啦！）",
+          "Wake up!",
+          "Ouch! I'm sorry!",
+          "What's that?"
+        ],
+        "answer": 0,
+        "explain": "联动译林 1B Unit 3 礼貌婉拒 No, thanks，加上 I'm full!（我吃饱了），地道满分！",
+        "skill": "EN11"
       }
     ]
   },
@@ -150,5 +206,7 @@
     "card": "card_daily_talker",
     "card_name": "日常口语小达人卡",
     "card_text": "起床刷牙到操场击掌，48 句日常英语张口就来！"
-  }
+  },
+  "en_stage": 5,
+  "en_role": "backbone"
 }

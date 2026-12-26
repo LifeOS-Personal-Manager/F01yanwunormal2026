@@ -2,11 +2,11 @@
 // 每个模板签名：run(el, data, done)，返回清理函数 cleanup()，结束时调用 done(results)；
 // results 每项 {qkey, correct}，qkey 为 p<i>（练习题）、b<i>（挑战题）或 "practice"（整体判定的游戏）。
 
-import { speak, speakAsync, stopSpeak, prefetchSpeech } from "./speech.js?v=20261217p2lit";
-import { mechaSVG, virusSVG } from "./mecha.js?v=20261217p2lit";
-import { playSfx } from "./sfx.js?v=20261217p2lit";
-import { renderQuestionVisual } from "./visuals.js?v=20261217p2lit";
-import { onAudioInterrupt } from "./audio.js?v=20261217p2lit";
+import { speak, speakAsync, stopSpeak, prefetchSpeech } from "./speech.js?v=20261225sla6";
+import { mechaSVG, virusSVG } from "./mecha.js?v=20261225sla6";
+import { playSfx } from "./sfx.js?v=20261225sla6";
+import { renderQuestionVisual } from "./visuals.js?v=20261225sla6";
+import { onAudioInterrupt } from "./audio.js?v=20261225sla6";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -107,7 +107,7 @@ function runChoice(el, data, done, { listen = false, prefix = "p" } = {}) {
     const renderCard = (audioAlert = "") => {
       el.innerHTML = `
         <div class="row spread">
-          <span class="chip">第 ${i + 1} / ${qs.length} 题${m ? ` · ${esc(m.lesson_title)} · ${m.spot_check ? `🎓 毕业${m.spot_days || 30}天抽查` : `第 ${m.stage + 1}/5 轮`}` : ""}</span>
+          <span class="chip">第 ${i + 1} / ${qs.length} 题${m ? ` · ${esc(m.lesson_title)} · ${m.spot_check ? `🌟 星标${m.spot_days || 30}天巡检` : `第 ${m.stage + 1}/5 轮`}` : ""}</span>
           <div class="row" style="gap:6px">
             ${shouldListen ? `<button type="button" class="btn small milk speech-btn" data-say aria-label="听发音">▷ 听发音</button>
               ${!textMode ? `<button type="button" class="chip-btn" data-to-text>📖 看文字练习</button>` : ""}` : `<button type="button" class="btn small milk speech-btn" data-say-q aria-label="听题目">▷ 听题目</button>`}
@@ -167,7 +167,7 @@ function runChoice(el, data, done, { listen = false, prefix = "p" } = {}) {
         if (!ok) el.querySelectorAll(".opt")[answer].classList.add("right");
         el.querySelector(".fb").innerHTML = `
           <div class="feedback ${ok ? "" : "bad"}">${ok ? GENTLE_PRAISE[i % GENTLE_PRAISE.length] : "我们一起看一看："} ${esc(q.explain)}</div>
-          <button type="button" class="btn go block" data-next>${i + 1 < qs.length ? "下一题 →" : "完成本节练习 ✓"}</button>`;
+          <button type="button" class="btn go block" data-next>${i + 1 < qs.length ? "下一题 →" : "完成本轮模拟 ✓"}</button>`;
         currentNextFn = () => { currentNextFn = null; i++; show(); };
         el.querySelector("[data-next]").onclick = currentNextFn;
       };

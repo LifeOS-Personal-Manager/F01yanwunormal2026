@@ -1,0 +1,214 @@
+{
+  "id": "en-s3-04",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN34"
+  ],
+  "sync_open": false,
+  "en_stage": 3,
+  "en_role": "backbone",
+  "track_chain": "en_s3",
+  "title": "第三阶·自然拼读④：辅音好搭档 sh · ch · th · ck",
+  "order": 85,
+  "skills": [
+    "EN37"
+  ],
+  "intro": "两个辅音字母手拉手合成一个全新声音！用译林熟词 Shh/shirt, cherry/peach, three/this/that, duck 攻克四大辅音组合！",
+  "learn": [
+    {
+      "emoji": "🤫",
+      "title": "组合 sh · 安静手势“嘘”音：Shh! / shirt / shoes / fish",
+      "text": "s 和 h 牵手不再分开读，而是双唇微撅发出译林 1B U7 的安静口令 “Shh!”（嘘——）！看看多少熟词藏着它：词头 “shirt”（衬衫）、“shoes”（鞋子）、“shorts”（短裤）、“sheep”（绵羊）；词尾 “fish”（鱼）、“wash”（洗，Wash your hands）！",
+      "speak": "Shh! shirt. shoes. shorts. sheep. fish. wash."
+    },
+    {
+      "emoji": "🍒",
+      "title": "组合 ch · 蒸汽小火车“吃吃”音：cherry / peach / cheese",
+      "text": "c 和 h 牵手发出干脆的 “吃” 音（像小火车开动 ch-ch-ch）！译林 1A U5 学的两大水果全靠它：词头 “cherry”（樱桃）、“cheese”（奶酪）；词尾 “peach”（水蜜桃）、“lunch”（午餐）！",
+      "speak": "cherry. cheese. peach. lunch."
+    },
+    {
+      "emoji": "👅",
+      "title": "组合 th · 英语独门“轻咬舌尖音”：three / thank vs this / that",
+      "text": "t 和 h 牵手一定要把**舌尖轻轻伸到上下门牙中间**！它有清浊两兄弟：① 只吹气不震嗓子：“three”（3）、“thank”（Thank you 谢谢）；② 轻咬舌尖并震动嗓子：“this”（这）、“that”（那）、“they”（它们 They're...）、“the”！",
+      "speak": "three. thank. Thank you! this. that. they."
+    },
+    {
+      "emoji": "🦆",
+      "title": "组合 ck & 拍手歌 · 短元音后的干脆收尾：duck / black / socks",
+      "text": "c 和 k 都是发 “克” 的好兄弟，常一起站在短元音后面干脆收尾（只发一次“克”音哦）：“duck”（鸭子）、“quack”（嘎嘎）、“black”（黑色）、“socks”（袜子）、“stick”（小木棍）、“clock”（钟表）！",
+      "speak": "duck. quack. black. socks. stick. clock."
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词发音，辨别里面藏着 sh, ch, th, ck 哪一对辅音好搭档！",
+    "questions": [
+      {
+        "q": "听一听，shirt（衬衫）、shoes（鞋）和 fish（鱼）里都有哪对撅嘴嘘声组合？",
+        "say": "shirt. shoes. fish.",
+        "options": [
+          "sh",
+          "ch",
+          "th",
+          "ck"
+        ],
+        "answer": 0,
+        "explain": "shirt, shoes, fish 都含发“嘘”音的 sh 组合！",
+        "skill": "EN37"
+      },
+      {
+        "q": "听一听，cherry（樱桃）和 peach（水蜜桃）里都有哪对小火车组合？",
+        "say": "cherry. peach.",
+        "options": [
+          "ch",
+          "sh",
+          "ck",
+          "th"
+        ],
+        "answer": 0,
+        "explain": "cherry 的词头和 peach 的词尾都是 ch 组合！",
+        "skill": "EN37"
+      },
+      {
+        "q": "听一听，three（3）和 Thank you（谢谢）开头的轻咬舌尖组合是？",
+        "say": "three. Thank you!",
+        "options": [
+          "th（清音咬舌）",
+          "sh",
+          "ch",
+          "ss"
+        ],
+        "answer": 0,
+        "explain": "three 和 thank 开头都是需要舌尖轻触齿间的 th！",
+        "skill": "EN37"
+      },
+      {
+        "q": "听一听，this（这）和 that（那）开头也是哪对字母组合？",
+        "say": "this. that.",
+        "options": [
+          "th（浊音咬舌）",
+          "dd",
+          "zz",
+          "sh"
+        ],
+        "answer": 0,
+        "explain": "this, that, they, the 开头全都是浊音咬舌 th！",
+        "skill": "EN37"
+      },
+      {
+        "q": "听一听，duck（鸭子）、quack（嘎嘎）和 socks（袜子）词尾的干脆收音组合是？",
+        "say": "duck. quack. socks.",
+        "options": [
+          "ck",
+          "ch",
+          "sh",
+          "th"
+        ],
+        "answer": 0,
+        "explain": "短元音后常用 ck 干脆发 /k/ 收尾！",
+        "skill": "EN37"
+      },
+      {
+        "q": "听一听，录音读的是 tree（树）还是咬舌头的 three（数字3）？",
+        "say": "three",
+        "options": [
+          "3️⃣ three（数字3，含咬舌 th）",
+          "🌳 tree（大树，tr 开头）",
+          "🍵 tea",
+          "🔟 ten"
+        ],
+        "answer": 0,
+        "explain": "舌尖轻触齿间吹气就是 three（3），不咬舌卷舌才是 tree（树）！",
+        "skill": "EN37"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "译林 1B Unit 1 童谣 “One, two, three. Look! A green tree.” 里，“three” 和 “tree” 发音有什么关键区别？",
+        "options": [
+          "three（th）舌尖要轻触上下齿间吹气，tree（tr）不咬舌",
+          "两个词读音完全一样",
+          "three 用鼻子哼，tree 闭紧嘴",
+          "都不需要舌头参与"
+        ],
+        "answer": 0,
+        "explain": "分清咬舌 th（three）和 tr（tree），童谣一下子就读出地道母语味啦！",
+        "skill": "EN37"
+      },
+      {
+        "q": "看到单词末尾的 “ck”（如 duck, black, clock），应该怎么发音？",
+        "options": [
+          "c 和 k 合起来只干脆地发一次 /k/ 音，不重复读两遍",
+          "连读两次“克克”",
+          "发成“吃”音",
+          "完全静音不读"
+        ],
+        "answer": 0,
+        "explain": "辅音组合 Digraph 的特点就是“两字母合发一个音”，ck 只发一次干脆的 /k/！",
+        "skill": "EN37"
+      },
+      {
+        "q": "译林 1A Unit 5 里的两个水果词，一个以 “ch” 开头、一个以 “ch” 结尾，它们是？",
+        "options": [
+          "🍒 cherry（樱桃）和 🍑 peach（桃子）",
+          "🍌 banana 和 🍇 grape",
+          "🍎 apple 和 🍊 orange",
+          "🥕 carrot 和 🧅 onion"
+        ],
+        "answer": 0,
+        "explain": "ch-erry 和 pea-ch，一头一尾正好把 ch 练透！",
+        "skill": "EN37"
+      },
+      {
+        "q": "日常高频词 “this, that, they, the” 开头都有 “th”，读它们时除了轻咬舌尖还要注意什么？",
+        "options": [
+          "声带要震动（浊音 th），不能读成字母 d 或 z",
+          "完全不出声",
+          "上牙去咬下嘴唇",
+          "双唇紧闭"
+        ],
+        "answer": 0,
+        "explain": "轻触舌尖 + 声带微震，this 和 that 就不会误读成 dis 和 zat 啦！",
+        "skill": "EN37"
+      },
+      {
+        "q": "下面哪组单词全部包含 “sh” 组合？",
+        "options": [
+          "Shh! · shirt · shoes · shorts · fish · wash",
+          "cherry · peach · cheese",
+          "three · this · that",
+          "duck · socks · black"
+        ],
+        "answer": 0,
+        "explain": "Shh, shirt, shoes, shorts, fish, wash 全是 sh 家族成员！",
+        "skill": "EN37"
+      },
+      {
+        "q": "学会了 CVC 和辅音组合，试着拼一拼 “sh - o - p”，它是哪个常见地方？",
+        "options": [
+          "🏪 shop（商店，sh + op → shop，与 hop 押韵！）",
+          "🐟 fish",
+          "🍒 cherry",
+          "🕒 clock"
+        ],
+        "answer": 0,
+        "explain": "sh + o + p → shop（商店）！拼读能力又升一级！",
+        "skill": "EN37"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s3_04",
+    "part_name": "双辅合流谐振喷口",
+    "card": "card_en_s3_04",
+    "card_name": "四大辅音组合大师卡",
+    "card_text": "嘘声 sh、火车 ch、轻咬舌 th、干脆 ck！双辅合体一见即识，拼读版图翻倍扩展！"
+  }
+}

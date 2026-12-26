@@ -1,0 +1,212 @@
+{
+  "id": "en-s2-04",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 2,
+  "en_role": "backbone",
+  "track_chain": "en_s2",
+  "title": "第二阶·字母形音④：Mm Nn Oo Pp（双鼻音与圆唇爆破）",
+  "order": 79,
+  "skills": [
+    "EN31"
+  ],
+  "intro": "分清双门洞 Mm 与单门洞 Nn 两个鼻音，认识第 4 个圆嘴巴元音 Oo 和吹纸片爆破音 Pp！",
+  "learn": [
+    {
+      "emoji": "🥛",
+      "title": "字母 Mm · 双座山峰 M 与闭唇鼻音 m",
+      "text": "大写 M 像两座并排山峰，小写 m 像两个拱门洞！发音秘诀：双唇闭拢，让声音从鼻子里嗡嗡哼出来（像吃到美食说 mmm~）：“mum”（妈妈）、“milk”（牛奶）、“marble”（玻璃弹珠）！",
+      "speak": "M. mum. milk. marble. M is for mum!"
+    },
+    {
+      "emoji": "👃",
+      "title": "字母 Nn · 单门洞 n（闭唇 m vs 张唇顶舌 n）",
+      "text": "小写 n 只有 1 个拱门洞！注意和 m 区分：发 n 时嘴巴微张不闭唇，舌尖顶住上齿龈从鼻子出声：“nose”（鼻子）、“nice”（好看的）、“night”（夜晚）、“no”（不）！",
+      "speak": "N. nose. nice. night. no. N is for nose!"
+    },
+    {
+      "emoji": "🍊",
+      "title": "字母 Oo · 第 4 个元音：圆圆嘴巴 O / o",
+      "text": "大小写 Oo 都是圆溜溜的圈！它是第 4 个元音字母，在短音词里嘴巴张圆发干脆短促的音：“on”（在……上面）、“orange”（橙子）、“onion”（开头拼写 o，盒子里 b-o-x 的 o 最标准）！",
+      "speak": "O. on. orange. box. O is for orange!"
+    },
+    {
+      "emoji": "🐷",
+      "title": "字母 Pp & 拍手歌 · 吹动小纸片的清音 p",
+      "text": "大写 P 和小写 p 圆脑袋都在右上角（小写 p 的竖脚伸到下格，别和 b 弄混哦）！双唇闭紧再突然放开吹出一股气：“pig”（小猪）、“pencil”（铅笔）、“peach”（桃子）、“pink”（粉红）！",
+      "speak": "P. pig. pencil. peach. pink. M for mum, N for nose, O for orange and P for pig!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "仔细听鼻音或爆破首音，选出对应的字母！",
+    "questions": [
+      {
+        "q": "听一听，闭紧双唇发首音的 mum（妈妈）和 milk（牛奶）首字母是？",
+        "say": "mum. milk.",
+        "options": [
+          "Mm",
+          "Nn",
+          "Pp",
+          "Oo"
+        ],
+        "answer": 0,
+        "explain": "mum 和 milk 双唇闭合发鼻音 m，首字母是 Mm。",
+        "skill": "EN31"
+      },
+      {
+        "q": "听一听，嘴巴微张、舌尖顶上齿龈的 nose（鼻子）和 nice（好看）首字母是？",
+        "say": "nose. nice.",
+        "options": [
+          "Nn",
+          "Mm",
+          "Ll",
+          "Pp"
+        ],
+        "answer": 0,
+        "explain": "nose 和 nice 首字母是单门洞 Nn！",
+        "skill": "EN31"
+      },
+      {
+        "q": "听一听，orange（橙子）和 on（在上面）是以哪个圆圆的元音字母开头？",
+        "say": "orange. on.",
+        "options": [
+          "Oo",
+          "Aa",
+          "Ee",
+          "Ii"
+        ],
+        "answer": 0,
+        "explain": "orange 和 on 以圆圆的元音字母 Oo 开头。",
+        "skill": "EN31"
+      },
+      {
+        "q": "听一听，pig（小猪）、pencil（铅笔）和 peach（桃子）都是谁打头？",
+        "say": "pig. pencil. peach.",
+        "options": [
+          "Pp",
+          "Bb",
+          "Mm",
+          "Dd"
+        ],
+        "answer": 0,
+        "explain": "pig, pencil, peach 全部以清脆吹气的字母 Pp 开头！",
+        "skill": "EN31"
+      },
+      {
+        "q": "听一听，录音依次读了哪四个字母？",
+        "say": "M, N, O, P",
+        "options": [
+          "M · N · O · P",
+          "I · J · K · L",
+          "N · M · P · O",
+          "P · O · N · M"
+        ],
+        "answer": 0,
+        "explain": "第 13 到第 16 个字母依次是 M, N, O, P。",
+        "skill": "EN31"
+      },
+      {
+        "q": "听一听，译林课本里温柔的粉红色 “pink” 和小幼犬 “puppy” 首字母是？",
+        "say": "pink. puppy.",
+        "options": [
+          "Pp",
+          "Mm",
+          "Nn",
+          "Kk"
+        ],
+        "answer": 0,
+        "explain": "pink 和 puppy 都以字母 p 开头。",
+        "skill": "EN31"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "小写字母 “m” 和 “n” 不仅长相差一个门洞，发音动作最核心的区别是？",
+        "options": [
+          "发 m 双唇闭拢（如 mum），发 n 嘴巴微张舌尖顶上齿龈（如 nose）",
+          "发 m 张大嘴，发 n 闭紧双唇",
+          "两个都不用鼻子出气",
+          "两个都发“克”音"
+        ],
+        "answer": 0,
+        "explain": "摸摸嘴唇就分清：mum 双唇紧贴是双门洞 m；nose 嘴唇分开舌尖顶上是单门洞 n！",
+        "skill": "EN31"
+      },
+      {
+        "q": "小写字母 “b” 和 “p” 圆肚皮都在竖线右边，怎么在四线三格里一眼分清？",
+        "options": [
+          "b 的竖线往上伸（上中格，像大拇指朝上），p 的竖线往下伸（中下格）",
+          "p 往上伸，b 往下伸",
+          "两个写法完全相同",
+          "都有两个圆肚皮"
+        ],
+        "answer": 0,
+        "explain": "b 头顶天（占上中格），p 脚踩地（占中下格），再也不会写混啦！",
+        "skill": "EN31"
+      },
+      {
+        "q": "下面哪组单词全部都是字母 P（p）家族的好朋友？",
+        "options": [
+          "pig · puppy · pencil · peach · pink · pea",
+          "mum · milk · marble · morning",
+          "nose · nice · night · no",
+          "bag · box · book · balloon"
+        ],
+        "answer": 0,
+        "explain": "pig, puppy, pencil, peach, pink, pea 全是译林课本里超常用的 p 开头词！",
+        "skill": "EN31"
+      },
+      {
+        "q": "学到这里，我们已经集齐了 5 大元音字母中的前 4 个，它们是？",
+        "options": [
+          "A · E · I · O",
+          "B · C · D · F",
+          "M · N · P · K",
+          "G · H · J · L"
+        ],
+        "answer": 0,
+        "explain": "A, E, I, O 已经到齐，下一站就迎来第 5 个元音字母 U 啦！",
+        "skill": "EN31"
+      },
+      {
+        "q": "把一张小纸条放在嘴前，读 “pig” 和 “bag” 的首音时有什么有趣现象？",
+        "options": [
+          "读 pig 的 /p/ 气流强会把纸条吹动，读 bag 的 /b/ 气流弱但喉咙震动",
+          "两个都不会出气",
+          "两个都用鼻子哼",
+          "纸条会缩进嘴里"
+        ],
+        "answer": 0,
+        "explain": "这就是清爆破音 /p/（送气强）与浊爆破音 /b/（震声带）的科学奥秘！",
+        "skill": "EN31"
+      },
+      {
+        "q": "从 A 数到 P，一共已经认识了多少个英文字母？",
+        "options": [
+          "16 个",
+          "10 个",
+          "20 个",
+          "26 个"
+        ],
+        "answer": 0,
+        "explain": "4 站 × 每站 4 个字母 = 16 个字母稳稳装进脑海！",
+        "skill": "EN31"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s2_04",
+    "part_name": "双频共鸣声呐舱M-P",
+    "card": "card_en_s2_04",
+    "card_name": "字母共鸣卡 Mm–Pp",
+    "card_text": "Mm Nn Oo Pp 精准分辨！闭唇 m、顶舌 n、圆唇 o、吹气 p，耳朵越来越敏锐！"
+  }
+}

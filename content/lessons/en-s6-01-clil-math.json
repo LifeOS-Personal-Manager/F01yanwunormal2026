@@ -1,0 +1,214 @@
+{
+  "id": "en-s6-01",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN39"
+  ],
+  "sync_open": false,
+  "en_stage": 6,
+  "en_role": "backbone",
+  "track_chain": "en_s6",
+  "title": "第六阶·通识双语绘本①：数理与图形钟表（Stars, Shapes & Time）",
+  "order": 93,
+  "skills": [
+    "EN45"
+  ],
+  "intro": "把英语主线与「自然数理」通识模块全面打通！精读 4 幕英文小绘本：用英语玩凑十数星星、认平面几何图形、看整点钟表！",
+  "learn": [
+    {
+      "emoji": "⭐",
+      "title": "Story Page 1 · 凑十数星星：Eight and Two Make Ten!",
+      "text": "联动数学凑十法读绘本：“Look at the sky! Let's count the stars. One, two, three... eight stars in the box! How many more to make ten? Eight plus two equals ten! Ten bright stars!”（8 加 2 等于 10，“plus” 是加，“equals / makes” 是等于！）",
+      "speak": "Look at the sky! Let's count the stars. Eight plus two equals ten! Ten bright stars!"
+    },
+    {
+      "emoji": "📐",
+      "title": "Story Page 2 · 几何图形拼火箭：Circle, Square and Triangle",
+      "text": "联动数学图形与七巧板：“Look at my rocket! What shapes can you see? A red triangle on the top, a blue square in the middle, and two yellow circles! Cool shapes!”（“triangle” 三角形、“square” 正方形、“circle” 圆形！）",
+      "speak": "Look at my rocket! A red triangle, a blue square and two yellow circles!"
+    },
+    {
+      "emoji": "🕖",
+      "title": "Story Page 3 · 整点钟表与作息：What Time Is It?",
+      "text": "联动认识钟表与全天问候：“Tick-tock, look at the clock! What time is it? It's seven o'clock in the morning — Good morning! Time for school! It's nine o'clock at night — Good night!”（“o'clock” 表示整点！）",
+      "speak": "What time is it? It's seven o'clock. Good morning! It's nine o'clock. Good night!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "CLIL 跨科开口输出 · 用英语讲一道数学题！",
+      "text": "现在你不仅会做数学题，还能用流利英语讲原理啦！试着录音说出：“Six plus four equals ten! I see a circle, a square and a triangle. It's eight o'clock!”",
+      "speak": "Six plus four equals ten! I see a circle, a square and a triangle. It's eight o'clock!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英文数理绘本句子，选出对应的算式、图形或钟表时间！",
+    "questions": [
+      {
+        "q": "听一听，这句英语算式算的是哪一对凑十好朋友？",
+        "say": "Eight plus two equals ten!",
+        "options": [
+          "8 + 2 = 10",
+          "7 + 2 = 9",
+          "10 - 2 = 8",
+          "5 + 3 = 8"
+        ],
+        "answer": 0,
+        "explain": "eight(8) + plus(加) + two(2) + equals(等于) + ten(10)！",
+        "skill": "EN45"
+      },
+      {
+        "q": "听一听，火箭最顶上红色的图形是什么？",
+        "say": "A red triangle!",
+        "options": [
+          "🔺 红色三角形（triangle）",
+          "🟦 蓝色正方形（square）",
+          "🟡 黄色圆形（circle）",
+          "⭐ 金色五角星"
+        ],
+        "answer": 0,
+        "explain": "tri- 表示“三”，triangle 就是有三个角的“三角形”！",
+        "skill": "EN45"
+      },
+      {
+        "q": "听一听，四种边一样长、方方正正的图形叫什么？",
+        "say": "a blue square",
+        "options": [
+          "🟦 蓝色正方形（square）",
+          "🔺 三角形（triangle）",
+          "🟡 圆形（circle）",
+          "📏 直尺（ruler）"
+        ],
+        "answer": 0,
+        "explain": "square 是“正方形”。",
+        "skill": "EN45"
+      },
+      {
+        "q": "听一听，圆溜溜像车轮和太阳的图形叫什么？",
+        "say": "two yellow circles",
+        "options": [
+          "🟡 两个黄色圆形（circles）",
+          "🔺 两个三角形",
+          "📦 两个方盒子",
+          "✏️ 两支铅笔"
+        ],
+        "answer": 0,
+        "explain": "circle 是“圆形”（注意开头 c 在 i 前发 /s/ 音：/ˈsɜːkl/）！",
+        "skill": "EN45"
+      },
+      {
+        "q": "听一听，小钟表现在指向几点整？",
+        "say": "What time is it? It's seven o'clock!",
+        "options": [
+          "🕖 7 点整（seven o'clock）",
+          "🕘 9 点整（nine o'clock）",
+          "🕒 3 点整（three o'clock）",
+          "🕛 12 点整"
+        ],
+        "answer": 0,
+        "explain": "What time is it? 问“几点了？”，seven o'clock 是“7 点整”！",
+        "skill": "EN45"
+      },
+      {
+        "q": "听一听，这道英语加法题的得数是几？",
+        "say": "Six plus four equals ten!",
+        "options": [
+          "10（6 + 4 = 10）",
+          "8",
+          "6",
+          "4"
+        ],
+        "answer": 0,
+        "explain": "6（six）+ 4（four）= 10（ten）！",
+        "skill": "EN45"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "在英语数学课上，“8 + 2 = 10” 最地道的读法是哪一句？",
+        "options": [
+          "Eight plus two equals ten!（或 Eight and two make ten!）",
+          "Eight sorry two good night ten!",
+          "Is this eight two?",
+          "A banana, please!"
+        ],
+        "answer": 0,
+        "explain": "plus（或 and）表示加，equals（或 makes/make）表示等于！",
+        "skill": "EN45"
+      },
+      {
+        "q": "“圆形、正方形、三角形”三个几何图形词按顺序对应哪一组？",
+        "options": [
+          "circle · square · triangle",
+          "triangle · circle · square",
+          "apple · box · ruler",
+          "red · blue · yellow"
+        ],
+        "answer": 0,
+        "explain": "circle 圆形、square 正方形、triangle 三角形！",
+        "skill": "EN45"
+      },
+      {
+        "q": "想用英语问爸爸“现在几点钟啦？”，应该怎么问？",
+        "options": [
+          "What time is it?",
+          "What's in your bag?",
+          "Who are you?",
+          "I like carrots."
+        ],
+        "answer": 0,
+        "explain": "What time is it? 是询问时间的标准句型，整点回答 It's ... o'clock!",
+        "skill": "EN45"
+      },
+      {
+        "q": "观察单词 “triangle”（三角形），开头的 “tri-” 和数字 “three” 是远房亲戚，猜猜 “tricycle” 是什么车？",
+        "options": [
+          "🚲 儿童三轮车（tri 三 + cycle 轮子，就像 bike/bicycle 是两轮自行车！）",
+          "✈️ 飞机",
+          "⛵ 小船",
+          "👟 运动鞋"
+        ],
+        "answer": 0,
+        "explain": "跨学科词根大发现：bi- 是二（bicycle 两轮车），tri- 是三（triangle 三角形 / tricycle 三轮车）！",
+        "skill": "EN45"
+      },
+      {
+        "q": "早上 7 点整起床看到钟表，把时间句和译林问候句连起来说，最恰当的是？",
+        "options": [
+          "It's seven o'clock. Good morning!",
+          "It's seven o'clock. Good night!",
+          "Ouch! No, thanks!",
+          "It's a ladybird!"
+        ],
+        "answer": 0,
+        "explain": "早上 7 点整：It's seven o'clock. Good morning!",
+        "skill": "EN45"
+      },
+      {
+        "q": "One triangle has three sides（边）. How many sides do two triangles have?",
+        "options": [
+          "Six!（3 + 3 = 6）",
+          "Two!",
+          "Four!",
+          "Ten!"
+        ],
+        "answer": 0,
+        "explain": "全英文数学思维题也能秒懂啦！1 个三角形有 3 条边，2 个三角形有 6（six）条边！",
+        "skill": "EN45"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s6_01",
+    "part_name": "双语数理几何陀螺仪",
+    "card": "card_en_s6_01",
+    "card_name": "CLIL双语数理达人卡",
+    "card_text": "Eight plus two equals ten! Circle, square, triangle & seven o'clock — 用英语玩转数学与时间！"
+  }
+}

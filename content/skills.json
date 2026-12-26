@@ -22,18 +22,54 @@
     {"id": "CN5", "name": "常用量词搭配", "stage": "G1A"},
     {"id": "CN6", "name": "反义词与词语积累", "stage": "G1A"}
   ]},
-  {"sector": "literacy", "group": "语言表达", "subject": "英语启蒙", "basis": "兴趣启蒙 + 卡牌英语大冒险词库（课标三年级起开设）", "skills": [
-    {"id": "EN1", "name": "颜色单词（Colors）", "stage": "G1A"},
-    {"id": "EN2", "name": "数字单词 1–10（Numbers）", "stage": "G1A"},
-    {"id": "EN3", "name": "动物单词（Animals）", "stage": "G1A"},
-    {"id": "EN4", "name": "食物单词（Food）", "stage": "G1A"},
-    {"id": "EN5", "name": "身体部位（Body）", "stage": "G1A"},
-    {"id": "EN6", "name": "家人与伙伴（Family）", "stage": "G1A"},
-    {"id": "EN7", "name": "玩具与物品（Toys & Things）", "stage": "G1A"},
-    {"id": "EN8", "name": "常用动作（Actions）", "stage": "G1A"},
-    {"id": "EN9", "name": "天气与自然（Nature）", "stage": "G1A"},
-    {"id": "EN10", "name": "日常短语：礼貌魔法词与课堂口语", "stage": "G1B"},
-    {"id": "EN11", "name": "日常短语：早晚作息与伙伴互动口语", "stage": "G1B"}
+  {"sector": "literacy", "group": "语言表达", "subject": "英语启蒙", "basis": "儿童英语科学习得六阶主逻辑（磨耳辨音→26字母形音→自然拼读与视觉词→口型与国际音标IPA→语块交际［挂载译林1A/1B］→全通识CLIL双语阅读）", "skills": [
+    {"id": "EN1", "name": "第一阶·磨耳词：颜色感知（Colors）", "stage": "G1A"},
+    {"id": "EN2", "name": "第一阶·磨耳词：数字 1–10（Numbers）", "stage": "G1A"},
+    {"id": "EN3", "name": "第一阶·磨耳词：动物伙伴（Animals）", "stage": "G1A"},
+    {"id": "EN4", "name": "第一阶·磨耳词：美味食物（Food）", "stage": "G1A"},
+    {"id": "EN5", "name": "第一阶·磨耳词：身体部位与TPR（Body）", "stage": "G1A"},
+    {"id": "EN6", "name": "第一阶·磨耳词：家人与师友（Family）", "stage": "G1A"},
+    {"id": "EN7", "name": "第一阶·磨耳词：玩具与交通（Toys & Things）", "stage": "G1A"},
+    {"id": "EN8", "name": "第一阶·磨耳词：常用动作指令（Actions）", "stage": "G1A"},
+    {"id": "EN9", "name": "第一阶·磨耳词：天气与自然（Nature）", "stage": "G1A"},
+    {"id": "EN28", "name": "第二阶·字母形音①：Aa–Dd 大小写、笔顺与首音", "stage": "G1A"},
+    {"id": "EN29", "name": "第二阶·字母形音②：Ee–Hh 大小写、笔顺与首音", "stage": "G1A"},
+    {"id": "EN30", "name": "第二阶·字母形音③：Ii–Ll 大小写、笔顺与首音", "stage": "G1A"},
+    {"id": "EN31", "name": "第二阶·字母形音④：Mm–Pp 大小写、笔顺与首音", "stage": "G1A"},
+    {"id": "EN32", "name": "第二阶·字母形音⑤：Qq–Uu 大小写、笔顺与首音", "stage": "G1A"},
+    {"id": "EN33", "name": "第二阶·字母形音⑥：Vv–Zz 大小写、26字母大满贯", "stage": "G1A"},
+    {"id": "EN34", "name": "第三阶·自然拼读①：短元音 a / e 与 CVC 拼读词族", "stage": "G1A"},
+    {"id": "EN35", "name": "第三阶·自然拼读②：短元音 i / o / u 与 CVC 拼读词族", "stage": "G1A"},
+    {"id": "EN36", "name": "第三阶·自然拼读③：魔法静音 e（a_e / i_e / o_e / u_e）", "stage": "G1A"},
+    {"id": "EN37", "name": "第三阶·自然拼读④：核心辅音组合（sh / ch / th / ck）", "stage": "G1B"},
+    {"id": "EN38", "name": "第三阶·自然拼读⑤：高频元音组合（ee / ea / oo / oa / ar）", "stage": "G1B"},
+    {"id": "EN39", "name": "第三阶·高频视觉词：50 个 Sight Words 一秒闪认", "stage": "G1B"},
+    {"id": "EN40", "name": "第四阶·音标定音①：长短单元音开口度对比（/iː/-/ɪ/ /uː/-/ʊ/ /æ/-/e/）", "stage": "G1B"},
+    {"id": "EN41", "name": "第四阶·音标定音②：饱满双元音与多音节弱读央元音 /ə/", "stage": "G1B"},
+    {"id": "EN42", "name": "第四阶·音标定音③：清浊成对辅音声带震动实验（/p/-/b/ /t/-/d/ /k/-/ɡ/）", "stage": "G1B"},
+    {"id": "EN43", "name": "第四阶·音标定音④：咬舌音 /θ/-/ð/ 与摩擦破擦易混音校准", "stage": "G1B"},
+    {"id": "EN44", "name": "第四阶·音标定音⑤：鼻音边音、静默字母与升降语调连读", "stage": "G1B"},
+    {"id": "EN10", "name": "第五阶·语块交际：礼貌魔法词与课堂口语", "stage": "G1B"},
+    {"id": "EN11", "name": "第五阶·语块交际：早晚作息与伙伴互动口语", "stage": "G1B"},
+    {"id": "EN12", "name": "第五阶·译林1A U8：穿衣交际与衣物服饰（Put on your coat）", "stage": "G1A"},
+    {"id": "EN13", "name": "第五阶·译林1A U1：问候与自我介绍（I'm Liu Tao）", "stage": "G1A"},
+    {"id": "EN14", "name": "第五阶·译林1A U2：全天时段问候（Good morning）", "stage": "G1A"},
+    {"id": "EN15", "name": "第五阶·译林1A U3：介绍老师家人与伙伴（This is Miss Li）", "stage": "G1A"},
+    {"id": "EN16", "name": "第五阶·译林1A U4：近处物品猜测问答（Is this a teddy?）", "stage": "G1A"},
+    {"id": "EN17", "name": "第五阶·译林1A U5：水果点单与礼貌致谢（A cherry, please）", "stage": "G1A"},
+    {"id": "EN18", "name": "第五阶·译林1A U6：缤纷气球与称赞（Look at my balloon）", "stage": "G1A"},
+    {"id": "EN19", "name": "第五阶·译林1A U7：才艺动作表达（I can dance）", "stage": "G1A"},
+    {"id": "EN20", "name": "第五阶·译林1B U1：数数与数量提问（Let's count! / How many）", "stage": "G1B"},
+    {"id": "EN21", "name": "第五阶·译林1B U2：文具认领与道歉礼仪（This is my pencil）", "stage": "G1B"},
+    {"id": "EN22", "name": "第五阶·译林1B U3：蔬菜喜好与餐桌问答（I like carrots）", "stage": "G1B"},
+    {"id": "EN23", "name": "第五阶·译林1B U4：春天景物与复数描述（Spring / They're...）", "stage": "G1B"},
+    {"id": "EN24", "name": "第五阶·译林1B U5：近处昆虫特殊疑问（What's this?）", "stage": "G1B"},
+    {"id": "EN25", "name": "第五阶·译林1B U6：体育准备口令与动作（Are you ready?）", "stage": "G1B"},
+    {"id": "EN26", "name": "第五阶·译林1B U7：农场动物与远指问答（What's that?）", "stage": "G1B"},
+    {"id": "EN27", "name": "第五阶·译林1B U8：书包物品清点与并列（What's in your bag?）", "stage": "G1B"},
+    {"id": "EN45", "name": "第六阶·通识双语绘本①：数理与钟表图形（Stars, Shapes & Time）", "stage": "G1B"},
+    {"id": "EN46", "name": "第六阶·通识双语绘本②：四季自然与生命科学（Seasons & Nature）", "stage": "G1B"},
+    {"id": "EN47", "name": "第六阶·通识双语绘本③：多彩艺术与自律生活力（Art & Smart Life）", "stage": "G1B"}
   ]},
   {"sector": "literacy", "group": "音乐美术", "subject": "音乐与美术", "basis": "艺术课标第一学段", "skills": [
     {"id": "AR1", "name": "认识乐器", "stage": "G1A"},
@@ -70,14 +106,39 @@
     {"id": "PE2", "name": "护眼坐姿与日常体能", "stage": "G1A"},
     {"id": "PE3", "name": "跳绳、拍球与平衡敏捷", "stage": "G1B"}
   ]},
-  {"sector": "social", "group": "社会交际", "subject": "安全", "basis": "道德与法治课标 + 社会安全自护实操", "skills": [
+  {"sector": "hoops", "group": "球性与技术", "subject": "球性与技术", "basis": "青少年篮球小篮球技术标准 + 实战变向后撤侧拉过人终结连招", "skills": [
+    {"id": "BK1", "name": "实战连招：双变向·后退运球·侧拉回正变向过人投篮（正反向对称）", "stage": "G1A"}
+  ]},
+  {"sector": "social", "group": "交往与自护", "subject": "安全", "basis": "道德与法治课标 + 社会安全自护实操", "skills": [
     {"id": "SA1", "name": "交通安全：过马路", "stage": "G1A"},
     {"id": "SA2", "name": "居家安全：陌生人敲门", "stage": "G1A"},
     {"id": "SA3", "name": "防走失", "stage": "G1A"}
   ]},
-  {"sector": "social", "group": "社会交际", "subject": "自我成长", "basis": "道德与法治课标第一学段（礼仪与合作）", "skills": [
+  {"sector": "social", "group": "交往与自护", "subject": "自我成长", "basis": "道德与法治课标第一学段（礼仪与合作）", "skills": [
     {"id": "MO1", "name": "文明礼貌用语", "stage": "G1A"},
     {"id": "MO2", "name": "友好相处与轮流分享", "stage": "G1B"}
+  ]},
+  {"sector": "social", "group": "情商管理", "subject": "情商管理", "basis": "中小学心理健康教育指导纲要 + 儿童社会情感学习（SEL）进阶体系", "skills": [
+    {"id": "EQ2", "name": "情绪雷达：识别喜怒哀惧与深呼吸平复", "stage": "K"},
+    {"id": "EQ3", "name": "温和表达：“我句式”说出感受与需求", "stage": "G1A"},
+    {"id": "EQ4", "name": "换位共情：读懂他人表情与温暖安慰伙伴", "stage": "G1B"},
+    {"id": "EQ5", "name": "双赢协商：化解同伴冲突与温和守住边界", "stage": "G2A"}
+  ]},
+  {"sector": "social", "group": "逆商抗挫", "subject": "逆商抗挫", "basis": "中小学心理健康教育指导纲要 + 成长型思维与抗挫折训练体系", "skills": [
+    {"id": "AQ1", "name": "成长型思维：“暂时还没”与不怕犯错的大脑", "stage": "K"},
+    {"id": "AQ2", "name": "输赢风度：胜不骄败不馁的运动家精神", "stage": "G1A"},
+    {"id": "AQ3", "name": "难题拆解：大困难拆小台阶与有效求助", "stage": "G1B"},
+    {"id": "AQ4", "name": "挫折复盘：区分事与人、三问复盘变升级燃料", "stage": "G2A"}
+  ]},
+  {"sector": "social", "group": "儿童财商", "subject": "儿童财商", "basis": "3–12 岁儿童认知发育规律 + 道德与法治劳动与消费素养 + 青少年财商启蒙标准", "skills": [
+    {"id": "FQ1", "name": "价值启蒙（3–5岁）：钱的起源、等价交换与父母劳动", "stage": "K"},
+    {"id": "FQ2", "name": "自控启蒙（4–6岁）：延迟满足与等待心愿发芽", "stage": "K"},
+    {"id": "FQ3", "name": "选择启蒙（6–7岁）：区分“需要”与“想要”的优先取舍", "stage": "G1A"},
+    {"id": "FQ4", "name": "习惯养成（6–7岁）：储蓄·消费·分享三罐零花钱法则", "stage": "G1A"},
+    {"id": "FQ5", "name": "消费实操（7–8岁）：看价签、比性价比与验算找零", "stage": "G1B"},
+    {"id": "FQ6", "name": "预算锻炼（8–9岁）：一周收支记账与压岁钱专户规划", "stage": "G2A"},
+    {"id": "FQ7", "name": "创造与复利（9–10岁）：劳动创造价值与银行利息雪球", "stage": "G3A"},
+    {"id": "FQ8", "name": "风险与格局（10–12岁）：识破消费陷阱、防诈骗与公益小创客", "stage": "G4A"}
   ]},
   {"sector": "tech", "group": "结构搭建", "subject": "结构搭建", "basis": "小学科学课标技术与工程领域 + LEGO SPIKE 机械结构进阶体系", "skills": [
     {"id": "TK1", "name": "认识梁销与两点稳固搭接", "stage": "K"},

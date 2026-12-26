@@ -169,3 +169,49 @@ def test_pro01_cards_alignment_and_all_js_csp_clean(child: Any) -> None:
         src = js_file.read_text(encoding="utf-8")
         # 确认 HTML 模板内没有内联 on*= 属性（JS 属性赋值如 el.onclick = ... 不含 `<... onclick="`）
         assert not re.search(r"<[^>]+?\bon(?:click|change|input|submit|keydown)\s*=", src), f"{js_file.name} 存在违反 CSP 的内联事件属性"
+
+
+def test_english_clothes_lesson_sync_open_and_quest_expansion(child: Any, tmp_path: Path) -> None:
+    """验证 Unit 8 穿衣主线课 pro-31 默认同步解锁、衣物服饰 20 词与 3 场情景对话完整，以及非法 sync_open 校验报错。"""
+    import json
+    import shutil
+    from server.content import ContentError, load_lessons
+
+    lit = child.get("/api/sectors/literacy").json()
+    by_id = {x["id"]: x for x in lit["lessons"]}
+    # pro-31 作为课本同步课直接向当前 G1A 孩子解锁，同时不影响常规链式解锁（pro-09 仍锁定）
+    assert by_id["pro-31"]["unlocked"] is True
+    assert by_id["pro-09"]["unlocked"] is False
+
+    lesson = child.get("/api/lessons/pro-31").json()
+    assert lesson["subject"] == "英语启蒙" and lesson["skills"] == ["EN12"]
+    assert len(lesson["learn"]) == 5
+    assert len(lesson["practice"]["questions"]) == 8
+    assert len(lesson["battle"]["questions"]) == 8
+
+    eq = child.get("/api/english-quest").json()
+    clothes_cat = next((c for c in eq["categories"] if c["id"] == "clothes"), None)
+    assert clothes_cat is not None
+    words_set = {w["w"] for w in clothes_cat["words"]}
+    expected_20 = {
+        "coat", "scarf", "jacket", "shirt", "T-shirt", "sweater", "raincoat",
+        "skirt", "dress", "jeans", "pants", "shorts", "socks", "shoes",
+        "sneakers", "slippers", "sandals", "boots", "hat", "cap",
+    }
+    assert words_set == expected_20
+
+    dressing_pack = next((p for p in eq["phrase_packs"] if p["id"] == "dressing"), None)
+    assert dressing_pack is not None and len(dressing_pack["items"]) == 8
+
+    all_scene_ids = {sc["id"] for w in eq["worlds"] for sc in w["scenes"]}
+    assert {"snowcoat", "rainyday", "clothesshop"}.issubset(all_scene_ids)
+
+    # 异常路径：非法 sync_open 类型应被 Pydantic/load_lessons 拦截并指明文件名
+    bad_dir = tmp_path / "bad_clothes"
+    shutil.copytree(ROOT / "content", bad_dir)
+    f_clothes = bad_dir / "lessons" / "pro-31-clothes-en.json"
+    bad_obj = json.loads(f_clothes.read_text(encoding="utf-8"))
+    bad_obj["sync_open"] = ["invalid_type"]
+    f_clothes.write_text(json.dumps(bad_obj, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ContentError, match="pro-31-clothes-en.json"):
+        load_lessons(bad_dir)

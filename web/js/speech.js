@@ -19,7 +19,7 @@ import {
   setSpeechActive,
   recordAudioDiagnostic,
   onAudioInterrupt,
-} from "./audio.js?v=20261217p2lit";
+} from "./audio.js?v=20261225sla6";
 
 export { getSharedAudioCtx };
 

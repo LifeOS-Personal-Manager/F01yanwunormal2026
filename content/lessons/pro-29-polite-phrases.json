@@ -12,25 +12,31 @@
   "skills": [
     "EN10"
   ],
-  "intro": "每天见面、道谢、道歉和上课发言最常用的英语魔法短语，听一听、开口说出来！",
+  "intro": "贯通译林1A U5 & 1B U2 礼仪金句：道谢、回应、道歉、借过与课堂积极发言口语，做彬彬有礼的双语小达人！",
   "learn": [
     {
       "emoji": "🙏",
-      "title": "感谢与回应：Thank you / You're welcome",
-      "text": "别人帮助了你，微笑着说 “Thank you so much!”（非常感谢）；别人感谢你时，礼貌回答 “You're welcome!”（不客气）！",
+      "title": "感谢与回应：please / Thank you / You're welcome",
+      "text": "请求帮忙句尾加 “please”，别人帮了你微笑说 “Thank you so much!”（非常感谢）；别人向你道谢时，大方回应 “You're welcome!”（不客气）！",
       "speak": "Thank you so much! You're welcome!"
     },
     {
       "emoji": "🙇",
-      "title": "道歉与借过：I'm sorry / Excuse me",
-      "text": "不小心碰到了别人说 “I'm sorry”（对不起），对方回答 “That's okay!”（没关系）；想请别人让路或打扰一下说 “Excuse me”！",
-      "speak": "I'm sorry. That's okay! Excuse me."
+      "title": "道歉与借过：Ouch! / I'm sorry / That's OK / Excuse me",
+      "text": "联动译林 1B Unit 2：不小心碰到别人听到 “Ouch!”，马上诚恳道歉 “I'm sorry.”，对方宽容回应 “That's okay!”（或 “That's OK.”）；想请人让路或先打招呼说 “Excuse me.”！",
+      "speak": "Ouch! I'm sorry. That's okay! Excuse me."
     },
     {
       "emoji": "🏫",
-      "title": "课堂小达人：Raise my hand / Let me try",
-      "text": "上课发言先举手 “Raise my hand”，打开书本是 “Open your book”，想勇敢试一试大声说 “Let me try!”！",
-      "speak": "Raise my hand. Open your book. Let me try!"
+      "title": "英语课堂高频指令：Stand up / Sit down / Open your book",
+      "text": "上课起立 “Stand up.”、请坐 “Sit down, please.”、翻开课本 “Open your book.”、积极举手发言 “Raise my hand. Let me try!”（让我试一试！）",
+      "speak": "Stand up. Sit down, please. Raise my hand. Open your book. Let me try!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme & 开口迁移 · 礼貌魔法拍手歌《Magic Words》",
+      "text": "拍手熟记礼貌密码：“Please and Thank you, You're welcome too! I'm sorry, That's okay, Excuse me coming through! Raise my hand — Let me try!”",
+      "speak": "Please and Thank you, You're welcome too! I'm sorry, That's okay! Let me try!"
     }
   ],
   "practice": {
@@ -88,11 +94,37 @@
         "answer": 0,
         "explain": "Let me try 表示“让我试一试”！",
         "skill": "EN10"
+      },
+      {
+        "q": "听一听，英语课开始时班长喊的起立和老师说的请坐是？",
+        "say": "Stand up. Sit down, please.",
+        "options": [
+          "🏫 起立。请坐。",
+          "🧥 穿上外套。脱下雨衣。",
+          "🥕 我喜欢胡萝卜。我也是。",
+          "🌙 晚安。做个好梦。"
+        ],
+        "answer": 0,
+        "explain": "Stand up 是起立，Sit down, please 是请坐。",
+        "skill": "EN10"
+      },
+      {
+        "q": "听一听，别人向你道歉后这句大度回答是什么意思？",
+        "say": "That's okay!",
+        "options": [
+          "😊 没关系！",
+          "😭 哎哟好疼！",
+          "❓ 这是什么？",
+          "🔢 让我们数一数！"
+        ],
+        "answer": 0,
+        "explain": "That's okay!（= That's OK!）表示“没关系！”。",
+        "skill": "EN10"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "别人对你说 Thank you，你应该礼貌回答？",
@@ -141,6 +173,30 @@
         "answer": 0,
         "explain": "加上魔法词 please：Help me, please（请帮帮我）。",
         "skill": "EN10"
+      },
+      {
+        "q": "想从走廊两个正在聊天的同学中间借过一下（还没撞到人），提前礼貌打招呼应该说？",
+        "options": [
+          "Excuse me.",
+          "Ouch!",
+          "You're welcome.",
+          "Me too!"
+        ],
+        "answer": 0,
+        "explain": "事前打扰、借过说 Excuse me；不小心已经撞到或做错事道歉说 I'm sorry！",
+        "skill": "EN10"
+      },
+      {
+        "q": "老师在讲台上说 “Close your book.”（合上书）的反义指令“打开你的书”是？",
+        "options": [
+          "Open your book.",
+          "Put on your coat.",
+          "Brush my teeth.",
+          "Count the sticks."
+        ],
+        "answer": 0,
+        "explain": "Open 是打开，Close 是合上，Open your book 就是打开书本。",
+        "skill": "EN10"
       }
     ]
   },
@@ -150,5 +206,7 @@
     "card": "card_polite_phrases",
     "card_name": "礼貌魔法口语卡",
     "card_text": "Thank you、Excuse me 常挂嘴边，走到哪都是受欢迎的小绅士！"
-  }
+  },
+  "en_stage": 5,
+  "en_role": "backbone"
 }

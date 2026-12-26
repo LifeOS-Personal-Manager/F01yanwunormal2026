@@ -1,0 +1,212 @@
+{
+  "id": "en-s3-06",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 3,
+  "en_role": "backbone",
+  "track_chain": "en_s3",
+  "title": "第三阶·高频视觉词⑥：Sight Words 一秒闪认（阅读加速器）",
+  "order": 87,
+  "skills": [
+    "EN39"
+  ],
+  "intro": "英语句子里有一半以上的词是 the, is, are, my, your, you, we, all 这类“句子胶水词”！练成 1 秒眼熟直读，阅读速度瞬间起飞！",
+  "learn": [
+    {
+      "emoji": "⚡",
+      "title": "为什么要练 Sight Words（高频视觉词）？",
+      "text": "像 “the, are, you, my, your” 这些超级常用的小词，有的不完全按普通 CVC 规则拼，而且每句话都会出现！只要把它们练成“看一眼 1 秒认出不用拼”，读整句英语就像坐上高速列车一样顺畅！",
+      "speak": "I. am. is. are. you. we. they."
+    },
+    {
+      "emoji": "🪪",
+      "title": "第一组 · 人称与“是”动词胶水：I/am · you/are · it/is · we/they",
+      "text": "记住黄金配对：① 我用 am：“I am Liu Tao.”（= “I'm”）；② 你和复数用 are：“Are you ready?” “They are green.”（= “They're”）；③ 单数它/这/那用 is：“This is Miss Li.” “It is cute.”（= “It's”）；还有 “we”（我们）和 “all”（全部，“We all like carrots!”）！",
+      "speak": "I am. You are. It is. This is. They are. We all."
+    },
+    {
+      "emoji": "🎒",
+      "title": "第二组 · 指代与所属小词：the · a/an · my · your · what",
+      "text": "① “a / an”（一个，元音音素前用 an，如 “an apple, an onion”）；② “the”（特指那一个/那些，如 “Look at the trees.”）；③ “my”（我的，“my pencil”）对 “your”（你的，“your coat”）；④ 疑问词 “what”（什么，“What's this?”）和 “how many”（多少）！",
+      "speak": "a. an. an apple. the. Look at the trees. my. your. what."
+    },
+    {
+      "emoji": "🚀",
+      "title": "第三组 · 造句发动机与闪读闯关：can · like · look at · in/on · and",
+      "text": "加上这几个发动机就能造出上百句真话：“can”（会，“I can sing.”）、“like”（喜欢，“I like peas.”）、“look at”（看，“Look at my balloon.”）、“in / on”（在里面/上面，“in your bag, put on”）、“and”（和）！一秒连读试试吧！",
+      "speak": "I can sing. I like peas. Look at my balloon. What's in your bag?"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听高频视觉词或短句，一秒选出正确的词或搭配！",
+    "questions": [
+      {
+        "q": "听一听，跟在 I 后面表示“我是”、跟在 They 后面表示“它们是”的词分别是？",
+        "say": "I am. They are.",
+        "options": [
+          "I am · They are",
+          "I is · They am",
+          "I are · They is",
+          "No thanks"
+        ],
+        "answer": 0,
+        "explain": "黄金口诀：我(I)用 am，你(you)用 are，is 连着他她它，单数 is 复数 are！",
+        "skill": "EN39"
+      },
+      {
+        "q": "听一听，为什么苹果和洋葱前面不用 a，而要用录音里的这个词？",
+        "say": "an apple. an onion.",
+        "options": [
+          "an（元音音素开头的单数词前把 a 升级为 an，连读更顺口）",
+          "the",
+          "my",
+          "two"
+        ],
+        "answer": 0,
+        "explain": "apple 和 onion 都是元音音素开头，前面用 an 读起来不卡壳！",
+        "skill": "EN39"
+      },
+      {
+        "q": "听一听，特指“看那些树”中间的定冠词是哪一个？",
+        "say": "Look at the trees.",
+        "options": [
+          "the",
+          "a",
+          "my",
+          "am"
+        ],
+        "answer": 0,
+        "explain": "the 是英语出现频率第 1 名的视觉词！",
+        "skill": "EN39"
+      },
+      {
+        "q": "听一听，录音依次读了哪两个物主视觉词？",
+        "say": "my. your.",
+        "options": [
+          "my（我的）和 your（你的）",
+          "I 和 you",
+          "this 和 that",
+          "yes 和 no"
+        ],
+        "answer": 0,
+        "explain": "my 是我的，your 是你的。",
+        "skill": "EN39"
+      },
+      {
+        "q": "听一听，把两样或三样物品并列连起来的胶水词是？",
+        "say": "A book and a pencil.",
+        "options": [
+          "and（和）",
+          "in（在里面）",
+          "can（会）",
+          "no（不）"
+        ],
+        "answer": 0,
+        "explain": "and 是最常用的并列连接词“和”。",
+        "skill": "EN39"
+      },
+      {
+        "q": "听一听，这句由 100% 高频视觉词 + 拼读词组成的句子是什么意思？",
+        "say": "We can all read the book!",
+        "options": [
+          "📚 我们大家全都会读这本书！",
+          "🧥 请穿上你的厚外套！",
+          "🐞 那是一只可爱的小瓢虫！",
+          "🙇 哎哟，真对不起！"
+        ],
+        "answer": 0,
+        "explain": "We(我们) + can(会) + all(全都) + read(读) + the book(这本书)，自然拼读+视觉词=独立阅读！",
+        "skill": "EN39"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "英语“be动词三兄弟（am / is / are）”搭配完全正确的是哪一组？",
+        "options": [
+          "I am · This/It is · You/They are",
+          "I is · It are · They am",
+          "I are · You am · They is",
+          "全部都只用 am"
+        ],
+        "answer": 0,
+        "explain": "我(I)用 am，你(you)/复数(they/we)用 are，单数(it/this/that)用 is！",
+        "skill": "EN39"
+      },
+      {
+        "q": "下面哪一个单数物品前面应该填 “an” 而不是 “a”？",
+        "options": [
+          "an egg（或 an apple / an orange / an onion）",
+          "a book",
+          "a bag",
+          "a coat"
+        ],
+        "answer": 0,
+        "explain": "egg, apple, orange, onion, elephant 都是元音音素开头，前面用 an！",
+        "skill": "EN39"
+      },
+      {
+        "q": "“我的书包”和“在你的书包里”分别对应哪组视觉词短语？",
+        "options": [
+          "my bag / in your bag",
+          "your bag / on my bag",
+          "a bag / I am bag",
+          "the tree / they are"
+        ],
+        "answer": 0,
+        "explain": "my 是我的，in 是“在……里面”，your 是你的。",
+        "skill": "EN39"
+      },
+      {
+        "q": "哪个高频视觉词在整个英语世界里出现次数排第 1 名（比如 Look at ___ flowers）？",
+        "options": [
+          "the",
+          "yo-yo",
+          "cicada",
+          "hankie"
+        ],
+        "answer": 0,
+        "explain": "the 是全英语最高频的视觉词，一眼秒认它阅读立提速！",
+        "skill": "EN39"
+      },
+      {
+        "q": "想把 “a bottle, a hankie, two stickers” 连成地道的一句话，最后一项前面加哪个视觉词？",
+        "options": [
+          "and（a bottle, a hankie and two stickers）",
+          "am",
+          "what",
+          "no"
+        ],
+        "answer": 0,
+        "explain": "列举多项时在最后一项前加 and！",
+        "skill": "EN39"
+      },
+      {
+        "q": "第三阶圆满收官！现在同时拥有了“自然拼读”和“高频视觉词”两件武器，第四阶我们要升级什么？",
+        "options": [
+          "🎙️ 发音口型校准与儿童国际音标（IPA），让长短音、清浊音和多音节重音像母语一样地道！",
+          "不再听录音",
+          "只背中文翻译",
+          "跳过不开口"
+        ],
+        "answer": 0,
+        "explain": "能认能拼之后，第四阶用儿童可视化音标把发音雕琢得清亮纯正！",
+        "skill": "EN39"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s3_06",
+    "part_name": "超光速视觉词闪读芯片",
+    "card": "card_en_s3_06",
+    "card_name": "高频视觉词满贯卡",
+    "card_text": "50 个高频 Sight Words 一眼秒认！自然拼读 + 视觉词双剑合璧，正式迈向独立阅读与音标定音！"
+  }
+}

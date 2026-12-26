@@ -1,0 +1,212 @@
+{
+  "id": "en-s2-06",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 2,
+  "en_role": "backbone",
+  "track_chain": "en_s2",
+  "title": "第二阶·字母形音⑥：Vv Ww Xx Yy Zz（26字母大满贯）",
+  "order": 81,
+  "skills": [
+    "EN33"
+  ],
+  "intro": "收官最后 5 个字母 Vv–Zz：分清咬唇震动 v 与圆唇滑音 w、词尾能手 x，唱响 26 字母 ABC 大满贯歌！",
+  "learn": [
+    {
+      "emoji": "🚐",
+      "title": "字母 Vv vs Ww · 咬下唇震动 v 与圆嘴嘟嘟 w",
+      "text": "这对最容易混，教你一招秒分：① 胜利手势 Vv：和 f 口型一样上牙轻碰下唇，但喉咙要嗡嗡震动——“van”（面包车）、“five”（末尾音）；② 双 V 手拉手 Ww：牙齿绝对不碰嘴唇！先把小嘴嘟圆再滑开——“walk”（走）、“water”（水）、“wind”（风）、“Woof!”（汪汪）！",
+      "speak": "V. van. five. W. walk. water. wind. Woof!"
+    },
+    {
+      "emoji": "📦",
+      "title": "字母 Xx · 交叉小剪刀 x（最爱躲在单词尾巴）",
+      "text": "大小写 Xx 都像交叉的小剪刀！它很少在词头，最喜欢站在单词末尾发出 “克斯 /ks/” 两个连音——回想译林课本熟词：“box”（盒子）、“six”（数字6）、“fox”（狐狸）！",
+      "speak": "X. box. six. fox. X is in box and six!"
+    },
+    {
+      "emoji": "🪀",
+      "title": "字母 Yy & Zz · 树杈 Yy 与小蜜蜂震动音 Zz",
+      "text": "大写 Y 像小树杈，小写 y 小尾巴伸到下格，在词头发 “耶 /j/” 音：“yellow”（黄色）、“yes”（是的）、“yo-yo”（溜溜球）！最后一位 Zz 像闪电折线，牙齿轻合震动声带像小蜜蜂嗡嗡飞 “滋 /z/”：“zoo”（动物园）、“zero”（零）！",
+      "speak": "Y. yellow. yes. yo-yo. Z. zoo. zero."
+    },
+    {
+      "emoji": "🎵",
+      "title": "26 字母大满贯 · 拍手唱《The ABC Song》",
+      "text": "恭喜集齐全部 26 颗字母星！拍手连唱：“A B C D E F G, H I J K L M N O P, Q R S T U V, W X Y and Z! Now I know my ABCs, next time won't you sing with me!”",
+      "speak": "A B C D E F G, H I J K L M N O P, Q R S T U V, W X Y and Z!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听发音辨别 Vv, Ww, Xx, Yy, Zz 与 26 字母顺序！",
+    "questions": [
+      {
+        "q": "听一听，嘟圆嘴唇不咬唇的 walk（走）和 water（水）首字母是？",
+        "say": "walk. water.",
+        "options": [
+          "Ww",
+          "Vv",
+          "Yy",
+          "Zz"
+        ],
+        "answer": 0,
+        "explain": "walk 和 water 双唇嘟圆滑开，首字母是 Ww！",
+        "skill": "EN33"
+      },
+      {
+        "q": "听一听，box（盒子）和 six（6）末尾藏着同一个交叉字母，它是？",
+        "say": "box. six.",
+        "options": [
+          "Xx",
+          "Zz",
+          "Ss",
+          "Vv"
+        ],
+        "answer": 0,
+        "explain": "box 和 six 词尾都是字母 x，发 /ks/ 音。",
+        "skill": "EN33"
+      },
+      {
+        "q": "听一听，yellow（黄色）、yes（是）和 yo-yo（溜溜球）的首字母是？",
+        "say": "yellow. yes. yo-yo.",
+        "options": [
+          "Yy",
+          "Ww",
+          "Jj",
+          "Vv"
+        ],
+        "answer": 0,
+        "explain": "yellow, yes, yo-yo 都以字母 Yy 开头。",
+        "skill": "EN33"
+      },
+      {
+        "q": "听一听，像小蜜蜂嗡嗡震动的 zoo（动物园）首字母是？",
+        "say": "zoo",
+        "options": [
+          "Zz",
+          "Ss",
+          "Xx",
+          "Cc"
+        ],
+        "answer": 0,
+        "explain": "zoo 以第 26 个字母 Zz 开头，声带震动发 /z/。",
+        "skill": "EN33"
+      },
+      {
+        "q": "听一听，上牙轻碰下唇并震动喉咙的 van（面包车）首字母是？",
+        "say": "van",
+        "options": [
+          "Vv",
+          "Ww",
+          "Ff",
+          "Bb"
+        ],
+        "answer": 0,
+        "explain": "van 首字母是 Vv（注意上齿轻触下唇震动声带）。",
+        "skill": "EN33"
+      },
+      {
+        "q": "听一听，26 字母歌最后五个压轴字母依次是？",
+        "say": "V, W, X, Y, Z",
+        "options": [
+          "V · W · X · Y · Z",
+          "Q · R · S · T · U",
+          "Z · Y · X · W · V",
+          "W · V · X · Z · Y"
+        ],
+        "answer": 0,
+        "explain": "字母表最后五位是 V, W, X, Y, Z！",
+        "skill": "EN33"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "中国小朋友最容易把 “V”（如 van）和 “W”（如 water, walk）读混，正确的口型区分是？",
+        "options": [
+          "V 要上牙轻碰下唇震动，W 牙齿绝不碰唇而是把小嘴嘟圆再滑开",
+          "V 嘟圆嘴，W 咬下嘴唇",
+          "两个发音完全一样",
+          "两个都闭紧嘴巴用鼻子哼"
+        ],
+        "answer": 0,
+        "explain": "记住黄金口诀：咬唇震动 Vv（van），圆唇嘟嘴 Ww（water/walk），一辈子不读混！",
+        "skill": "EN33"
+      },
+      {
+        "q": "英语总共有多少个字母？其中包含几个核心元音字母和几个辅音字母？",
+        "options": [
+          "共 26 个字母（5 个元音字母 A E I O U + 21 个辅音字母）",
+          "共 20 个字母",
+          "共 30 个字母",
+          "全部 26 个都是元音字母"
+        ],
+        "answer": 0,
+        "explain": "26 = 5（元音 A E I O U，外加半元音小帮手 Y）+ 21（辅音）！",
+        "skill": "EN33"
+      },
+      {
+        "q": "下面哪两个译林课本熟词的末尾都以字母 “x” 收尾？",
+        "options": [
+          "box（盒子）和 six（六）",
+          "bag（书包）和 pig（小猪）",
+          "cat（猫）和 hat（帽子）",
+          "red（红）和 bed（床）"
+        ],
+        "answer": 0,
+        "explain": "b-o-x 和 s-i-x 词尾都是字母 x！",
+        "skill": "EN33"
+      },
+      {
+        "q": "字母 “S”（如 six）和字母 “Z”（如 zoo）口型很像，区别在于？",
+        "options": [
+          "S 只放气不震喉咙（像小蛇嘶嘶），Z 喉咙嗡嗡震动（像小蜜蜂滋滋）",
+          "S 震喉咙，Z 不震喉咙",
+          "Z 必须张大嘴像吃苹果",
+          "S 必须闭紧双唇"
+        ],
+        "answer": 0,
+        "explain": "摸着喉咙试一试：嘶——（S 不震）vs 滋——（Z 震动）！",
+        "skill": "EN33"
+      },
+      {
+        "q": "在 26 个大小写字母里，哪一组的大小写形状几乎一模一样（只是高矮不同）？",
+        "options": [
+          "Cc · Oo · Ss · Vv · Ww · Xx · Zz",
+          "Aa · Bb · Dd · Ee · Gg · Rr",
+          "Hh · Nn · Qq",
+          "Ff · Tt"
+        ],
+        "answer": 0,
+        "explain": "C, O, S, V, W, X, Z 这 7 对大小写长相几乎完全一致，最好认啦！",
+        "skill": "EN33"
+      },
+      {
+        "q": "现在 26 个字母形与首音全部集齐，下一步（第三阶）我们要用它们解锁什么超能力？",
+        "options": [
+          "🧩 自然拼读（把辅音和元音像积木一样拼成单词，见词能拼！）",
+          "把 26 个字母忘掉",
+          "只看中文不听英语",
+          "不开口说话"
+        ],
+        "answer": 0,
+        "explain": "恭喜第二阶毕业！进入第三阶自然拼读，26 颗字母积木马上开始拼单词啦！",
+        "skill": "EN33"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s2_06",
+    "part_name": "二十六星全谱字母引擎",
+    "card": "card_en_s2_06",
+    "card_name": "26字母大满贯勋章卡",
+    "card_text": "从 Aa 到 Zz 全 26 字母形、名、首音圆满通关！正式解锁第三阶「自然拼读解码舱」！"
+  }
+}

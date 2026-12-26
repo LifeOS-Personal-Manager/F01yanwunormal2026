@@ -1,0 +1,212 @@
+{
+  "id": "en-s3-03",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 3,
+  "en_role": "backbone",
+  "track_chain": "en_s3",
+  "title": "第三阶·自然拼读③：魔法静音 e（长元音大变身）",
+  "order": 84,
+  "skills": [
+    "EN36"
+  ],
+  "intro": "为什么 cake, kite, five, nose, cute 末尾都有一个不发声的 e？揭秘自然拼读最著名的“Magic-e 魔法静音 e”！",
+  "learn": [
+    {
+      "emoji": "🪄",
+      "title": "Magic-e 黄金法则：词尾 e 不出声，把能量借给前面元音读“字母本名”！",
+      "text": "当单词末尾站着一个小跟班字母 e（结构：元音 + 辅音 + e），词尾的 e 自己默默不出声，却挥起魔法棒让前面的元音直接大声读出自己的**字母名字（A, I, O, U）**！比如 “cap”（便帽，短音）加 e 变成 “cape”（超人披风，读字母名 A）！",
+      "speak": "cap. cape. Magic e!"
+    },
+    {
+      "emoji": "🎂",
+      "title": "a_e 与 i_e 家族 · 读字母本名 A 和 I！",
+      "text": "① **a_e（读字母名 A）**：“cake”（蛋糕）、“name”（名字）、“make”（制作）、“grape”（葡萄）！② **i_e（读字母名 I）**：“kite”（风筝）、“five”（五）、“nine”（九）、“nice”（好看的）、“like”（喜欢）、“bike”（自行车）！",
+      "speak": "cake. name. grape. kite. five. nine. nice. like. bike."
+    },
+    {
+      "emoji": "👃",
+      "title": "o_e 与 u_e 家族 · 读字母本名 O 和 U！",
+      "text": "③ **o_e（读字母名 O）**：“nose”（鼻子）、“home”（家）、“rose”（玫瑰花）！④ **u_e（读字母名 U）**：译林 1B U5 夸小瓢虫超可爱的那句——“cute”（可爱的，c + u_e + t → cute）！",
+      "speak": "nose. home. rose. cute. Oh, it's cute!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Phonics Chant · 短音变长音对比歌《Magic E》",
+      "text": "拍手体验有无魔法 e 的奇妙变化：“Cap to cape, kit to kite! Hop to hope, cut to cute! Five nice kites and a yummy grape cake — I like Magic E!”",
+      "speak": "Cap to cape, kit to kite! Five nice kites and a yummy grape cake!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词发音，感受魔法静音 e 让元音读出自己的字母本名！",
+    "questions": [
+      {
+        "q": "听一听，cake（蛋糕）和 grape（葡萄）里的字母 a 读什么音？",
+        "say": "cake. grape.",
+        "options": [
+          "读字母本名 A（a_e 长元音）",
+          "读短音 /æ/（如 cat）",
+          "读字母 O",
+          "不发音"
+        ],
+        "answer": 0,
+        "explain": "词尾有魔法静音 e，cake 和 grape 里的 a 读字母名 A（/eɪ/）！",
+        "skill": "EN36"
+      },
+      {
+        "q": "听一听，kite（风筝）、five（5）和 like（喜欢）属于哪个魔法 e 家族？",
+        "say": "kite. five. like.",
+        "options": [
+          "i_e 家族（i 读字母名 I，尾 e 静音）",
+          "a_e 家族",
+          "o_e 家族",
+          "短元音 i 家族（如 pig）"
+        ],
+        "answer": 0,
+        "explain": "kite, five, nine, nice, like, bike 全是 i_e 家族，超好记！",
+        "skill": "EN36"
+      },
+      {
+        "q": "听一听，nose（鼻子）和 home（家）里的字母 o 读什么音？",
+        "say": "nose. home.",
+        "options": [
+          "读字母本名 O（o_e 家族）",
+          "读短音 o（如 box）",
+          "读字母 U",
+          "读字母 E"
+        ],
+        "answer": 0,
+        "explain": "nose 和 home 属于 o_e 魔法静音 e 结构，o 读本名 O！",
+        "skill": "EN36"
+      },
+      {
+        "q": "听一听，夸小动物可爱的 “cute” 属于哪个结构？",
+        "say": "cute",
+        "options": [
+          "u_e 家族（u 读本名 U，尾 e 静音）",
+          "短元音 u（如 duck）",
+          "a_e 家族",
+          "o_e 家族"
+        ],
+        "answer": 0,
+        "explain": "c-u-t 是短音 cut（切），加上魔法 e 就变成读字母名 U 的 cute（可爱的）！",
+        "skill": "EN36"
+      },
+      {
+        "q": "听一听，录音读的是短音 cap（便帽）还是加了魔法 e 的 cape（披风）？",
+        "say": "cape",
+        "options": [
+          "🦸 cape（披风，含魔法 e）",
+          "🧢 cap（棒球帽，短元音 a）",
+          "🐱 cat（猫）",
+          "🥤 cup（杯子）"
+        ],
+        "answer": 0,
+        "explain": "听到饱满的字母名 A，就是带魔法 e 的 cape！",
+        "skill": "EN36"
+      },
+      {
+        "q": "听一听，下面哪句把 i_e 和 a_e 的熟词串在了一起？",
+        "say": "I like nice cakes!",
+        "options": [
+          "🎂 我喜欢漂亮的蛋糕！（like, nice, cakes）",
+          "🐷 大猪在盒子里",
+          "🏃 在太阳下奔跑",
+          "🧥 穿上你的外套"
+        ],
+        "answer": 0,
+        "explain": "like(i_e), nice(i_e), cakes(a_e) 一句话串起三个魔法 e 单词！",
+        "skill": "EN36"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "在 cake, kite, nose, cute 这些单词末尾的字母 “e”，发音时要注意什么？",
+        "options": [
+          "词尾的 e 自己静默不发音，但让前面的元音读它自己的字母名字",
+          "词尾的 e 要大声单独读成“鹅”",
+          "把前面的元音吃掉不读",
+          "没有任何作用可以随便删掉"
+        ],
+        "answer": 0,
+        "explain": "千万别把 cake 读成“卡克鹅”！词尾 e 是静音魔法师，只帮前面元音升级成长音！",
+        "skill": "EN36"
+      },
+      {
+        "q": "短音词 “kit”（工具包）末尾加上魔法静音 e 变成 “kite”（风筝），中间 i 的读音怎么变？",
+        "options": [
+          "从短促的 /ɪ/（如 pig）变成读字母本名 I（/aɪ/）",
+          "从字母名 I 变成短音",
+          "变成字母 O 的音",
+          "完全不变"
+        ],
+        "answer": 0,
+        "explain": "kit → kite，i 直接读出自己的名字 I！",
+        "skill": "EN36"
+      },
+      {
+        "q": "译林课本里的五个高频词：five, nine, nice, like, kite，为什么它们的 i 读音全都一模一样？",
+        "options": [
+          "因为它们全都是 i_e 魔法静音 e 结构！",
+          "完全是巧合没有规律",
+          "因为它们都是动物",
+          "因为它们都是颜色"
+        ],
+        "answer": 0,
+        "explain": "懂了 i_e 规律，不用一个个死背，一串词瞬间全打通！",
+        "skill": "EN36"
+      },
+      {
+        "q": "运用 a_e 拼读规律，认识了 cake（蛋糕），把首字母 c 换成 m 或 l，新词 “make” 和 “lake” 怎么读？",
+        "options": [
+          "都发 a_e 长音（make 制作 /meɪk/，lake 湖泊 /leɪk/，与 cake 押韵）",
+          "读成 mug 和 leg",
+          "读成 box 和 fox",
+          "无法拼读"
+        ],
+        "answer": 0,
+        "explain": "cake → make → lake → take → wake（Wake up 起床！），一通百通！",
+        "skill": "EN36"
+      },
+      {
+        "q": "对比 “hop”（单脚跳）和 “hope”（希望），哪个词里的 o 读字母本名 O？",
+        "options": [
+          "hope（末尾有魔法静音 e）",
+          "hop（CVC 短元音）",
+          "两个都读短音",
+          "两个都不读 o"
+        ],
+        "answer": 0,
+        "explain": "hop 是短音，hope 带魔法 e 读字母名 O！",
+        "skill": "EN36"
+      },
+      {
+        "q": "“cut”（切、剪）末尾加上魔法 e 变成 “cute”（可爱的），正是译林 1B Unit 5 哪句课文金句？",
+        "options": [
+          "Oh, it's cute!（哦，它真可爱！）",
+          "Oh, it's cold!",
+          "Let's count!",
+          "Ouch! I'm sorry!"
+        ],
+        "answer": 0,
+        "explain": "It's a ladybird. Oh, it's cute! 课本与自然拼读无缝咬合！",
+        "skill": "EN36"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s3_03",
+    "part_name": "静音魔法长音增幅杖",
+    "card": "card_en_s3_03",
+    "card_name": "Magic-E魔法觉醒卡",
+    "card_text": "词尾静音 e 一挥棒，a_e · i_e · o_e · u_e 齐声读出字母本名，长短元音切换自如！"
+  }
+}

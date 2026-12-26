@@ -1,0 +1,219 @@
+{
+  "id": "yl1b-03",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN15"
+  ],
+  "sync_open": true,
+  "title": "译林1B Unit 3 · I like carrots（蔬菜喜好与餐桌问答）",
+  "order": 70,
+  "skills": [
+    "EN22"
+  ],
+  "intro": "同步译林一年级下册 Unit 3：胡萝卜、豌豆、甜椒、洋葱上桌啦！学会 “I like...” “Me too!” 以及礼貌接受 “Yes, please.” 与婉拒 “No, thanks.”！",
+  "learn": [
+    {
+      "emoji": "🥕",
+      "title": "Story time（上）· 营养餐桌：I like carrots! Me too!",
+      "text": "开饭啦！小兔子玩偶和苏海看着香甜的胡萝卜说：“I like carrots.”（我喜欢胡萝卜。）杨玲开心附和：“Me too!”（我也是！）妈妈夹菜询问：“Carrots, please?” 苏海礼貌点头：“Yes, please.”（好的，请给我一些。）",
+      "speak": "I like carrots. Me too! Yes, please."
+    },
+    {
+      "emoji": "🧅",
+      "title": "Story time（下）· 礼貌婉拒与大家共同的喜爱",
+      "text": "妈妈端起洋葱盘问：“Onions?” 刘涛礼貌摆摆手婉拒：“No, thanks. I like peas and peppers.”（不了，谢谢。我喜欢豌豆和彩椒。）最后大家一起夹起胡萝卜欢呼：“We all like carrots!”（我们全都喜欢胡萝卜！）",
+      "speak": "Onions? No, thanks. I like peas and peppers. We all like carrots!"
+    },
+    {
+      "emoji": "🫛",
+      "title": "Words & Fun time · 四种蔬菜复数词与餐桌礼貌对答",
+      "text": "说喜欢某一类蔬菜时，英语习惯用复数（加 s）：“carrots”（胡萝卜）、“peas”（豌豆）、“peppers”（甜椒/彩椒）、“onions”（洋葱）；金句：“I like...”（我喜欢……）、“Me too!”（我也是）、“Yes, please.”（好的太感谢了）、“No, thanks.”（不了谢谢）。",
+      "speak": "carrots. peas. peppers. onions. I like carrots. Me too! Yes, please. No, thanks."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme time · 拍手念《Carrots, peas and onions》",
+      "text": "跟着轻快餐桌节奏拍手：“Carrots, peas and onions, green, red and yummy! Peppers, peas and carrots, good for my tummy! I like carrots — Me too!”",
+      "speak": "Carrots, peas and onions, green, red and yummy! I like carrots! Me too!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 语法小贴士 · 为什么 I like 后面要加 s？",
+      "text": "当你说 “I like carrots.” 时，不是只喜欢世界上某 1 根胡萝卜，而是喜欢“胡萝卜这一整类食物”，所以可数名词要用复数 carrots / peas / peppers / onions 哦！",
+      "speak": "I like carrots. I like peas. We all like carrots!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语餐桌对话录音，选出对应的蔬菜或礼貌表达！",
+    "questions": [
+      {
+        "q": "听一听，苏海喜欢吃哪种蔬菜？",
+        "say": "I like carrots.",
+        "options": [
+          "🥕 我喜欢胡萝卜。",
+          "🧅 我喜欢洋葱。",
+          "🫛 我喜欢豌豆。",
+          "🫑 我喜欢甜椒。"
+        ],
+        "answer": 0,
+        "explain": "carrots 是清脆营养的“胡萝卜”。",
+        "skill": "EN22"
+      },
+      {
+        "q": "听一听，你也和好朋友一样喜欢时，用哪句短语附和？",
+        "say": "Me too!",
+        "options": [
+          "🙌 我也是！（Me too!）",
+          "🙇 对不起！（I'm sorry!）",
+          "❌ 不了，谢谢！（No, thanks.）",
+          "🤫 嘘！（Shh!）"
+        ],
+        "answer": 0,
+        "explain": "Me too! 表示“我也是！我也一样喜欢！”。",
+        "skill": "EN22"
+      },
+      {
+        "q": "听一听，妈妈问要不要洋葱，刘涛是怎么礼貌婉拒的？",
+        "say": "No, thanks. I like peas.",
+        "options": [
+          "🫛 不了，谢谢。我喜欢豌豆。",
+          "🧅 好的，请给我很多洋葱。",
+          "🍌 请给我一根香蕉。",
+          "📏 这是我的尺子。"
+        ],
+        "answer": 0,
+        "explain": "不想吃或不需要时，切记加 thanks 礼貌婉拒：No, thanks. peas 是圆圆的绿豌豆。",
+        "skill": "EN22"
+      },
+      {
+        "q": "听一听，录音里提到了哪两种蔬菜？",
+        "say": "I like peas and peppers.",
+        "options": [
+          "🫛🫑 我喜欢豌豆和甜椒（彩椒）。",
+          "🥕🧅 我喜欢胡萝卜和洋葱。",
+          "🍒🍑 我喜欢樱桃和桃子。",
+          "🐶🧸 我喜欢小狗和泰迪熊。"
+        ],
+        "answer": 0,
+        "explain": "peas 是豌豆，peppers 是甜椒/柿子椒。",
+        "skill": "EN22"
+      },
+      {
+        "q": "听一听，长辈问你要不要添菜，你想要时怎么礼貌回答？",
+        "say": "Yes, please.",
+        "options": [
+          "😊 好的，请给我一些（太谢谢啦）！",
+          "🙅 不了，谢谢。",
+          "😭 哎哟好疼！",
+          "👋 放学再见！"
+        ],
+        "answer": 0,
+        "explain": "礼貌接受别人的款待说 Yes, please.",
+        "skill": "EN22"
+      },
+      {
+        "q": "听一听，故事最后全家人一起说了什么？",
+        "say": "We all like carrots!",
+        "options": [
+          "🥕 我们大家都喜欢胡萝卜！",
+          "🧅 我们都不吃胡萝卜。",
+          "🎈 看我们的红气球！",
+          "🔢 让我们数玻璃弹珠！"
+        ],
+        "answer": 0,
+        "explain": "We 是“我们”，all 是“全都”，We all like carrots! 表示“我们全都喜欢胡萝卜！”。",
+        "skill": "EN22"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "想用英语表达“我喜欢胡萝卜”，下面哪句最规范？",
+        "options": [
+          "I like carrots.",
+          "I like a carrot.",
+          "I'm carrots.",
+          "Is this carrots?"
+        ],
+        "answer": 0,
+        "explain": "I like + 可数名词复数（carrots），表示喜欢胡萝卜这一类蔬菜。",
+        "skill": "EN22"
+      },
+      {
+        "q": "同桌说 “I like peas.”，恰好你也特别喜欢吃豌豆，你微笑着接哪一句？",
+        "options": [
+          "Me too!",
+          "That's OK.",
+          "I'm sorry.",
+          "Good night!"
+        ],
+        "answer": 0,
+        "explain": "表达“我也是”用简洁地道的 Me too!",
+        "skill": "EN22"
+      },
+      {
+        "q": "做客时阿姨热情问 “Onions?”（来点洋葱吗？），如果你不想吃，最礼貌的回答是？",
+        "options": [
+          "No, thanks.",
+          "No! Go away!",
+          "Ouch!",
+          "Put on your coat."
+        ],
+        "answer": 0,
+        "explain": "礼貌婉拒一定要带 thanks：No, thanks.（不了，谢谢您）；想要则说 Yes, please.",
+        "skill": "EN22"
+      },
+      {
+        "q": "“胡萝卜、洋葱、豌豆、甜椒”四个单词按顺序对应哪一组？",
+        "options": [
+          "carrots · onions · peas · peppers",
+          "onions · carrots · peppers · peas",
+          "peppers · peas · onions · carrots",
+          "cherry · peach · grape · banana"
+        ],
+        "answer": 0,
+        "explain": "carrots 胡萝卜、onions 洋葱、peas 豌豆、peppers 甜椒。",
+        "skill": "EN22"
+      },
+      {
+        "q": "切开的时候容易让人流眼泪、一层包一层的紫色或白色蔬菜是？",
+        "options": [
+          "onions（洋葱）",
+          "peas（豌豆）",
+          "marbles（玻璃弹珠）",
+          "balloons（气球）"
+        ],
+        "answer": 0,
+        "explain": "onion / onions 就是圆圆一层层的“洋葱”。",
+        "skill": "EN22"
+      },
+      {
+        "q": "“We all like carrots!” 里的 “We all” 是什么意思？",
+        "options": [
+          "我们大家全都",
+          "只有我一个人",
+          "一只小狗",
+          "多少个"
+        ],
+        "answer": 0,
+        "explain": "We（我们）+ all（全部/都）= 我们大家全都！",
+        "skill": "EN22"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1b_u3_hydro",
+    "part_name": "太空生态蔬果培育舱",
+    "card": "card_yl1b_u3",
+    "card_name": "营养餐桌礼仪卡",
+    "card_text": "I like carrots, peas and peppers! 爱吃蔬菜身体棒，Yes, please 与 No, thanks 尽显餐桌好教养！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

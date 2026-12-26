@@ -1,0 +1,212 @@
+{
+  "id": "en-s4-02",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 4,
+  "en_role": "backbone",
+  "track_chain": "en_s4",
+  "title": "第四阶·音标定音②：双元音滑梯与多音节弱读音 /ə/",
+  "order": 89,
+  "skills": [
+    "EN41"
+  ],
+  "intro": "为什么课本上 coat 标作 /kəʊt/？为什么 banana 三个 a 读音不一样？学会双元音滑梯、重音小撇 ˈ 与英语第一高频弱读音 /ə/！",
+  "learn": [
+    {
+      "emoji": "🛝",
+      "title": "双元音滑梯法则 · 前重后轻自然滑过去！",
+      "text": "两个元音手拉手在一个音标框里叫**双元音**，读的时候像坐滑梯——从第 1 个口型饱满地滑向第 2 个口型，千万别拆成两个断开的字！① **`/eɪ/`**（字母 A 的名字）：“cake” `/keɪk/`、“rain” `/reɪn/`；② **`/aɪ/`**（字母 I 的名字）：“kite” `/kaɪt/`、“five” `/faɪv/`、“nice” `/naɪs/`！",
+      "speak": "cake. rain. kite. five. nice."
+    },
+    {
+      "emoji": "🧥",
+      "title": "圆唇双元音 · /əʊ/（coat）与 /aʊ/（cow / Ouch!）",
+      "text": "回看你课本 Unit 8 标题 “coat” 底下的音标 **`/kəʊt/`**！里面的 **`/əʊ/`**（美音常标 `/oʊ/`）就是字母 O 的本名：嘴巴从自然微开滑向圆唇——“coat” `/kəʊt/`、“nose” `/nəʊz/`、“no” `/nəʊ/`、“go”！而大嘴滑向圆唇的 **`/aʊ/`** 就是跌倒喊疼的声音：“Ouch!” `/aʊtʃ/`、“cow”（奶牛 `/kaʊ/`）、“how”（How many）！",
+      "speak": "coat. nose. no. Ouch! cow. How many?"
+    },
+    {
+      "emoji": "🍌",
+      "title": "英语最神奇的“懒人弱读音” `/ə/`（倒立的小 e · Schwa）",
+      "text": "为什么 “banana” 有三个字母 a，却不读“巴-那-那”？因为在两三个音节以上的长词里，只有一个音节带**重音小撇 `ˈ`** 要重读，其余不重读的元音常偷懒变成全身最放松、轻轻一带的**央元音 `/ə/`**（像倒过来的小 e）！听听看：**`banana /bəˈnɑːnə/`**（轻-重-轻）！",
+      "speak": "banana. A yummy banana!"
+    },
+    {
+      "emoji": "🥕",
+      "title": "多音节节奏拍手 · carrot / rubber / ruler / colourful",
+      "text": "抓准重音符号 `ˈ` 在最前面（重-轻节奏），词尾轻轻落回 `/ə/`，你的英语瞬间告别生硬机器人腔：“carrot” `/ˈkærət/`、“ruler” `/ˈruːlə/`、“rubber” `/ˈrʌbə/`、“sweater” `/ˈswetə/`、“colourful” `/ˈkʌləfl/`！",
+      "speak": "carrot. ruler. rubber. sweater. colourful."
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听双元音滑音与多音节重弱拍，选出正确的音标与节奏！",
+    "questions": [
+      {
+        "q": "听一听，课本 Unit 8 标题里的 coat /kəʊt/ 和 nose /nəʊz/ 包含哪个双元音？",
+        "say": "coat. nose.",
+        "options": [
+          "/əʊ/（滑向圆唇的双元音，即字母 O 的读音）",
+          "/aʊ/（如 Ouch, cow）",
+          "/iː/（如 tree）",
+          "/æ/（如 bag）"
+        ],
+        "answer": 0,
+        "explain": "coat /kəʊt/ 和 nose /nəʊz/ 都含饱满圆润的双元音 /əʊ/！",
+        "skill": "EN41"
+      },
+      {
+        "q": "听一听，译林 1B U2 撞疼喊的 “Ouch!” 和 1B U7 的奶牛 “cow” 含哪个双元音？",
+        "say": "Ouch! cow.",
+        "options": [
+          "/aʊ/（从大开口滑向圆唇：Ouch /aʊtʃ/, cow /kaʊ/）",
+          "/eɪ/（如 cake）",
+          "/ɪ/（如 pig）",
+          "/ʊ/（如 book）"
+        ],
+        "answer": 0,
+        "explain": "想到跌倒喊 Ouch!，就永远记住了双元音 /aʊ/！",
+        "skill": "EN41"
+      },
+      {
+        "q": "听一听，banana /bəˈnɑːnə/ 的三个音节轻重节奏是怎样的？",
+        "say": "banana",
+        "options": [
+          "🎵 轻 - 重 - 轻（中间 ˈnɑː 重读，首尾两个 a 都弱读成放松的 /ə/）",
+          "三个音一样重读成“巴-拿-拿”",
+          "只读第一个音后面全静音",
+          "只有一个音节"
+        ],
+        "answer": 0,
+        "explain": "banana /bəˈnɑːnə/ 首尾两个 a 弱读为央元音 /ə/，中间重读，节奏超有弹性！",
+        "skill": "EN41"
+      },
+      {
+        "q": "听一听，cake（蛋糕）和 rain（雨）里共同的双元音音标是？",
+        "say": "cake. rain.",
+        "options": [
+          "/eɪ/（从 /e/ 滑向 /ɪ/，即字母 A 的本名）",
+          "/aɪ/（如 kite）",
+          "/aʊ/（如 cow）",
+          "/ʌ/（如 sun）"
+        ],
+        "answer": 0,
+        "explain": "cake /keɪk/ 与 rain /reɪn/ 都发双元音 /eɪ/。",
+        "skill": "EN41"
+      },
+      {
+        "q": "听一听，kite（风筝）、five（5）和 like（喜欢）共同的双元音音标是？",
+        "say": "kite. five. like.",
+        "options": [
+          "/aɪ/（从大口滑向 /ɪ/，即字母 I 的本名）",
+          "/eɪ/",
+          "/əʊ/",
+          "/ʊ/"
+        ],
+        "answer": 0,
+        "explain": "kite, five, nine, nice, like 都是双元音 /aɪ/！",
+        "skill": "EN41"
+      },
+      {
+        "q": "听一听，ruler、rubber、sweater 末尾的 -er 在英式音标里都弱读成哪个放松音？",
+        "say": "ruler. rubber. sweater.",
+        "options": [
+          "/ə/（倒立小 e 弱读央元音，轻柔自然不僵硬）",
+          "/ɑː/（重读大嘴长音）",
+          "/iː/",
+          "/aʊ/"
+        ],
+        "answer": 0,
+        "explain": "词尾 -er 弱读成轻柔的 /ə/（美音带轻卷舌 /ər/），前面第一个音节重读！",
+        "skill": "EN41"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "音标里像左上角小撇一样的符号 `ˈ`（例如 `/bəˈnɑːnə/`、`/ˈkærət/`）是什么意思？",
+        "options": [
+          "重音符号：紧跟在它后面的那个音节要读得更响亮、更清晰",
+          "暂停五秒不说话",
+          "缩写省掉了一个字母",
+          "必须小声耳语"
+        ],
+        "answer": 0,
+        "explain": "找准重音小撇 `ˈ`，多音节长单词的高低起伏节奏立刻就准了！",
+        "skill": "EN41"
+      },
+      {
+        "q": "倒过来写的小 e 音标 `/ə/`（央元音 Schwa）是整个英语口语里出现最多的元音，怎么读最地道？",
+        "options": [
+          "嘴巴和舌头完全放松、不圆也不裂，轻轻短促带过（绝不用力重读）",
+          "嘴巴张到最大拉长三秒",
+          "用力咬住下嘴唇",
+          "用鼻子使劲哼"
+        ],
+        "answer": 0,
+        "explain": "全身放松轻轻一哼就是 `/ə/`（如 a coat 里的 a `/ə/`、banana 首尾的 `/ə/`）！",
+        "skill": "EN41"
+      },
+      {
+        "q": "读双元音（如 `/eɪ/, /aɪ/, /əʊ/, /aʊ/`）时最核心的秘诀是什么？",
+        "options": [
+          "前重后轻、像坐滑梯一样一口气连贯滑过去，中间不断开",
+          "拆成两个一样重的独立汉字来读",
+          "只读后面一半，不读前面一半",
+          "闭着嘴不动口型"
+        ],
+        "answer": 0,
+        "explain": "口型有明显动态滑动轨迹、前饱满后轻收，双元音就特别悦耳！",
+        "skill": "EN41"
+      },
+      {
+        "q": "下面哪对单词正好对应 `/əʊ/` 与 `/aʊ/` 这两个双元音？",
+        "options": [
+          "coat `/kəʊt/`（外套）vs cow `/kaʊ/`（奶牛）",
+          "pig vs big",
+          "red vs bed",
+          "book vs look"
+        ],
+        "answer": 0,
+        "explain": "coat 是 `/əʊ/`，cow（和 Ouch!）是 `/aʊ/`！",
+        "skill": "EN41"
+      },
+      {
+        "q": "观察单词 “carrot `/ˈkærət/`”（胡萝卜），重音落在第几个音节？",
+        "options": [
+          "第 1 个音节（ˈkæ 重读，后面的 rət 弱读）",
+          "最后 1 个音节",
+          "没有重音",
+          "共有五个音节"
+        ],
+        "answer": 0,
+        "explain": "重音小撇 `ˈ` 在最开头，所以读“重-轻”节奏：CAR-rot！",
+        "skill": "EN41"
+      },
+      {
+        "q": "除了上面四大双元音，男孩子 “boy” 和玩具 “toy” 里的 `/ɔɪ/` 也是双元音，它是怎么滑的？",
+        "options": [
+          "从圆唇 `/ɔ/` 滑向扁唇 `/ɪ/`（boy /bɔɪ/, toy /tɔɪ/）",
+          "闭紧双唇不张嘴",
+          "咬住舌尖",
+          "静音不读"
+        ],
+        "answer": 0,
+        "explain": "从圆嘴滑向微笑扁嘴 `/ɔɪ/`：boy, toy，一点就通！",
+        "skill": "EN41"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s4_02",
+    "part_name": "双元滑翔重音节拍器",
+    "card": "card_en_s4_02",
+    "card_name": "双元音与重弱拍卡",
+    "card_text": "双元音丝滑过渡，重音符号 ˈ 与弱读 /ə/ 轻重有致，彻底告别一字一顿的机器人腔！"
+  }
+}

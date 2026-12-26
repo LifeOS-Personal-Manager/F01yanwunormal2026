@@ -1,0 +1,212 @@
+{
+  "id": "en-s2-03",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 2,
+  "en_role": "backbone",
+  "track_chain": "en_s2",
+  "title": "第二阶·字母形音③：Ii Jj Kk Ll（小圆点与舌尖音）",
+  "order": 78,
+  "skills": [
+    "EN30"
+  ],
+  "intro": "认识戴小帽点的 Ii 和 Jj，分清 Kk 与舌尖顶上齿龈的 Ll，联动 in, jump, kite, ladybird 轻松牢记！",
+  "learn": [
+    {
+      "emoji": "📍",
+      "title": "字母 Ii · 第 3 个元音字母：短促有力 /ɪ/",
+      "text": "大写 I 像笔直柱子（单独一个大写 I 就是英语里的“我”！），小写 i 头戴一颗小圆点。它在闭音节里发短促干脆的音：“in”（在……里面）、“it”（它）、“pig”（中间的 i）！",
+      "speak": "I. in. it. I is for in!"
+    },
+    {
+      "emoji": "🦘",
+      "title": "字母 Jj · 雨伞弯钩 J 与跳跃音 j",
+      "text": "大写 J 和小写 j 底下都有向左弯的雨伞柄，小写 j 头顶也有一颗小圆点！双唇微撅发出响亮的破擦音：“jump”（跳跃）、“jacket”（夹克衫）、“juice”（果汁）！",
+      "speak": "J. jump. jacket. juice. J is for jump!"
+    },
+    {
+      "emoji": "🪁",
+      "title": "字母 Kk · 张开翅膀的风筝 K",
+      "text": "大写 K 和小写 k 都像张开折角飞翔的风筝（注意小写 k 的斜折比较矮，在中格）！它和硬音 C 是同音好兄弟，发清脆的 “克” 音：“kite”（风筝）、“king”（国王）！",
+      "speak": "K. kite. king. K is for kite!"
+    },
+    {
+      "emoji": "🐞",
+      "title": "字母 Ll & 拍手歌 · 舌尖顶门牙后方的 L",
+      "text": "大写 L 像直角尺，小写 l 是一根高高瘦瘦的长竖线。发音秘诀：舌尖轻轻顶住上门牙后面的小山包：“lion”（狮子）、“ladybird”（瓢虫）、“look”（看）、“lamb”（小羊羔）！",
+      "speak": "L. lion. ladybird. look. lamb. I for in, J for jump, K for kite and L for look!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词或字母发音，选出正确的首字母！",
+    "questions": [
+      {
+        "q": "听一听，in（在里面）是以哪个元音字母开头的？",
+        "say": "in",
+        "options": [
+          "Ii",
+          "Jj",
+          "Kk",
+          "Ll"
+        ],
+        "answer": 0,
+        "explain": "in 以字母 i 开头，发短元音 /ɪ/。",
+        "skill": "EN30"
+      },
+      {
+        "q": "听一听，jump（跳）和 jacket（夹克衫）的首字母是？",
+        "say": "jump. jacket.",
+        "options": [
+          "Jj",
+          "Gg",
+          "Kk",
+          "Ii"
+        ],
+        "answer": 0,
+        "explain": "jump 和 jacket 都是字母 j 开头。",
+        "skill": "EN30"
+      },
+      {
+        "q": "听一听，春天放飞的 kite（风筝）首字母是？",
+        "say": "kite",
+        "options": [
+          "Kk",
+          "Jj",
+          "Ll",
+          "Hh"
+        ],
+        "answer": 0,
+        "explain": "kite 以字母 k 开头。",
+        "skill": "EN30"
+      },
+      {
+        "q": "听一听，ladybird（瓢虫）和 look（看）的首字母是？",
+        "say": "ladybird. look.",
+        "options": [
+          "Ll",
+          "Ii",
+          "Jj",
+          "Kk"
+        ],
+        "answer": 0,
+        "explain": "ladybird 和 look 都是字母 l 开头，舌尖顶上齿龈。",
+        "skill": "EN30"
+      },
+      {
+        "q": "听一听，录音依次读了哪四个字母名？",
+        "say": "I, J, K, L",
+        "options": [
+          "I · J · K · L",
+          "E · F · G · H",
+          "L · K · J · I",
+          "I · K · J · L"
+        ],
+        "answer": 0,
+        "explain": "第 9 到第 12 个字母是 I, J, K, L。",
+        "skill": "EN30"
+      },
+      {
+        "q": "听一听，炎热夏天好喝的 juice（果汁）首字母是？",
+        "say": "juice",
+        "options": [
+          "Jj",
+          "Ll",
+          "Ii",
+          "Cc"
+        ],
+        "answer": 0,
+        "explain": "juice（果汁）首字母是 j！",
+        "skill": "EN30"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "在 26 个小写字母里，哪两个字母头顶上都戴着一颗“小圆点”？",
+        "options": [
+          "i 和 j",
+          "k 和 l",
+          "a 和 e",
+          "b 和 d"
+        ],
+        "answer": 0,
+        "explain": "小写 i 和小写 j 头顶都有一颗可爱的小圆点（j 底下还多一个向左弯的伞钩）！",
+        "skill": "EN30"
+      },
+      {
+        "q": "大写字母 “I” 和小写字母 “l” 印在书上有时都像一根竖线，怎么利用上下文分清？",
+        "options": [
+          "单独一个大写 I 表示“我”（如 I can sing），单词如 look 开头用 L / l",
+          "两个永远是同一个字母",
+          "大写 I 表示小狗",
+          "小写 l 永远不能出现在单词里"
+        ],
+        "answer": 0,
+        "explain": "英语里表示“我”的大写 I 永远大写；而 look, lion, ladybird 则是字母 L/l！",
+        "skill": "EN30"
+      },
+      {
+        "q": "哪两个不同字母在 cat 和 kite 开头时，发出的辅音声音一模一样？",
+        "options": [
+          "C（cat）和 K（kite）",
+          "J（jump）和 L（look）",
+          "A（apple）和 E（egg）",
+          "B（bag）和 H（hat）"
+        ],
+        "answer": 0,
+        "explain": "硬音 c 和字母 k 都发清脆的 /k/ 音（后面在 duck 词尾还会合体成 ck 呢）！",
+        "skill": "EN30"
+      },
+      {
+        "q": "下面哪组单词全部以字母 L（l）开头？",
+        "options": [
+          "look · lion · ladybird · lamb",
+          "jump · jacket · juice",
+          "kite · king",
+          "in · it"
+        ],
+        "answer": 0,
+        "explain": "look, lion, ladybird, lamb 全是字母 l 家族成员！",
+        "skill": "EN30"
+      },
+      {
+        "q": "按字母表顺序，J 后面紧跟着哪两个字母？",
+        "options": [
+          "K 和 L",
+          "H 和 I",
+          "A 和 B",
+          "F 和 G"
+        ],
+        "answer": 0,
+        "explain": "I → J → K → L！",
+        "skill": "EN30"
+      },
+      {
+        "q": "发字母 L 在词头的音（如 look, lion）时，舌尖应该放在哪里？",
+        "options": [
+          "舌尖轻顶上门牙后方的牙龈再弹开",
+          "上下牙齿死死咬住下嘴唇",
+          "闭紧双唇不出声",
+          "完全不动舌头只呵气"
+        ],
+        "answer": 0,
+        "explain": "舌尖顶住上齿龈发 /l/，声音明亮又清晰！",
+        "skill": "EN30"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s2_03",
+    "part_name": "星风彩鸢平衡翼I-L",
+    "card": "card_en_s2_03",
+    "card_name": "字母飞跃卡 Ii–Ll",
+    "card_text": "Ii Jj Kk Ll 稳稳拿下！小圆点兄弟 i/j 与舌尖音 l 一眼认准、一听就对！"
+  }
+}

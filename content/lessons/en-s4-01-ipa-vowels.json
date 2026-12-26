@@ -1,0 +1,214 @@
+{
+  "id": "en-s4-01",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN34"
+  ],
+  "sync_open": false,
+  "en_stage": 4,
+  "en_role": "backbone",
+  "track_chain": "en_s4",
+  "title": "第四阶·音标定音①：长短单元音与开口度标尺（/iː/-/ɪ/ · /uː/-/ʊ/ · /æ/-/e/）",
+  "order": 88,
+  "skills": [
+    "EN40"
+  ],
+  "intro": "正式初识国际音标小方括号 / /！不用死背符号，看懂长音两点“ː”与嘴巴张开几指宽，一秒分清 sheep/ship、boots/book、bag/bed！",
+  "learn": [
+    {
+      "emoji": "📏",
+      "title": "什么是音标 / /？认识长音魔法两点 “ː”",
+      "text": "自然拼读帮我们猜出 80% 单词的读音，而斜杠 `/ /` 里的**国际音标（IPA）**就像每个单词100%精准的“声音照片”！看到元音后面带两个小三角点 **`ː`**（如 `/iː/, /uː/, /ɑː/`），表示它是**饱满长元音**，不仅声音拉长一点，口型肌肉也要更紧实饱满！",
+      "speak": "tree. sheep. boots. star."
+    },
+    {
+      "emoji": "🐑",
+      "title": "第一对标尺 · 微笑长音 /iː/ vs 放松短音 /ɪ/（sheep vs ship）",
+      "text": "嘴角向两边拉开像微笑露齿发 **`/iː/`**：“sheep”（绵羊 `/ʃiːp/`）、“tree”（树 `/triː/`）、“green”（绿 `/ɡriːn/`）；下巴稍微放松、短促轻快发 **`/ɪ/`**：“ship”（大轮船 `/ʃɪp/`）、“pig”（小猪 `/pɪɡ/`）、“six”（6 `/sɪks/`）！如果把绵羊读短了就变成大轮船啦！",
+      "speak": "sheep. ship. tree. pig. green. six."
+    },
+    {
+      "emoji": "🥾",
+      "title": "第二对标尺 · 嘟圆长音 /uː/ vs 微圆短音 /ʊ/（boots vs book）",
+      "text": "双唇用力向前嘟成小圆孔发长音 **`/uː/`**：“boots”（靴子 `/buːts/`）、“moon”（月亮 `/muːn/`）、“cool”（酷 `/kuːl/`）；嘴唇放松微圆短促发 **`/ʊ/`**：“book”（书 `/bʊk/`）、“look”（看 `/lʊk/`）、“cook”（做饭 `/kʊk/`）、“put”（穿上 `/pʊt/`，还记得课本手写音标 Put on 吗！）",
+      "speak": "boots. book. moon. look. cool. Put on your coat."
+    },
+    {
+      "emoji": "👄",
+      "title": "第三对标尺 · 两指大嘴梅花音 /æ/ vs 一指小嘴 /e/ & 开口 /ɑː/ vs /ʌ/",
+      "text": "看音标形状就像蝴蝶结梅花的 **`/æ/`**：食指中指竖放进上下牙间（两指宽大嘴）——“bag” `/bæɡ/`、“cat” `/kæt/`、“apple” `/ˈæpl/`；只张一指宽发 **`/e/`**——“bed” `/bed/`、“red” `/red/`！还有口腔后部饱满张大的 **`/ɑː/`**（“car, star, scarf”）对比轻快短促尖顶 **`/ʌ/`**（“duck” `/dʌk/`、“sun” `/sʌn/`）！",
+      "speak": "bag. bed. cat. red. star. duck. sun."
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "仔细听元音长短与开口大小，选出对应的单词和音标特征！",
+    "questions": [
+      {
+        "q": "听一听，录音读的是微笑长音 /iː/ 的绵羊，还是放松短音 /ɪ/ 的轮船？",
+        "say": "sheep",
+        "options": [
+          "🐑 sheep /ʃiːp/（绵羊，带长音符号 ː）",
+          "🚢 ship /ʃɪp/（轮船，短元音）",
+          "🏪 shop（商店）",
+          "👟 shoes（鞋子）"
+        ],
+        "answer": 0,
+        "explain": "sheep 含饱满微笑长音 /iː/；ship 则是短促放松的 /ɪ/。",
+        "skill": "EN40"
+      },
+      {
+        "q": "听一听，这次录音读的是哪一个？",
+        "say": "ship",
+        "options": [
+          "🚢 ship /ʃɪp/（大轮船，短促放松 /ɪ/）",
+          "🐑 sheep /ʃiːp/（绵羊，饱满长音）",
+          "🌳 tree /triː/",
+          "🫛 pea /piː/"
+        ],
+        "answer": 0,
+        "explain": "短促放松一闪而过的是 /ɪ/：ship（轮船）！",
+        "skill": "EN40"
+      },
+      {
+        "q": "听一听，译林 Unit 8 标题里的 “Put”（Put on your coat）中间是哪个短元音音标？",
+        "say": "Put on your coat.",
+        "options": [
+          "/ʊ/（put /pʊt/，与 book /bʊk/、look /lʊk/ 元音相同！）",
+          "/iː/（如 tree）",
+          "/æ/（如 bag）",
+          "/e/（如 bed）"
+        ],
+        "answer": 0,
+        "explain": "正是课本封面上标的 /pʊt/！它和 book, look, good 是同一个微圆短元音 /ʊ/！",
+        "skill": "EN40"
+      },
+      {
+        "q": "听一听，需要嘴巴上下张开“两指宽”的蝴蝶梅花音 /æ/ 是哪个词？",
+        "say": "bag",
+        "options": [
+          "🎒 bag /bæɡ/（两指宽梅花音 /æ/）",
+          "🛏️ bed /bed/（一指宽 /e/）",
+          "🐷 pig /pɪɡ/（/ɪ/）",
+          "📚 book /bʊk/（/ʊ/）"
+        ],
+        "answer": 0,
+        "explain": "梅花音 /æ/（bag, cat, dad, apple）嘴巴张大两指宽，声音清亮地道！",
+        "skill": "EN40"
+      },
+      {
+        "q": "听一听，duck（鸭子）和 sun（太阳）中间那个像小尖屋顶的短音标是？",
+        "say": "duck. sun.",
+        "options": [
+          "/ʌ/（短促轻快的“阿”音：duck /dʌk/, sun /sʌn/）",
+          "/uː/（嘟圆嘴长音）",
+          "/iː/（微笑长音）",
+          "/e/（小嘴 e）"
+        ],
+        "answer": 0,
+        "explain": "小尖顶音标 /ʌ/ 就是短元音 u 在 duck, sun, run, mum 里的标准声音照片！",
+        "skill": "EN40"
+      },
+      {
+        "q": "听一听，boots（靴子）和 moon（月亮）里带两点的圆唇长元音音标是？",
+        "say": "boots. moon.",
+        "options": [
+          "/uː/（圆唇长音，带长音两点 ː）",
+          "/ɪ/",
+          "/e/",
+          "/æ/"
+        ],
+        "answer": 0,
+        "explain": "双唇向前嘟圆发饱满长音 /uː/！",
+        "skill": "EN40"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "在国际音标 `/iː/`、`/uː/`、`/ɑː/`、`/ɔː/` 里，右边跟着的符号 “ː” 代表什么意思？",
+        "options": [
+          "长音符号：提示这个元音要发得饱满、持续时间更长",
+          "静音不读符号",
+          "问号",
+          "数字 2"
+        ],
+        "answer": 0,
+        "explain": "看到音标里的两点 `ː`，就像音乐里的延音线，把元音读得饱满舒展！",
+        "skill": "EN40"
+      },
+      {
+        "q": "对比 “sheep /ʃiːp/”（绵羊）和 “ship /ʃɪp/”（轮船），下面说法最科学的是？",
+        "options": [
+          "不仅 /iː/ 比 /ɪ/ 长，而且 /iː/ 嘴角微笑更紧实、/ɪ/ 口腔更放松",
+          "两个词读音没有任何区别",
+          "sheep 嘟圆嘴，ship 张大三指宽",
+          "两个词都是动物"
+        ],
+        "answer": 0,
+        "explain": "长短元音既有长度区别，更有肌肉紧实度（音质）的区别！",
+        "skill": "EN40"
+      },
+      {
+        "q": "看到蝴蝶结形状的梅花音标 `/æ/`（如 apple, cat, bag, lamb），最标准的嘴型口诀是？",
+        "options": [
+          "嘴角微拉、上下牙间张开约两指宽（比 /e/ 的一指宽明显更大）",
+          "双唇闭紧不张口",
+          "小嘴嘟成吸管状",
+          "咬住下嘴唇"
+        ],
+        "answer": 0,
+        "explain": "两指宽 `/æ/`（bag）对比一指宽 `/e/`（bed），一做动作就彻底分清！",
+        "skill": "EN40"
+      },
+      {
+        "q": "像小尖屋顶一样的音标 `/ʌ/` 对应下面哪组我们超熟的单词？",
+        "options": [
+          "duck · sun · run · mum · cup",
+          "tree · green · pea · sheep",
+          "moon · zoo · boots · cool",
+          "book · look · cook · put"
+        ],
+        "answer": 0,
+        "explain": "duck /dʌk/, sun /sʌn/, run /rʌn/, mum /mʌm/ 全都是小尖顶 `/ʌ/`！",
+        "skill": "EN40"
+      },
+      {
+        "q": "译林 1A Unit 8 标题 “Put on your coat” 里，“your /jɔː/” 中的 `/ɔː/` 是什么特点的音？",
+        "options": [
+          "双唇收圆、口腔后部饱满拉长的长元音",
+          "闭紧双唇的鼻音",
+          "轻咬舌尖的辅音",
+          "一闪而过的极短气音"
+        ],
+        "answer": 0,
+        "explain": "记得你课本照片上亲手写的 `/pʊt/ /jɔː/ /kəʊt/` 吗？`/ɔː/` 正是圆唇长元音！",
+        "skill": "EN40"
+      },
+      {
+        "q": "哪一对单词正好展示了 `/uː/`（圆唇长音）与 `/ʊ/`（放松短音）的对比？",
+        "options": [
+          "boots /buːts/（靴子）vs book /bʊk/（书）",
+          "cat vs hat",
+          "red vs bed",
+          "pig vs big"
+        ],
+        "answer": 0,
+        "explain": "boots `/uː/` 嘟圆拉长，book `/ʊ/` 微圆轻短！",
+        "skill": "EN40"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s4_01",
+    "part_name": "精密元音光谱校准仪",
+    "card": "card_en_s4_01",
+    "card_name": "单元音音标标尺卡",
+    "card_text": "看懂 /iː/-/ɪ/、/uː/-/ʊ/、/æ/-/e/ 与 /ɑː/-/ʌ/，长短饱满度与开口几指宽精准到位！"
+  }
+}

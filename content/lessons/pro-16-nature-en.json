@@ -10,31 +10,31 @@
   "skills": [
     "EN9"
   ],
-  "intro": "仰望星空和大自然：sun, moon, star, rain, snow, tree, flower, rainbow, cloud, wind！",
+  "intro": "拓展联动译林1A U8 & 1B U4：仰望日月星辰、风雨冰雪与彩虹花树，把自然万物与四季天气融进优美英语短句！",
   "learn": [
     {
       "emoji": "☀️",
-      "title": "sun / moon / star",
-      "text": "sun 太阳，moon 月亮，star 星星。I see a star!",
-      "speak": "sun, moon, star"
+      "title": "星际天体三剑客：sun / moon / star",
+      "text": "白天的太阳 “the sun”，夜晚弯弯的月亮 “the moon”，一闪一闪的小星星 “star”！驾驶机甲望向太空：“Look! How many stars?”",
+      "speak": "sun. moon. star. Look! How many stars?"
     },
     {
       "emoji": "🌧️",
-      "title": "rain / snow / cloud / wind",
-      "text": "rain 下雨，snow 雪，cloud 云，wind 风。",
-      "speak": "rain, snow, cloud, wind"
-    },
-    {
-      "emoji": "🌳",
-      "title": "tree / flower",
-      "text": "tree 树，flower 花。",
-      "speak": "tree, flower"
+      "title": "四大气象密码：cloud / wind / rain / snow",
+      "text": "天空飘着云朵 “cloud”，吹起微风 “wind”，落下雨滴 “rain”（雨衣就是 rain + coat = raincoat！），冬天飘起白雪 “snow”：“Oh, it's cold! Look at the snow!”",
+      "speak": "cloud. wind. rain. snow. Oh, it's cold! Look at the snow!"
     },
     {
       "emoji": "🌈",
-      "title": "rainbow",
-      "text": "rainbow 彩虹！雨后天晴常常能看见漂亮的 rainbow！",
-      "speak": "rainbow"
+      "title": "春回大地与雨后彩虹：tree / flower / rainbow",
+      "text": "大树是 “tree”，鲜花是 “flower”，雨过天晴架起七色彩虹 “rainbow”（rain 雨 + bow 弓 = 彩虹）！联动译林春景句：“Look at the rainbow. It's colourful!”",
+      "speak": "tree. flower. rainbow. Look at the rainbow. It's colourful!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme & 开口迁移 · 星夜自然童谣《Twinkle Star & Rainbow》",
+      "text": "跟着舒缓节拍朗诵：“Sun in the morning, moon at night, twinkle stars shining bright! After the rain, look at the sky — A colourful rainbow high, high, high!”",
+      "speak": "Sun in the morning, moon at night, twinkle stars shining bright! A colourful rainbow!"
     }
   ],
   "practice": {
@@ -92,11 +92,37 @@
         "answer": 3,
         "explain": "snow 是雪。",
         "skill": "EN9"
+      },
+      {
+        "q": "听一听，雨后天空出现了什么五彩缤纷的美景？",
+        "say": "Look at the rainbow. It's colourful!",
+        "options": [
+          "🌈 看那道彩虹，它五彩缤纷！",
+          "❄️ 看外面的大雪，好冷呀！",
+          "🌬️ 听外面的大风呼呼吹！",
+          "🌙 看夜空里的弯月亮！"
+        ],
+        "answer": 0,
+        "explain": "rainbow 是彩虹，colourful 是五彩缤纷的。",
+        "skill": "EN9"
+      },
+      {
+        "q": "听一听，天空里呼呼吹动风筝的是什么？",
+        "say": "wind",
+        "options": [
+          "🌬️ 风（wind）",
+          "🌸 花（flower）",
+          "⭐ 星星（star）",
+          "🌳 树（tree）"
+        ],
+        "answer": 0,
+        "explain": "wind 是“风”。",
+        "skill": "EN9"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "“太阳”用英语怎么说？",
@@ -147,15 +173,27 @@
         "skill": "EN9"
       },
       {
-        "q": "“风”用英语怎么说？",
+        "q": "英语构词小侦探：“rain”（雨）分别加上 “coat”（外套）和 “bow”（弯弓），会变成哪两个词？",
         "options": [
-          "wind",
-          "snow",
-          "cloud",
-          "sun"
+          "raincoat（雨衣）和 rainbow（彩虹）",
+          "pencil 和 rubber",
+          "carrot 和 onion",
+          "teddy 和 puppy"
         ],
         "answer": 0,
-        "explain": "wind 是风。",
+        "explain": "rain + coat = raincoat（雨衣），rain + bow = rainbow（雨后弯弓一样的彩虹），太巧妙了！",
+        "skill": "EN9"
+      },
+      {
+        "q": "窗外飘起白雪（snow），联动译林 1A Unit 8 妈妈最可能叮嘱哪一句？",
+        "options": [
+          "Oh, it's cold. Put on your coat!",
+          "Look at the cicada!",
+          "A yo-yo, please!",
+          "Open your book!"
+        ],
+        "answer": 0,
+        "explain": "下雪天寒冷（cold），出门要穿上厚外套 Put on your coat!",
         "skill": "EN9"
       }
     ]
@@ -166,5 +204,7 @@
     "card": "card_en_nature",
     "card_name": "自然观察卡",
     "card_text": "Sun, moon, star, rainbow——用英语描绘大自然！"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

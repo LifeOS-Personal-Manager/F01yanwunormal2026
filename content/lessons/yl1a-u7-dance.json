@@ -1,0 +1,217 @@
+{
+  "id": "yl1a-07",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": true,
+  "title": "译林1A Unit 7 · I can dance（才艺动作与机器人伙伴）",
+  "order": 67,
+  "skills": [
+    "EN19"
+  ],
+  "intro": "同步译林一年级上册 Unit 7：机器人 Roy 来班里开才艺秀啦！学会用 “I can...” 自信说出唱歌、跳舞、画画、做饭四大本领！",
+  "learn": [
+    {
+      "emoji": "🤖",
+      "title": "Story time（上）· 才艺舞台秀：唱歌与跳舞",
+      "text": "班里来了一位酷酷的机器人新朋友：“Hello! I'm Robot.” 小伙伴们纷纷展示才艺：麦克拿起话筒说 “I can sing.”（我会唱歌），大家鼓掌喝彩 “Great!”（太棒了！）；苏海旋转裙摆说 “I can dance.”（我会跳舞）！",
+      "speak": "Hello! I'm Robot. I can sing. Great! I can dance."
+    },
+    {
+      "emoji": "🍳",
+      "title": "Story time（下）· 画画小能手与会做饭的机器人",
+      "text": "杨玲举起彩笔画板说：“I can draw.”（我会画画！）轮到机器人 Robot 啦，它系上小围裙端出一盘香喷喷的菜：“Look! I can cook!”（看！我会做饭！）全班惊叹鼓掌：“Wow! Great!”",
+      "speak": "I can draw. Nice! Look! I can cook! Wow! Great!"
+    },
+    {
+      "emoji": "🔤",
+      "title": "Words & Fun time · 四大才艺动词与喝彩词",
+      "text": "核心词：“can”（能，会）、“I can...”（我会……）、“sing”（唱歌）、“dance”（跳舞）、“draw”（画画）、“cook”（做饭/烹饪）、“robot”（机器人）、喝彩词 “Great!”（太棒了）和 “Wow!”（哇）！",
+      "speak": "can. sing. dance. draw. cook. robot. Great! Wow!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Song time · 边做动作边唱《I can sing》",
+      "text": "站起来跟着节拍边演边唱：“I can sing, sing, sing! La la la! I can dance, dance, dance! One, two, three! I can draw, I can cook. Great, great, wow!”",
+      "speak": "I can sing, sing, sing! I can dance, dance, dance! I can draw, I can cook. Great, great, wow!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 开口迁移 · 秀出你的星航超能力",
+      "text": "情态动词 “can” 超级友好，后面直接跟动作原形：你会唱歌跳舞就大声说 “I can sing and I can dance!”，看到同学表演精彩就竖起大拇指喊 “Great!”",
+      "speak": "I can sing and I can dance! Great!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语录音，选出对应的才艺动作或感叹词！",
+    "questions": [
+      {
+        "q": "听一听，麦克会什么才艺？",
+        "say": "I can sing.",
+        "options": [
+          "🎤 我会唱歌。",
+          "💃 我会跳舞。",
+          "🎨 我会画画。",
+          "🍳 我会做饭。"
+        ],
+        "answer": 0,
+        "explain": "sing 是“唱歌”，I can sing 表示“我会唱歌”。",
+        "skill": "EN19"
+      },
+      {
+        "q": "听一听，苏海在舞台上展示什么本领？",
+        "say": "I can dance.",
+        "options": [
+          "💃 我会跳舞。",
+          "🎤 我会唱歌。",
+          "🍳 我会做饭。",
+          "🏃 我会跑步。"
+        ],
+        "answer": 0,
+        "explain": "dance 是“跳舞”。",
+        "skill": "EN19"
+      },
+      {
+        "q": "听一听，杨玲拿起画笔说了什么？",
+        "say": "I can draw.",
+        "options": [
+          "🎨 我会画画。",
+          "💃 我会跳舞。",
+          "🎤 我会唱歌。",
+          "📚 这是我的书。"
+        ],
+        "answer": 0,
+        "explain": "draw 是“画画”。",
+        "skill": "EN19"
+      },
+      {
+        "q": "听一听，机器人 Robot 最让大家惊奇的本领是什么？",
+        "say": "Look! I can cook!",
+        "options": [
+          "🍳 看！我会做饭！",
+          "🎈 看！我的粉气球！",
+          "🐶 看！这是一只小狗！",
+          "🧥 穿上你的外套！"
+        ],
+        "answer": 0,
+        "explain": "cook 是“做饭、烹饪”。",
+        "skill": "EN19"
+      },
+      {
+        "q": "听一听，这位新朋友是谁？",
+        "say": "Hello! I'm Robot.",
+        "options": [
+          "🤖 你好！我是机器人。",
+          "👩‍🏫 你好！我是李老师。",
+          "👦 你好！我是刘涛。",
+          "🐶 汪汪！我是小狗。"
+        ],
+        "answer": 0,
+        "explain": "Robot 是“机器人”。",
+        "skill": "EN19"
+      },
+      {
+        "q": "听一听，看到伙伴表演得特别棒时大家喊了哪两个喝彩词？",
+        "say": "Great! Wow!",
+        "options": [
+          "👏 太棒了！哇！",
+          "🙇 对不起！没关系！",
+          "🛌 晚安！再见！",
+          "❌ 不！不是的！"
+        ],
+        "answer": 0,
+        "explain": "Great!（太棒了）和 Wow!（哇）是最地道的鼓励喝彩词。",
+        "skill": "EN19"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "想用英语自信地告诉大家“我会画画”，应该怎么说？",
+        "options": [
+          "I can draw.",
+          "I'm a draw.",
+          "This is a box.",
+          "A cherry, please."
+        ],
+        "answer": 0,
+        "explain": "表达“我会做某事”用 I can + 动作词：I can draw.",
+        "skill": "EN19"
+      },
+      {
+        "q": "同学在台上唱了一首超好听的英文歌，你鼓掌为他喝彩说？",
+        "options": [
+          "Great!",
+          "I'm sorry.",
+          "Ouch!",
+          "No!"
+        ],
+        "answer": 0,
+        "explain": "Great! 表示“太棒啦！好极了！”。",
+        "skill": "EN19"
+      },
+      {
+        "q": "“唱歌、跳舞、画画、做饭”四个动作词按顺序对应哪一组？",
+        "options": [
+          "sing · dance · draw · cook",
+          "cook · draw · sing · dance",
+          "dance · cook · draw · sing",
+          "box · bag · coat · scarf"
+        ],
+        "answer": 0,
+        "explain": "sing 唱歌、dance 跳舞、draw 画画、cook 做饭。",
+        "skill": "EN19"
+      },
+      {
+        "q": "爸爸系上围裙在厨房做出了美味晚餐，爸爸可以自豪地说？",
+        "options": [
+          "I can cook!",
+          "I can balloon!",
+          "Is this a teddy?",
+          "Good morning, class."
+        ],
+        "answer": 0,
+        "explain": "cook 是烹饪/做饭，I can cook! 就是“我会做饭！”。",
+        "skill": "EN19"
+      },
+      {
+        "q": "英语里 “can” 这个词放在动作前面表示什么意思？",
+        "options": [
+          "能够、会（某种本领）",
+          "一个盒子",
+          "粉红色",
+          "晚安"
+        ],
+        "answer": 0,
+        "explain": "can 表示“能、会”，如 I can sing（我会唱歌）。",
+        "skill": "EN19"
+      },
+      {
+        "q": "在星航基地机库里，智能机器人伙伴的英文单词是？",
+        "options": [
+          "robot",
+          "rubber",
+          "ruler",
+          "red"
+        ],
+        "answer": 0,
+        "explain": "robot 是机器人（rubber 是橡皮，ruler 是尺子，red 是红色）。",
+        "skill": "EN19"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1a_u7_servo",
+    "part_name": "全能才艺伺服关节",
+    "card": "card_yl1a_u7",
+    "card_name": "自信才艺卡",
+    "card_text": "I can sing, dance, draw and cook! 勇敢走上舞台展示自己，每一份热爱都值得一句 Great!"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

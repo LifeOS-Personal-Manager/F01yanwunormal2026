@@ -10,31 +10,31 @@
   "skills": [
     "EN4"
   ],
-  "intro": "给机甲补充美味能量：apple, banana, milk, bread, cake, cheese, pizza！",
+  "intro": "拓展联动译林1A U5 & 1B U3：集齐水果、饮品与主食单词，用 “..., please.” 点餐、用 “I like...” 表达美味喜好！",
   "learn": [
     {
       "emoji": "🍎",
-      "title": "apple / banana / orange / grapes",
-      "text": "apple 苹果，banana 香蕉，orange 橙子，grapes 葡萄，watermelon 西瓜。",
-      "speak": "apple, banana, orange, grapes, watermelon"
+      "title": "缤纷鲜果盘：apple / banana / orange / grapes / watermelon",
+      "text": "红苹果 “apple”、黄香蕉 “banana”、甜橙子 “orange”、紫葡萄 “grapes”、大西瓜 “watermelon”！礼貌点单：“A banana, please!” — “OK. Thank you!”",
+      "speak": "apple. banana. orange. grapes. watermelon. A banana, please!"
     },
     {
       "emoji": "🥛",
-      "title": "milk / water / juice",
-      "text": "milk 牛奶，water 水，juice 果汁。I want some milk!",
-      "speak": "milk, water, juice"
+      "title": "活力饮品吧：milk / water / juice",
+      "text": "早上喝牛奶 “milk”，运动后喝水 “water”，聚会喝果汁 “juice”。口渴时礼貌请求：“Some milk, please!” — “Yes, please!”",
+      "speak": "milk. water. juice. Some milk, please!"
     },
     {
       "emoji": "🍞",
-      "title": "bread / egg / cake / cheese",
-      "text": "bread 面包，egg 鸡蛋，cake 蛋糕，cheese 奶酪。",
-      "speak": "bread, egg, cake, cheese"
+      "title": "营养西点与中餐：bread / egg / cake / cheese / rice / noodles",
+      "text": "早餐吃面包 “bread”、鸡蛋 “egg”、奶酪 “cheese”；生日吃蛋糕 “cake”；正餐吃白米饭 “rice”、热面条 “noodles”，还有披萨 “pizza” 和饼干 “cookie”！",
+      "speak": "bread. egg. cake. cheese. rice. noodles. pizza. cookie."
     },
     {
-      "emoji": "🍕",
-      "title": "rice / noodles / cookie / pizza",
-      "text": "rice 米饭，noodles 面条，cookie 饼干，pizza 披萨，ice cream 冰淇淋。",
-      "speak": "rice, noodles, cookie, pizza, ice cream"
+      "emoji": "🎵",
+      "title": "Rhyme & 开口迁移 · 美食拍手歌《Yummy Food》",
+      "text": "打着拍子说喜好：“I like apples, I like milk! Bread and eggs, rice and noodles! Ice cream, please? Yes, please — So yummy!”",
+      "speak": "I like apples, I like milk! Bread and eggs, rice and noodles! So yummy!"
     }
   ],
   "practice": {
@@ -92,11 +92,37 @@
         "answer": 3,
         "explain": "juice 是果汁。",
         "skill": "EN4"
+      },
+      {
+        "q": "听一听，小朋友在餐桌上礼貌想要什么早餐饮品？",
+        "say": "Some milk, please!",
+        "options": [
+          "🥛 请给我一些牛奶",
+          "🍚 请给我米饭",
+          "🍕 请给我披萨",
+          "🍉 请给我西瓜"
+        ],
+        "answer": 0,
+        "explain": "milk 是牛奶，Some milk, please 是礼貌要牛奶。",
+        "skill": "EN4"
+      },
+      {
+        "q": "听一听，小朋友说他喜欢吃什么水果？",
+        "say": "I like apples and grapes.",
+        "options": [
+          "🍎🍇 我喜欢苹果和葡萄",
+          "🍞🥚 我喜欢面包和鸡蛋",
+          "🍜🍚 我喜欢面条和米饭",
+          "🧀🍰 我喜欢奶酪和蛋糕"
+        ],
+        "answer": 0,
+        "explain": "apples 是苹果，grapes 是葡萄。",
+        "skill": "EN4"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "“牛奶”用英语怎么说？",
@@ -147,15 +173,27 @@
         "skill": "EN4"
       },
       {
-        "q": "“胡萝卜”用英语怎么说？",
+        "q": "联动译林 1A Unit 5 & 1B Unit 3：别人说 “I like noodles.”，你也喜欢吃面条时怎么附和？",
         "options": [
-          "carrot",
-          "apple",
-          "bread",
-          "pizza"
+          "Me too!",
+          "Ouch!",
+          "Shh!",
+          "I'm sorry."
         ],
         "answer": 0,
-        "explain": "carrot 是胡萝卜。",
+        "explain": "Me too! 表示“我也是！我也一样喜欢！”。",
+        "skill": "EN4"
+      },
+      {
+        "q": "过生日插蜡烛许愿时吃的甜点英语叫什么？",
+        "options": [
+          "cake（蛋糕）",
+          "rice（米饭）",
+          "water（水）",
+          "egg（鸡蛋）"
+        ],
+        "answer": 0,
+        "explain": "birthday cake 就是美味的生日蛋糕！",
         "skill": "EN4"
       }
     ]
@@ -166,5 +204,7 @@
     "card": "card_en_food",
     "card_name": "美食词霸卡",
     "card_text": "Milk, bread, noodles, fruit——点餐英语张口就来！"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

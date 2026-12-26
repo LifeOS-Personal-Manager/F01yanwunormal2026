@@ -10,31 +10,31 @@
   "skills": [
     "EN2"
   ],
-  "intro": "用英语从 one 数到 ten，完成机甲倒计时发射！",
+  "intro": "拓展联动译林1B U1《Let's count!》：从 one 数到 ten 完成机甲发射倒计时，熟练运用 “How many...?” 问答数量！",
   "learn": [
     {
       "emoji": "1️⃣",
-      "title": "1, 2, 3：one, two, three",
-      "text": "1 是 one，2 是 two，3 是 three。One, two, three, go!",
-      "speak": "one, two, three"
+      "title": "起跑三连拍：one / two / three",
+      "text": "1 是 “one”，2 是 “two”，3 是 “three”。联动体育课口令：“Are you ready? One, two, three. Run!”",
+      "speak": "one, two, three. Are you ready? One, two, three. Run!"
     },
     {
-      "emoji": "4️⃣",
-      "title": "4, 5, 6：four, five, six",
-      "text": "4 是 four，5 是 five，6 是 six。Give me five!",
-      "speak": "four, five, six"
-    },
-    {
-      "emoji": "7️⃣",
-      "title": "7, 8：seven, eight",
-      "text": "7 是 seven，8 是 eight。一周有 seven 天！",
-      "speak": "seven, eight"
+      "emoji": "5️⃣",
+      "title": "击掌好拍档：four / five / six",
+      "text": "4 是 “four”，5 是 “five”，6 是 “six”。胜利击掌喊 “Give me five!”，联动译林歌谣：“Four, five, six. Count the sticks!”",
+      "speak": "four, five, six. Give me five! Count the sticks!"
     },
     {
       "emoji": "🔟",
-      "title": "9, 10：nine, ten",
-      "text": "9 是 nine，10 是 ten。两只小手一共 ten 根手指！",
-      "speak": "nine, ten"
+      "title": "冲刺满十格：seven / eight / nine / ten",
+      "text": "7 是 “seven”，8 是 “eight”，9 是 “nine”，10 是 “ten”！伸出双手数一数：“Let's count! Ten fingers!”",
+      "speak": "seven, eight, nine, ten. Let's count!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme & 开口迁移 · 倒计时火箭歌《Count to Ten》",
+      "text": "拍手读数字歌谣：“One, two, three, four, five! Six, seven, eight, nine, ten! How many stars? Ten stars! Blast off!”",
+      "speak": "One, two, three, four, five! Six, seven, eight, nine, ten! How many stars? Ten stars!"
     }
   ],
   "practice": {
@@ -92,11 +92,37 @@
         "answer": 3,
         "explain": "ten 是数字 10。",
         "skill": "EN2"
+      },
+      {
+        "q": "听一听，录音里问完数量后数出了几颗星星？",
+        "say": "How many stars? Seven stars!",
+        "options": [
+          "7",
+          "4",
+          "9",
+          "10"
+        ],
+        "answer": 0,
+        "explain": "seven 是数字 7。",
+        "skill": "EN2"
+      },
+      {
+        "q": "听一听，录音里读到的数字是？",
+        "say": "nine",
+        "options": [
+          "6",
+          "7",
+          "9",
+          "2"
+        ],
+        "answer": 2,
+        "explain": "nine 是数字 9。",
+        "skill": "EN2"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "“7”用英语怎么说？",
@@ -147,15 +173,27 @@
         "skill": "EN2"
       },
       {
-        "q": "按顺序数：one, two, ___, four",
+        "q": "联动译林 1B Unit 1：想约小伙伴“让我们一起数一数吧！”，英语怎么说？",
         "options": [
-          "three",
-          "five",
-          "six",
-          "ten"
+          "Let's count!",
+          "I'm sorry!",
+          "Put on your coat!",
+          "Good night!"
         ],
         "answer": 0,
-        "explain": "1, 2, 3, 4：one, two, three, four。",
+        "explain": "Let's count! 表示“让我们数一数吧！”。",
+        "skill": "EN2"
+      },
+      {
+        "q": "four + five 等于哪一个英语数字？",
+        "options": [
+          "nine（9）",
+          "seven（7）",
+          "eight（8）",
+          "ten（10）"
+        ],
+        "answer": 0,
+        "explain": "4（four）+ 5（five）= 9（nine）！",
         "skill": "EN2"
       }
     ]
@@ -166,5 +204,7 @@
     "card": "card_numbers_en",
     "card_name": "英语数字卡",
     "card_text": "One to ten 倒计时，机甲全速升空！"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

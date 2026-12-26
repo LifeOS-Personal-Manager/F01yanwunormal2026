@@ -5,9 +5,9 @@
 // 3. 科学 gen-01 提供「同一棵树的四季变化」可交互绘本观察台；
 // 4. 英语启蒙真实课程页内嵌单句示范 + 分短语慢听 + 开口跟读回放卡（麦克风拒绝时自动切换听读自评）。
 
-import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261217p2lit";
-import { speak } from "./speech.js?v=20261217p2lit";
-import { mountInlineFollowRead } from "./sound_check.js?v=20261217p2lit";
+import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261225sla6";
+import { speak } from "./speech.js?v=20261225sla6";
+import { mountInlineFollowRead } from "./sound_check.js?v=20261225sla6";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -695,14 +695,497 @@ export function techSpikeSimWidget(preset = "smart", step = 0) {
   </div>`;
 }
 
-// ---------- 自动匹配课程「学」精讲页可视化教具（严格按当前卡语义匹配，绝不张冠李戴） ----------
+// ---------- 6B. 英语 Unit 8 四季穿衣小衣橱互动台（Put on your coat & 20 词点读换装） ----------
+export function clothesWardrobeWidget(sceneIdx = 0) {
+  const scenes = [
+    {
+      key: "snow",
+      tab: "❄️ 下雪 Cold",
+      say: "Look, Mum! Oh, it's cold. Put on your coat and scarf!",
+      bg: "#eaf4fb",
+      winBg: "#cfe6f7",
+      coatFill: "#f28da8",
+      scarfFill: "#3b8beb",
+      hatFill: "#ffca57",
+      pantsFill: "#365f91",
+      shoeFill: "#8c5332",
+      caption: "Oh, it's cold! 下雪啦：穿上厚外套 coat、毛衣 sweater、围巾 scarf、有沿帽 hat 和雪地靴 boots！",
+      words: [
+        ["a coat", "外套/上衣"],
+        ["a scarf", "围巾"],
+        ["sweater", "毛衣"],
+        ["boots", "靴子"],
+        ["hat", "有沿帽子"],
+      ],
+    },
+    {
+      key: "rain",
+      tab: "🌧️ 下雨 Rainy",
+      say: "It's raining! Put on your raincoat, jeans and boots.",
+      bg: "#edf6f3",
+      winBg: "#cde4e1",
+      coatFill: "#ffd54f",
+      scarfFill: "",
+      hatFill: "#46a6df",
+      pantsFill: "#2f649e",
+      shoeFill: "#e05a47",
+      caption: "It's raining! 下雨出门穿黄雨衣 raincoat、牛仔裤 jeans、袜子 socks、红雨靴 boots 和便帽 cap！",
+      words: [
+        ["raincoat", "雨衣"],
+        ["jeans", "牛仔裤"],
+        ["socks", "袜子"],
+        ["cap", "便帽"],
+        ["pants", "长裤"],
+      ],
+    },
+    {
+      key: "sun",
+      tab: "☀️ 晴热 Hot",
+      say: "It's sunny and hot! Put on your T-shirt, shorts and sandals.",
+      bg: "#fff9e8",
+      winBg: "#ffe9a8",
+      coatFill: "#63c795",
+      scarfFill: "",
+      hatFill: "",
+      pantsFill: "#f5a45d",
+      shoeFill: "#42a8c7",
+      caption: "It's sunny! 夏天穿短袖 T-shirt、短裤 shorts、短裙 skirt、连衣裙 dress 和凉鞋 sandals！",
+      words: [
+        ["T-shirt", "T恤衫"],
+        ["shorts", "短裤"],
+        ["skirt", "短裙子"],
+        ["dress", "连衣裙"],
+        ["sandals", "凉鞋"],
+      ],
+    },
+    {
+      key: "cozy",
+      tab: "🏠 春秋与居家",
+      say: "Put on your jacket and sneakers! At home, put on your slippers.",
+      bg: "#f7f3ea",
+      winBg: "#dfefe2",
+      coatFill: "#7c8ce8",
+      scarfFill: "",
+      hatFill: "",
+      pantsFill: "#4d7068",
+      shoeFill: "#2b9082",
+      caption: "春秋出门穿夹克 jacket、衬衫 shirt、运动网球鞋 sneakers；回家脱外套换拖鞋 slippers！",
+      words: [
+        ["jacket", "夹克衫"],
+        ["shirt", "衬衫"],
+        ["shoes", "鞋子"],
+        ["sneakers", "网球鞋"],
+        ["slippers", "拖鞋"],
+      ],
+    },
+  ];
+  const cur = scenes[sceneIdx] || scenes[0];
+  const weatherArt = cur.key === "snow"
+    ? `<circle cx="48" cy="34" r="3" fill="#fff"/><circle cx="78" cy="24" r="2.6" fill="#fff"/><circle cx="96" cy="48" r="3.2" fill="#fff"/><circle cx="58" cy="60" r="2.4" fill="#fff"/><path d="M30,78 Q68,70 110,78 L110,86 L30,86 Z" fill="#fff"/>`
+    : cur.key === "rain"
+    ? `<line x1="46" y1="22" x2="40" y2="38" stroke="#4a90c2" stroke-width="2.2" stroke-linecap="round"/><line x1="72" y1="20" x2="66" y2="36" stroke="#4a90c2" stroke-width="2.2" stroke-linecap="round"/><line x1="96" y1="26" x2="90" y2="42" stroke="#4a90c2" stroke-width="2.2" stroke-linecap="round"/><line x1="58" y1="48" x2="52" y2="64" stroke="#4a90c2" stroke-width="2.2" stroke-linecap="round"/>`
+    : `<circle cx="72" cy="38" r="15" fill="#ffb838"/>`;
+
+  return `<div class="vis-box" data-clothes-box data-scene="${sceneIdx}">
+    <div class="row spread" style="margin-bottom:4px;gap:6px">
+      <span class="vis-tag">Unit 8 互动衣橱 · 点天气换装，点单词卡听发音</span>
+      <div class="row" style="gap:4px">
+        <a class="chip-btn" href="#/english-quest/battle?cat=clothes">⚔️ 20词对战</a>
+        <a class="chip-btn" href="#/english-quest/talk?world=home&scene=snowcoat">🎭 穿衣对话</a>
+        <a class="chip-btn" href="#/english-quest/phrases?pack=dressing">💬 短语闯关</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 320 126" class="vis-svg" style="max-width:340px">
+      <rect x="6" y="4" width="308" height="118" rx="16" fill="${cur.bg}" stroke="#cfe0d8"/>
+      <rect x="26" y="16" width="88" height="72" rx="8" fill="${cur.winBg}" stroke="#89a8b2" stroke-width="3"/>
+      ${weatherArt}
+      <line x1="70" y1="16" x2="70" y2="88" stroke="#89a8b2" stroke-width="2.4"/>
+      <line x1="26" y1="52" x2="114" y2="52" stroke="#89a8b2" stroke-width="2.4"/>
+      <g transform="translate(208,64)">
+        ${cur.hatFill ? `<ellipse cx="0" cy="-38" rx="24" ry="7" fill="${cur.hatFill}" stroke="#225059" stroke-width="2"/><path d="M-16,-38 Q0,-56 16,-38 Z" fill="${cur.hatFill}" stroke="#225059" stroke-width="2"/>` : ""}
+        <rect x="-20" y="-34" width="40" height="30" rx="14" fill="#fffef5" stroke="#225059" stroke-width="2.2"/>
+        <rect x="-14" y="-28" width="28" height="18" rx="8" fill="#174653"/>
+        <path d="M-8,-19 Q-5,-23 -2,-19 M2,-19 Q5,-23 8,-19" stroke="#aff9e7" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M-24,-2 L24,-2 L28,26 L14,26 L12,10 L10,30 L-10,30 L-12,10 L-14,26 L-28,26 Z" fill="${cur.coatFill}" stroke="#225059" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="0" y1="0" x2="0" y2="28" stroke="#225059" stroke-width="1.6"/>
+        ${cur.scarfFill ? `<rect x="-18" y="-5" width="36" height="9" rx="4.5" fill="${cur.scarfFill}" stroke="#225059" stroke-width="1.8"/><path d="M8,3 L14,20 L5,20 L3,4 Z" fill="${cur.scarfFill}" stroke="#225059" stroke-width="1.8"/>` : ""}
+        <rect x="-12" y="30" width="10" height="16" rx="3" fill="${cur.pantsFill}" stroke="#225059" stroke-width="1.8"/>
+        <rect x="2" y="30" width="10" height="16" rx="3" fill="${cur.pantsFill}" stroke="#225059" stroke-width="1.8"/>
+        <rect x="-15" y="45" width="13" height="8" rx="4" fill="${cur.shoeFill}" stroke="#225059" stroke-width="1.8"/>
+        <rect x="2" y="45" width="13" height="8" rx="4" fill="${cur.shoeFill}" stroke="#225059" stroke-width="1.8"/>
+      </g>
+    </svg>
+    <div class="chips-wrap" style="justify-content:center;margin-top:4px">
+      ${cur.words.map(([en, zh]) => `<button type="button" class="chip-btn" data-say-inline="${esc(en)}">🔊 <b>${esc(en)}</b> ${esc(zh)}</button>`).join("")}
+    </div>
+    <div class="vis-caption">${esc(cur.caption)}</div>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      ${scenes.map((sc, idx) => `<button type="button" class="chip-btn ${idx === sceneIdx ? "on" : ""}" data-pick-clothes="${idx}" data-clothes-say="${esc(sc.say)}">${sc.tab}</button>`).join("")}
+    </div>
+  </div>`;
+}
+
+// ---------- 7B. 社会交际·生活力：儿童财商三罐分配沙盘、取舍防坑天平与情商逆商转换台 ----------
+function fqThreeJarsWidget(planIdx = 0) {
+  const plans = [
+    {
+      tab: "⚖️ 经典 5-4-1 均衡法",
+      save: 5,
+      spend: 4,
+      share: 1,
+      weeksFor30: 6,
+      caption: "每周 10 元零花钱：先存 5 元进储蓄罐（6 周攒够 30 元科普书），4 元日常消费不超支，1 元留作爱心分享！",
+      say: "经典五四一分配法：每周存五元进储蓄罐，四元放消费罐，一元放分享罐，六周就能攒够三十元心愿绘本！",
+    },
+    {
+      tab: "🚀 心愿冲刺 6-3-1 法",
+      save: 6,
+      spend: 3,
+      share: 1,
+      weeksFor30: 5,
+      caption: "想更快实现大心愿：每周主动存 6 元、日常零花节制为 3 元、爱心 1 元，只要 5 周就能提前抱回心愿好书！",
+      say: "心愿冲刺法：每周多存一元进储蓄罐，只要五周就能提前抱回三十元的心愿绘本啦！",
+    },
+    {
+      tab: "❤️ 节日爱心 4-4-2 法",
+      save: 4,
+      spend: 4,
+      share: 2,
+      weeksFor30: 8,
+      caption: "家人生日或校园义卖月：每周留 2 元进分享罐，5 周就能攒 10 元亲手准备生日贺卡或捐助班级图书角！",
+      say: "节日爱心法：每周留两元放进分享罐，给家人准备生日惊喜或捐助爱心图书角，快乐翻倍！",
+    },
+  ];
+  const cur = plans[planIdx] || plans[0];
+  const jars = [
+    { name: "🐷 储蓄罐", sub: "长远梦想", amt: cur.save, color: "#f5b942", bg: "#fff8e1", x: 24 },
+    { name: "🛒 消费罐", sub: "日常需要", amt: cur.spend, color: "#4ab39a", bg: "#eefaf5", x: 124 },
+    { name: "🎁 分享罐", sub: "爱心礼物", amt: cur.share, color: "#e87a64", bg: "#fff2ee", x: 224 },
+  ];
+  const jarsSvg = jars.map((j) => {
+    const coins = Array.from({ length: j.amt }, (_, idx) => {
+      const cy = 92 - idx * 9;
+      return `<ellipse cx="${j.x + 36}" cy="${cy}" rx="20" ry="4.2" fill="${j.color}" stroke="#8a5a10" stroke-width="1.2"/>`;
+    }).join("");
+    return `<g>
+      <rect x="${j.x + 12}" y="18" width="48" height="8" rx="4" fill="#8eb5aa"/>
+      <rect x="${j.x + 6}" y="26" width="60" height="76" rx="12" fill="${j.bg}" stroke="#6c9a8f" stroke-width="2.2"/>
+      ${coins}
+      <text x="${j.x + 36}" y="44" text-anchor="middle" fill="#173e45" font-size="13" font-weight="800">${j.amt} 元</text>
+      <text x="${j.x + 36}" y="117" text-anchor="middle" fill="#173e45" font-size="11.5" font-weight="800">${j.name}</text>
+      <text x="${j.x + 36}" y="130" text-anchor="middle" fill="#5b7870" font-size="10">${j.sub}</text>
+    </g>`;
+  }).join("");
+
+  return `<div class="vis-box" data-fq-jars data-plan="${planIdx}">
+    <div class="row spread" style="margin-bottom:4px;gap:6px">
+      <span class="vis-tag">儿童财商三罐沙盘 · 每周 10 元零花钱模拟（30 元心愿需 ${cur.weeksFor30} 周）</span>
+      <a class="chip-btn" href="#/offline">🐷 去任务页打卡家庭三罐实操 ›</a>
+    </div>
+    <svg viewBox="0 0 320 138" class="vis-svg" style="max-width:348px">
+      ${jarsSvg}
+    </svg>
+    <div class="vis-caption">${esc(cur.caption)}</div>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      ${plans.map((p, idx) => `<button type="button" class="chip-btn ${idx === planIdx ? "on" : ""}" data-fq-plan="${idx}" data-fq-say="${esc(p.say)}">${p.tab}</button>`).join("")}
+    </div>
+  </div>`;
+}
+
+function fqDecisionScaleWidget(caseIdx = 0) {
+  const cases = [
+    {
+      tab: "💼 钱从哪来",
+      leftTitle: "辛勤劳动创造价值",
+      leftSub: "爸妈工作 → 银行存款",
+      rightTitle: "扫码不是免费魔术",
+      rightSub: "每滴一下都扣真钱",
+      badge: "3–5岁价值启蒙",
+      caption: "古人用贝壳铜钱交换，今天手机扫码扣的是爸妈劳动赚来的银行存款，要懂得珍惜与感恩！",
+      say: "手机扫码不是免费变魔术，扣掉的是爸爸妈妈辛勤工作存进银行卡里的真钱。",
+    },
+    {
+      tab: "⚖️ 需要 vs 想要",
+      leftTitle: "★ 需要（优先保）",
+      leftSub: "上学水壶 · 田字格本",
+      rightTitle: "⏳ 想要（冷静单）",
+      rightSub: "第5个玩偶 · 发光贴纸",
+      badge: "6–7岁取舍启蒙",
+      caption: "有限零花钱先买生活学习必不可少的【需要】；一时心动的【想要】先放进“睡一觉心愿单”等一晚！",
+      say: "先保生活学习必需的需要，把一时冲动的想要放进睡一觉心愿单！",
+    },
+    {
+      tab: "🛒 超市算性价比",
+      leftTitle: "✓ 算单价 · 看日期",
+      leftSub: "3盒9元(均3元)喝得完",
+      rightTitle: "✗ 盲目凑单反浪费",
+      rightSub: "为减15元多买80元闲置",
+      badge: "7–9岁精明消费",
+      caption: "看保质期、算单价比性价比、付钱验算找零；用得上吃得完才叫划算，绝不为凑满减乱买闲置品！",
+      say: "货比三家先算单价和保质期，绝不为了凑满减买一堆用不着的东西！",
+    },
+    {
+      tab: "🛡️ 防盲盒与防诈骗",
+      leftTitle: "✓ 投资阅读与技能",
+      leftSub: "好书·实验包·爱心公益",
+      rightTitle: "🚨 赌隐藏款 & 网诈码",
+      rightSub: "索要付款码100%是骗子",
+      badge: "10–12岁风险格局",
+      caption: "不赌低概率隐藏盲盒、不攀比名牌；凡是弹窗“免费领皮肤要家长付款码/验证码”100%是诈骗！",
+      say: "不赌隐藏款盲盒，凡是网上免费送礼索要家长付款码和验证码的，百分百是骗子！",
+    },
+  ];
+  const cur = cases[caseIdx] || cases[0];
+  return `<div class="vis-box" data-fq-scale data-case="${caseIdx}">
+    <div class="row spread" style="margin-bottom:4px">
+      <span class="vis-tag">儿童财商决策天平 · ${esc(cur.badge)}</span>
+      <button type="button" class="chip-btn" data-say-inline="${esc(cur.say)}">🔊 听小云口诀</button>
+    </div>
+    <svg viewBox="0 0 330 116" class="vis-svg" style="max-width:356px">
+      <rect x="10" y="14" width="142" height="68" rx="12" fill="#eefaf3" stroke="#2d8f66" stroke-width="2.2"/>
+      <text x="81" y="40" text-anchor="middle" fill="#165a3e" font-size="12.5" font-weight="800">${esc(cur.leftTitle)}</text>
+      <text x="81" y="62" text-anchor="middle" fill="#3c6e59" font-size="11">${esc(cur.leftSub)}</text>
+      <polygon points="165,86 153,108 177,108" fill="#d48a17"/>
+      <line x1="82" y1="88" x2="248" y2="88" stroke="#173e45" stroke-width="3" stroke-linecap="round"/>
+      <rect x="178" y="18" width="142" height="64" rx="12" fill="#fff4ef" stroke="#d97b66" stroke-width="2"/>
+      <text x="249" y="42" text-anchor="middle" fill="#8f3826" font-size="12.2" font-weight="800">${esc(cur.rightTitle)}</text>
+      <text x="249" y="62" text-anchor="middle" fill="#8a564a" font-size="10.8">${esc(cur.rightSub)}</text>
+    </svg>
+    <div class="vis-caption">${esc(cur.caption)}</div>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      ${cases.map((c, idx) => `<button type="button" class="chip-btn ${idx === caseIdx ? "on" : ""}" data-fq-case="${idx}" data-fq-say="${esc(c.say)}">${c.tab}</button>`).join("")}
+    </div>
+  </div>`;
+}
+
+function eqAqSwitchWidget(mode = "eq", idx = 0) {
+  const eqItems = [
+    {
+      tab: "🕯️ 红区降温呼吸",
+      left: "信号：脸烫拳紧快发火",
+      right: "魔法：闻花吸4秒·吹烛呼4秒",
+      color: "#e0624b",
+      caption: "察觉拳头攥紧、小脸发烫时先喊停！做 3 次“闻花吸气四秒、吹蜡烛呼气四秒”，先把火山降回绿区。",
+      say: "闻花吸气四秒，吹蜡烛呼气四秒，心静下来再用我句式好好说！",
+    },
+    {
+      tab: "📣 魔法“我句式”",
+      left: "不说：你真讨厌都是你害的",
+      right: "改说：我感到…因为…我希望…",
+      color: "#2b8a78",
+      caption: "不贴标签不骂人，用三步公式温和坚定说清感受和请求，对方最愿意配合解决！",
+      say: "我感到有点着急，因为积木被碰倒了，我希望我们一起拼回来好吗？",
+    },
+    {
+      tab: "👟 换双鞋同理心",
+      left: "观察：眉头紧·低头抠手指",
+      right: "温暖：换作是我也会难过，陪陪你",
+      color: "#d48a17",
+      caption: "站在伙伴的鞋子里想一想，不嘲笑窘迫、不说风凉话，递张纸巾陪一陪就是小太阳；遇到越界要求坚定说不！",
+      say: "换双鞋子想一想，好朋友没考好一定很难受，我温和陪陪他吧！",
+    },
+  ];
+  const aqItems = [
+    {
+      tab: "🧠 加上“暂时还没”",
+      left: "泄气话：我太笨了学不会",
+      right: "成长脑：我暂时还没练熟！",
+      color: "#6c5ce7",
+      caption: "大脑像肌肉越练越强！给“我不会”加上“暂时还没”，每次纠错都在帮大脑长出粗壮的新神经连线。",
+      say: "不说我太笨学不会，改说我暂时还没练熟，每次练习大脑都在长出新连线！",
+    },
+    {
+      tab: "🏆 输赢大将风度",
+      left: "冲动：输棋掀桌哭闹悔棋",
+      right: "风度：击掌祝贺 + 找1个改进点",
+      color: "#e06236",
+      caption: "任何比赛都有输赢！赢了不嘲笑，输了大方击掌祝贺对手，再找一招下次改进点，人人都爱和你切磋。",
+      say: "胜不骄败不馁，大方祝贺对手，找出一个下次能改进的小动作！",
+    },
+    {
+      tab: "🪜 切台阶与三问复盘",
+      left: "卡壳：题太难一秒喊妈代做",
+      right: "破局：切3小步·试5分·带卡点问",
+      color: "#1f8f5a",
+      caption: "大怪兽切成三小步，先自试 5 分钟再带具体卡点请教提示；失误对事不对人，三问复盘变升级燃料！",
+      say: "大怪兽切成三小步，自己先试五分钟，再带着具体卡点去请教！",
+    },
+  ];
+  const list = mode === "aq" ? aqItems : eqItems;
+  const cur = list[idx] || list[0];
+  const titleTag = mode === "aq" ? "逆商成长脑转换器 · 点按钮翻转挫败想法" : "情商雷达与沟通练习台 · 点按钮演练高情商表达";
+
+  return `<div class="vis-box" data-eqaq-box data-mode="${mode}" data-idx="${idx}">
+    <div class="row spread" style="margin-bottom:4px">
+      <span class="vis-tag">${titleTag}</span>
+      <button type="button" class="chip-btn" data-say-inline="${esc(cur.say)}">🔊 示范朗读</button>
+    </div>
+    <svg viewBox="0 0 336 96" class="vis-svg" style="max-width:360px">
+      <rect x="6" y="14" width="142" height="68" rx="12" fill="#f5f3ee" stroke="#b6b0a2" stroke-width="1.8"/>
+      <text x="77" y="52" text-anchor="middle" fill="#686358" font-size="11.2" font-weight="700">${esc(cur.left)}</text>
+      <path d="M153,48 L173,48 M167,41 L175,48 L167,55" stroke="${cur.color}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="180" y="10" width="150" height="76" rx="13" fill="#fffdf5" stroke="${cur.color}" stroke-width="2.4"/>
+      <text x="255" y="52" text-anchor="middle" fill="#173e45" font-size="11.6" font-weight="800">${esc(cur.right)}</text>
+    </svg>
+    <div class="vis-caption">${esc(cur.caption)}</div>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      ${list.map((it, i) => `<button type="button" class="chip-btn ${i === idx ? "on" : ""}" data-eqaq-idx="${i}" data-eqaq-say="${esc(it.say)}">${it.tab}</button>`).join("")}
+    </div>
+  </div>`;
+}
+
+// ---------- 7C. 奔赴热爱·篮球特长：双变向·后退运球·侧拉回正过人投篮半场战术沙盘（支持正反向镜像） ----------
+function hoopsComboCourtWidget(stepIdx = 0, mirror = false) {
+  const mx = (x) => (mirror ? 340 - x : x);
+  const steps = mirror
+    ? [
+        {
+          short: "① 双变向",
+          px: 170, py: 146, dx: 170, dy: 84, bx: 182, by: 144,
+          caption: "【反方向 1/6】屈膝降重心，体前双变向“啪—啪”两下膝下快切晃动启动！",
+          say: "第一拍：屈膝压低重心，体前双变向啪啪两下快速晃动启动！",
+        },
+        {
+          short: "② 推进运球",
+          px: 170, py: 112, dx: 170, dy: 84, bx: 184, by: 110,
+          caption: "【反方向 2/6】左手架起护球小盾牌，抬头看防守，稳健向前推进运球！",
+          say: "第二拍：架起护球手，眼睛抬头观察防守，稳健向前推进运球！",
+        },
+        {
+          short: "③ 右手后退",
+          px: 148, py: 134, dx: 168, dy: 92, bx: 136, by: 136,
+          caption: "【反方向 3/6】遇封堵不抱球！换右手稳定连续拍球、左肩护球小碎步往后退拉开空间！",
+          say: "反方向第三拍：换右手稳定拍球小碎步往后退，左右手均衡不偏科！",
+        },
+        {
+          short: "④ 右侧侧拉",
+          px: 106, py: 114, dx: 134, dy: 86, bx: 94, by: 114,
+          caption: "【反方向 4/6】面对防守向右侧大幅横向侧拉，把防守人重心彻底骗向右边！",
+          say: "反方向第四拍：面对防守向右侧横向侧拉，把防守重心吸引到右边！",
+        },
+        {
+          short: "⑤ 回正过人",
+          px: 206, py: 72, dx: 134, dy: 86, bx: 218, by: 70,
+          caption: "【反方向 5/6】趁防守右移瞬间迅速回正体前变向，加速切入左侧空当一步过掉防守！",
+          say: "反方向第五拍：迅速回正变向切入左侧空当过人，稳稳投篮得分！",
+        },
+        {
+          short: "⑥ 投篮命中",
+          px: 192, py: 44, dx: 138, dy: 84, bx: 170, by: 22, shot: true,
+          caption: "【反方向 6/6】杀到篮下收球抬头瞄准篮板小方框，手腕柔和拨球空心/打板入筐！左右开弓达成！",
+          say: "第六拍：靠近篮筐收球瞄准篮板小方框稳稳投篮命中！正反两个方向全部打通！",
+        },
+      ]
+    : [
+        {
+          short: "① 双变向",
+          px: 170, py: 146, dx: 170, dy: 84, bx: 158, by: 144,
+          caption: "【正方向 1/6】屈膝降重心，体前双变向“啪—啪”两下膝下快切晃动启动！",
+          say: "第一拍：屈膝压低重心，体前双变向啪啪两下快速晃动启动！",
+        },
+        {
+          short: "② 推进运球",
+          px: 170, py: 112, dx: 170, dy: 84, bx: 156, by: 110,
+          caption: "【正方向 2/6】右手架起护球小盾牌，抬头看防守，稳健向前推进运球！",
+          say: "第二拍：架起护球手，眼睛抬头观察防守，稳健向前推进运球！",
+        },
+        {
+          short: "③ 左手后退",
+          px: 148, py: 134, dx: 168, dy: 92, bx: 136, by: 136,
+          caption: "【正方向 3/6】遇防守逼近不抱死球！用左手稳定拍球、右肩微侧小碎步往后退拉开空间！",
+          say: "第三拍：遇防守贴近不抱死球，用左手稳定拍球小碎步往后退，拉开突破空间！",
+        },
+        {
+          short: "④ 左侧侧拉",
+          px: 106, py: 114, dx: 134, dy: 86, bx: 94, by: 114,
+          caption: "【正方向 4/6】面对防守向左侧横向侧拉一步，用肩膀和脚步把防守重心骗向左边！",
+          say: "第四拍：面对防守向左侧横向侧拉一步，把防守人的重心彻底吸引到左边！",
+        },
+        {
+          short: "⑤ 回正过人",
+          px: 206, py: 72, dx: 134, dy: 86, bx: 218, by: 70,
+          caption: "【正方向 5/6】趁防守左移瞬间迅速回正体前变向，压低肩膀加速切入右侧空当甩开防守！",
+          say: "第五拍：趁防守左移瞬间迅速回正体前变向，加速切入空当甩开防守！",
+        },
+        {
+          short: "⑥ 投篮&反向",
+          px: 192, py: 44, dx: 138, dy: 84, bx: 170, by: 22, shot: true,
+          caption: "【正方向 6/6】收球瞄准篮板小方框稳稳投篮得分！点下方「🔄 切换反方向再来一次」练镜像连招！",
+          say: "第六拍：靠近篮筐收球瞄准篮板小方框稳稳投篮命中！接着点反方向镜像再来一次！",
+        },
+      ];
+
+  const cur = steps[stepIdx] || steps[0];
+  const px = mx(cur.px), py = cur.py;
+  const dx = mx(cur.dx), dy = cur.dy;
+  const bx = mx(cur.bx), by = cur.by;
+  const trailPts = [
+    [mx(170), 146],
+    [mx(170), 112],
+    [mx(148), 134],
+    [mx(106), 114],
+    [mx(206), 72],
+    [mx(192), 44],
+  ].slice(0, stepIdx + 1).map(([x, y]) => `${x},${y}`).join(" ");
+
+  return `<div class="vis-box" data-hoops-court data-step="${stepIdx}" data-mirror="${mirror ? "1" : "0"}">
+    <div class="row spread" style="margin-bottom:4px;gap:6px">
+      <span class="vis-tag">🏀 今日连招战术板 · ${mirror ? "反方向镜像（右手后退·右侧拉）" : "正方向（左手后退·左侧拉）"}</span>
+      <div class="row" style="gap:6px">
+        <button type="button" class="chip-btn" data-hoops-mirror>${mirror ? "🔄 切回正方向（左手后退）" : "🔄 反方向再来一次（右手后退）"}</button>
+        <button type="button" class="chip-btn on" data-hoops-next>▶ 下一拍（${stepIdx + 1}/6）</button>
+      </div>
+    </div>
+    <svg viewBox="0 0 340 166" class="vis-svg" style="max-width:368px">
+      <rect x="6" y="4" width="328" height="158" rx="14" fill="#fdf3e1" stroke="#d9a66c" stroke-width="2"/>
+      <rect x="126" y="6" width="88" height="68" fill="#fbe4c2" stroke="#d48a3b" stroke-width="1.6"/>
+      <path d="M36,6 L36,48 A136,116 0 0,0 304,48 L304,6" fill="none" stroke="#d48a3b" stroke-width="1.8"/>
+      <circle cx="170" cy="74" r="24" fill="none" stroke="#d48a3b" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="150" y1="12" x2="190" y2="12" stroke="#173e45" stroke-width="3" stroke-linecap="round"/>
+      <rect x="163" y="8" width="14" height="6" fill="none" stroke="#e05a47" stroke-width="1.5"/>
+      <circle cx="170" cy="21" r="7.5" fill="none" stroke="#e05a47" stroke-width="2.4"/>
+      ${stepIdx > 0 ? `<polyline points="${trailPts}" fill="none" stroke="#1f8f5a" stroke-width="2.6" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+      ${cur.shot ? `<path d="M${px},${py - 6} Q${(px + 170) / 2},10 170,21" fill="none" stroke="#e06236" stroke-width="2.6" stroke-dasharray="3 3"/>` : ""}
+      ${stepIdx === 0 ? `<path d="M154,148 L186,142 L156,136" fill="none" stroke="#e06236" stroke-width="2.4" stroke-linecap="round"/>` : ""}
+      <g transform="translate(${dx},${dy})">
+        <circle cx="0" cy="0" r="11" fill="#6b7c85" stroke="#fff" stroke-width="2"/>
+        <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">防</text>
+      </g>
+      <g transform="translate(${px},${py})">
+        <circle cx="0" cy="0" r="12" fill="#2374c7" stroke="#fff" stroke-width="2.2"/>
+        <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">我</text>
+      </g>
+      <circle cx="${bx}" cy="${by}" r="6.5" fill="#e06236" stroke="#7a2e12" stroke-width="1.5"/>
+    </svg>
+    <div class="vis-caption">${esc(cur.caption)}</div>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      ${steps.map((st, idx) => `<button type="button" class="chip-btn ${idx === stepIdx ? "on" : ""}" data-hoops-step="${idx}" data-hoops-say="${esc(st.say)}">${st.short}</button>`).join("")}
+    </div>
+  </div>`;
+}
+
+// ---------- 自动匹配课程「学」精讲页可视化教具（严格按当前卡语义匹配，绝不张冠李戴；全通识非英语课同步挂载随阶 CLIL 双语角） ----------
 export function renderLessonVisual(lesson, cardIndex = 0) {
+  const core = _renderCoreLessonVisual(lesson, cardIndex);
+  if (lesson && lesson.sector === "literacy" && lesson.subject !== "英语启蒙") {
+    return `${core}${clilBilingualCapsuleWidget(lesson)}`;
+  }
+  return core;
+}
+
+function _renderCoreLessonVisual(lesson, cardIndex = 0) {
   const c = lesson.learn[cardIndex] || {};
   const cardOnlyText = `${c.title || ""} ${c.text || ""}`;
   const fullContextText = `${lesson.title || ""} ${cardOnlyText}`;
   const sub = lesson.subject || "";
 
   if (sub === "音乐") return rainbowPianoWidget();
+
+  // 奔赴热爱·篮球特长：今日实战连招 hoops-01 半场动态战术板
+  if (lesson.id === "hoops-01") {
+    const stepByCard = [0, 2, 4, 3];
+    return hoopsComboCourtWidget(stepByCard[cardIndex] ?? 0, cardIndex === 3);
+  }
 
   // 解构世界·科技特长（结构受力台 / 齿轮传动台 / SPIKE 积木与智能车仿真台）
   if (lesson.sector === "tech") {
@@ -717,6 +1200,25 @@ export function renderLessonVisual(lesson, cardIndex = 0) {
     }
     const useSquare = ["tech-02", "tech-03", "tech-06", "tech-07", "tech-08", "tech-09"].includes(lesson.id);
     return techSpikeSimWidget(useSquare ? "square" : "smart", 0);
+  }
+
+  // 社会交际·生活力：儿童财商三罐沙盘/取舍天平 + 情商雷达与逆商成长脑转换台
+  if (lesson.sector === "social") {
+    if (lesson.group === "儿童财商") {
+      if (["soc-fq-04", "soc-fq-06", "soc-fq-07"].includes(lesson.id)) {
+        return fqThreeJarsWidget(cardIndex % 3);
+      }
+      const scaleMap = { "soc-fq-01": 0, "soc-fq-02": 1, "soc-fq-03": 1, "soc-fq-05": 2, "soc-fq-08": 3 };
+      return fqDecisionScaleWidget(scaleMap[lesson.id] ?? (cardIndex % 4));
+    }
+    if (lesson.group === "情商管理") {
+      const eqIdx = lesson.id === "soc-eq-01" ? 0 : lesson.id === "soc-eq-02" ? 1 : 2;
+      return eqAqSwitchWidget("eq", eqIdx);
+    }
+    if (lesson.group === "逆商抗挫") {
+      const aqIdx = lesson.id === "soc-aq-01" ? 0 : lesson.id === "soc-aq-02" ? 1 : 2;
+      return eqAqSwitchWidget("aq", aqIdx);
+    }
   }
 
   // 凑十法示范课 pro-01：逐卡精准对齐图、文、语音与算式
@@ -820,14 +1322,31 @@ export function renderLessonVisual(lesson, cardIndex = 0) {
     return tianzigeWidget(extractChineseChars(c.title || lesson.title, c.text || ""));
   }
 
-  // 英语启蒙：提供真实课程内的一句示范 + 分短语重听 + 开口跟读卡
+  // 英语启蒙：按六阶科学习得主逻辑自动挂载专属互动台（第2阶四线三格字母形音台、第3阶自然拼读三段滑块台、第4阶可视化音标口型清浊台、第5阶译林五拍点读台）+ 开口录音跟读卡
   if (sub === "英语启蒙") {
     const quotes = [...String(c.text || "").matchAll(/[“"]([^”"A-Za-z]*[A-Za-z][^”"]*)[”"]/g)].map((m) => m[1].trim());
     const primaryTarget = (c.speak && /[A-Za-z]/.test(c.speak)) ? c.speak : (quotes[0] || "");
-    if (primaryTarget) {
-      return `<div data-inline-follow-box
-        data-fr-target="${esc(primaryTarget)}"
-        data-fr-quotes="${esc(JSON.stringify(quotes.slice(0, 4)))}"></div>`;
+    const followHtml = primaryTarget
+      ? `<div data-inline-follow-box
+          data-fr-target="${esc(primaryTarget)}"
+          data-fr-quotes="${esc(JSON.stringify(quotes.slice(0, 5)))}"></div>`
+      : "";
+    const slaLabHtml = ALPHABET_LAB_DATA[lesson.id]
+      ? alphabetFourLineWidget(lesson)
+      : PHONICS_LAB_DATA[lesson.id]
+        ? phonicsBlenderWidget(lesson)
+        : IPA_LAB_DATA[lesson.id]
+          ? ipaCalibrationLabWidget(lesson)
+          : "";
+    const yilinStageHtml = YILIN_UNIT_META[lesson.id]
+      ? yilinRhythmStageWidget(lesson, cardIndex, primaryTarget)
+      : "";
+    if (lesson.id === "pro-31") {
+      const defaultScene = [0, 1, 2, 3, 0][cardIndex] ?? 0;
+      return `${yilinStageHtml}${clothesWardrobeWidget(defaultScene)}${followHtml}`;
+    }
+    if (slaLabHtml || yilinStageHtml || followHtml) {
+      return `${slaLabHtml}${yilinStageHtml}${followHtml}`;
     }
   }
 
@@ -956,6 +1475,105 @@ export function bindVisualInteractions(root) {
     });
   }
 
+  // 3B. 英语 Unit 8 四季穿衣小衣橱换装交互
+  const clothesBox = root.querySelector("[data-clothes-box]");
+  if (clothesBox) {
+    clothesBox.querySelectorAll("[data-pick-clothes]").forEach((btn) => {
+      btn.onclick = () => {
+        const sIdx = +btn.dataset.pickClothes;
+        const sayText = btn.dataset.clothesSay || "";
+        clothesBox.outerHTML = clothesWardrobeWidget(sIdx);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (sayText) speak(sayText);
+      };
+    });
+  }
+
+  // 3C. 社会交际·生活力：儿童财商三罐沙盘、决策天平与情商逆商转换台交互
+  const jarsBox = root.querySelector("[data-fq-jars]");
+  if (jarsBox) {
+    jarsBox.querySelectorAll("[data-fq-plan]").forEach((btn) => {
+      btn.onclick = () => {
+        const pIdx = +btn.dataset.fqPlan;
+        const sayText = btn.dataset.fqSay || "";
+        jarsBox.outerHTML = fqThreeJarsWidget(pIdx);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (sayText) speak(sayText);
+      };
+    });
+  }
+
+  const scaleBox = root.querySelector("[data-fq-scale]");
+  if (scaleBox) {
+    scaleBox.querySelectorAll("[data-fq-case]").forEach((btn) => {
+      btn.onclick = () => {
+        const cIdx = +btn.dataset.fqCase;
+        const sayText = btn.dataset.fqSay || "";
+        scaleBox.outerHTML = fqDecisionScaleWidget(cIdx);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (sayText) speak(sayText);
+      };
+    });
+  }
+
+  const eqaqBox = root.querySelector("[data-eqaq-box]");
+  if (eqaqBox) {
+    const mode = eqaqBox.dataset.mode || "eq";
+    eqaqBox.querySelectorAll("[data-eqaq-idx]").forEach((btn) => {
+      btn.onclick = () => {
+        const nIdx = +btn.dataset.eqaqIdx;
+        const sayText = btn.dataset.eqaqSay || "";
+        eqaqBox.outerHTML = eqAqSwitchWidget(mode, nIdx);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (sayText) speak(sayText);
+      };
+    });
+  }
+
+  // 3D. 奔赴热爱·篮球特长：半场六拍连招与正反向镜像切换交互
+  const hoopsBox = root.querySelector("[data-hoops-court]");
+  if (hoopsBox) {
+    const curStep = +hoopsBox.dataset.step || 0;
+    const isMirror = hoopsBox.dataset.mirror === "1";
+    hoopsBox.querySelectorAll("[data-hoops-step]").forEach((btn) => {
+      btn.onclick = () => {
+        const nextIdx = +btn.dataset.hoopsStep;
+        const sayText = btn.dataset.hoopsSay || "";
+        hoopsBox.outerHTML = hoopsComboCourtWidget(nextIdx, isMirror);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        if (sayText) speak(sayText);
+      };
+    });
+    const nextBtn = hoopsBox.querySelector("[data-hoops-next]");
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        const nextIdx = (curStep + 1) % 6;
+        hoopsBox.outerHTML = hoopsComboCourtWidget(nextIdx, isMirror);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        const activeBtn = root.querySelector(`[data-hoops-step="${nextIdx}"]`);
+        if (activeBtn && activeBtn.dataset.hoopsSay) speak(activeBtn.dataset.hoopsSay);
+      };
+    }
+    const mirrorBtn = hoopsBox.querySelector("[data-hoops-mirror]");
+    if (mirrorBtn) {
+      mirrorBtn.onclick = () => {
+        const nextMirror = !isMirror;
+        hoopsBox.outerHTML = hoopsComboCourtWidget(0, nextMirror);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+        speak(nextMirror
+          ? "切换到反方向镜像连招：双变向启动，右手拍球往后退，右侧侧拉，回正变向过人投篮！"
+          : "切换到正方向连招：双变向启动，左手拍球往后退，左侧侧拉，回正变向过人投篮！");
+      };
+    }
+  }
+
   // 4. 英语真实课程内嵌跟读卡
   const followBox = root.querySelector("[data-inline-follow-box]");
   if (followBox) {
@@ -1005,9 +1623,37 @@ export function bindVisualInteractions(root) {
     };
   }
 
+  const beatChantBtn = root.querySelector("[data-yilin-beat-chant]");
+  if (beatChantBtn) {
+    beatChantBtn.onclick = () => {
+      const chantLine = beatChantBtn.dataset.yilinBeatChant || "";
+      [true, false, true, false].forEach((strong, step) => {
+        setTimeout(() => { if (root.isConnected) void playDrumBeat(strong); }, step * 360);
+      });
+      if (chantLine) {
+        setTimeout(() => { if (root.isConnected) speak(chantLine); }, 720);
+      }
+    };
+  }
+
   root.querySelectorAll("[data-say-inline]").forEach((btn) => {
     btn.onclick = () => speak(btn.dataset.sayInline);
   });
+
+  const clilBox = root.querySelector("[data-clil-capsule]");
+  if (clilBox) {
+    const lid = clilBox.dataset.lessonId || "";
+    const sub = clilBox.dataset.subject || "";
+    const enStage = Number(clilBox.dataset.enStage) || 1;
+    clilBox.querySelectorAll("[data-clil-tier]").forEach((btn) => {
+      btn.onclick = () => {
+        const nextTier = btn.dataset.clilTier;
+        clilBox.outerHTML = clilBilingualCapsuleWidget({ id: lid, subject: sub, english_current_stage: enStage }, nextTier);
+        bindVisualInteractions(root);
+        void playSfx("ok");
+      };
+    });
+  }
 
   root.querySelectorAll("[data-set-clock]").forEach((btn) => {
     btn.onclick = () => {
@@ -1126,21 +1772,22 @@ export function renderStarRouteMap(list, sectorColor, isParent, gameNameMap, ext
       const isBoss = i === list.length - 1 && list.length >= 3;
       const pos = offsets[i % offsets.length];
       const starStr = "★".repeat(l.stars) + "☆".repeat(3 - l.stars);
-      const tag = isBoss ? "👑 章节收官关" : `第 ${i + 1} 关 · ${gameNameMap[l.game] || "互动练习"}`;
+      const tag = isBoss ? "👑 星区收官站" : `第 ${i + 1} 站 · ${gameNameMap[l.game] || "互动探索"}`;
       const stageTag = l.stage ? `<span class="stage-pill ${l.stage === "G1B" ? "g1b" : ""}">${esc(l.stage)}</span>` : "";
-      const gradTag = l.graduated ? `<span class="grad-pill">🎓 已毕业</span>` : "";
+      const vidTag = l.has_video ? `<span class="chip" style="background:#fff3da;color:#8a4f06">🎬 影像</span>` : "";
+      const gradTag = l.graduated ? `<span class="grad-pill">🌟 已点亮星标</span>` : "";
       const lockHint = (!open && l.prereq && l.prereq.length)
         ? `掌握前置能力（${l.prereq.join("、")}）或升入 ${l.stage_name || l.stage} 解锁`
-        : "学完上一课后开启";
+        : "通关上一站后开启";
       const inner = `
         <div class="snode-orb ${l.stars > 0 ? "cleared" : ""} ${isCurrent ? "current" : ""} ${!open ? "locked" : ""}">
-          <span class="snode-num">${!open ? "🔒" : l.graduated ? "🎓" : isBoss ? "👑" : i + 1}</span>
+          <span class="snode-num">${!open ? "🔒" : l.graduated ? "🌟" : isBoss ? "👑" : i + 1}</span>
           ${open ? `<span class="snode-stars">${starStr}</span>` : ""}
         </div>
         <div class="snode-card ${isCurrent ? "current" : ""}">
-          <div class="snode-meta">${stageTag}${gradTag}<span>${esc(tag)}</span>${isCurrent && !isParent ? ` <b class="snode-now">今天可学</b>` : ""}</div>
+          <div class="snode-meta">${stageTag}${vidTag}${gradTag}<span>${esc(tag)}</span>${isCurrent && !isParent ? ` <b class="snode-now">今日航标</b>` : ""}</div>
           <div class="snode-title">${esc(l.title)}</div>
-          <div class="snode-desc">${esc(open ? (l.graduated ? "已毕业（可自愿重玩，不计任务）" : l.intro) : lockHint)}</div>
+          <div class="snode-desc">${esc(open ? (l.graduated ? "已点亮星标（可自由巡航重玩，不计任务）" : l.intro) : lockHint)}</div>
         </div>`;
       return `<div class="snode-row pos-${pos}">
         ${i > 0 ? `<div class="snode-link ${open ? "lit" : ""}"></div>` : ""}
@@ -1152,37 +1799,143 @@ export function renderStarRouteMap(list, sectorColor, isParent, gameNameMap, ext
   </div>`;
 }
 
-// ---------- 9. 机库：荣誉成就勋章墙 ----------
-export function renderAchievementBadges(st, totalPartsOwned, totalCardsOwned) {
+// ---------- 9. 机库：十二枚星航荣誉成就勋章墙 + 星航补给舱 + 统一积分晋升宪章 ----------
+export function renderAchievementBadges(st, totalPartsOwned, totalCardsOwned, supplies = []) {
   const lv = st.level || 1;
   const energy = st.energy || 0;
   const streak = st.streak_days || 0;
   const gradCount = st.graduated_lessons || 0;
+  const podByBadge = Object.fromEntries(
+    (supplies || []).filter((p) => p.badge_id).map((p) => [p.badge_id, p])
+  );
   const badges = [
-    { icon: "🌟", name: "第一颗星", desc: "完成第 1 节课程", ok: totalCardsOwned >= 1 },
-    { icon: "🎓", name: "首课毕业", desc: "第 1 节课达成三星掌握毕业", ok: gradCount >= 1 },
-    { icon: "🔥", name: "三天同行", desc: "连续学习满 3 天", ok: streak >= 3 },
-    { icon: "⚡", name: "百能收集", desc: "累计获得 100 点能量", ok: energy >= 100 },
-    { icon: "🔩", name: "小小改装师", desc: "收集满 5 个机甲零件", ok: totalPartsOwned >= 5 },
-    { icon: "🛡️", name: "强化形态", desc: "机甲升至 LV.3 强化形态", ok: lv >= 3 },
-    { icon: "🃏", name: "十卡收藏家", desc: "点亮 10 张知识卡", ok: totalCardsOwned >= 10 },
-    { icon: "📚", name: "十课荣休", desc: "累计 10 节课达成掌握毕业", ok: gradCount >= 10 },
-    { icon: "👑", name: "终极形态", desc: "机甲进化至 LV.5 终极形态", ok: lv >= 5 },
+    { id: "first_star", icon: "🚀", name: "初航点亮", desc: "完成第 1 站星际探索", ok: totalCardsOwned >= 1 },
+    { id: "first_beacon", icon: "🌟", name: "首枚星标", desc: "第 1 个探索站达成三星点亮星标", ok: gradCount >= 1 },
+    { id: "streak_3", icon: "🛸", name: "三日巡航", desc: "连续探索满 3 天", ok: streak >= 3 },
+    { id: "energy_100", icon: "⚡", name: "百能聚变", desc: "累计获得 100 点星核能量", ok: energy >= 100 },
+    { id: "parts_5", icon: "🔩", name: "新锐改装师", desc: "收集满 5 个机甲零件", ok: totalPartsOwned >= 5 },
+    { id: "lv_3", icon: "🛡️", name: "火星开拓者", desc: "达标 LV.3 火星开拓形态", ok: lv >= 3 },
+    { id: "cards_10", icon: "🃏", name: "十卡收藏家", desc: "收集点亮 10 张星际知识卡", ok: totalCardsOwned >= 10 },
+    { id: "lv_5", icon: "🪐", name: "木星飞翼官", desc: "达标 LV.5 木星光环形态", ok: lv >= 5 },
+    { id: "beacon_10", icon: "✨", name: "十星领航官", desc: "累计 10 个探索站达成点亮星标", ok: gradCount >= 10 },
+    { id: "lv_6", icon: "💠", name: "土星破冰者", desc: "达标 LV.6 土星冰晶形态（26零件）", ok: lv >= 6 },
+    { id: "lv_8", icon: "🔱", name: "深空远征军", desc: "达标 LV.8 海王深空形态（48零件）", ok: lv >= 8 },
+    { id: "lv_10", icon: "👑", name: "银河总舰长", desc: "达标 LV.10 银河母舰·传奇形态", ok: lv >= 10 },
   ];
   const unlockedCount = badges.filter((b) => b.ok).length;
   return `<div class="panel">
     <div class="row spread">
-      <h2>荣誉勋章册</h2>
-      <span class="chip">已点亮 ${unlockedCount} / ${badges.length} 枚 · 🎓 已毕业 ${gradCount} 课</span>
+      <div>
+        <h2 style="margin-bottom:2px">🏅 星航荣誉勋章册（12 枚远征里程碑）</h2>
+        <div class="muted" style="font-size:13.5px">每解锁一枚荣誉勋章，均可亲手拆开对应悬赏补给箱领取星核能量 ⚡</div>
+      </div>
+      <span class="chip">已解锁 ${unlockedCount} / ${badges.length} 枚 · 🌟 已点亮 ${gradCount} 星标</span>
     </div>
-    <div class="badge-grid">${badges.map((b) => `
-      <div class="badge-item ${b.ok ? "on" : "off"}">
+    <div class="badge-grid" style="margin-top:12px">${badges.map((b) => {
+      const pod = podByBadge[b.id];
+      let actionHtml = "";
+      if (pod) {
+        if (pod.state === "claimable") {
+          actionHtml = `<button type="button" class="btn small orange" data-claim-pod="${esc(pod.key)}" style="margin-top:8px;min-height:36px;padding:4px 12px;font-size:13px">🎁 领 +${pod.energy}⚡</button>`;
+        } else if (pod.state === "claimed") {
+          actionHtml = `<div class="muted" style="font-size:12px;margin-top:6px;color:var(--good);font-weight:700">✓ 已领 +${pod.energy}⚡</div>`;
+        } else {
+          actionHtml = `<div class="muted" style="font-size:12px;margin-top:6px">悬赏 +${pod.energy}⚡（${esc(pod.progress)}）</div>`;
+        }
+      }
+      return `<div class="badge-item ${b.ok ? "on" : "off"}">
         <div class="badge-medal">${b.icon}</div>
         <div class="badge-name">${esc(b.name)}</div>
         <div class="muted" style="font-size:12.5px">${esc(b.desc)}</div>
-      </div>`).join("")}
+        ${actionHtml}
+      </div>`;
+    }).join("")}
     </div>
   </div>`;
+}
+
+export function renderSupplyPodsPanel(supplies = []) {
+  const dailyPods = supplies.filter((p) => p.category === "daily");
+  const badgePods = supplies.filter((p) => p.category === "badge");
+  const claimable = supplies.filter((p) => p.state === "claimable");
+  const claimableSum = claimable.reduce((acc, p) => acc + (Number(p.energy) || 0), 0);
+
+  const renderPodCard = (p) => `
+    <div class="supply-pod ${esc(p.state)}">
+      <div>
+        <div class="row spread">
+          <span style="font-size:26px">${p.icon}</span>
+          <span class="supply-energy-tag">⚡ +${p.energy}</span>
+        </div>
+        <div style="font-weight:800;font-size:16.5px;color:#0f3358;margin-top:6px">${esc(p.title)}</div>
+        <div class="muted" style="font-size:13.5px;margin-top:3px">${esc(p.desc)}</div>
+      </div>
+      <div class="row spread" style="margin-top:4px">
+        <span class="muted" style="font-size:12.5px;font-weight:700">${esc(p.progress)}</span>
+        ${p.state === "claimable"
+          ? `<button type="button" class="btn small orange" data-claim-pod="${esc(p.key)}" style="min-height:38px;padding:6px 14px;font-size:14px">🎁 拆开补给箱</button>`
+          : p.state === "claimed"
+            ? `<span class="chip" style="background:#dff4e8;color:#0e5a36;border-color:#9fd8b8">✓ 已拆箱入库</span>`
+            : `<span class="chip">🔒 进行中</span>`}
+      </div>
+    </div>`;
+
+  return `<section class="panel">
+    <div class="row spread">
+      <div>
+        <h2 style="margin-bottom:2px">🎁 星航补给舱 · 统一积分领取中心</h2>
+        <div class="muted" style="font-size:14px">达成每日巡航任务或点亮里程碑勋章后，在这里亲手拆开太空补给箱，领取星核能量注入机甲反应堆！</div>
+      </div>
+      ${claimable.length > 0
+        ? `<button type="button" class="btn orange" data-claim-pod="ALL">✨ 一键拆开全部 ${claimable.length} 箱（+${claimableSum}⚡）</button>`
+        : `<span class="chip">当前已全部领完 ✓</span>`}
+    </div>
+
+    <h3 style="margin-top:14px">☀️ 每日巡航四连补给箱（每天 00:00 刷新）</h3>
+    <div class="supply-grid">${dailyPods.map(renderPodCard).join("")}</div>
+
+    <h3 style="margin-top:18px">🏆 远征里程碑与勋章悬赏箱（永久累计 · 共 ${badgePods.length} 箱）</h3>
+    <div class="supply-grid">${badgePods.map(renderPodCard).join("")}</div>
+  </section>`;
+}
+
+export function renderPointRulesCharter(pointRules = [], chapters = [], st = {}) {
+  const curLv = st.level || 1;
+  return `<section class="panel">
+    <div class="row spread">
+      <div>
+        <h2 style="margin-bottom:2px">📜 星航能量（积分）统一获取与十章双轨升级宪章</h2>
+        <div class="muted" style="font-size:14px">全基地所有探索站、训练营、地球现实任务与补给箱均按统一标准产出星核能量 ⚡，与机甲零件 🔩 共同驱动十章深空进化！</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:12px">一、六大星核能量 ⚡ 统一产出与领取标准</h3>
+    <div class="rules-charter-grid">
+      ${pointRules.map((r) => `<div class="rule-charter-card">
+        <div><b>${r.icon} ${esc(r.title)}</b></div>
+        <span class="rule-highlight">${esc(r.rule)}</span>
+        <div class="muted" style="font-size:13.5px">${esc(r.detail)}</div>
+      </div>`).join("")}
+    </div>
+
+    <h3 style="margin-top:18px">二、LV.1～LV.10「太阳系 → 深空银河」双轨晋升路线表（零件 🔩 + 能量 ⚡ 双达标点火）</h3>
+    <div class="table-wrap" style="margin-top:8px">
+      <table>
+        <tr><th>等级与形态</th><th>远征星球坐标</th><th>双轨晋升门槛</th><th>解锁机甲武装</th><th>当前状态</th></tr>
+        ${chapters.map((ch) => `<tr>
+          <td><b>LV.${ch.level} ${esc(ch.form)}</b></td>
+          <td>${ch.icon} ${esc(ch.planet)}</td>
+          <td>🔩 <b>${ch.req_parts}</b> 零件　+　⚡ <b>${ch.req_energy}</b> 能量</td>
+          <td>${esc(ch.gear)}</td>
+          <td>${ch.ignited
+            ? `<span class="state-pill st-mastered">🔥 已点火解锁</span>`
+            : ch.level <= curLv
+              ? `<span class="state-pill st-graduated">⚡ 待点火跃迁</span>`
+              : `<span class="state-pill">🔒 远征目标</span>`}</td>
+        </tr>`).join("")}
+      </table>
+    </div>
+  </section>`;
 }
 
 // ---------- 10. 家长学习报告：五维探索模块能力雷达图（五模块口径，零数据不臆断） ----------
@@ -1193,7 +1946,7 @@ export function renderParentRadarSVG(d) {
   if (!totalQuestions) {
     return `<div class="radar-wrap">
       <div class="radar-title">尚无历史答题样本</div>
-      <p class="muted" style="margin-top:4px">孩子完成任意一节课程练习后，这里会按五大探索模块的真实题量与正确率展示五维能力概况（零数据不做能力推断）。</p>
+      <p class="muted" style="margin-top:4px">完成任意一站星际探索后，这里会按五大探索星区的真实题量与正确率展示五维能力概况（零数据不做能力推断）。</p>
     </div>`;
   }
 
@@ -1201,7 +1954,7 @@ export function renderParentRadarSVG(d) {
     { key: "literacy", label: "通识素质" },
     { key: "tech", label: "科技特长" },
     { key: "hoops", label: "篮球特长" },
-    { key: "social", label: "社会交际" },
+    { key: "social", label: "社交·生活力" },
     { key: "family", label: "家庭探险" },
   ];
 
@@ -1306,7 +2059,7 @@ export function renderTechRoadmapPanel(tab = "sop", isOpen = false, originQuery 
     bodyHtml = `
       <div class="table-wrap" style="margin-top:10px">
         <table>
-          <tr><th>学年与月份</th><th>月度核心主题</th><th>周中：线上理论课（点标题直达）</th><th>周末：线下实体搭建与编程实践内容</th></tr>
+          <tr><th>学年与月份</th><th>月度核心主题</th><th>周中：星航线上探索站（点标题直达）</th><th>周末：线下实体搭建与编程实践内容</th></tr>
           ${rows.map(([period, theme, lid, ltitle, prac]) => `<tr>
             <td><b>${esc(period)}</b></td>
             <td>${esc(theme)}</td>
@@ -1349,4 +2102,879 @@ export function renderTechRoadmapPanel(tab = "sop", isOpen = false, originQuery 
       ${bodyHtml}
     </div>
   </details>`;
+}
+
+// ---------- 12. 社会交际·生活力：3–12 岁儿童财商生长发育阶梯与情商·逆商家庭演练手册 ----------
+export function renderSocialRoadmapPanel(tab = "fq", isOpen = false, originQuery = "") {
+  const tabs = [
+    ["fq", "💰 3–12岁儿童财商生长发育八阶地图"],
+    ["practice", "🏡 家庭零花钱契约 & 情商逆商周陪练法"],
+    ["matrix", "🌱 四大生活力主题全景（21 课直达）"],
+  ];
+
+  let bodyHtml = "";
+  if (tab === "fq") {
+    const fqRows = [
+      ["3–5岁 · 学前 K", "价值认知萌芽期（破除扫码免费错觉）", "soc-fq-01", "soc-fq-01 钱从哪里来：交换与父母劳动", "认识纸币硬币面额；采访爸妈工作帮谁解决问题；明白扫码扣的是劳动存款"],
+      ["4–6岁 · 学前 K", "前额叶自控力敏感期（对抗即时哭闹）", "soc-fq-02", "soc-fq-02 棉花糖的魔法：延迟满足", "商场计划外玩具先拍照记入“24小时冷静心愿单”；画10格心愿进度条攒小目标"],
+      ["6–7岁 · 一年级上 G1A", "入学消费取舍期（区分必需与跟风）", "soc-fq-03", "soc-fq-03 需要还是想要：聪明取舍", "去超市前给清单贴【需要/想要】标签；付款前默念三问，体会选甲放乙的取舍"],
+      ["6–7岁 · 一年级上 G1A", "规则与账户习惯养成期（先存后花）", "soc-fq-04", "soc-fq-04 三个魔法存钱罐：储蓄·消费·分享", "准备三个透明罐贴标签，按 5-4-1 分发每周固定零花钱，消费罐花完不透支"],
+      ["7–8岁 · 一年级下 G1B", "数理应用与独立采购期（算单价验找零）", "soc-fq-05", "soc-fq-05 超市小买手：性价比与找零", "领20元现金独立买3样日用品：看保质期、算单价比性价比、防凑满减、核对小票找零"],
+      ["8–9岁 · 二年级 G2A", "时间跨度延展期（周预算与压岁钱）", "soc-fq-06", "soc-fq-06 小小记账官：周预算与压岁钱", "启用四栏记账本（日期/收支/用途/结余）周日对账；压岁钱“八成银行专户+两成自主预算”"],
+      ["9–10岁 · 三年级 G3A", "社会分工与复利启蒙期（价值与利息）", "soc-fq-07", "soc-fq-07 劳动创造与时间雪球：挣钱与利息", "严守“家务本分不给钱”；参加跳蚤市场算成本与利润；存银行定期观察利息滚雪球"],
+      ["10–12岁 · 四至六年级 G4+", "同伴社交与网络风险防御期（防坑与格局）", "soc-fq-08", "soc-fq-08 理性防坑小卫士：防盲盒诈骗与公益", "拒赌隐藏款盲盒、不攀比名牌；严守不扫陌生福利码/不泄家长验证码；义卖利润支持公益"],
+    ];
+    bodyHtml = `
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <tr><th>儿童生长发育阶段</th><th>心理与财商发育重点</th><th>星航基地探索站（点标题直达）</th><th>配套家庭财商锻炼实操</th></tr>
+          ${fqRows.map(([age, focus, lid, ltitle, prac]) => `<tr>
+            <td><b>${esc(age)}</b></td>
+            <td>${esc(focus)}</td>
+            <td><a href="#/lesson/${esc(lid)}${originQuery}"><b>${esc(ltitle)} ›</b></a></td>
+            <td>${esc(prac)}</td>
+          </tr>`).join("")}
+        </table>
+      </div>`;
+  } else if (tab === "practice") {
+    bodyHtml = `
+      <div class="grid2" style="margin-top:10px">
+        <div class="tech-step-card">
+          <b>🐷 家庭零花钱“三定一不挂钩”黄金契约（6 岁起推荐）</b>
+          <ul class="tech-guide-list" style="margin-top:6px">
+            <li><b>定时定量</b>：建议每周日固定发放（一二年级每周 10–15 元），不随心情乱给，也不因考得好突击重奖。</li>
+            <li><b>自主支配与自担后果</b>：放进【消费罐】的钱允许孩子试错；周三买废纸卡花光了，周五就不预支，在真实约束中学会珍惜。</li>
+            <li><b>家务学习不挂钩金钱</b>：刷牙、收玩具、写作业是成长本分绝不给钱；跳蚤市场义卖闲置书、自制手工作品才计入创客收入。</li>
+          </ul>
+        </div>
+        <div class="tech-step-card">
+          <b>💛 情商（EQ）与逆商（AQ）家庭日常三分钟陪练</b>
+          <ul class="tech-guide-list" style="margin-top:6px">
+            <li><b>情绪快爆先降温</b>：约定家庭暗号“先闻花吹蜡烛三次”，情绪平复后引导孩子用<b>“我感到…因为…我希望…”</b>替代哭闹指责。</li>
+            <li><b>把“不会”改成“暂时还没”</b>：遇到跳绳卡绳、难题卡壳，不替做也不贴“粗心/笨”标签，先切 3 小步自试 5 分钟再给提示。</li>
+            <li><b>亲子棋真实输赢</b>：晚饭后一盘五子棋或飞行棋不刻意放水，练出“赢了不嘲笑、输了击掌祝贺并复盘一招”的大将风度。</li>
+          </ul>
+        </div>
+      </div>`;
+  } else {
+    const groups = [
+      ["🛡️ 交往与自护（5 课）", "交通安全、居家防陌生人、防走散、文明礼貌与轮流分享", [
+        ["exp-01", "安全过马路"], ["exp-02", "陌生人敲门"], ["exp-03", "和大人走散了"], ["q-05", "文明礼貌用语"], ["exp-08", "轮流分享与友好相处"],
+      ]],
+      ["💛 情商管理 EQ（4 课）", "情绪觉察降温 → 温和“我句式” → 换位同理心 → 双赢协商与边界", [
+        ["soc-eq-01", "情绪小雷达(K)"], ["soc-eq-02", "“我句式”魔法传声筒(G1A)"], ["soc-eq-03", "换双鞋子看世界(G1B)"], ["soc-eq-04", "双赢协商与守边界(G2A)"],
+      ]],
+      ["🦁 逆商抗挫 AQ（4 课）", "成长型大脑 → 阳光输赢风度 → 大难题切小台阶 → 三问复盘法", [
+        ["soc-aq-01", "神奇的“暂时还没”(K)"], ["soc-aq-02", "输了比赛也不垮(G1A)"], ["soc-aq-03", "大怪兽拆小台阶(G1B)"], ["soc-aq-04", "复盘能量站(G2A)"],
+      ]],
+      ["💰 儿童财商 FQ（8 课）", "3–12岁全周期：劳动价值 → 延迟满足 → 需要想要 → 三罐管理 → 超市比价 → 预算记账 → 创造复利 → 防坑公益", [
+        ["soc-fq-01", "钱从哪里来(K)"], ["soc-fq-02", "棉花糖延迟满足(K)"], ["soc-fq-03", "需要还是想要(G1A)"], ["soc-fq-04", "三个魔法存钱罐(G1A)"],
+        ["soc-fq-05", "超市小买手(G1B)"], ["soc-fq-06", "小小记账官(G2A)"], ["soc-fq-07", "劳动创造与复利(G3A)"], ["soc-fq-08", "理性防坑小卫士(G4A)"],
+      ]],
+    ];
+    bodyHtml = `<div style="display:grid;gap:10px;margin-top:10px">
+      ${groups.map(([gtitle, gdesc, items]) => `<div class="tech-step-card">
+        <div><b>${esc(gtitle)}</b> <span class="muted" style="font-size:13px">· ${esc(gdesc)}</span></div>
+        <div class="chips-wrap" style="margin-top:6px">
+          ${items.map(([lid, lb]) => `<a class="chip-btn" href="#/lesson/${esc(lid)}${originQuery}">${esc(lb)} ›</a>`).join("")}
+        </div>
+      </div>`).join("")}
+    </div>`;
+  }
+
+  return `<details class="panel tech-guide-panel" data-social-guide ${isOpen ? "open" : ""}>
+    <summary class="tech-guide-summary">
+      <span>🌱 <b>儿童财商（3–12岁）生长发育培养地图 & 情商·逆商家庭演练指南</b></span>
+      <span class="chip">点此展开 / 收起</span>
+    </summary>
+    <div style="margin-top:10px">
+      <div class="chips-wrap">
+        ${tabs.map(([k, label]) => `<button type="button" class="chip-btn ${tab === k ? "on" : ""}" data-social-gtab="${k}">${esc(label)}</button>`).join("")}
+        <a class="chip-btn" href="#/offline">🐷 去任务页提交财商/情商生活打卡 ›</a>
+      </div>
+      ${bodyHtml}
+    </div>
+  </details>`;
+}
+
+// ---------- 13. 通识英语：译林出版社小学《英语》一年级上册(1A) · 下册(1B) 五拍点读台与 16 单元同步导学地图 ----------
+export const YILIN_UNIT_META = {
+  "yl1a-01": {
+    book: "1A", unit: "Unit 1", name: "I'm Liu Tao", cn: "问候与自我介绍",
+    keyLine: "Hello, I'm Liu Tao. / Hi, Liu Tao. I'm Mike.",
+    words: [
+      ["👋", "Hello!", "你好"], ["🙌", "Hi!", "嗨"], ["🪪", "I'm", "我是(I am)"],
+      ["👩‍🏫", "Miss Li", "李老师"], ["👦", "Liu Tao", "刘涛"], ["👧", "Yang Ling", "杨玲"],
+    ],
+  },
+  "yl1a-02": {
+    book: "1A", unit: "Unit 2", name: "Good morning", cn: "全天四时段问候",
+    keyLine: "Good morning! / Good afternoon! / Good evening! / Good night!",
+    words: [
+      ["🌅", "Good morning!", "早上好"], ["☀️", "Good afternoon!", "下午好"],
+      ["🌆", "Good evening!", "晚上好"], ["🛌", "Good night!", "晚安"],
+      ["🏫", "class", "同学们"], ["🐶", "Woof!", "汪汪"],
+    ],
+  },
+  "yl1a-03": {
+    book: "1A", unit: "Unit 3", name: "This is Miss Li", cn: "介绍师长家人与道别",
+    keyLine: "Mum, Dad, this is Miss Li. / Goodbye!",
+    words: [
+      ["👉", "This is...", "这位是…"], ["👩‍🏫", "Miss Li", "李老师"],
+      ["👨‍🏫", "Mr Green", "格林老师"], ["👩", "mum", "妈妈"],
+      ["👨", "dad", "爸爸"], ["👋", "Goodbye!", "再见"],
+    ],
+  },
+  "yl1a-04": {
+    book: "1A", unit: "Unit 4", name: "Is this a teddy?", cn: "近处物品猜测问答",
+    keyLine: "Is this a teddy? — No! This is a puppy!",
+    words: [
+      ["🧸", "a teddy", "泰迪熊"], ["🐶", "a puppy", "小幼犬"],
+      ["📦", "a box", "盒子"], ["🎒", "a bag", "书包/袋子"],
+      ["✅", "Yes!", "是的"], ["❌", "No!", "不，不是"],
+    ],
+  },
+  "yl1a-05": {
+    book: "1A", unit: "Unit 5", name: "A cherry, please", cn: "水果点单与礼貌致谢",
+    keyLine: "A cherry, please. — OK. — Thank you.",
+    words: [
+      ["🍒", "a cherry", "樱桃"], ["🍑", "a peach", "桃子"],
+      ["🍌", "a banana", "香蕉"], ["🍇", "a grape", "葡萄"],
+      ["✨", "please", "请"], ["🙏", "Thank you.", "谢谢你"],
+    ],
+  },
+  "yl1a-06": {
+    book: "1A", unit: "Unit 6", name: "Look at my balloon", cn: "缤纷气球与真诚赞美",
+    keyLine: "Look at my balloon! — It's pink. It's nice!",
+    words: [
+      ["🎈", "balloon", "气球"], ["👀", "Look at...", "看……"],
+      ["🩷", "pink", "粉红色"], ["❤️", "red", "红色"],
+      ["💙", "blue", "蓝色"], ["💚", "green", "绿色"], ["✨", "It's nice!", "真好看"],
+    ],
+  },
+  "yl1a-07": {
+    book: "1A", unit: "Unit 7", name: "I can dance", cn: "才艺动作与机器人伙伴",
+    keyLine: "I can sing / dance / draw / cook! — Great! Wow!",
+    words: [
+      ["🎤", "sing", "唱歌"], ["💃", "dance", "跳舞"],
+      ["🎨", "draw", "画画"], ["🍳", "cook", "做饭"],
+      ["🤖", "robot", "机器人"], ["👏", "Great!", "太棒了"],
+    ],
+  },
+  "pro-31": {
+    book: "1A", unit: "Unit 8", name: "Put on your coat", cn: "寒冷穿衣与四季衣橱",
+    keyLine: "Oh, it's cold. Put on your coat / scarf / beanie / sweater.",
+    words: [
+      ["🧥", "a coat", "外套/大衣"], ["🧣", "a scarf", "围巾"],
+      ["🧶", "a sweater", "毛衣"], ["🧢", "a beanie", "小便帽"],
+      ["☔", "raincoat", "雨衣"], ["👟", "sneakers", "运动鞋"],
+    ],
+  },
+  "yl1b-01": {
+    book: "1B", unit: "Unit 1", name: "Let's count!", cn: "数玻璃弹珠与数量提问",
+    keyLine: "Cool! Let's count! How many red marbles? — Three!",
+    words: [
+      ["🔮", "marbles", "玻璃弹珠"], ["🔢", "Let's count!", "让我们数数"],
+      ["❓", "How many...?", "有多少个"], ["🟡", "yellow", "黄色"],
+      ["🌳", "a green tree", "绿树"], ["🪵", "sticks", "小木棍"],
+    ],
+  },
+  "yl1b-02": {
+    book: "1B", unit: "Unit 2", name: "This is my pencil", cn: "文具认领与碰撞道歉",
+    keyLine: "Is this your pencil? / Ouch! I'm sorry. — That's OK.",
+    words: [
+      ["✏️", "pencil", "铅笔"], ["📚", "book", "书本"],
+      ["📏", "ruler", "直尺"], ["🧼", "rubber", "橡皮"],
+      ["🙇", "I'm sorry.", "对不起"], ["😊", "That's OK.", "没关系"],
+    ],
+  },
+  "yl1b-03": {
+    book: "1B", unit: "Unit 3", name: "I like carrots", cn: "蔬菜喜好与餐桌问答",
+    keyLine: "I like carrots. — Me too! / Yes, please. / No, thanks.",
+    words: [
+      ["🥕", "carrots", "胡萝卜"], ["🫛", "peas", "豌豆"],
+      ["🫑", "peppers", "甜椒"], ["🧅", "onions", "洋葱"],
+      ["🙌", "Me too!", "我也是"], ["🙅", "No, thanks.", "不了谢谢"],
+    ],
+  },
+  "yl1b-04": {
+    book: "1B", unit: "Unit 4", name: "Spring", cn: "春天景物与复数描述",
+    keyLine: "Look at the trees / flowers / birds / kites. They're...",
+    words: [
+      ["🌱", "spring", "春天"], ["🌳", "trees", "树(复数)"],
+      ["🌸", "flowers", "花朵"], ["✨", "beautiful", "美丽的"],
+      ["🐦", "birds", "小鸟"], ["🪁", "colourful", "五彩缤纷的"],
+    ],
+  },
+  "yl1b-05": {
+    book: "1B", unit: "Unit 5", name: "What's this?", cn: "昆虫观察与近指提问",
+    keyLine: "What's this? — It's a ladybird. Oh, it's cute!",
+    words: [
+      ["🐞", "a ladybird", "瓢虫"], ["🦋", "a butterfly", "蝴蝶"],
+      ["蜻", "a dragonfly", "蜻蜓"], ["🦗", "a cicada", "知了/蝉"],
+      ["❓", "What's this?", "这是什么"], ["🥰", "cute", "可爱的"],
+    ],
+  },
+  "yl1b-06": {
+    book: "1B", unit: "Unit 6", name: "Are you ready?", cn: "体育准备口令与跳跃律动",
+    keyLine: "Are you ready? — Yes! Run / Jump / Hop / Walk! — Well done!",
+    words: [
+      ["🏁", "Are you ready?", "准备好了吗"], ["🏃", "run", "跑"],
+      ["🦘", "jump", "双脚跳"], ["🦵", "hop", "单脚跳"],
+      ["🚶", "walk", "走/步行"], ["👏", "Well done!", "干得好"],
+    ],
+  },
+  "yl1b-07": {
+    book: "1B", unit: "Unit 7", name: "What's that?", cn: "农场动物叫声与远指提问",
+    keyLine: "Shh! What's that? — Baa! It's a lamb! / Quack! It's a duck!",
+    words: [
+      ["🐷", "a pig", "小猪"], ["🐑", "a lamb", "小羊羔(b不发音)"],
+      ["🦆", "a duck", "鸭子"], ["🐄", "a cow", "奶牛"],
+      ["🤫", "Shh!", "嘘，小声点"], ["👉", "What's that?", "那是什么(远处)"],
+    ],
+  },
+  "yl1b-08": {
+    book: "1B", unit: "Unit 8", name: "What's in your bag?", cn: "书包清点与并列收官",
+    keyLine: "What's in your bag? — A bottle, a hankie and three stickers!",
+    words: [
+      ["🧴", "a bottle", "水瓶/水壶"], ["🧻", "a hankie", "小手帕"],
+      ["⭐", "stickers", "贴纸"], ["🪀", "a yo-yo", "溜溜球"],
+      ["🎒", "What's in your bag?", "你包里有什么"],
+    ],
+  },
+};
+
+export function yilinRhythmStageWidget(lesson, cardIndex = 0, chantTarget = "") {
+  const meta = YILIN_UNIT_META[lesson.id];
+  if (!meta) return "";
+  const beats = [
+    "① 📖 Story上",
+    "② 🎭 Story下",
+    "③ 🔤 Words&Fun",
+    "④ 🎵 Song/Rhyme",
+    "⑤ 🗣️ 开口迁移",
+  ];
+  const activeStep = Math.min(Math.max(0, Number(cardIndex) || 0), beats.length - 1);
+  return `<div class="vis-box" data-yilin-stage style="margin-bottom:10px">
+    <div class="row spread" style="gap:8px;margin-bottom:8px">
+      <span class="vis-tag">📘 译林${esc(meta.book)} ${esc(meta.unit)}《${esc(meta.name)}》· 五拍课本伴学台</span>
+      <button type="button" class="chip-btn ${activeStep === 3 ? "on" : ""}" data-yilin-beat-chant="${esc(chantTarget || meta.keyLine)}">🥁 四拍鼓点带读</button>
+    </div>
+    <div class="chips-wrap" style="margin-bottom:8px">
+      ${beats.map((lb, idx) => `<span class="chip" style="${idx === activeStep
+        ? "background:#2374c7;color:#fff;border-color:#2374c7;font-weight:800"
+        : "opacity:0.78"}">${esc(lb)}</span>`).join("")}
+    </div>
+    <div class="muted" style="font-size:12.5px;margin-bottom:6px">👇 点任意本课核心词卡，听 Jenny 老师慢速自然发音：</div>
+    <div class="chips-wrap">
+      ${meta.words.map(([em, en, zh]) => `<button type="button" class="chip-btn" data-say-inline="${esc(en)}">${em} <b>${esc(en)}</b> <span class="muted" style="font-size:12px">${esc(zh)}</span></button>`).join("")}
+    </div>
+  </div>`;
+}
+
+export function renderYilinEnglishMapPanel(tab = "1a", isOpen = false, originQuery = "") {
+  const tabs = [
+    ["1a", "📕 一年级上册（1A · Unit 1–8 全直达）"],
+    ["1b", "📗 一年级下册（1B · Unit 1–8 全直达）"],
+    ["rhythm", "🎵 五拍课堂节奏法 & 11 站词句拓展"],
+  ];
+
+  const renderBookTable = (bookCode, ids) => {
+    const label = bookCode === "1A" ? "一年级上册 1A" : "一年级下册 1B";
+    return `<div class="table-wrap" style="margin-top:10px">
+      <table>
+        <tr><th>册次与单元</th><th>课本标题与主题</th><th>单元核心词汇</th><th>Story & Song 必背金句</th><th>进入探索站</th></tr>
+        ${ids.map((lid) => {
+          const m = YILIN_UNIT_META[lid];
+          const wordSummary = m.words.map(([, en, zh]) => `${en}(${zh})`).join(" · ");
+          return `<tr>
+            <td><b>${esc(label)} · ${esc(m.unit)}</b></td>
+            <td><b>${esc(m.name)}</b><br><span class="muted" style="font-size:12.5px">${esc(m.cn)}</span></td>
+            <td style="font-size:13px">${esc(wordSummary)}</td>
+            <td style="font-size:13px"><code>${esc(m.keyLine)}</code></td>
+            <td><a class="btn small go" data-lesson-link="${esc(lid)}" href="#/lesson/${esc(lid)}${originQuery}">启动本课 ›</a></td>
+          </tr>`;
+        }).join("")}
+      </table>
+    </div>`;
+  };
+
+  let bodyHtml = "";
+  if (tab === "1a") {
+    bodyHtml = renderBookTable("1A", ["yl1a-01", "yl1a-02", "yl1a-03", "yl1a-04", "yl1a-05", "yl1a-06", "yl1a-07", "pro-31"]);
+  } else if (tab === "1b") {
+    bodyHtml = renderBookTable("1B", ["yl1b-01", "yl1b-02", "yl1b-03", "yl1b-04", "yl1b-05", "yl1b-06", "yl1b-07", "yl1b-08"]);
+  } else {
+    const topics = [
+      ["pro-05", "🎨 颜色单词(Colors)"], ["pro-09", "🔢 数字1–10(Numbers)"], ["pro-10", "🐾 动物战队(Animals)"],
+      ["pro-11", "🍎 美味食物(Food)"], ["pro-12", "✋ 身体部位(Body)"], ["pro-13", "👨‍👩‍👦 家人伙伴(Family)"],
+      ["pro-14", "🤖 玩具机库(Toys)"], ["pro-15", "🏃 常用动作(Actions)"], ["pro-16", "🌈 天气自然(Nature)"],
+      ["pro-29", "🙏 礼貌与校园短语①"], ["pro-30", "🙌 生活与互动短语②"],
+    ];
+    bodyHtml = `<div class="grid2" style="margin-top:10px">
+      <div class="tech-step-card">
+        <b>🎵 每单元 5 节同步黄金节奏（10–12 分钟轻松吃透一课）</b>
+        <ul class="tech-guide-list" style="margin-top:6px">
+          <li><b>第 1–2 节 · Story time 情境剧场</b>：还原刘涛、杨玲、苏海、王兵、迈克与李老师的课文对话，先盲听 Jenny 老师原声，再点短语慢听。</li>
+          <li><b>第 3 节 · Words & Fun time 词卡互动</b>：点读五拍台上的核心词卡，配合蒙眼猜声、摸宝袋、转盘选色等课堂趣味游戏巩固词义。</li>
+          <li><b>第 4–5 节 · Song/Rhyme 歌谣鼓点 + 录音迁移</b>：点「🥁 四拍鼓点带读」拍手跟唱课本押韵歌谣，最后按下麦克风录下自己的声音对比！</li>
+        </ul>
+      </div>
+      <div class="tech-step-card">
+        <b>🚀 11 站主题词句拓展（与译林上下册句型全面打通）</b>
+        <p class="muted" style="margin-top:4px;font-size:13px">除译林 1A/1B 全 16 单元同步课外，以下 11 站主题课也已全部升级为“词汇+译林句型+拍手歌谣”节奏：</p>
+        <div class="chips-wrap" style="margin-top:8px">
+          ${topics.map(([lid, lb]) => `<a class="chip-btn" data-lesson-link="${esc(lid)}" href="#/lesson/${esc(lid)}${originQuery}">${esc(lb)} ›</a>`).join("")}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return `<details class="panel tech-guide-panel" data-yilin-guide ${isOpen ? "open" : ""}>
+    <summary class="tech-guide-summary">
+      <span>📘 <b>译林出版社小学《英语》一年级上册(1A) · 下册(1B) 全 16 单元同步导学地图</b>（辅助校内同步速查）</span>
+      <span class="chip">点此展开 / 收起</span>
+    </summary>
+    <div style="margin-top:10px">
+      <div class="chips-wrap">
+        ${tabs.map(([k, label]) => `<button type="button" class="chip-btn ${tab === k ? "on" : ""}" data-yilin-gtab="${k}">${esc(label)}</button>`).join("")}
+        <a class="chip-btn" href="#/english-quest">🃏 去训练营·英语短语与卡牌馆对战 ›</a>
+      </div>
+      ${bodyHtml}
+    </div>
+  </details>`;
+}
+
+// ---------- 14. 英语科学习得六阶专属教具（四线三格字母台 · 自然拼读滑块台 · 可视化音标台 · 全通识 CLIL 双语能量角 · 六阶跃迁主航道） ----------
+export const ALPHABET_LAB_DATA = {
+  "en-s2-01": [
+    { pair: "Aa", name: "A", word: "apple", zh: "苹果", em: "🍎" },
+    { pair: "Bb", name: "B", word: "bag", zh: "书包", em: "🎒" },
+    { pair: "Cc", name: "C", word: "cat", zh: "猫咪", em: "🐱" },
+    { pair: "Dd", name: "D", word: "dog", zh: "小狗", em: "🐶" },
+  ],
+  "en-s2-02": [
+    { pair: "Ee", name: "E", word: "egg", zh: "鸡蛋", em: "🥚" },
+    { pair: "Ff", name: "F", word: "fish", zh: "小鱼", em: "🐟" },
+    { pair: "Gg", name: "G", word: "green", zh: "绿色", em: "💚" },
+    { pair: "Hh", name: "H", word: "hat", zh: "帽子", em: "👒" },
+  ],
+  "en-s2-03": [
+    { pair: "Ii", name: "I", word: "in", zh: "在里面", em: "📍" },
+    { pair: "Jj", name: "J", word: "jump", zh: "跳跃", em: "🦘" },
+    { pair: "Kk", name: "K", word: "kite", zh: "风筝", em: "🪁" },
+    { pair: "Ll", name: "L", word: "ladybird", zh: "瓢虫", em: "🐞" },
+  ],
+  "en-s2-04": [
+    { pair: "Mm", name: "M", word: "mum", zh: "妈妈", em: "👩" },
+    { pair: "Nn", name: "N", word: "nose", zh: "鼻子", em: "👃" },
+    { pair: "Oo", name: "O", word: "orange", zh: "橙子", em: "🍊" },
+    { pair: "Pp", name: "P", word: "pig", zh: "小猪", em: "🐷" },
+  ],
+  "en-s2-05": [
+    { pair: "Qq", name: "Q", word: "Quack!", zh: "嘎嘎叫", em: "🦆" },
+    { pair: "Rr", name: "R", word: "red", zh: "红色", em: "🔴" },
+    { pair: "Ss", name: "S", word: "star", zh: "星星", em: "⭐" },
+    { pair: "Tt", name: "T", word: "tree", zh: "大树", em: "🌳" },
+    { pair: "Uu", name: "U", word: "umbrella", zh: "雨伞", em: "☂️" },
+  ],
+  "en-s2-06": [
+    { pair: "Vv", name: "V", word: "van", zh: "面包车", em: "🚐" },
+    { pair: "Ww", name: "W", word: "water", zh: "水", em: "💧" },
+    { pair: "Xx", name: "X", word: "box", zh: "盒子(-x)", em: "📦" },
+    { pair: "Yy", name: "Y", word: "yellow", zh: "黄色", em: "🟡" },
+    { pair: "Zz", name: "Z", word: "zoo", zh: "动物园", em: "🦓" },
+  ],
+};
+
+export function alphabetFourLineWidget(lesson) {
+  const items = ALPHABET_LAB_DATA[lesson.id];
+  if (!items) return "";
+  const w = items.length * 68 + 20;
+  return `<div class="vis-box" data-alphabet-lab style="margin-bottom:10px">
+    <div class="vis-tag">🔤 第二阶 · 四线三格大小写形音点读台（先听字母名，再听熟词首音）</div>
+    <svg viewBox="0 0 ${w} 86" class="vis-svg" style="max-width:${Math.min(410, w + 30)}px">
+      <rect x="4" y="6" width="${w - 8}" height="74" rx="10" fill="#fffdf7" stroke="#c9d9eb"/>
+      <line x1="12" y1="20" x2="${w - 12}" y2="20" stroke="#9ab5d1" stroke-width="1.2"/>
+      <line x1="12" y1="38" x2="${w - 12}" y2="38" stroke="#9ab5d1" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <line x1="12" y1="56" x2="${w - 12}" y2="56" stroke="#e06236" stroke-width="1.6"/>
+      <line x1="12" y1="72" x2="${w - 12}" y2="72" stroke="#9ab5d1" stroke-width="1.2"/>
+      ${items.map((it, idx) => {
+        const cx = 44 + idx * 68;
+        const isVowel = "AEIOU".includes(it.name);
+        return `<text x="${cx}" y="55" text-anchor="middle" fill="${isVowel ? "#d9483b" : "#134a8e"}" font-family="Georgia, 'Trebuchet MS', sans-serif" font-size="33" font-weight="800">${esc(it.pair)}</text>`;
+      }).join("")}
+    </svg>
+    <div class="chips-wrap" style="justify-content:center;margin-top:6px">
+      ${items.map((it) => `<button type="button" class="chip-btn" data-say-inline="${esc(`${it.name}. ${it.word}`)}">${it.em} <b>${esc(it.pair)}</b> → ${esc(it.word)}（${esc(it.zh)}）</button>`).join("")}
+    </div>
+  </div>`;
+}
+
+export const PHONICS_LAB_DATA = {
+  "en-s3-01": {
+    tag: "🧩 第三阶 · CVC 三音拼读滑块台（短元音 a / e 家族）",
+    blends: [
+      { parts: ["c", "a", "t"], word: "cat", zh: "猫咪", em: "🐱" },
+      { parts: ["b", "a", "g"], word: "bag", zh: "书包", em: "🎒" },
+      { parts: ["r", "e", "d"], word: "red", zh: "红色", em: "🔴" },
+      { parts: ["b", "e", "d"], word: "bed", zh: "小床", em: "🛏️" },
+    ],
+  },
+  "en-s3-02": {
+    tag: "🧩 第三阶 · CVC 三音拼读滑块台（短元音 i / o / u 家族）",
+    blends: [
+      { parts: ["p", "i", "g"], word: "pig", zh: "小猪", em: "🐷" },
+      { parts: ["b", "o", "x"], word: "box", zh: "盒子", em: "📦" },
+      { parts: ["h", "o", "p"], word: "hop", zh: "单脚跳", em: "🦵" },
+      { parts: ["s", "u", "n"], word: "sun", zh: "太阳", em: "☀️" },
+    ],
+  },
+  "en-s3-03": {
+    tag: "🪄 第三阶 · Magic-e 魔法静音 e 长元音变身台",
+    blends: [
+      { parts: ["c", "a_e", "k"], word: "cake", zh: "蛋糕", em: "🎂" },
+      { parts: ["k", "i_e", "t"], word: "kite", zh: "风筝", em: "🪁" },
+      { parts: ["n", "o_e", "s"], word: "nose", zh: "鼻子", em: "👃" },
+      { parts: ["c", "u_e", "t"], word: "cute", zh: "可爱的", em: "🥰" },
+    ],
+  },
+  "en-s3-04": {
+    tag: "🧩 第三阶 · 辅音好搭档（sh / ch / th / ck）拼读台",
+    blends: [
+      { parts: ["sh", "ir", "t"], word: "shirt", zh: "衬衫", em: "👔" },
+      { parts: ["p", "ea", "ch"], word: "peach", zh: "桃子", em: "🍑" },
+      { parts: ["th", "r", "ee"], word: "three", zh: "数字3", em: "3️⃣" },
+      { parts: ["d", "u", "ck"], word: "duck", zh: "鸭子", em: "🦆" },
+    ],
+  },
+  "en-s3-05": {
+    tag: "🧩 第三阶 · 元音双剑客（ee/ea · oa · oo · ar）拼读台",
+    blends: [
+      { parts: ["gr", "ee", "n"], word: "green", zh: "绿色", em: "💚" },
+      { parts: ["c", "oa", "t"], word: "coat", zh: "外套", em: "🧥" },
+      { parts: ["b", "oo", "k"], word: "book", zh: "书本", em: "📚" },
+      { parts: ["st", "ar", ""], word: "star", zh: "星星", em: "⭐" },
+    ],
+  },
+  "en-s3-06": {
+    tag: "⚡ 第三阶 · 高频视觉词 Sight Words 一秒闪读墙（点一下秒读）",
+    blends: [
+      { parts: ["I", "am", ""], word: "I am", zh: "我是", em: "🪪" },
+      { parts: ["This", "is", ""], word: "This is", zh: "这是", em: "👉" },
+      { parts: ["They", "are", ""], word: "They are", zh: "它们是", em: "🌳" },
+      { parts: ["Look", "at", "the"], word: "Look at the trees.", zh: "看那些树", em: "👀" },
+    ],
+  },
+};
+
+export function phonicsBlenderWidget(lesson) {
+  const cfg = PHONICS_LAB_DATA[lesson.id];
+  if (!cfg) return "";
+  return `<div class="vis-box" data-phonics-lab style="margin-bottom:10px">
+    <div class="vis-tag">${esc(cfg.tag)}</div>
+    <div style="display:grid;gap:8px;margin-top:8px">
+      ${cfg.blends.map((b) => `<div class="row spread" style="background:#f6faff;border:1px solid #d5e4f5;border-radius:12px;padding:6px 10px;gap:6px">
+        <div class="row" style="gap:5px;flex-wrap:wrap">
+          ${b.parts.filter(Boolean).map((pt, i) => `<span class="chip" style="background:${i === 1 ? "#fff0d6" : "#fff"};border-color:${i === 1 ? "#e09a24" : "#bfd4eb"};font-weight:800;font-size:15px">${esc(pt)}</span>`).join(`<span class="muted">+</span>`)}
+        </div>
+        <button type="button" class="btn small go" data-say-inline="${esc(b.word)}" style="min-height:34px;padding:4px 12px">${b.em} 拼读 <b>${esc(b.word)}</b>（${esc(b.zh)}）</button>
+      </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+export const IPA_LAB_DATA = {
+  "en-s4-01": {
+    tag: "🎙️ 第四阶 · 单元音长短与开口度标尺（点左右词对比听音质差异）",
+    pairs: [
+      ["🐑 sheep /ʃiːp/（微笑长音ː）", "sheep", "🚢 ship /ʃɪp/（放松短音）", "ship"],
+      ["🥾 boots /buːts/（嘟圆长音ː）", "boots", "📚 book /bʊk/（微圆短音）", "book"],
+      ["🎒 bag /bæɡ/（两指宽梅花音）", "bag", "🛏️ bed /bed/（一指宽微笑）", "bed"],
+    ],
+  },
+  "en-s4-02": {
+    tag: "🎙️ 第四阶 · 双元音滑梯与多音节重弱拍（ˈ重音 + /ə/ 弱读）",
+    pairs: [
+      ["🧥 coat /kəʊt/（滑向圆唇）", "coat", "🐄 cow /kaʊ/（大口滑向圆唇）", "cow"],
+      ["🎂 cake /keɪk/（A本名滑音）", "cake", "🪁 kite /kaɪt/（I本名滑音）", "kite"],
+      ["🍌 banana /bəˈnɑːnə/（轻-重-轻）", "banana", "🥕 carrot /ˈkærət/（重-轻）", "carrot"],
+    ],
+  },
+  "en-s4-03": {
+    tag: "🎙️ 第四阶 · 清浊辅音摸喉咙对比台（左：🌬️清音只送气 / 右：📳浊音震声带）",
+    pairs: [
+      ["🌬️ pig /pɪɡ/（清音 /p/）", "pig", "📳 big /bɪɡ/（浊音 /b/）", "big"],
+      ["🌬️ coat /kəʊt/（清音 /k/）", "coat", "📳 goat /ɡəʊt/（浊音 /ɡ/）", "goat"],
+      ["🌬️ six /sɪks/（清音 /s/）", "six", "📳 zoo /zuː/（浊音 /z/）", "zoo"],
+    ],
+  },
+  "en-s4-04": {
+    tag: "🎙️ 第四阶 · 咬舌音 /θ/-/ð/ 与易混摩擦音对比台",
+    pairs: [
+      ["👅 three /θriː/（轻咬舌尖吹气）", "three", "🌳 tree /triː/（不咬舌微卷）", "tree"],
+      ["👔 shirt /ʃɜːt/（撅嘴嘘声 /ʃ/）", "shirt", "👗 skirt /skɜːt/（平唇连缀 /sk/）", "skirt"],
+      ["👄 mouth /maʊθ/（咬舌收尾）", "mouth", "🐭 mouse /maʊs/（平唇 /s/ 收尾）", "mouse"],
+    ],
+  },
+  "en-s4-05": {
+    tag: "🎙️ 第四阶 · 后鼻音 /ŋ/、静默隐身字母与辅元连读对比台",
+    pairs: [
+      ["🐘 sing /sɪŋ/（后鼻共鸣不加“格”）", "sing", "🌱 spring /sprɪŋ/（春天后鼻音）", "spring"],
+      ["🐑 lamb /læm/（末尾 b 静默不读）", "lamb", "🚶 walk /wɔːk/（中间 l 静默不读）", "walk"],
+      ["🔗 Put‿on your coat.（t+on连读）", "Put on your coat.", "🔗 Look‿at my balloon!（k+at连读）", "Look at my balloon!"],
+    ],
+  },
+};
+
+export function ipaCalibrationLabWidget(lesson) {
+  const cfg = IPA_LAB_DATA[lesson.id];
+  if (!cfg) return "";
+  return `<div class="vis-box" data-ipa-lab style="margin-bottom:10px">
+    <div class="vis-tag">${esc(cfg.tag)}</div>
+    <div style="display:grid;gap:8px;margin-top:8px">
+      ${cfg.pairs.map(([lb1, say1, lb2, say2]) => `<div class="grid2" style="gap:8px">
+        <button type="button" class="chip-btn" data-say-inline="${esc(say1)}" style="justify-content:flex-start;text-align:left;padding:8px 10px">🔊 ${esc(lb1)}</button>
+        <button type="button" class="chip-btn" data-say-inline="${esc(say2)}" style="justify-content:flex-start;text-align:left;padding:8px 10px">🔊 ${esc(lb2)}</button>
+      </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+// 全通识素质 39 节非英语课 -> 围绕英语六阶主逻辑的三档同频双语浸润映射表
+const CLIL_LITERACY_MAP = {
+  "pro-01": {
+    words: [["⭐", "star", "星星(S)"], ["🔟", "ten", "十(T)"], ["🔢", "count", "数数(C)"]],
+    phonics: ["st-ar → star /stɑː/", "t-e-n → ten /ten/"],
+    sent: ["Eight plus two equals ten! Let's count!", "8 加 2 等于 10！让我们数一数！"],
+  },
+  "pro-02": {
+    words: [["🕖", "clock", "钟表(C)"], ["🌅", "morning", "早晨(M)"], ["🌙", "night", "夜晚(N)"]],
+    phonics: ["cl-o-ck → clock /klɒk/", "n-igh-t → night /naɪt/"],
+    sent: ["What time is it? It's seven o'clock!", "现在几点了？7 点整！"],
+  },
+  "pro-03": {
+    words: [["🎒", "bag", "Bb /b/ 书包"], ["🐷", "pig", "Pp /p/ 小猪"], ["🐶", "dog", "Dd /d/ 小狗"]],
+    phonics: ["b-a-g /bæɡ/ · p-i-g /pɪɡ/ · m-u-m /mʌm/ · n-o-se /nəʊz/"],
+    sent: ["A big pig and a cute dog!", "汉语拼音声母与英语辅音唇齿部位遥相呼应！"],
+  },
+  "pro-04": {
+    words: [["☀️", "sun", "太阳(S)"], ["🌙", "moon", "月亮(M)"], ["💧", "water", "水(W)"], ["🌳", "tree", "木/树(T)"]],
+    phonics: ["s-u-n → sun /sʌn/", "m-oo-n → moon /muːn/", "tr-ee → tree /triː/"],
+    sent: ["Look at the sun, the moon and the green tree!", "看太阳、月亮和绿树！"],
+  },
+  "pro-06": {
+    words: [["🔟", "ten", "十(T)"], ["5️⃣", "five", "五(F)"], ["6️⃣", "six", "六(S)"]],
+    phonics: ["f-i_e-v → five /faɪv/", "s-i-x → six /sɪks/"],
+    sent: ["Ten minus two equals eight!", "10 减 2 等于 8！"],
+  },
+  "pro-07": {
+    words: [["🟡", "circle", "圆形(C)"], ["🟦", "square", "正方形(S)"], ["🔺", "triangle", "三角形(T)"]],
+    phonics: ["circle /ˈsɜːkl/", "square /skweə/", "triangle /ˈtraɪæŋɡl/"],
+    sent: ["I see a circle, a square and a triangle!", "我看见一个圆形、正方形和三角形！"],
+  },
+  "pro-08": {
+    words: [["🌙", "moon", "明月(M)"], ["🌸", "flower", "春花(F)"], ["🐦", "bird", "啼鸟(B)"]],
+    phonics: ["m-oo-n → moon /muːn/", "b-ir-d → bird /bɜːd/"],
+    sent: ["Look at the bright moon and happy birds!", "古诗里的明月与春鸟，用英语也能描绘！"],
+  },
+  "pro-17": {
+    words: [["💴", "money", "钱币(M)"], ["🔟", "ten", "十元(T)"], ["5️⃣", "five", "五元(F)"]],
+    phonics: ["money /ˈmʌni/", "f-i_e-v → five /faɪv/"],
+    sent: ["How much is it? Ten yuan, please!", "这个多少钱？请付十元！"],
+  },
+  "pro-18": {
+    words: [["🔴", "red", "红(R)"], ["🔵", "blue", "蓝(B)"], ["🔢", "next", "下一个(N)"]],
+    phonics: ["r-e-d → red /red/", "bl-ue → blue /bluː/"],
+    sent: ["Red, blue, red, blue — what comes next?", "红、蓝、红、蓝——接下来是什么？"],
+  },
+  "pro-19": {
+    words: [["🍎", "apple", "Aa /æ/"], ["🥚", "egg", "Ee /e/"], ["🍊", "orange", "Oo /ɒ/"]],
+    phonics: ["英语五大元音字母 A · E · I · O · U 就像拼音里的韵母核心！"],
+    sent: ["A, E, I, O, U — every word needs a vowel!", "每个英语单词都离不开元音宝贝！"],
+  },
+  "pro-20": {
+    words: [["🐄", "a cow", "一头奶牛"], ["🐱", "a cat", "一只小猫"], ["📚", "two books", "两本书"]],
+    phonics: ["c-ow → cow /kaʊ/", "c-a-t → cat /kæt/"],
+    sent: ["A cow, a cat and two nice books!", "英语单数前面用 a/an，两个以上加复数 s！"],
+  },
+  "pro-21": {
+    words: [["🐘", "big", "大的(B)"], ["🔥", "hot", "热的(H)"], ["❄️", "cold", "冷的(C)"]],
+    phonics: ["b-i-g /bɪɡ/ ↔ small /smɔːl/", "h-o-t /hɒt/ ↔ cold /kəʊld/"],
+    sent: ["Big and small, hot and cold, stand up and sit down!", "大与小、热与冷、起立与坐下！"],
+  },
+  "pro-22": {
+    words: [["📦", "box", "方盒/方块(B)"], ["🔺", "up", "上层(U)"], ["🔢", "four", "四块(F)"]],
+    phonics: ["b-o-x → box /bɒks/", "u-p → up /ʌp/"],
+    sent: ["Let's count the blocks! Four blocks!", "让我们数数积木块！一共四块！"],
+  },
+  "pro-23": {
+    words: [["🔺", "triangle", "三角形"], ["🟦", "square", "正方形"], ["👀", "look", "仔细看"]],
+    phonics: ["l-oo-k → look /lʊk/", "c-ou-nt → count /kaʊnt/"],
+    sent: ["How many triangles can you see?", "你能数出多少个三角形？"],
+  },
+  "pro-24": {
+    words: [["🍎", "apple", "苹果(A)"], ["🍌", "banana", "香蕉(B)"], ["⚖️", "equal", "相等(E)"]],
+    phonics: ["apple /ˈæpl/", "banana /bəˈnɑːnə/（轻-重-轻）"],
+    sent: ["One big melon equals two pineapples!", "一个大西瓜等于两个菠萝一样重！"],
+  },
+  "pro-25": {
+    words: [["1️⃣", "one", "一"], ["2️⃣", "two", "二"], ["3️⃣", "three", "三"], ["4️⃣", "four", "四"]],
+    phonics: ["th-r-ee → three /θriː/（轻咬舌尖）"],
+    sent: ["One, two, three, four — every row has four numbers!", "四宫数独每行都有 1 到 4！"],
+  },
+  "pro-26": {
+    words: [["🔺", "triangle", "三角形"], ["🟦", "square", "正方形"], ["🐱", "cat", "小猫剪影"]],
+    phonics: ["c-a-t → cat /kæt/", "f-i-sh → fish /fɪʃ/"],
+    sent: ["I can make a cat and a rocket with seven shapes!", "我能用七巧板拼出小猫和小火箭！"],
+  },
+  "pro-27": {
+    words: [["👀", "eyes", "眼睛(E)"], ["1️⃣", "one", "从1开始"], ["9️⃣", "nine", "找到9"]],
+    phonics: ["n-i_e-n → nine /naɪn/（Magic-e）"],
+    sent: ["Are you ready? Find one to nine — go!", "准备好了吗？按顺序从 1 找到 9！"],
+  },
+  "pro-28": {
+    words: [["🐘", "big", "大圆盘"], ["🐭", "small", "小圆盘"], ["7️⃣", "seven", "最少7步"]],
+    phonics: ["b-i-g → big /bɪɡ/", "seven /ˈsevn/"],
+    sent: ["Small disk on the big disk — seven steps, well done!", "小盘叠在大盘上，七步通关干得漂亮！"],
+  },
+  "gen-01": {
+    words: [["🌱", "spring", "春天(S)"], ["☀️", "summer", "夏天(S)"], ["🍂", "autumn", "秋天(A)"], ["❄️", "winter", "冬天(W)"]],
+    phonics: ["spr-i-ng /sprɪŋ/（后鼻音）", "c-o-ld /kəʊld/"],
+    sent: ["Spring is warm and winter is cold!", "春天暖洋洋，冬天冷飕飕！"],
+  },
+  "gen-02": {
+    words: [["☀️", "sun", "太阳(S)"], ["🌍", "Earth", "地球(E)"], ["⭐", "star", "恒星(S)"]],
+    phonics: ["s-u-n → sun /sʌn/", "st-ar → star /stɑː/"],
+    sent: ["Eight planets go around the hot sun!", "八大行星围绕炽热的太阳旋转！"],
+  },
+  "gen-03": {
+    words: [["🐦", "bird", "小鸟(B)"], ["🐟", "fish", "小鱼(F)"], ["🐼", "panda", "大熊猫(P)"]],
+    phonics: ["f-i-sh → fish /fɪʃ/（sh组合）", "tr-ee → tree /triː/"],
+    sent: ["Birds live in the green trees and fish swim in water!", "小鸟住在绿树上，鱼儿游在水里！"],
+  },
+  "gen-04": {
+    words: [["👁️", "eyes", "眼睛(E)"], ["✋", "hands", "双手(H)"], ["🦷", "teeth", "牙齿(T)"]],
+    phonics: ["h-a-nd → hand /hænd/", "t-ee-th → teeth /tiːθ/（咬舌收尾）"],
+    sent: ["Wash your hands and brush your teeth!", "勤洗小手，早晚刷牙！"],
+  },
+  "gen-05": {
+    words: [["🏮", "red", "喜庆红(R)"], ["🥮", "moon", "中秋月(M)"], ["🐉", "dragon", "中国龙(D)"]],
+    phonics: ["r-e-d → red /red/", "m-oo-n → moon /muːn/"],
+    sent: ["Happy Spring Festival! Look at the bright full moon!", "春节快乐！看中秋圆圆的明月！"],
+  },
+  "gen-06": {
+    words: [["💧", "water", "水(W)"], ["☁️", "cloud", "云朵(C)"], ["🌧️", "rain", "雨(R)"], ["❄️", "snow", "雪(S)"]],
+    phonics: ["r-ai-n → rain /reɪn/", "cl-ou-d → cloud /klaʊd/"],
+    sent: ["Water drops go up into the white cloud and fall as rain!", "小水滴升上白云，又化作雨水落下！"],
+  },
+  "gen-07": {
+    words: [["🦖", "big", "巨大的(B)"], ["🥚", "egg", "恐龙蛋(E)"], ["🦴", "bone", "骨骼化石(B)"]],
+    phonics: ["e-gg → egg /eɡ/", "b-o_e-n → bone /bəʊn/（Magic-e）"],
+    sent: ["Look at the dinosaur! It is very big!", "看那只恐龙！它非常巨大！"],
+  },
+  "gen-08": {
+    words: [["🌱", "seed", "种子(S)"], ["🌳", "tree", "大树(T)"], ["🌸", "flower", "花朵(F)"]],
+    phonics: ["s-ee-d → seed /siːd/", "fl-ow-er → flower /ˈflaʊə/"],
+    sent: ["Seeds need water and sun to grow!", "小种子需要水和阳光才能长大！"],
+  },
+  "gen-09": {
+    words: [["🌱", "spring", "立春(S)"], ["❄️", "snow", "大雪(S)"], ["🇨🇳", "China", "中国(C)"]],
+    phonics: ["Ch-i-na → China /ˈtʃaɪnə/（ch组合）"],
+    sent: ["I love China! Look at the Great Wall!", "我爱中国！看雄伟的万里长城！"],
+  },
+  "exp-04": {
+    words: [["🔥", "hot", "烫/火(H)"], ["🛑", "stop", "停住(S)"], ["⚠️", "Watch out!", "当心"]],
+    phonics: ["h-o-t → hot /hɒt/", "st-o-p → stop /stɒp/"],
+    sent: ["Watch out! It's hot — don't touch!", "当心！很烫，千万别摸插座和火源！"],
+  },
+  "exp-05": {
+    words: [["💧", "water", "水边(W)"], ["🏊", "swim", "游泳(S)"], ["🆘", "Help!", "救命求助"]],
+    phonics: ["sw-i-m → swim /swɪm/", "h-e-lp → help /help/"],
+    sent: ["Don't swim alone! Call an adult for help!", "绝不独自下水，遇险呼叫大人帮忙！"],
+  },
+  "exp-06": {
+    words: [["🌧️", "rain", "暴雨(R)"], ["🌳", "tree", "远离孤树(T)"], ["🛡️", "safe", "安全的(S)"]],
+    phonics: ["r-ai-n → rain /reɪn/", "s-a_e-f → safe /seɪf/（Magic-e）"],
+    sent: ["Stay calm and keep your head safe!", "遇到震情雷雨保持冷静，护住头部保安全！"],
+  },
+  "exp-07": {
+    words: [["🎒", "bag", "书包(B)"], ["📚", "book", "课本(B)"], ["✏️", "pencil", "铅笔(P)"], ["🧴", "bottle", "水壶(B)"]],
+    phonics: ["b-a-g → bag /bæɡ/", "b-oo-k → book /bʊk/"],
+    sent: ["What's in your bag? Books, a pencil and a bottle!", "你书包里有什么？书本、铅笔和水壶！"],
+  },
+  "q-01": {
+    words: [["😊", "happy", "开心(H)"], ["😠", "angry", "生气(A)"], ["🌬️", "breath", "呼吸(B)"]],
+    phonics: ["happy /ˈhæpi/（梅花音 /æ/）", "breath /breθ/（咬舌 /θ/）"],
+    sent: ["When I feel angry, I take a deep breath!", "当我生气时，先做个深呼吸平复心情！"],
+  },
+  "q-02": {
+    words: [["🎤", "sing", "唱歌(S)"], ["💃", "dance", "跳舞(D)"], ["🎹", "music", "音乐(M)"]],
+    phonics: ["s-i-ng → sing /sɪŋ/（后鼻音）", "music /ˈmjuːzɪk/"],
+    sent: ["I can sing and play sweet music!", "我会唱歌，也会弹奏美妙的音乐！"],
+  },
+  "q-04": {
+    words: [["🔴", "red", "红(R)"], ["🟡", "yellow", "黄(Y)"], ["🔵", "blue", "蓝(B)"], ["🟠", "orange", "橙(O)"]],
+    phonics: ["r-e-d /red/ · gr-ee-n /ɡriːn/ · orange /ˈɒrɪndʒ/"],
+    sent: ["Red and yellow make orange! Blue and yellow make green!", "红加黄变橙，蓝加黄变绿！"],
+  },
+  "q-06": {
+    words: [["👏", "clap", "拍手(C)"], ["🏃", "fast", "快拍(F)"], ["🐢", "slow", "慢拍(S)"]],
+    phonics: ["cl-a-p → clap /klæp/", "sl-ow → slow /sləʊ/"],
+    sent: ["Clap your hands — one, two, three, four!", "跟着强弱节拍拍拍手：一、二、三、四！"],
+  },
+  "q-08": {
+    words: [["☀️", "warm", "暖色(W)"], ["❄️", "cool", "冷色(C)"], ["🎨", "colourful", "五彩缤纷"]],
+    phonics: ["colourful /ˈkʌləfl/（重音在首音节）"],
+    sent: ["Look at my picture! It's colourful and nice!", "看我的画！色彩丰富真好看！"],
+  },
+  "q-09": {
+    words: [["🦋", "butterfly", "对称蝴蝶(B)"], ["✂️", "cut", "裁剪(C)"], ["🎨", "draw", "描绘(D)"]],
+    phonics: ["c-u-t → cut /kʌt/", "dr-aw → draw /drɔː/"],
+    sent: ["Look! A cute butterfly — left and right are the same!", "看这只可爱的剪纸蝴蝶，左右完全对称！"],
+  },
+  "q-10": {
+    words: [["🎶", "song", "乐曲(S)"], ["🥁", "drum", "鼓点(D)"], ["👏", "Great!", "真棒"]],
+    phonics: ["s-o-ng → song /sɒŋ/（后鼻音）", "dr-u-m → drum /drʌm/"],
+    sent: ["Listen to the Chinese music. It's beautiful!", "听这段中国传统民乐，真优美！"],
+  },
+};
+
+export function clilBilingualCapsuleWidget(lesson, forceTier = "") {
+  const entry = CLIL_LITERACY_MAP[lesson.id] || {
+    words: [["⭐", "star", "星标(S)"], ["📚", "book", "知识(B)"], ["👏", "Great!", "太棒了"]],
+    phonics: ["st-ar → star /stɑː/", "b-oo-k → book /bʊk/"],
+    sent: ["Let's explore and learn together! Well done!", "让我们用双语一起探索新知识！"],
+  };
+  const enStage = Number(lesson.english_current_stage) || 1;
+  const defaultTier = enStage >= 5 ? "t3" : enStage >= 3 ? "t2" : "t1";
+  const tier = forceTier || defaultTier;
+
+  let innerHtml = "";
+  if (tier === "t1") {
+    innerHtml = `<div class="chips-wrap" style="margin-top:6px">
+      ${entry.words.map(([em, en, zh]) => `<button type="button" class="chip-btn" data-say-inline="${esc(en)}">${em} <b>${esc(en)}</b> <span class="muted" style="font-size:12px">${esc(zh)}</span></button>`).join("")}
+    </div>`;
+  } else if (tier === "t2") {
+    innerHtml = `<div class="chips-wrap" style="margin-top:6px">
+      ${entry.phonics.map((ph, idx) => {
+        const w = (entry.words[idx] && entry.words[idx][1]) || entry.words[0][1];
+        return `<button type="button" class="chip-btn" data-say-inline="${esc(w)}">🧩 <code>${esc(ph)}</code> 🔊</button>`;
+      }).join("")}
+    </div>`;
+  } else {
+    innerHtml = `<div class="row spread" style="background:#f5faff;border:1px solid #cfe1f5;border-radius:12px;padding:8px 12px;margin-top:6px;gap:8px">
+      <div>
+        <div style="font-weight:800;color:#123d73;font-size:15px">“${esc(entry.sent[0])}”</div>
+        <div class="muted" style="font-size:12.5px">${esc(entry.sent[1])}</div>
+      </div>
+      <button type="button" class="btn small go" data-say-inline="${esc(entry.sent[0])}" style="min-height:34px;padding:4px 12px">🔊 听金句</button>
+    </div>`;
+  }
+
+  return `<div class="vis-box" data-clil-capsule data-lesson-id="${esc(lesson.id)}" data-subject="${esc(lesson.subject || "")}" data-en-stage="${enStage}" style="margin-top:10px;border-style:dashed;border-color:#9fc2e8;background:#fbfdff">
+    <div class="row spread" style="gap:6px;flex-wrap:wrap">
+      <span class="vis-tag" style="background:#e6f1fc;color:#154c8a">🌐 通识英语同频角（围绕英语第 ${enStage} 阶主逻辑自动匹配）</span>
+      <div class="row" style="gap:4px">
+        <button type="button" class="chip-btn ${tier === "t1" ? "on" : ""}" data-clil-tier="t1" style="font-size:12px;padding:3px 8px">① 词与首音</button>
+        <button type="button" class="chip-btn ${tier === "t2" ? "on" : ""}" data-clil-tier="t2" style="font-size:12px;padding:3px 8px">② 拼读音标</button>
+        <button type="button" class="chip-btn ${tier === "t3" ? "on" : ""}" data-clil-tier="t3" style="font-size:12px;padding:3px 8px">③ 学科金句</button>
+      </div>
+    </div>
+    ${innerHtml}
+  </div>`;
+}
+
+export function renderEnglishSlaSpineBoard(slaInfo, enLessons = [], originQuery = "", isParent = false, gameNames = {}) {
+  const curStage = Number(slaInfo?.current_stage) || 1;
+  const stages = slaInfo?.stages || [];
+  const campLinks = {
+    1: ["#/english-quest/battle", "⚔️ 去训练营·听音词卡对战"],
+    2: ["#/english-quest/album", "📒 去训练营·词卡首字母图鉴"],
+    3: ["#/english-quest/chase", "🧀 去训练营·拼读与拼句追奶酪"],
+    4: ["#/english-quest/speak", "🎤 去训练营·跟我说发音比对"],
+    5: ["#/english-quest/talk", "🎭 去训练营·41场情景世界对话"],
+    6: ["#/sector/literacy?group=" + encodeURIComponent("自然数理"), "🌐 去通识数理/科学体验CLIL双语角"],
+  };
+
+  const renderLessonChipCard = (l) => {
+    const roleTag = l.en_role === "textbook"
+      ? `<span class="chip" style="background:#eef5ff;color:#1b579c;border-color:#bdd6f5">📘 译林同步辅助</span>`
+      : `<span class="chip" style="background:#fff4dc;color:#8a4f06;border-color:#f0cf8e">🌟 主干必修</span>`;
+    const stPill = `<span class="stage-pill ${l.stage === "G1B" ? "g1b" : ""}">${esc(l.stage)}${l.early_unlocked ? " · 提前解锁" : ""}</span>`;
+    if (l.unlocked || isParent) {
+      const cls = l.graduated ? "graduated" : (l.stars > 0 ? "done" : "");
+      return `<a class="card ${cls}" data-lesson-link="${esc(l.id)}" style="--c:#2374c7" href="#/lesson/${esc(l.id)}${originQuery}">
+        <div class="row" style="gap:5px;padding-right:${l.graduated || l.stars > 0 ? "76px" : "0"}">
+          ${roleTag}${stPill}
+        </div>
+        <div class="t" style="margin-top:6px">${esc(l.title)}</div>
+        <div class="row spread" style="margin-top:4px">
+          <span class="muted">${esc(gameNames[l.game] || "听力互动")}</span>
+          <span class="stars">${"★".repeat(l.stars) + "☆".repeat(Math.max(0, 3 - l.stars))}</span>
+        </div>
+      </a>`;
+    }
+    const lockHint = (l.prereq && l.prereq.length)
+      ? `掌握上一阶基础（${l.prereq.join("、")}）后循序解锁`
+      : "完成本阶上一站主干课后循序解锁";
+    return `<div class="card locked">
+      <div class="row spread">
+        <div class="row" style="gap:5px">${roleTag}${stPill}</div>
+        <span>🔒</span>
+      </div>
+      <div class="t" style="margin-top:6px">${esc(l.title)}</div>
+      <div class="muted" style="font-size:13px">${esc(lockHint)}</div>
+    </div>`;
+  };
+
+  return `<div data-en-sla-board style="display:grid;gap:14px">
+    <section class="panel" style="background:linear-gradient(135deg,#f3f9ff,#fffcf2);border:1.5px solid #bdd6f2">
+      <div class="row spread" style="gap:10px;flex-wrap:wrap">
+        <div>
+          <span class="story-badge">🧭 英语通识 · 六阶科学习得总纲（主逻辑统领 · 课程与教材分层挂载）</span>
+          <h3 style="margin:6px 0 3px;font-size:19.5px">当前处于第 ${curStage} 阶 · 循序渐进、有节奏、有规律</h3>
+          <div class="muted" style="font-size:13.5px">推荐节奏：每次 10–12 分钟「听音磨耳 → 主干拼读/音标闯关 → 译林情景应用」，其余通识学科已同步开启第 ${curStage} 阶同频双语能量角 🌐</div>
+        </div>
+        <div class="chips-wrap">
+          ${stages.map((st) => `<span class="chip" style="${st.stage === curStage
+            ? "background:#2374c7;color:#fff;border-color:#2374c7;font-weight:800"
+            : st.done > 0 ? "background:#dff4e8;color:#0e5a36;border-color:#9fd8b8" : ""}">${st.icon} ${esc(st.code)}（${st.done}/${st.total}）</span>`).join("")}
+        </div>
+      </div>
+    </section>
+
+    ${stages.map((st) => {
+      const stLessons = enLessons.filter((l) => Number(l.en_stage) === Number(st.stage));
+      const backbones = stLessons.filter((l) => l.en_role !== "textbook");
+      const textbooks = stLessons.filter((l) => l.en_role === "textbook");
+      const camp = campLinks[st.stage];
+      const isActive = Number(st.stage) === curStage;
+      return `<section class="panel" style="${isActive ? "border:2px solid #2374c7" : ""}">
+        <div class="row spread" style="gap:8px;flex-wrap:wrap">
+          <div>
+            <div class="row" style="gap:8px">
+              <span class="story-badge">${st.icon} 阶梯 ${st.stage} / 6 · ${esc(st.en_name)}</span>
+              ${isActive ? `<span class="grad-pill">🚀 当前主修阶梯</span>` : ""}
+              <span class="chip">已闯 ${st.done} / ${st.total} 站${st.graduated ? ` · 🌟 ${st.graduated} 星标` : ""}</span>
+            </div>
+            <h3 style="margin:6px 0 2px">${esc(st.name)}</h3>
+            <div class="muted" style="font-size:13.5px"><b>本阶科学目标</b>：${esc(st.goal)}</div>
+            <div class="muted" style="font-size:13px;margin-top:2px;color:#1c5a99">⏱️ <b>规律学习节奏</b>：${esc(st.rhythm)}</div>
+          </div>
+          ${camp ? `<a class="chip-btn" href="${camp[0]}">${esc(camp[1])} ›</a>` : ""}
+        </div>
+
+        ${backbones.length ? `<div style="margin-top:10px">
+          <div style="font-weight:800;font-size:14px;color:#163d66;margin-bottom:6px">🌟 本阶核心主干课（按序稳步闯关 · 共 ${backbones.length} 站）</div>
+          <div class="grid">${backbones.map(renderLessonChipCard).join("")}</div>
+        </div>` : ""}
+
+        ${textbooks.length ? `<details style="margin-top:12px;background:#f7faff;border:1px solid #d5e4f5;border-radius:14px;padding:10px 14px" ${st.stage === 5 ? "open" : ""}>
+          <summary style="cursor:pointer;font-weight:800;color:#174982">📘 配套辅助 · 译林版小学《英语》一年级上册(1A) & 下册(1B) 全 ${textbooks.length} 单元情景实战舱（随时同步校内进度）</summary>
+          <div class="grid" style="margin-top:10px">${textbooks.map(renderLessonChipCard).join("")}</div>
+        </details>` : ""}
+      </section>`;
+    }).join("")}
+  </div>`;
 }

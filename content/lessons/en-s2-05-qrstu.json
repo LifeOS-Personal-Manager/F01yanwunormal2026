@@ -1,0 +1,212 @@
+{
+  "id": "en-s2-05",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 2,
+  "en_role": "backbone",
+  "track_chain": "en_s2",
+  "title": "第二阶·字母形音⑤：Qq Rr Ss Tt Uu（集齐五大元音）",
+  "order": 80,
+  "skills": [
+    "EN32"
+  ],
+  "intro": "认识连体好搭档 qu、小卷舌 r、丝丝蛇音 s、轻弹音 t，迎回第 5 个元音字母 Uu！",
+  "learn": [
+    {
+      "emoji": "🦆",
+      "title": "字母 Qq & Rr · 鸭子叫 quack 与卷舌音 r",
+      "text": "大写 Q 像圆圈右下角伸出小尾巴，在英语单词里 q 几乎永远牵着好朋友 u 一起走，发 “阔” 音：“Quack!”（小鸭嘎嘎叫）、“queen”（女王）！字母 Rr 舌尖微卷不碰牙：“red”（红色）、“ruler”（直尺）、“rubber”（橡皮）、“run”（跑）！",
+      "speak": "Q. quack. queen. R. red. ruler. rubber. run."
+    },
+    {
+      "emoji": "☀️",
+      "title": "字母 Ss · 弯弯小蛇 S 与丝丝清风音",
+      "text": "大小写 Ss 都像弯弯游动的小蛇！牙齿轻合放出细细气流发 “嘶” 音：“sun”（太阳）、“star”（星星）、“sing”（唱歌）、“six”（数字6）、“spring”（春天）！",
+      "speak": "S. sun. star. sing. six. spring. S is for star!"
+    },
+    {
+      "emoji": "🌳",
+      "title": "字母 Tt · 小伞柄 t 与舌尖弹射音",
+      "text": "大写 T 像凉亭顶，小写 t 一竖弯钩加小横！舌尖抵住上齿龈清脆弹开：“tree”（树）、“teddy”（泰迪熊）、“ten”（数字10）、“tiger”（老虎）！",
+      "speak": "T. tree. teddy. ten. tiger. T is for tree!"
+    },
+    {
+      "emoji": "☂️",
+      "title": "字母 Uu & 五大元音会师 · A E I O U",
+      "text": "第 5 位元音宝贝 Uu 像装水的小茶杯！在短音词里嘴巴自然放松发短促的 “阿” 音：“up”（向上）、“umbrella”（雨伞），还藏在 “duck”（鸭子）、“run”（跑）、“sun”（太阳）正中间！五大元音 A E I O U 全部集齐啦！",
+      "speak": "U. up. umbrella. duck. sun. A, E, I, O, U!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词或元音口令，选出正确的首字母或元音家族！",
+    "questions": [
+      {
+        "q": "听一听，小鸭子嘎嘎叫 “Quack!” 是哪对连体字母打头？",
+        "say": "Quack!",
+        "options": [
+          "Qq（qu）",
+          "Pp",
+          "Tt",
+          "Ss"
+        ],
+        "answer": 0,
+        "explain": "英语里字母 q 在词头总是带着好朋友 u 一起发 /kw/ 音，如 quack, queen！",
+        "skill": "EN32"
+      },
+      {
+        "q": "听一听，red（红）、ruler（尺子）和 run（跑）的首字母都是？",
+        "say": "red. ruler. run.",
+        "options": [
+          "Rr",
+          "Ll",
+          "Ss",
+          "Tt"
+        ],
+        "answer": 0,
+        "explain": "red, ruler, run 都以微卷舌的字母 Rr 开头。",
+        "skill": "EN32"
+      },
+      {
+        "q": "听一听，sun（太阳）、star（星星）和 sing（唱歌）的首字母都是？",
+        "say": "sun. star. sing.",
+        "options": [
+          "Ss",
+          "Cc",
+          "Tt",
+          "Qq"
+        ],
+        "answer": 0,
+        "explain": "sun, star, sing 都以发丝丝声的字母 Ss 开头。",
+        "skill": "EN32"
+      },
+      {
+        "q": "听一听，tree（树）和 teddy（泰迪熊）的首字母都是？",
+        "say": "tree. teddy.",
+        "options": [
+          "Tt",
+          "Dd",
+          "Pp",
+          "Rr"
+        ],
+        "answer": 0,
+        "explain": "tree 和 teddy 都以字母 Tt 开头。",
+        "skill": "EN32"
+      },
+      {
+        "q": "听一听，umbrella（雨伞）和 up（向上）是以第几个元音字母开头的？",
+        "say": "umbrella. up.",
+        "options": [
+          "Uu（第 5 个元音字母）",
+          "Oo",
+          "Ii",
+          "Ee"
+        ],
+        "answer": 0,
+        "explain": "umbrella 和 up 以元音字母 Uu 开头，发短音 /ʌ/。",
+        "skill": "EN32"
+      },
+      {
+        "q": "听一听，录音里读出的这五个特别重要的字母统称什么？",
+        "say": "A, E, I, O, U",
+        "options": [
+          "🌟 五大元音字母（A E I O U）",
+          "五个数字",
+          "五种颜色",
+          "五种蔬菜"
+        ],
+        "answer": 0,
+        "explain": "A, E, I, O, U 是英语最核心的 5 个元音字母，几乎每个单词里都有它们！",
+        "skill": "EN32"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "26 个英文字母中，被称为“单词心脏”的 5 个元音字母是哪五个？",
+        "options": [
+          "A · E · I · O · U",
+          "A · B · C · D · E",
+          "Q · R · S · T · U",
+          "M · N · O · P · Q"
+        ],
+        "answer": 0,
+        "explain": "牢记五大元音字母 A, E, I, O, U，下一阶自然拼读全靠它们当核心！",
+        "skill": "EN32"
+      },
+      {
+        "q": "英语单词拼写里，字母 “q” 出现在词头时（如 quack, queen），后面几乎总是跟着哪个好朋友？",
+        "options": [
+          "u（组成 qu）",
+          "b",
+          "t",
+          "m"
+        ],
+        "answer": 0,
+        "explain": "q 和 u 是形影不离的连体搭档 qu，发 /kw/ 音！",
+        "skill": "EN32"
+      },
+      {
+        "q": "小写字母 “p” 和 “q” 脚都伸到下格，圆肚皮朝向有什么不同？",
+        "options": [
+          "p 的圆肚皮朝右（pig），q 的圆肚皮朝左（quack）",
+          "p 朝左，q 朝右",
+          "两个都朝上",
+          "两个都没有圆肚皮"
+        ],
+        "answer": 0,
+        "explain": "和 b/d 一样对称：p 肚皮在右，q 肚皮在左！",
+        "skill": "EN32"
+      },
+      {
+        "q": "下面哪一组单词全部以字母 S（s）开头？",
+        "options": [
+          "sun · star · sing · six · spring · scarf",
+          "tree · teddy · ten · tiger",
+          "red · ruler · rubber · robot",
+          "pig · peach · pencil · pink"
+        ],
+        "answer": 0,
+        "explain": "sun, star, sing, six, spring, scarf 全是 s 开头的明星词！",
+        "skill": "EN32"
+      },
+      {
+        "q": "单词 “duck”（鸭子）、“sun”（太阳）、“run”（跑）正中间藏着同一个短元音字母，它是？",
+        "options": [
+          "u（发短促的 /ʌ/ 音）",
+          "a",
+          "e",
+          "i"
+        ],
+        "answer": 0,
+        "explain": "d-u-ck, s-u-n, r-u-n 中间都是元音字母 u！",
+        "skill": "EN32"
+      },
+      {
+        "q": "发字母 R（如 red, run）的首音时，舌头要注意什么才能不读成 L（look）？",
+        "options": [
+          "舌尖微微向上卷起，千万不要碰到上齿龈",
+          "舌尖死死顶住门牙",
+          "上下嘴唇闭紧",
+          "咬住下嘴唇"
+        ],
+        "answer": 0,
+        "explain": "L 舌尖要碰上齿龈，R 舌尖微卷悬空不碰牙，一对比就读准啦！",
+        "skill": "EN32"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s2_05",
+    "part_name": "五元音聚变星核Q-U",
+    "card": "card_en_s2_05",
+    "card_name": "五大元音集结卡",
+    "card_text": "Qq Rr Ss Tt Uu 通关，五大元音字母 A E I O U 全部点亮，自然拼读引擎蓄势待发！"
+  }
+}

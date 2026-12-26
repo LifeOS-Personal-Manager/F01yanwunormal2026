@@ -14,15 +14,177 @@ TZ = timezone(timedelta(hours=8))  # 北京时间，避免依赖系统时区数�
 REVIEW_INTERVALS = [1, 2, 4, 7, 15]  # 第 n 次答对后隔几天再复习
 SPOT_CHECK_DAYS = [30, 90, 180]      # 毕业后长期稀疏抽查天数
 DAILY_SPOT_CHECK_LIMIT = 2           # 每天混入复习的毕业抽查上限
-LEVEL_NAMES = ["见习形态", "战斗形态", "强化形态", "飞翼形态", "终极形态"]
+
+# 十章「太阳系 → 深空银河」双轨晋升故事线（需同时达标：机甲零件 req_parts + 星核能量 req_energy）
+ODYSSEY_CHAPTERS: tuple[dict[str, Any], ...] = (
+    {
+        "level": 1,
+        "short": "近地",
+        "form": "近地启航形态",
+        "planet": "地球同步空间站",
+        "icon": "🌍",
+        "req_parts": 0,
+        "req_energy": 0,
+        "gear": "星航白银基础装甲 · 离子推进靴",
+        "story": "第一章，地球轨道点火！星航机甲在近地空间站完成首次组装，领航员小云已就位，准备飞向浩瀚深空！",
+    },
+    {
+        "level": 2,
+        "short": "月海",
+        "form": "月海前哨形态",
+        "planet": "月球宁静海基地",
+        "icon": "🌙",
+        "req_parts": 4,
+        "req_energy": 40,
+        "gear": "双肩脉冲激光炮",
+        "story": "第二章，登陆月球环形山！机甲装上双肩脉冲激光炮，在宁静海建起第一座星际通讯灯塔！",
+    },
+    {
+        "level": 3,
+        "short": "火星",
+        "form": "火星开拓形态",
+        "planet": "火星奥林匹斯山",
+        "icon": "🔴",
+        "req_parts": 8,
+        "req_energy": 180,
+        "gear": "胸甲V型聚能护板 · 膝部推进器",
+        "story": "第三章，穿越火星红尘暴！强化胸甲挡住了漫天沙砾，我们在太阳系最高峰插上了星航旗帜！",
+    },
+    {
+        "level": 4,
+        "short": "星带",
+        "form": "星带破壁形态",
+        "planet": "主小行星带航道",
+        "icon": "☄️",
+        "req_parts": 13,
+        "req_energy": 360,
+        "gear": "双侧等离子飞翼",
+        "story": "第四章，突围密集小行星带！双侧等离子飞翼全力展开，灵巧闪避翻滚的巨型陨石群！",
+    },
+    {
+        "level": 5,
+        "short": "木星",
+        "form": "木星光环形态",
+        "planet": "木星大红斑轨道",
+        "icon": "🪐",
+        "req_parts": 18,
+        "req_energy": 600,
+        "gear": "行星引力能量环 · 双角领航天线",
+        "story": "第五章，掠过木星风暴之眼！借着气态巨行星的引力弹弓，机甲点亮环形能量场，向太阳系外圈高速跃迁！",
+    },
+    {
+        "level": 6,
+        "short": "土星",
+        "form": "土星冰晶形态",
+        "planet": "土星璀璨冰环带",
+        "icon": "💠",
+        "req_parts": 26,
+        "req_energy": 950,
+        "gear": "泰坦冰晶双浮游护盾",
+        "story": "第六章，漫游土星万道冰环！亿万颗发光冰晶在机甲身旁伴飞，化作两枚灵动的泰坦浮游护盾！",
+    },
+    {
+        "level": 7,
+        "short": "天王",
+        "form": "天王极光形态",
+        "planet": "天王星冰海极光带",
+        "icon": "🌌",
+        "req_parts": 36,
+        "req_energy": 1350,
+        "gear": "冰巨星青紫极光流翼",
+        "story": "第七章，飞越躺着自转的天王星！幽蓝与翠绿交织的宇宙极光披在肩头，照亮零下两百度的深空！",
+    },
+    {
+        "level": 8,
+        "short": "海王",
+        "form": "海王深空形态",
+        "planet": "海王星钻石风暴眼",
+        "icon": "🔱",
+        "req_parts": 48,
+        "req_energy": 1850,
+        "gear": "深空三叉星芒聚变炉",
+        "story": "第八章，征服海王星钻石雨风暴！三叉星芒聚变炉轰鸣运转，太阳系八大行星的航标已全部点亮！",
+    },
+    {
+        "level": 9,
+        "short": "柯伊伯",
+        "form": "柯伊伯跃迁形态",
+        "planet": "柯伊伯带曲率星门",
+        "icon": "🌀",
+        "req_parts": 66,
+        "req_energy": 2450,
+        "gear": "超光速双层曲率折跃光轮",
+        "story": "第九章，冲出柯伊伯冰封边界！身后太阳化作一颗温暖明亮的金星，前方超光速曲率星门正徐徐开启！",
+    },
+    {
+        "level": 10,
+        "short": "银河",
+        "form": "银河母舰·传奇形态",
+        "planet": "猎户座星云核心",
+        "icon": "👑",
+        "req_parts": 86,
+        "req_energy": 3200,
+        "gear": "银河六翼星冕光轮 · 总舰长金星王冠",
+        "story": "第十章，抵达猎户座创生之柱！机甲进化为银河星航传奇母舰，整片璀璨星河都在为你欢呼！",
+    },
+)
+
+LEVEL_NAMES = [str(ch["form"]) for ch in ODYSSEY_CHAPTERS]
+MAX_LEVEL = len(ODYSSEY_CHAPTERS)
+
+# 全站统一的星核能量（积分）产出与升级宪章
+POINT_RULES: tuple[dict[str, str], ...] = (
+    {
+        "id": "explore_first",
+        "icon": "🪐",
+        "title": "星区探索站首航",
+        "rule": "1★ +10⚡ · 2★ +15⚡ · 3★ +20⚡",
+        "detail": "首次通关额外必得 1 个机甲零件 🔩 + 1 张星际知识卡 🃏；全对三星直接点亮星标 🌟",
+    },
+    {
+        "id": "explore_replay",
+        "icon": "🛸",
+        "title": "航线冲星巩固",
+        "rule": "1★ +4⚡ · 2★ +5⚡ · 3★ +6⚡",
+        "detail": "未点亮星标前再次挑战更高星级，每次巩固持续获得充能",
+    },
+    {
+        "id": "signal_review",
+        "icon": "🛰️",
+        "title": "信号巩固舱校准",
+        "rule": "每答对 1 题 +2⚡ · 5 轮锁定 +5⚡",
+        "detail": "按 1/2/4/7/15 天校准满 5 轮彻底锁定记忆，触发额外锁定能量奖",
+    },
+    {
+        "id": "camp_sim",
+        "icon": "🕹️",
+        "title": "星际训练营三大模拟舱",
+        "rule": "每次通关 +6～12⚡（每日英语宝箱 +15⚡）",
+        "detail": "数学思维馆、英语词卡馆、文思文学馆自由挑战赚能量，每日首胜还可拆开训练营补给箱 +12⚡",
+    },
+    {
+        "id": "earth_mission",
+        "icon": "🌍",
+        "title": "地球基地现实任务",
+        "rule": "每次打卡经指挥舱确认 +15～25⚡",
+        "detail": "篮球连招、积木实操、运动跳绳、财商三罐实践与亲子共读同样算数",
+    },
+    {
+        "id": "supply_pod",
+        "icon": "🎁",
+        "title": "星航补给舱手动拆箱",
+        "rule": "每日巡航箱 +8～20⚡ · 勋章/星区悬赏 +20～200⚡",
+        "detail": "达成每日航行、连续出动或解锁荣誉勋章后，在机库亲手拆箱领取并注入反应堆点火晋升",
+    },
+)
 
 LESSON_STATES = ("not_started", "learning", "reviewing", "mastered", "graduated")
 STATE_LABELS: dict[str, str] = {
-    "not_started": "未开始",
-    "learning": "学习中",
-    "reviewing": "复习中",
+    "not_started": "待启航",
+    "learning": "探索中",
+    "reviewing": "巩固中",
     "mastered": "已掌握",
-    "graduated": "已毕业",
+    "graduated": "已点亮星标",
 }
 
 DEFAULT_PROFILE = {
@@ -167,9 +329,382 @@ def energy_total(db: Database) -> int:
     return int(row["s"]) if row else 0
 
 
-def level_of(parts: int) -> int:
-    """机甲等级：每 4 个零件升一级，最高 5 级。"""
-    return min(5, 1 + parts // 4)
+def level_of(parts: int, energy: int | None = None) -> int:
+    """机甲双轨潜力等级（LV.1～LV.10）：同时考核已收集零件数与累计星核能量；单参调用时仅按零件阶梯推算。"""
+    lv = 1
+    for ch in ODYSSEY_CHAPTERS:
+        if parts >= int(ch["req_parts"]) and (energy is None or energy >= int(ch["req_energy"])):
+            lv = int(ch["level"])
+    return lv
+
+
+def _get_odyssey_state(db: Database, total_energy: int, unlocked_level: int) -> dict[str, int]:
+    """读取并规范化本机反应堆注能与已点火远征章节状态。"""
+    raw = db.get_setting("odyssey_state", {}) or {}
+    injected = max(0, min(total_energy, int(raw.get("injected_energy", 0) or 0)))
+    ignited = max(1, min(MAX_LEVEL, int(raw.get("ignited_level", 1) or 1)))
+    # 若历史已点火章节高于当前零件/能量（例如测试重置），安全夹紧至已达标上限
+    max_selectable = max(unlocked_level, ignited)
+    equipped = int(raw.get("equipped_level", 0) or 0)
+    if equipped < 0 or equipped > max_selectable:
+        equipped = 0
+    return {
+        "injected_energy": injected,
+        "ignited_level": ignited,
+        "equipped_level": equipped,
+    }
+
+
+def build_supply_pods(db: Database, day: str | None = None) -> list[dict[str, Any]]:
+    """计算全站统一「星航补给舱」清单（每日巡航三箱 + 12 枚荣誉勋章悬赏箱 + 四大星区开拓箱）。"""
+    today = day or today_str()
+    claimed_rows = {
+        str(r["claim_key"]): r
+        for r in db.all("SELECT claim_key, claimed_at, day, energy FROM supply_claims")
+    }
+    parts = int(db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='part'")["n"])  # type: ignore[index]
+    cards = int(db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='card'")["n"])  # type: ignore[index]
+    grads = int(db.one("SELECT COUNT(*) AS n FROM lesson_graduations")["n"])  # type: ignore[index]
+    energy = energy_total(db)
+    lv = level_of(parts, energy)
+    streak = streak_days(db, day=today)
+
+    # 今日活跃统计：今日答题课程数、今日线下通过数、今日训练营/能量获得笔数
+    ans_today_row = db.one("SELECT COUNT(DISTINCT lesson_id) AS lessons_n, COUNT(*) AS ans_n FROM answers WHERE day=?", (today,))
+    lessons_today = int(ans_today_row["lessons_n"] or 0) if ans_today_row else 0
+    ans_today = int(ans_today_row["ans_n"] or 0) if ans_today_row else 0
+    off_today_row = db.one("SELECT COUNT(*) AS n FROM offline_log WHERE day=? AND status IN ('pending', 'approved')", (today,))
+    off_today = int(off_today_row["n"] or 0) if off_today_row else 0
+    day_start_ts = datetime.fromisoformat(f"{today}T00:00:00+08:00").timestamp()
+    day_end_ts = day_start_ts + 86400
+    camp_today_row = db.one(
+        "SELECT COUNT(*) AS n FROM energy_log WHERE at>=? AND at<? AND ("
+        "reason LIKE '数学思维特训营%' OR reason LIKE '英语卡牌大冒险%' OR reason LIKE '文思文学馆%')",
+        (day_start_ts, day_end_ts),
+    )
+    camp_today = int(camp_today_row["n"] or 0) if camp_today_row else 0
+
+    streak_reward = 20 if streak >= 7 else (15 if streak >= 3 else 8)
+    specs: list[dict[str, Any]] = [
+        # 1. 每日巡航补给箱（按自然日刷新）
+        {
+            "key": f"daily:{today}:first_flight",
+            "category": "daily",
+            "icon": "🚀",
+            "title": "今日首航补给箱",
+            "desc": "今天完成任意 1 站星区探索或信号校准答题",
+            "energy": 10,
+            "ready": ans_today >= 1,
+            "progress": "今日已启航 ✓" if ans_today >= 1 else "待完成今日首次探索",
+        },
+        {
+            "key": f"daily:{today}:camp_drill",
+            "category": "daily",
+            "icon": "🕹️",
+            "title": "模拟舱特训补给箱",
+            "desc": "今天在训练营（数学/英语/文学馆）完成任意 1 次闯关",
+            "energy": 12,
+            "ready": camp_today >= 1,
+            "progress": f"今日已特训 {camp_today} 次" if camp_today >= 1 else "待前往训练营闯关 1 次",
+        },
+        {
+            "key": f"daily:{today}:double_action",
+            "category": "daily",
+            "icon": "🛸",
+            "title": "双轨协同补给箱",
+            "desc": "今天探索满 2 站，或完成「1 站探索 + 1 项地球任务打卡」",
+            "energy": 15,
+            "ready": (lessons_today >= 2) or (lessons_today >= 1 and off_today >= 1),
+            "progress": f"今日已闯 {lessons_today} 站 · 任务 {off_today} 项",
+        },
+        {
+            "key": f"daily:{today}:streak_fuel",
+            "category": "daily",
+            "icon": "🔥",
+            "title": "连续巡航燃料箱",
+            "desc": "保持连续探索活跃即可每日领取（满3天+15⚡，满7天+20⚡）",
+            "energy": streak_reward,
+            "ready": streak >= 1 and (ans_today >= 1 or off_today >= 1),
+            "progress": f"当前连续巡航 {streak} 天",
+        },
+        # 2. 十二枚星航荣誉勋章悬赏箱（永久里程碑，与勋章墙一一对应）
+        {
+            "key": "badge:first_star",
+            "badge_id": "first_star",
+            "category": "badge",
+            "icon": "🚀",
+            "title": "初航点亮 · 勋章悬赏",
+            "desc": "完成第 1 站星际探索",
+            "energy": 20,
+            "ready": cards >= 1,
+            "progress": f"{min(cards, 1)} / 1 站",
+        },
+        {
+            "key": "badge:first_beacon",
+            "badge_id": "first_beacon",
+            "category": "badge",
+            "icon": "🌟",
+            "title": "首枚星标 · 勋章悬赏",
+            "desc": "第 1 个探索站达成三星点亮星标",
+            "energy": 30,
+            "ready": grads >= 1,
+            "progress": f"{min(grads, 1)} / 1 星标",
+        },
+        {
+            "key": "badge:streak_3",
+            "badge_id": "streak_3",
+            "category": "badge",
+            "icon": "🛸",
+            "title": "三日巡航 · 勋章悬赏",
+            "desc": "连续探索满 3 天",
+            "energy": 30,
+            "ready": streak >= 3,
+            "progress": f"{min(streak, 3)} / 3 天",
+        },
+        {
+            "key": "badge:energy_100",
+            "badge_id": "energy_100",
+            "category": "badge",
+            "icon": "⚡",
+            "title": "百能聚变 · 勋章悬赏",
+            "desc": "累计获得 100 点星核能量",
+            "energy": 25,
+            "ready": energy >= 100,
+            "progress": f"{min(energy, 100)} / 100 ⚡",
+        },
+        {
+            "key": "badge:parts_5",
+            "badge_id": "parts_5",
+            "category": "badge",
+            "icon": "🔩",
+            "title": "新锐改装师 · 勋章悬赏",
+            "desc": "收集满 5 个机甲零件",
+            "energy": 30,
+            "ready": parts >= 5,
+            "progress": f"{min(parts, 5)} / 5 零件",
+        },
+        {
+            "key": "badge:lv_3",
+            "badge_id": "lv_3",
+            "category": "badge",
+            "icon": "🛡️",
+            "title": "火星开拓者 · 勋章悬赏",
+            "desc": "机甲达标 LV.3 火星开拓形态（8零件+180⚡）",
+            "energy": 40,
+            "ready": lv >= 3,
+            "progress": f"LV.{min(lv, 3)} / LV.3",
+        },
+        {
+            "key": "badge:cards_10",
+            "badge_id": "cards_10",
+            "category": "badge",
+            "icon": "🃏",
+            "title": "十卡收藏家 · 勋章悬赏",
+            "desc": "收集点亮 10 张星际知识卡",
+            "energy": 40,
+            "ready": cards >= 10,
+            "progress": f"{min(cards, 10)} / 10 张",
+        },
+        {
+            "key": "badge:lv_5",
+            "badge_id": "lv_5",
+            "category": "badge",
+            "icon": "🪐",
+            "title": "木星飞翼官 · 勋章悬赏",
+            "desc": "机甲达标 LV.5 木星光环形态（18零件+600⚡）",
+            "energy": 50,
+            "ready": lv >= 5,
+            "progress": f"LV.{min(lv, 5)} / LV.5",
+        },
+        {
+            "key": "badge:beacon_10",
+            "badge_id": "beacon_10",
+            "category": "badge",
+            "icon": "✨",
+            "title": "十星领航官 · 勋章悬赏",
+            "desc": "累计 10 个探索站达成点亮星标",
+            "energy": 60,
+            "ready": grads >= 10,
+            "progress": f"{min(grads, 10)} / 10 星标",
+        },
+        {
+            "key": "badge:lv_6",
+            "badge_id": "lv_6",
+            "category": "badge",
+            "icon": "💠",
+            "title": "土星破冰者 · 勋章悬赏",
+            "desc": "机甲达标 LV.6 土星冰晶形态（26零件+950⚡）",
+            "energy": 80,
+            "ready": lv >= 6,
+            "progress": f"{min(parts, 26)} / 26 零件",
+        },
+        {
+            "key": "badge:lv_8",
+            "badge_id": "lv_8",
+            "category": "badge",
+            "icon": "🔱",
+            "title": "深空远征军 · 勋章悬赏",
+            "desc": "机甲达标 LV.8 海王深空形态（48零件+1850⚡）",
+            "energy": 120,
+            "ready": lv >= 8,
+            "progress": f"{min(parts, 48)} / 48 零件",
+        },
+        {
+            "key": "badge:lv_10",
+            "badge_id": "lv_10",
+            "category": "badge",
+            "icon": "👑",
+            "title": "银河总舰长 · 勋章悬赏",
+            "desc": "机甲达标 LV.10 银河母舰·传奇形态（86零件+3200⚡）",
+            "energy": 200,
+            "ready": lv >= 10,
+            "progress": f"{min(parts, 86)} / 86 零件",
+        },
+    ]
+
+    pods: list[dict[str, Any]] = []
+    for sp in specs:
+        ckey = str(sp["key"])
+        is_claimed = ckey in claimed_rows
+        state = "claimed" if is_claimed else ("claimable" if sp["ready"] else "locked")
+        pods.append({
+            **sp,
+            "claimed": is_claimed,
+            "state": state,
+        })
+    return pods
+
+
+def claim_supply_pod(db: Database, claim_key: str, day: str | None = None) -> dict[str, Any]:
+    """亲手拆开单个或全部已就绪的星航补给箱，原子发放星核能量并防重复领取。"""
+    today = day or today_str()
+    key_clean = str(claim_key or "").strip()
+    if not key_clean:
+        raise LearningError("补给箱编号不能为空")
+
+    with db.transaction():
+        pods = build_supply_pods(db, day=today)
+        by_key = {str(p["key"]): p for p in pods}
+        if key_clean == "ALL":
+            targets = [p for p in pods if p["state"] == "claimable"]
+            if not targets:
+                raise LearningError("当前没有可拆开的星航补给箱")
+        else:
+            pod = by_key.get(key_clean)
+            if not pod:
+                raise LearningError(f"未找到补给箱：{key_clean}")
+            if pod["state"] == "claimed":
+                raise LearningError("这个补给箱已经拆开领取过啦")
+            if pod["state"] != "claimable":
+                raise LearningError("这个补给箱尚未达成解锁条件")
+            targets = [pod]
+
+        now_ts = time.time()
+        gained = 0
+        claimed_titles: list[str] = []
+        for t in targets:
+            # 二次核对数据库主键防止并发重入
+            if db.one("SELECT 1 FROM supply_claims WHERE claim_key=?", (t["key"],)):
+                raise LearningError("这个补给箱已经拆开领取过啦")
+            amt = int(t["energy"])
+            db.execute(
+                "INSERT INTO supply_claims(claim_key, category, title, energy, day, claimed_at) VALUES(?,?,?,?,?,?)",
+                (t["key"], t["category"], t["title"], amt, today, now_ts),
+            )
+            _add_energy(db, amt, f"开启星航补给箱 · {t['title']}")
+            gained += amt
+            claimed_titles.append(str(t["title"]))
+
+        after_status = status(db, day=today)
+        after_pods = build_supply_pods(db, day=today)
+
+    return {
+        "ok": True,
+        "claimed_count": len(claimed_titles),
+        "claimed_titles": claimed_titles,
+        "energy_gained": gained,
+        "status": after_status,
+        "supplies": after_pods,
+    }
+
+
+def operate_odyssey_reactor(
+    db: Database,
+    action: str,
+    amount: int = 100,
+    target_level: int = 0,
+    day: str | None = None,
+) -> dict[str, Any]:
+    """机库反应堆注能、章节跃迁点火与机甲形态切换试驾交互接口。
+
+    - `action == 'inject'`：从待注入储罐向反应堆核心注入 `amount` 点星核能量；
+    - `action == 'ignite'`：当下一章节所需零件与反应堆注能均达标（或储罐总能量足够自动补足）时，点火跃迁解锁新星球章节与有声故事；
+    - `action == 'equip'`：切换当前出战展示的已解锁机甲形态（`0` 为自动跟随最高等级，`1..max_unlocked` 为指定形态）。
+    """
+    today = day or today_str()
+    if action not in ("inject", "ignite", "equip"):
+        raise LearningError(f"不支持的反应堆指令：{action}")
+
+    with db.transaction():
+        parts = int(db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='part'")["n"])  # type: ignore[index]
+        total_energy = energy_total(db)
+        unlocked_lv = level_of(parts, total_energy)
+        ost = _get_odyssey_state(db, total_energy, unlocked_lv)
+        injected = ost["injected_energy"]
+        ignited = ost["ignited_level"]
+        equipped = ost["equipped_level"]
+        ignited_chapter: dict[str, Any] | None = None
+        injected_delta = 0
+
+        if action == "inject":
+            step = max(1, min(5000, int(amount or 100)))
+            reserve = max(0, total_energy - injected)
+            if reserve <= 0:
+                raise LearningError("储罐里的星核能量已全部注入反应堆，快去探索或拆补给箱赚取新能量吧！")
+            injected_delta = min(step, reserve)
+            injected += injected_delta
+
+        elif action == "ignite":
+            if ignited >= MAX_LEVEL:
+                raise LearningError("已全部点火抵达第十章银河母舰传奇形态！")
+            next_ch = ODYSSEY_CHAPTERS[ignited]  # ignited 为 1-based，下标正好是下一章
+            need_parts = int(next_ch["req_parts"])
+            need_energy = int(next_ch["req_energy"])
+            if parts < need_parts:
+                raise LearningError(f"点火第 {next_ch['level']} 章还差 {need_parts - parts} 个机甲零件，去闯新探索站收集吧！")
+            if total_energy < need_energy:
+                raise LearningError(f"点火第 {next_ch['level']} 章还差 {need_energy - total_energy} 点星核能量！")
+            if injected < need_energy:
+                injected_delta = need_energy - injected
+                injected = need_energy
+            ignited = int(next_ch["level"])
+            equipped = ignited
+            ignited_chapter = dict(next_ch)
+
+        elif action == "equip":
+            max_allowed = max(unlocked_lv, ignited)
+            tlv = int(target_level or 0)
+            if tlv < 0 or tlv > max_allowed:
+                raise LearningError(f"LV.{tlv} 形态尚未解锁，无法切换试驾")
+            equipped = tlv
+
+        db.set_setting(
+            "odyssey_state",
+            {
+                "injected_energy": injected,
+                "ignited_level": ignited,
+                "equipped_level": equipped,
+            },
+        )
+        after_status = status(db, day=today)
+
+    return {
+        "ok": True,
+        "action": action,
+        "injected_delta": injected_delta,
+        "ignited_chapter": ignited_chapter,
+        "status": after_status,
+    }
 
 
 def streak_days(db: Database, day: str | None = None) -> int:
@@ -191,21 +726,56 @@ def streak_days(db: Database, day: str | None = None) -> int:
     return streak
 
 
-def status(db: Database) -> dict[str, Any]:
-    """驾驶员状态：能量、零件数、卡牌数、等级、形态名、连续出动天数与毕业课数。"""
-    parts = db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='part'")["n"]  # type: ignore[index]
-    cards = db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='card'")["n"]  # type: ignore[index]
-    grads = db.one("SELECT COUNT(*) AS n FROM lesson_graduations")["n"]  # type: ignore[index]
-    lv = level_of(parts)
+def status(db: Database, day: str | None = None) -> dict[str, Any]:
+    """驾驶员全景状态：双轨等级（LV.1～LV.10）、反应堆注能进度、已点火故事章节、待拆补给箱数与形态信息。"""
+    today = day or today_str()
+    parts = int(db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='part'")["n"])  # type: ignore[index]
+    cards = int(db.one("SELECT COUNT(*) AS n FROM rewards WHERE kind='card'")["n"])  # type: ignore[index]
+    grads = int(db.one("SELECT COUNT(*) AS n FROM lesson_graduations")["n"])  # type: ignore[index]
+    total_energy = energy_total(db)
+    lv = level_of(parts, total_energy)
+    ost = _get_odyssey_state(db, total_energy, lv)
+
+    cur_ch = ODYSSEY_CHAPTERS[lv - 1]
+    next_ch = ODYSSEY_CHAPTERS[lv] if lv < MAX_LEVEL else None
+    ignite_next_ch = ODYSSEY_CHAPTERS[ost["ignited_level"]] if ost["ignited_level"] < MAX_LEVEL else None
+    display_lv = ost["equipped_level"] if ost["equipped_level"] > 0 else lv
+    display_ch = ODYSSEY_CHAPTERS[display_lv - 1]
+
+    pods = build_supply_pods(db, day=today)
+    claimable_count = sum(1 for p in pods if p["state"] == "claimable")
+    can_ignite_next = bool(
+        ignite_next_ch
+        and parts >= int(ignite_next_ch["req_parts"])
+        and total_energy >= int(ignite_next_ch["req_energy"])
+    )
+
     return {
-        "energy": energy_total(db),
+        "energy": total_energy,
+        "injected_energy": ost["injected_energy"],
+        "reserve_energy": max(0, total_energy - ost["injected_energy"]),
         "parts": parts,
         "cards": cards,
         "graduated_lessons": grads,
         "level": lv,
-        "form": LEVEL_NAMES[lv - 1],
-        "next_level_parts": None if lv >= 5 else lv * 4,
-        "streak_days": streak_days(db),
+        "max_level": MAX_LEVEL,
+        "ignited_level": ost["ignited_level"],
+        "equipped_level": display_lv,
+        "form": str(cur_ch["form"]),
+        "equipped_form": str(display_ch["form"]),
+        "planet": str(cur_ch["planet"]),
+        "planet_icon": str(cur_ch["icon"]),
+        "next_level_parts": int(next_ch["req_parts"]) if next_ch else None,
+        "next_level_energy": int(next_ch["req_energy"]) if next_ch else None,
+        "next_level_form": str(next_ch["form"]) if next_ch else None,
+        "next_level_planet": str(next_ch["planet"]) if next_ch else None,
+        "ignite_next_level": int(ignite_next_ch["level"]) if ignite_next_ch else None,
+        "ignite_next_parts": int(ignite_next_ch["req_parts"]) if ignite_next_ch else None,
+        "ignite_next_energy": int(ignite_next_ch["req_energy"]) if ignite_next_ch else None,
+        "ignite_next_form": str(ignite_next_ch["form"]) if ignite_next_ch else None,
+        "can_ignite_next": can_ignite_next,
+        "claimable_pods": claimable_count,
+        "streak_days": streak_days(db, day=today),
     }
 
 
@@ -417,22 +987,30 @@ def compute_unlock_map(
         subj_chain_open: dict[str, bool] = {}
         subj_prior_skills: dict[str, list[str]] = {}
         for x in sec_items:
-            if x.subject not in subj_chain_open:
-                subj_chain_open[x.subject] = True
+            chain_key = f"track:{x.track_chain}" if x.track_chain else x.subject
+            if chain_key not in subj_chain_open:
+                subj_chain_open[chain_key] = True
+            if x.subject not in subj_prior_skills:
                 subj_prior_skills[x.subject] = []
             has_done = (x.id in prog) or (x.id in grads)
             l_idx = stage_index(x.stage)
             if has_done:
                 stage_open = True
             elif l_idx <= cur_idx:
-                stage_open = True
+                if x.track_chain and x.prereq:
+                    stage_open = all(sk_states.get(sk) in ("mastered", "graduated") for sk in x.prereq)
+                else:
+                    stage_open = True
             elif l_idx == cur_idx + 1:
-                reqs = list(x.prereq) if x.prereq else list(subj_prior_skills[x.subject])
-                stage_open = bool(reqs) and all(sk_states.get(sk) in ("mastered", "graduated") for sk in reqs)
+                if x.sync_open:
+                    stage_open = True
+                else:
+                    reqs = list(x.prereq) if x.prereq else list(subj_prior_skills[x.subject])
+                    stage_open = bool(reqs) and all(sk_states.get(sk) in ("mastered", "graduated") for sk in reqs)
             else:
                 stage_open = False
 
-            unlocked = has_done or (subj_chain_open[x.subject] and stage_open)
+            unlocked = has_done or ((subj_chain_open[chain_key] or x.sync_open) and stage_open)
             p = prog.get(x.id)
             st_code = l_states.get(x.id, "not_started")
             stars_val = 3 if (x.id in grads and not p) else (int(p["best_stars"]) if p else 0)
@@ -445,11 +1023,109 @@ def compute_unlock_map(
                 "graduated": st_code == "graduated",
                 "stars": stars_val,
             }
-            subj_chain_open[x.subject] = has_done
+            if not x.sync_open:
+                subj_chain_open[chain_key] = has_done
             for sk in x.skills:
                 if sk not in subj_prior_skills[x.subject]:
                     subj_prior_skills[x.subject].append(sk)
     return result
+
+
+ENGLISH_SLA_STAGES: tuple[dict[str, Any], ...] = (
+    {
+        "stage": 1,
+        "code": "S1",
+        "icon": "👂",
+        "name": "第一阶 · 磨耳辨音与高频声音词",
+        "en_name": "Phonemic Awareness & Sound-Meaning",
+        "goal": "打通「英语声音 ↔ 实物画面/动作」直接反射，培养四拍韵律与 100 个身边高频听觉词",
+        "rhythm": "每日 10 分钟：先点词卡磨耳 3 遍 → 跟拍儿歌 → 听音选图，不急于拼写背字母",
+    },
+    {
+        "stage": 2,
+        "code": "S2",
+        "icon": "🔤",
+        "name": "第二阶 · 26 字母名与字母音启蒙",
+        "en_name": "Alphabet & Letter Sounds",
+        "goal": "认清 A–Z 大小写字形与四线三格，分清「字母名 Letter Name」与「单词首音 Letter Sound」",
+        "rhythm": "每站攻克 4–5 个字母：用第一阶听熟的词（如 B→bag/balloon）反哺首音，形音一次配齐",
+    },
+    {
+        "stage": 3,
+        "code": "S3",
+        "icon": "🧩",
+        "name": "第三阶 · 自然拼读解码与高频视觉词",
+        "en_name": "Phonics Blending & Sight Words",
+        "goal": "掌握 CVC 短元音拼读、魔法 e、常见字母组合与 50 个高频视觉词，实现见词能拼、听音能拆",
+        "rhythm": "拨动三段拼读滑块（c-a-t → cat），配合高频词 1 秒闪认，彻底告别死记硬背整词",
+    },
+    {
+        "stage": 4,
+        "code": "S4",
+        "icon": "🎙️",
+        "name": "第四阶 · 发音校准与儿童音标定音",
+        "en_name": "Pronunciation & Child-Friendly IPA",
+        "goal": "循序引入 48 国际音标口型标尺，校准长短元音、清浊辅音声带震动、咬舌音与多音节弱读重音",
+        "rhythm": "看口型舌位图 + 摸喉咙测清浊 + 最小对立对（sheep/ship, shirt/skirt）录音比对",
+    },
+    {
+        "stage": 5,
+        "code": "S5",
+        "icon": "💬",
+        "name": "第五阶 · 核心语块与真实情境交际",
+        "en_name": "Lexical Chunks & Situational Fluency",
+        "goal": "以整块句型（Sentence Frames）驱动流利口语；译林 1A/1B 全 16 单元与日常短语在此挂载实战",
+        "rhythm": "按 Story 剧场 → 词汇游戏 → 歌谣鼓点 → 亲子角色扮演五拍节奏，整句脱口而出",
+    },
+    {
+        "stage": 6,
+        "code": "S6",
+        "icon": "🌐",
+        "name": "第六阶 · 全通识双语阅读与跨科输出",
+        "en_name": "CLIL All-Literacy Bilingual Reading",
+        "goal": "把英语作为探索数理、科学、艺术与生活力的工具，读懂短绘本并在全通识模块自然复现",
+        "rhythm": "精读 4–6 句双语跨科绘本 + 在数学/科学/美术/生活课点亮同频双语能量角",
+    },
+)
+
+
+def compute_english_sla_progress(
+    lessons: dict[str, Lesson],
+    unlock_map: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """计算孩子当前所处的英语科学习得阶梯（1..6）及各阶完成度，驱动全通识模块 CLIL 同频双语角。"""
+    by_stage: dict[int, list[Lesson]] = {i: [] for i in range(1, 7)}
+    for les in lessons.values():
+        if les.subject == "英语启蒙" and 1 <= les.en_stage <= 6:
+            by_stage[les.en_stage].append(les)
+
+    stages_summary: list[dict[str, Any]] = []
+    active_stage = 1
+    for meta in ENGLISH_SLA_STAGES:
+        st_num = int(meta["stage"])
+        items = sorted(by_stage[st_num], key=lambda x: x.order)
+        backbones = [x for x in items if x.en_role == "backbone"] or items
+        done_cnt = sum(1 for x in items if unlock_map.get(x.id, {}).get("stars", 0) > 0 or unlock_map.get(x.id, {}).get("graduated"))
+        grad_cnt = sum(1 for x in items if unlock_map.get(x.id, {}).get("graduated"))
+        bb_done = sum(1 for x in backbones if unlock_map.get(x.id, {}).get("stars", 0) > 0 or unlock_map.get(x.id, {}).get("graduated"))
+        # 若前一阶主干完成过半或本阶已有主干完成，则推进当前活跃英语习得阶梯
+        if st_num > 1 and bb_done > 0:
+            active_stage = max(active_stage, st_num)
+        if backbones and bb_done >= max(1, (len(backbones) + 1) // 2) and st_num < 6:
+            active_stage = max(active_stage, st_num + 1)
+        stages_summary.append({
+            **meta,
+            "total": len(items),
+            "done": done_cnt,
+            "graduated": grad_cnt,
+            "backbone_total": len(backbones),
+            "backbone_done": bb_done,
+        })
+
+    return {
+        "current_stage": active_stage,
+        "stages": stages_summary,
+    }
 
 
 def set_lesson_graduation(db: Database, lesson: Lesson, action: str, day: str | None = None) -> dict[str, Any]:

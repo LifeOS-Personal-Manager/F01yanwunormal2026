@@ -1,0 +1,212 @@
+{
+  "id": "en-s4-03",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 4,
+  "en_role": "backbone",
+  "track_chain": "en_s4",
+  "title": "第四阶·音标定音③：清浊成对辅音（摸喉咙震动小实验）",
+  "order": 90,
+  "skills": [
+    "EN42"
+  ],
+  "intro": "为什么英语辅音音标总是两两成对？把小手轻轻贴在喉咙上做科学实验：一秒攻克 /p/-/b/、/t/-/d/、/k/-/ɡ/、/f/-/v/、/s/-/z/ 五对清浊辅音！",
+  "learn": [
+    {
+      "emoji": "✋",
+      "title": "科学小实验 · 小手贴喉咙：清辅音（只吹气）vs 浊辅音（震声带）",
+      "text": "把两根手指轻轻贴在脖子正中间喉咙上：① 先发小蛇音 **`/s/`**（嘶——），喉咙一动不动，只有气流吹出来，这叫**清辅音**；② 保持口型完全不变，改发小蜜蜂音 **`/z/`**（滋——），哇，手指感觉到喉咙麻麻地嗡嗡震动啦！这叫**浊辅音**！",
+      "speak": "six. zoo."
+    },
+    {
+      "emoji": "💥",
+      "title": "三对爆破好兄弟 · /p/-/b/ · /t/-/d/ · /k/-/ɡ/",
+      "text": "口型完全成双成对：① 双唇爆破：**`/p/`**（清：pig, peach）对 **`/b/`**（浊：bag, book）；② 舌尖弹齿龈：**`/t/`**（清：ten, tree）对 **`/d/`**（浊：dad, dog）；③ 舌根爆破：**`/k/`**（清：cat, kite, coat, duck——注意字母 c/k/ck 的音标符号统一写成 `/k/`！）对 **`/ɡ/`**（浊：green, grape）！",
+      "speak": "pig. bag. ten. dad. coat. green."
+    },
+    {
+      "emoji": "🌬️",
+      "title": "两对摩擦好搭档 · /f/-/v/ 与 /s/-/z/（还有词尾复数 s 的变音秘密！）",
+      "text": "① 上牙轻触下唇：**`/f/`**（清：fish, five）对 **`/v/`**（浊：van, five 末尾的 `/v/`！注意 five `/faɪv/` 首尾正好是一清一浊！）；② 齿间细风：**`/s/`**（清：six, sun）对 **`/z/`**（浊：zoo）！小秘密：复数尾巴 `-s` 跟在清音后读 `/s/`（`sticks, carrots`），跟在浊音或元音后自动变浊读 `/z/`（`trees, peas, marbles`）！",
+      "speak": "fish. five. six. zoo. sticks. trees. peas."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Pronunciation Drill · 清浊最小对立对跟读挑战",
+      "text": "摸着喉咙对比朗读：“Pig and big! Ten and den! Coat and goat! Five and van! Six sticks and green trees!” 清音轻巧送气，浊音饱满震动！",
+      "speak": "Pig and big! Coat and goat! Five and van! Six sticks and green trees!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词首尾辅音，判断它是只送气的清辅音还是震动喉咙的浊辅音！",
+    "questions": [
+      {
+        "q": "听一听，coat（外套）、cat（猫）和 kite（风筝）开头的音标统一写成什么？",
+        "say": "coat. cat. kite.",
+        "options": [
+          "/k/（清辅音，不管拼写是 c 还是 k，声音照片都是 /k/！）",
+          "/ɡ/（浊辅音，如 green）",
+          "/s/（如 six）",
+          "/t/（如 ten）"
+        ],
+        "answer": 0,
+        "explain": "拼写有 c, k, ck 三种衣服，但在音标世界里它们的真实声音都是 `/k/`！",
+        "skill": "EN42"
+      },
+      {
+        "q": "听一听，数字 “five /faɪv/” 的开头辅音和结尾辅音分别是哪一对？",
+        "say": "five",
+        "options": [
+          "开头是清辅音 /f/，结尾是震动声带的浊辅音 /v/",
+          "开头和结尾都是 /p/",
+          "结尾没有辅音",
+          "开头是 /w/"
+        ],
+        "answer": 0,
+        "explain": "读 five 时记得在最后上牙轻碰下唇震一下 `/v/`，别漏掉尾音哦！",
+        "skill": "EN42"
+      },
+      {
+        "q": "听一听，录音读的是清辅音开头的 coat（外套），还是浊辅音开头的 goat（山羊）？",
+        "say": "goat",
+        "options": [
+          "🐐 goat /ɡəʊt/（山羊，开头舌根浊音 /ɡ/）",
+          "🧥 coat /kəʊt/（外套，开头舌根清音 /k/）",
+          "⛵ boat /bəʊt/（小船，开头 /b/）",
+          "🐱 cat /kæt/"
+        ],
+        "answer": 0,
+        "explain": "coat `/kəʊt/` 与 goat `/ɡəʊt/` 只差开头清浊一对 `/k/ - /ɡ/`！",
+        "skill": "EN42"
+      },
+      {
+        "q": "听一听，译林 1B U4 的 “trees” 和 1B U3 的 “peas” 末尾的复数 s 读哪个音标？",
+        "say": "trees. peas.",
+        "options": [
+          "/z/（跟在长元音后面，复数 s 顺滑读成浊音 /z/）",
+          "/k/",
+          "/p/",
+          "/f/"
+        ],
+        "answer": 0,
+        "explain": "清辅音后读 /s/（如 sticks, carrots），元音和浊辅音后读 /z/（如 trees, peas, birds）！",
+        "skill": "EN42"
+      },
+      {
+        "q": "听一听，pig /pɪɡ/ 和 big /bɪɡ/ 开头分别是哪一对清浊爆破音？",
+        "say": "pig. big.",
+        "options": [
+          "/p/（清）和 /b/（浊）",
+          "/t/ 和 /d/",
+          "/k/ 和 /ɡ/",
+          "/f/ 和 /v/"
+        ],
+        "answer": 0,
+        "explain": "pig `/p/` 送气不震喉，big `/b/` 震动声带！",
+        "skill": "EN42"
+      },
+      {
+        "q": "听一听，sticks 和 carrots 末尾的复数 s 跟在清音 /k/ 和 /t/ 后面读什么？",
+        "say": "sticks. carrots.",
+        "options": [
+          "/s/（清清相随：sticks /stɪks/）",
+          "/m/",
+          "/l/",
+          "/r/"
+        ],
+        "answer": 0,
+        "explain": "清音配清音、浊音配浊音，这就是英语省力顺口的自然规律！",
+        "skill": "EN42"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "做“摸喉咙小实验”时，清辅音（`/p/ /t/ /k/ /f/ /s/`）和浊辅音（`/b/ /d/ /ɡ/ /v/ /z/`）的本质区别是？",
+        "options": [
+          "每对口型相同，清辅音只送气声带不震动，浊辅音声带嗡嗡震动",
+          "清辅音声音很大，浊辅音不能出声",
+          "清辅音全是元音，浊辅音全是数字",
+          "没有任何区别"
+        ],
+        "answer": 0,
+        "explain": "口型成双成对，全靠声带开关控制清浊！",
+        "skill": "EN42"
+      },
+      {
+        "q": "为什么单词 “cat” 用字母 c 开头，它的音标却标成 `/kæt/` 而不是 `/cæt/`？",
+        "options": [
+          "因为音标记录的是真实发音（硬音 c 发的就是 /k/ 音），国际音标里没有 /c/ 这个辅音符号",
+          "因为书本印错了",
+          "因为 cat 拼写改成了 kat",
+          "因为 c 不发音"
+        ],
+        "answer": 0,
+        "explain": "太重要啦！字母是拼写外衣，音标 `/k/` 是真实声音，cat, kite, duck 里的“克”音标全是 `/k/`！",
+        "skill": "EN42"
+      },
+      {
+        "q": "读单词 “five `/faɪv/`” 和 “love `/lʌv/`” 时，很多小朋友容易漏掉词尾动作，正确的收尾是？",
+        "options": [
+          "读完元音后，上牙轻触下唇发出轻柔的浊音 /v/ 收尾",
+          "读完元音直接停住不管 v",
+          "在词尾加上重重的“夫鹅”两个字",
+          "闭紧双唇发 /m/"
+        ],
+        "answer": 0,
+        "explain": "轻触下唇带出 `/v/`（但不要多加“鹅”音），单词轮廓立刻立体高级！",
+        "skill": "EN42"
+      },
+      {
+        "q": "下面五组清浊成对辅音，配对完全正确的是哪一组？",
+        "options": [
+          "/p/-/b/ · /t/-/d/ · /k/-/ɡ/ · /f/-/v/ · /s/-/z/",
+          "/p/-/z/ · /t/-/v/ · /k/-/b/",
+          "/a/-/e/ · /i/-/o/",
+          "/m/-/k/ · /n/-/p/"
+        ],
+        "answer": 0,
+        "explain": "五对黄金清浊辅音搭档，整整齐齐一次记牢！",
+        "skill": "EN42"
+      },
+      {
+        "q": "复数名词尾巴 `-s` 的发音规律“清配清、浊/元配浊”，下面哪组判断正确？",
+        "options": [
+          "books / sticks 词尾读清音 /s/，trees / marbles 词尾读浊音 /z/",
+          "trees 词尾读 /k/",
+          "books 词尾不发音",
+          "所有复数 s 都读 /p/"
+        ],
+        "answer": 0,
+        "explain": "book 以清音 `/k/` 结尾所以 books 读 `/s/`；tree 以长元音 `/iː/` 结尾所以 trees 读 `/z/`！",
+        "skill": "EN42"
+      },
+      {
+        "q": "读单词尾部的辅音（如 bag `/bæɡ/`、bed `/bed/`、pig `/pɪɡ/`）时，怎样避免中式英语腔？",
+        "options": [
+          "尾辅音轻巧点到即止，千万不要在后面多拖一个重重的“格/德”元音尾巴",
+          "把 pig 读成三个汉字“皮-格-鹅”",
+          "把尾辅音完全吞掉不读",
+          "每个词后面都加 a"
+        ],
+        "answer": 0,
+        "explain": "尾辅音到位但不拖泥带水加“鹅”，发音瞬间干脆纯正！",
+        "skill": "EN42"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s4_03",
+    "part_name": "清浊声带谐振传感仪",
+    "card": "card_en_s4_03",
+    "card_name": "五对清浊辅音大师卡",
+    "card_text": "摸喉咙一秒辨清浊！/p/-/b/、/t/-/d/、/k/-/ɡ/、/f/-/v/、/s/-/z/ 与复数词尾变音全透明！"
+  }
+}

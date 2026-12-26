@@ -1,0 +1,219 @@
+{
+  "id": "yl1b-05",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN17"
+  ],
+  "sync_open": true,
+  "title": "译林1B Unit 5 · What's this?（昆虫观察与近指特殊疑问）",
+  "order": 72,
+  "skills": [
+    "EN24"
+  ],
+  "intro": "同步译林一年级下册 Unit 5：拿上放大镜观察大自然昆虫！学会用 “What's this?” 提问“这是什么？”，认识瓢虫、蝴蝶、蝉和蜻蜓！",
+  "learn": [
+    {
+      "emoji": "🐞",
+      "title": "Story time（上）· 树叶上的小可爱：What's this?",
+      "text": "自然观察课开始啦！波比指着近处叶片上的小红虫问：“Look! What's this?”（看！这是什么？）萨姆凑近一看：“It's a ladybird. Oh, it's cute!”（它是一只瓢虫。哦，真可爱！）",
+      "speak": "Look! What's this? It's a ladybird. Oh, it's cute!"
+    },
+    {
+      "emoji": "🦋",
+      "title": "Story time（下）· 认识蝉、蝴蝶与小蜻蜓",
+      "text": "接着他们在树干、花丛和池塘边连续发现新昆虫：“What's this?” — “It's a cicada!”（它是一只蝉/知了！）“What's this?” — “It's a butterfly! It's beautiful!” “And look! It's a dragonfly!”（它是一只蜻蜓！）",
+      "speak": "What's this? It's a cicada! It's a butterfly! It's beautiful! It's a dragonfly!"
+    },
+    {
+      "emoji": "🔍",
+      "title": "Words & Fun time · 四大奇妙昆虫拆词巧记法",
+      "text": "昆虫四宝超好记：① “ladybird”（淑女 lady + 鸟 bird = 七星瓢虫🐞）；② “butterfly”（黄油 butter + 飞 fly = 蝴蝶🦋）；③ “dragonfly”（飞龙 dragon + 飞 fly = 蜻蜓）；④ “cicada”（知了/蝉）；还有 “What's”（= what is，是什么）和 “cute”（可爱的）！",
+      "speak": "What's this? ladybird. butterfly. dragonfly. cicada. cute."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme time · 挥舞手臂读《Flutter, butterfly》",
+      "text": "张开双臂像蝴蝶飞舞打节拍：“Butterfly, butterfly, flutter around! Ladybird, dragonfly, high above the ground! What's this? What's this? Cute, cute, cute!”",
+      "speak": "Butterfly, butterfly, flutter around! Ladybird, dragonfly, high above the ground! What's this? Cute, cute, cute!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 提问升级 · Is this...? 与 What's this? 的区别",
+      "text": "心里有猜测时问 “Is this a ladybird?”（这是瓢虫吗？回答 Yes/No）；完全不知道是什么、想直接问名字时，就指着近处问 “What's this?”（这是什么？回答 “It's a...” 而不是 Yes/No 哦）！",
+      "speak": "What's this? It's a butterfly!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语昆虫问答录音，选出正确的昆虫或意思！",
+    "questions": [
+      {
+        "q": "听一听，树叶上这只很可爱的昆虫是什么？",
+        "say": "What's this? It's a ladybird. Oh, it's cute!",
+        "options": [
+          "🐞 它是一只瓢虫，真可爱！",
+          "🦋 它是一只蝴蝶，真漂亮！",
+          "🦗 它是一只知了（蝉）！",
+          "🚁 它是一只小蜻蜓！"
+        ],
+        "answer": 0,
+        "explain": "ladybird 是背上有圆点的“瓢虫”，cute 是“可爱的”。",
+        "skill": "EN24"
+      },
+      {
+        "q": "听一听，花朵上飞舞的是哪一种昆虫？",
+        "say": "It's a butterfly!",
+        "options": [
+          "🦋 它是一只蝴蝶（butterfly）！",
+          "🐞 它是一只瓢虫（ladybird）！",
+          "🐶 它是一只小狗（puppy）！",
+          "🐦 它是一只小鸟（bird）！"
+        ],
+        "answer": 0,
+        "explain": "butterfly 是美丽的“蝴蝶”。",
+        "skill": "EN24"
+      },
+      {
+        "q": "听一听，池塘边长着透明长翅膀点水飞的是什么？",
+        "say": "It's a dragonfly!",
+        "options": [
+          "蜻蜓（dragonfly）",
+          "蝴蝶（butterfly）",
+          "瓢虫（ladybird）",
+          "知了/蝉（cicada）"
+        ],
+        "answer": 0,
+        "explain": "dragon（龙）+ fly（飞）= dragonfly（蜻蜓）！",
+        "skill": "EN24"
+      },
+      {
+        "q": "听一听，夏天在树干上知了知了唱歌的是哪种昆虫？",
+        "say": "It's a cicada!",
+        "options": [
+          "蝉 / 知了（cicada）",
+          "瓢虫（ladybird）",
+          "蝴蝶（butterfly）",
+          "胡萝卜（carrot）"
+        ],
+        "answer": 0,
+        "explain": "cicada 是夏天在树上鸣叫的“蝉（知了）”。",
+        "skill": "EN24"
+      },
+      {
+        "q": "听一听，指着眼前的未知物品问名字时怎么说？",
+        "say": "What's this?",
+        "options": [
+          "❓ 这是什么？",
+          "🔢 有多少个？",
+          "🌅 早上好！",
+          "🙇 对不起！"
+        ],
+        "answer": 0,
+        "explain": "What's this? (= What is this?) 用来询问近处单数物品“这是什么？”。",
+        "skill": "EN24"
+      },
+      {
+        "q": "听一听，夸小动物或小瓢虫“真可爱”用的是哪个词？",
+        "say": "Oh, it's cute!",
+        "options": [
+          "🥰 哦，它真可爱！（cute）",
+          "🥶 哦，天气真冷！（cold）",
+          "😎 哦，太酷了！（cool）",
+          "🎨 哦，五颜六色！（colourful）"
+        ],
+        "answer": 0,
+        "explain": "cute 是“萌萌的、可爱的”。",
+        "skill": "EN24"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "同伴指着花瓣上的昆虫问你 “What's this?”，下面哪句回答符合语法？",
+        "options": [
+          "It's a butterfly.",
+          "Yes, please.",
+          "No, thanks.",
+          "Me too!"
+        ],
+        "answer": 0,
+        "explain": "What's this? 是特殊疑问句（问“是什么”），不能答 Yes/No，要用 “It's a...” 回答名称！",
+        "skill": "EN24"
+      },
+      {
+        "q": "“butterfly” 和 “dragonfly” 末尾都有 fly，它们分别是什么昆虫？",
+        "options": [
+          "butterfly 是蝴蝶，dragonfly 是蜻蜓",
+          "butterfly 是蜻蜓，dragonfly 是蝴蝶",
+          "butterfly 是瓢虫，dragonfly 是知了",
+          "butterfly 是小鸟，dragonfly 是风筝"
+        ],
+        "answer": 0,
+        "explain": "butter（黄油色花翅膀）+ fly = 蝴蝶；dragon（像细长小飞龙）+ fly = 蜻蜓！",
+        "skill": "EN24"
+      },
+      {
+        "q": "身穿红底黑点小外套、帮植物抓蚜虫的益虫 “ladybird” 是？",
+        "options": [
+          "🐞 瓢虫",
+          "蝉 / 知了",
+          "蝴蝶",
+          "洋葱"
+        ],
+        "answer": 0,
+        "explain": "ladybird 就是可爱的“瓢虫”。",
+        "skill": "EN24"
+      },
+      {
+        "q": "“What's” 是哪两个单词的缩写？",
+        "options": [
+          "What is（是什么）",
+          "Where is（在哪里）",
+          "Who is（是谁）",
+          "Let us（让我们）"
+        ],
+        "answer": 0,
+        "explain": "What's = What is，What's this? 即 What is this?",
+        "skill": "EN24"
+      },
+      {
+        "q": "夏天趴在高高树干上“知了——知了——”叫个不停的昆虫英文是？",
+        "options": [
+          "cicada",
+          "carrot",
+          "coat",
+          "cherry"
+        ],
+        "answer": 0,
+        "explain": "cicada 是“蝉（知了）”。",
+        "skill": "EN24"
+      },
+      {
+        "q": "看到毛茸茸的小狗或者圆滚滚的小瓢虫，想夸它“真可爱！”，应该说？",
+        "options": [
+          "It's cute!",
+          "It's cold!",
+          "I'm sorry!",
+          "Ouch!"
+        ],
+        "answer": 0,
+        "explain": "It's cute! 表示“它真可爱！”。",
+        "skill": "EN24"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1b_u5_lens",
+    "part_name": "昆虫微距生态探测镜",
+    "card": "card_yl1b_u5",
+    "card_name": "昆虫博物卡",
+    "card_text": "What's this? Ladybird, butterfly, dragonfly, cicada — 大自然每片叶子下都藏着奇妙生命！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

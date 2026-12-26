@@ -10,31 +10,31 @@
   "skills": [
     "EN8"
   ],
-  "intro": "用英语发出动作指令：run, swim, jump, sing, dance, read, draw, clap！",
+  "intro": "拓展联动译林1A U7《I can dance》与1B U6《Are you ready?》：13 个高频动作词全打通，边做动作边用 “I can...” 大声说！",
   "learn": [
     {
       "emoji": "🏃",
-      "title": "run / jump / swim / climb",
-      "text": "run 跑，jump 跳，swim 游泳，climb 爬。I can run and jump!",
-      "speak": "run, jump, swim, climb"
+      "title": "活力运动四连拍：run / jump / swim / climb",
+      "text": "奔跑 “run”、双脚跳 “jump”、游泳 “swim”、攀爬 “climb”（注意末尾 b 不发音哦）！联动体育口令：“Are you ready? Run and jump!”",
+      "speak": "run. jump. swim. climb. Are you ready? Run and jump!"
     },
     {
       "emoji": "🎤",
-      "title": "sing / dance / clap / wave",
-      "text": "sing 唱歌，dance 跳舞，clap 拍手，wave 挥手。",
-      "speak": "sing, dance, clap, wave"
+      "title": "舞台才艺四连拍：sing / dance / clap / wave",
+      "text": "唱歌 “sing”、跳舞 “dance”、拍手鼓掌 “clap”、挥手致意 “wave”！联动译林 1A Unit 7：“I can sing and I can dance!” — “Great!”",
+      "speak": "sing. dance. clap. wave. I can sing and I can dance!"
     },
     {
       "emoji": "🍽️",
-      "title": "eat / drink / sleep",
-      "text": "eat 吃，drink 喝，sleep 睡觉。",
-      "speak": "eat, drink, sleep"
+      "title": "日常作息与学习：eat / drink / sleep / read / draw",
+      "text": "吃东西 “eat”、喝水 “drink”、睡觉 “sleep”、看书阅读 “read”、画画 “draw”！自信展示：“I can read books and I can draw!”",
+      "speak": "eat. drink. sleep. read. draw. I can read and I can draw!"
     },
     {
-      "emoji": "📚",
-      "title": "read / draw",
-      "text": "read 阅读，draw 画画。I like to draw!",
-      "speak": "read, draw"
+      "emoji": "🎵",
+      "title": "Song & 全身律动 · 跟着节拍动起来《Action Chant》",
+      "text": "边拍手边做动作：“Clap, clap, clap your hands! Wave, wave, wave hello! I can run, swim, read and draw — Well done!”",
+      "speak": "Clap, clap, clap your hands! Wave, wave, wave hello! I can run, swim, read and draw!"
     }
   ],
   "practice": {
@@ -92,11 +92,37 @@
         "answer": 3,
         "explain": "climb 是爬。",
         "skill": "EN8"
+      },
+      {
+        "q": "听一听，小朋友在展示哪两项安静的学习才艺？",
+        "say": "I can read and I can draw.",
+        "options": [
+          "📚🎨 我会阅读，也会画画",
+          "🏃🏊 我会跑步，也会游泳",
+          "🍽️😴 我会吃饭和睡觉",
+          "👏👋 我在拍手和挥手"
+        ],
+        "answer": 0,
+        "explain": "read 是阅读看书，draw 是画画。",
+        "skill": "EN8"
+      },
+      {
+        "q": "听一听，大家在为台上表演做什么动作？",
+        "say": "clap",
+        "options": [
+          "👏 拍手鼓掌（clap）",
+          "😴 睡觉（sleep）",
+          "🥤 喝水（drink）",
+          "🧗 攀爬（climb）"
+        ],
+        "answer": 0,
+        "explain": "clap 是拍手、鼓掌。",
+        "skill": "EN8"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "I can jump high. 这里的 jump 是？",
@@ -147,15 +173,27 @@
         "skill": "EN8"
       },
       {
-        "q": "“喝水”里的“喝”用英语怎么说？",
+        "q": "联动译林 1A Unit 7：鱼儿在水里最擅长的本领用 “It can...” 怎么说？",
         "options": [
-          "drink",
-          "eat",
-          "sleep",
-          "run"
+          "It can swim!",
+          "It can draw!",
+          "It can read!",
+          "It can cook!"
         ],
         "answer": 0,
-        "explain": "drink 是喝。",
+        "explain": "swim 是游泳，小鱼最擅长 swim！",
+        "skill": "EN8"
+      },
+      {
+        "q": "单词 “climb”（攀爬）和译林 1B Unit 7 里的 “lamb”（小羊羔）有同一个发音小秘密，是？",
+        "options": [
+          "末尾的字母 b 都静默不发音",
+          "开头的字母都不发音",
+          "两个词意思都是睡觉",
+          "两个词都是颜色"
+        ],
+        "answer": 0,
+        "explain": "太细心啦！climb /klaɪm/ 和 lamb /læm/ 末尾的 mb 组合里，b 都不发音！",
         "skill": "EN8"
       }
     ]
@@ -166,5 +204,7 @@
     "card": "card_en_actions",
     "card_name": "动作指令卡",
     "card_text": "Run, jump, swim, sing——机甲动作全能响应！"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

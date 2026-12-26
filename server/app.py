@@ -10,6 +10,7 @@ import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, AsyncIterator
+from urllib.parse import unquote
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
@@ -17,7 +18,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import auth, learning, llm, tts
+from . import auth, learning, llm, tts, video
 from .content import (
     SECTOR_GROUPS,
     SECTORS,
@@ -34,8 +35,9 @@ from .db import Database
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
+MEDIA = ROOT / "media"
 COOKIE = "ys_session"
-VERSION = "3.6.0"
+VERSION = "4.2.0"
 
 
 class State:
@@ -198,6 +200,34 @@ class LiteratureRewardIn(BaseModel):
     label: str = Field(default="", max_length=40)
 
 
+class LessonVideoIn(BaseModel):
+    """家长端绑定或重置课程视频（白名单教育直链 / 恢复内置微课 / 关闭视频）。"""
+
+    action: str = Field(default="bind", pattern=r"^(bind|reset|mute)$")
+    url: str = Field(default="", max_length=600)
+    title: str = Field(default="", max_length=80)
+
+
+class VideoWhitelistIn(BaseModel):
+    """家长端配置扩展无广告教育视频域名白名单。"""
+
+    domains: list[str] = Field(default_factory=list, max_length=30)
+
+
+class SupplyClaimIn(BaseModel):
+    """孩子端拆开星航补给箱请求（单个 claim_key 或 'ALL'）。"""
+
+    claim_key: str = Field(min_length=1, max_length=80)
+
+
+class ReactorActionIn(BaseModel):
+    """机库反应堆注能、章节跃迁点火或切换出战形态请求。"""
+
+    action: str = Field(pattern=r"^(inject|ignite|equip)$")
+    amount: int = Field(default=100, ge=1, le=5000)
+    target_level: int = Field(default=0, ge=0, le=20)
+
+
 def create_app(data_dir: Path | None = None, content_dir: Path | None = None) -> FastAPI:
     """创建应用实例（测试时可传入临时目录）。"""
     data_dir = data_dir or Path(os.environ.get("YS_DATA_DIR", ROOT / "data"))
@@ -210,7 +240,7 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         tts.shutdown_worker()
         st.db.close()
 
-    app = FastAPI(title="言午的云学堂", version=VERSION, lifespan=lifespan, docs_url=None, redoc_url=None)
+    app = FastAPI(title="言午的星航基地", version=VERSION, lifespan=lifespan, docs_url=None, redoc_url=None)
     app.add_middleware(GZipMiddleware, minimum_size=500)
     app.state.ys = st
 
@@ -339,6 +369,7 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             "status": learning.status(st.db),
             "screen": learning.screen_check(st.db),
             "today": learning.today_tasks(st.db, st.lessons, st.offline, skills=st.skills),
+            "english_sla": learning.compute_english_sla_progress(st.lessons, umap),
             "sectors": sectors,
         }
 
@@ -357,6 +388,7 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
                 subjects.append(x.subject)
             uinfo = umap.get(x.id, {})
             p = progress.get(x.id)
+            vinfo = video.effective_lesson_video(st.db, x, MEDIA, st.data_dir / "media", WEB)
             out.append({
                 "id": x.id,
                 "title": x.title,
@@ -364,6 +396,9 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
                 "subject": x.subject,
                 "stage": x.stage,
                 "stage_name": STAGE_NAMES.get(x.stage, x.stage),
+                "en_stage": x.en_stage,
+                "en_role": x.en_role,
+                "track_chain": x.track_chain,
                 "prereq": x.prereq,
                 "intro": x.intro,
                 "game": x.practice.type,
@@ -373,12 +408,15 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
                 "state": uinfo.get("state", "not_started"),
                 "state_label": uinfo.get("state_label", "未开始"),
                 "graduated": bool(uinfo.get("graduated", False)),
+                "has_video": bool(vinfo["has_video"]),
+                "video_source": vinfo["video_source"],
             })
         groups = [g for g in SECTOR_GROUPS.get(sector, ()) if g]
         return {
             "sector": {"key": sector, **SECTORS[sector], "coming_soon": len(items) == 0},
             "stage": cur_stg,
             "stage_name": STAGE_NAMES.get(cur_stg, cur_stg),
+            "english_sla": learning.compute_english_sla_progress(st.lessons, umap) if sector == "literacy" else None,
             "groups": groups,
             "subjects": subjects,
             "lessons": out,
@@ -416,9 +454,17 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
     def api_lesson(lesson_id: str, _: str = Depends(need_open)) -> dict[str, Any]:
         lesson = get_lesson(lesson_id)
         l_state = learning.lesson_states(st.db, {lesson.id: lesson}).get(lesson.id, "not_started")
+        umap = learning.compute_unlock_map(st.db, st.lessons, skills=st.skills)
+        en_sla = learning.compute_english_sla_progress(st.lessons, umap)
+        vinfo = video.effective_lesson_video(st.db, lesson, MEDIA, st.data_dir / "media", WEB)
         return {
             **lesson.model_dump(),
+            "video": vinfo["video"],
+            "video_title": vinfo["video_title"],
+            "video_source": vinfo["video_source"],
+            "has_video": vinfo["has_video"],
             "stage_name": STAGE_NAMES.get(lesson.stage, lesson.stage),
+            "english_current_stage": en_sla["current_stage"],
             "state": l_state,
             "state_label": learning.STATE_LABELS.get(l_state, "未开始"),
             "graduated": l_state == "graduated",
@@ -452,9 +498,21 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         owned = {(r["kind"], r["item_id"]) for r in st.db.all("SELECT kind, item_id FROM rewards")}
         grads = learning.lesson_graduations(st.db)
         items = sorted(st.lessons.values(), key=lambda x: (list(SECTORS).index(x.sector), x.order))
+        cur_status = learning.status(st.db)
+        max_unlocked = max(int(cur_status["level"]), int(cur_status["ignited_level"]))
         return {
             "profile": learning.profile(st.db),
-            "status": learning.status(st.db),
+            "status": cur_status,
+            "chapters": [
+                {
+                    **ch,
+                    "unlocked": int(ch["level"]) <= max_unlocked,
+                    "ignited": int(ch["level"]) <= int(cur_status["ignited_level"]),
+                }
+                for ch in learning.ODYSSEY_CHAPTERS
+            ],
+            "point_rules": list(learning.POINT_RULES),
+            "supplies": learning.build_supply_pods(st.db),
             "parts": [
                 {
                     "id": x.reward.part,
@@ -481,6 +539,47 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
                 for x in items
             ],
         }
+
+    @app.post("/api/hangar/claim")
+    def api_hangar_claim(body: SupplyClaimIn, role: str = Depends(need_login)) -> dict[str, Any]:
+        if role == "parent":
+            return {
+                "ok": True,
+                "preview": True,
+                "claimed_count": 0,
+                "claimed_titles": [],
+                "energy_gained": 0,
+                "status": learning.status(st.db),
+                "supplies": learning.build_supply_pods(st.db),
+            }
+        try:
+            return {**learning.claim_supply_pod(st.db, body.claim_key), "preview": False}
+        except learning.LearningError as e:
+            raise bad(e) from e
+
+    @app.post("/api/hangar/reactor")
+    def api_hangar_reactor(body: ReactorActionIn, role: str = Depends(need_login)) -> dict[str, Any]:
+        if role == "parent":
+            return {
+                "ok": True,
+                "preview": True,
+                "action": body.action,
+                "injected_delta": 0,
+                "ignited_chapter": None,
+                "status": learning.status(st.db),
+            }
+        try:
+            return {
+                **learning.operate_odyssey_reactor(
+                    st.db,
+                    action=body.action,
+                    amount=body.amount,
+                    target_level=body.target_level,
+                ),
+                "preview": False,
+            }
+        except learning.LearningError as e:
+            raise bad(e) from e
 
     @app.post("/api/heartbeat")
     def api_heartbeat(body: HeartbeatIn, role: str = Depends(need_login)) -> dict[str, Any]:
@@ -572,6 +671,7 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             "logs": llm.recent_ai_logs(st.db),
             "drafts": llm.list_drafts(st.db),
         }
+        data["video_policy"] = video.video_policy_summary(st.db)
         data["lessons"] = [
             {
                 "id": x.id,
@@ -581,12 +681,16 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
                 "subject": x.subject,
                 "stage": x.stage,
                 "stage_name": STAGE_NAMES.get(x.stage, x.stage),
+                "en_stage": x.en_stage,
+                "en_role": x.en_role,
+                "track_chain": x.track_chain,
                 "prereq": x.prereq,
                 "game": x.practice.type,
                 "stars": 3 if (x.id in grads and x.id not in prog) else (int(prog[x.id]["best_stars"]) if x.id in prog else 0),
                 "state": l_states.get(x.id, "not_started"),
                 "state_label": learning.STATE_LABELS.get(l_states.get(x.id, "not_started"), "未开始"),
                 "graduated": l_states.get(x.id) == "graduated",
+                **video.effective_lesson_video(st.db, x, MEDIA, st.data_dir / "media", WEB),
             }
             for x in sorted(st.lessons.values(), key=lambda x: (list(SECTORS).index(x.sector), x.order))
         ]
@@ -613,6 +717,38 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         try:
             return learning.set_lesson_graduation(st.db, lesson, body.action)
         except learning.LearningError as e:
+            raise bad(e) from e
+
+    @app.post("/api/parent/lessons/{lesson_id}/video")
+    def api_parent_lesson_video(lesson_id: str, body: LessonVideoIn, _: str = Depends(need_parent)) -> dict[str, Any]:
+        lesson = get_lesson(lesson_id)
+        try:
+            res = video.set_lesson_video_binding(st.db, lesson, action=body.action, url=body.url, title=body.title)
+            return {**res, **video.effective_lesson_video(st.db, lesson, MEDIA, st.data_dir / "media", WEB)}
+        except video.VideoError as e:
+            raise bad(e) from e
+
+    @app.post("/api/parent/lessons/{lesson_id}/video-upload")
+    async def api_parent_lesson_video_upload(lesson_id: str, request: Request, _: str = Depends(need_parent)) -> dict[str, Any]:
+        lesson = get_lesson(lesson_id)
+        clen = int(request.headers.get("content-length") or 0)
+        if clen > video.MAX_UPLOAD_BYTES:
+            raise HTTPException(413, "单个视频文件请控制在 80MB 以内（单段 ≤ 3 分钟）")
+        raw = await request.body()
+        fname = unquote(request.headers.get("x-video-filename", "lesson.mp4"))
+        vtitle = unquote(request.headers.get("x-video-title", ""))
+        try:
+            res = video.save_uploaded_lesson_video(st.db, st.data_dir, lesson, fname, raw, title=vtitle)
+            return {**res, **video.effective_lesson_video(st.db, lesson, MEDIA, st.data_dir / "media", WEB)}
+        except video.VideoError as e:
+            raise bad(e) from e
+
+    @app.post("/api/parent/videos/whitelist")
+    def api_parent_video_whitelist(body: VideoWhitelistIn, _: str = Depends(need_parent)) -> dict[str, Any]:
+        try:
+            extra = video.save_extra_whitelist_domains(st.db, body.domains)
+            return {"ok": True, "extra_whitelist": extra, "policy": video.video_policy_summary(st.db)}
+        except video.VideoError as e:
             raise bad(e) from e
 
     @app.post("/api/parent/growth")
@@ -778,6 +914,21 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
             "tts_backend": bool(tts.backend_engine()),
         }
 
+    # ---------- 受登录与护眼时长保护的教学媒体流（原创有声动画微课与家长实拍） ----------
+    @app.get("/media/{subpath:path}")
+    def serve_protected_media(subpath: str, _: str = Depends(need_open)) -> FileResponse:
+        try:
+            mpath = video.resolve_media_file(subpath, MEDIA, st.data_dir / "media")
+        except video.VideoError as e:
+            raise bad(e) from e
+        except FileNotFoundError as e:
+            raise HTTPException(404, "没有找到该教学视频") from e
+        return FileResponse(
+            mpath,
+            media_type=video.media_content_type(mpath),
+            headers={"Cache-Control": "private, max-age=86400", "Vary": "Cookie"},
+        )
+
     # ---------- 前端 ----------
     app.mount("/static", StaticFiles(directory=WEB), name="static")
 
@@ -791,10 +942,10 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
 
     @app.exception_handler(404)
     async def not_found(request: Request, exc: Exception) -> Response:
-        if request.url.path.startswith(("/api/", "/static/")):
+        if request.url.path.startswith(("/api/", "/static/", "/media/")):
             detail = getattr(exc, "detail", "没有找到")
             return JSONResponse({"detail": detail}, status_code=404)
-        return FileResponse(WEB / "index.html", status_code=200)
+        return FileResponse(WEB / "index.html", status_code=200, headers={"Cache-Control": "no-store, max-age=0"})
 
     return app
 

@@ -10,31 +10,31 @@
   "skills": [
     "EN5"
   ],
-  "intro": "认识身体各部位的英语名字：eye, ear, nose, mouth, hand, foot, leg, arm！",
+  "intro": "身体部位全掌握：eye, ear, nose, mouth, hand, arm, leg, foot, hair, tooth，边拍身体边唱律动口令歌！",
   "learn": [
     {
       "emoji": "👁️",
-      "title": "eye / ear / nose / mouth",
-      "text": "eye 眼睛，ear 耳朵，nose 鼻子，mouth 嘴巴。",
-      "speak": "eye, ear, nose, mouth"
+      "title": "五官小雷达：eye / ear / nose / mouth",
+      "text": "眼睛 “eye”（两只眼睛 eyes）、耳朵 “ear”（ears）、鼻子 “nose”、嘴巴 “mouth”。听口令指五官：“Touch your nose! Look at my eyes!”",
+      "speak": "eye. ear. nose. mouth. Touch your nose!"
     },
     {
       "emoji": "✋",
-      "title": "hand / arm",
-      "text": "hand 手，arm 胳膊。I have two hands!",
-      "speak": "hand, arm"
+      "title": "灵活双手双臂：hand / arm",
+      "text": "小手是 “hand”，胳膊是 “arm”。饭前便后记得洗小手：“Wash your hands! Clap your hands!”（拍拍你的双手！）",
+      "speak": "hand. arm. Wash your hands! Clap your hands!"
     },
     {
       "emoji": "🦶",
-      "title": "foot / leg",
-      "text": "foot 脚，leg 腿。Wash your hands!",
-      "speak": "foot, leg"
+      "title": "稳健双腿双脚与牙齿头发：leg / foot / tooth / hair",
+      "text": "大腿小腿是 “leg”，一只脚是 “foot”（双脚变成 feet）；头发是 “hair”，一颗牙是 “tooth”（刷满口牙变成 teeth）：“Brush your teeth!”",
+      "speak": "leg. foot. hair. tooth. Brush your teeth!"
     },
     {
-      "emoji": "🦷",
-      "title": "tooth / hair",
-      "text": "tooth 牙齿，hair 头发。Brush your teeth!",
-      "speak": "tooth, hair"
+      "emoji": "🎵",
+      "title": "Rhyme & 全身律动 · 拍手做《Touch Your Nose》",
+      "text": "站起来跟着节拍边指边念：“Eyes and ears, mouth and nose! Clap your hands, stamp your foot! Brush your teeth, one, two, three — Well done!”",
+      "speak": "Eyes and ears, mouth and nose! Clap your hands! Brush your teeth! Well done!"
     }
   ],
   "practice": {
@@ -69,7 +69,7 @@
     "skill": "EN5"
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "“眼睛”用英语怎么说？",
@@ -120,15 +120,27 @@
         "skill": "EN5"
       },
       {
-        "q": "I have two hands. 这里的 hand 是？",
+        "q": "老师在口令游戏里喊 “Touch your nose!”，你应该用手指哪里？",
         "options": [
-          "手",
-          "脚",
-          "耳朵",
-          "眼睛"
+          "👃 摸摸自己的鼻子",
+          "👂 捂住耳朵",
+          "🦶 跺跺小脚",
+          "🦷 刷刷牙齿"
         ],
         "answer": 0,
-        "explain": "hand 是手。",
+        "explain": "nose 是鼻子，Touch your nose 就是“摸摸你的鼻子”！",
+        "skill": "EN5"
+      },
+      {
+        "q": "1 颗牙齿叫 tooth，每天早晚“刷牙”要把复数牙齿说成什么？",
+        "options": [
+          "Brush your teeth!",
+          "Wash your foot!",
+          "Open your ear!",
+          "Put on your hair!"
+        ],
+        "answer": 0,
+        "explain": "tooth 的复数是 teeth，Brush your teeth 是“刷牙”！",
         "skill": "EN5"
       }
     ]
@@ -139,5 +151,7 @@
     "card": "card_en_body",
     "card_name": "身体英语卡",
     "card_text": "Eyes, ears, hands and feet——从头到脚全认识！"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

@@ -1,0 +1,219 @@
+{
+  "id": "yl1b-06",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN18"
+  ],
+  "sync_open": true,
+  "title": "译林1B Unit 6 · Are you ready?（体育口令与跳跃律动）",
+  "order": 73,
+  "skills": [
+    "EN25"
+  ],
+  "intro": "同步译林一年级下册 Unit 6：活力体育课开跑！听懂 “Are you ready?” 准备口令，分清 run / jump / hop / walk 四大运动指令，收获 “Well done!”！",
+  "learn": [
+    {
+      "emoji": "🏃",
+      "title": "Story time（上）· 起跑线准备：Are you ready? Yes!",
+      "text": "阳光操场上，体育老师吹响哨子前大声问：“Are you ready?”（你们准备好了吗？）同学们精神抖擞齐声喊：“Yes!” 老师发令：“One, two, three. Run!”（一、二、三，跑！）大家冲过终点，老师竖起大拇指：“Well done!”（干得好！）",
+      "speak": "Are you ready? Yes! One, two, three. Run! Well done!"
+    },
+    {
+      "emoji": "🦘",
+      "title": "Story time（下）· 双脚跳 Jump、单脚跳 Hop 与大步走 Walk",
+      "text": "接着玩趣味口令闯关：老师喊 “Jump!”（双脚起跳！），又喊 “Hop!”（像跳房子一样单脚跳！），最后整理队伍放松呼吸喊 “Walk!”（走一走！）全班配合默契：“Well done, class!”",
+      "speak": "Jump! Hop! Walk! Well done, class!"
+    },
+    {
+      "emoji": "🔤",
+      "title": "Words & Fun time · 必考辨析：Jump vs Hop 有啥不一样？",
+      "text": "四大动作词：“run”（跑）、“walk”（走）、“jump”（双脚并拢跳）、“hop”（单脚蹦跳，比如跳房子）；两大口令金句：“Are you ready?”（准备好了吗？）和表扬语 “Well done!”（做得好/太棒了）！",
+      "speak": "Are you ready? run. jump. hop. walk. Well done!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Song / Rhyme time · 全身律动歌《Run, jump, hop and walk》",
+      "text": "跟着四拍鼓点离开椅子动一动：“Are you ready? Yes, yes, yes! Run, run, run! Jump, jump, jump! Hop, hop, hop! Now walk and stop — Well done!”",
+      "speak": "Are you ready? Yes, yes, yes! Run, run, run! Jump, jump, jump! Hop, hop, hop! Walk! Well done!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 亲子口令赛 · Simon Says 听令做动作",
+      "text": "今晚和爸爸妈妈玩 1 分钟口令赛：先问 “Are you ready?”，回答 “Yes!” 后快速交替喊 “Run! / Walk! / Jump! / Hop!”，做对了就击掌夸一句 “Well done!”",
+      "speak": "Are you ready? Yes! Jump! Hop! Well done!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语体育口令录音，选出正确的动作或意思！",
+    "questions": [
+      {
+        "q": "听一听，出发或开始比赛前老师问了哪句口令？",
+        "say": "Are you ready?",
+        "options": [
+          "🏁 你（们）准备好了吗？",
+          "🐞 这是什么昆虫？",
+          "✏️ 这是你的铅笔吗？",
+          "🥕 你喜欢胡萝卜吗？"
+        ],
+        "answer": 0,
+        "explain": "Are you ready? 是运动、游戏和星际启航前最常用的“准备好了吗？”。",
+        "skill": "EN25"
+      },
+      {
+        "q": "听一听，老师下达了什么口令？",
+        "say": "One, two, three. Run!",
+        "options": [
+          "🏃 一、二、三，跑！",
+          "🚶 一、二、三，慢走！",
+          "🎤 一、二、三，唱歌！",
+          "🎨 一、二、三，画画！"
+        ],
+        "answer": 0,
+        "explain": "Run! 是“跑、奔跑”。",
+        "skill": "EN25"
+      },
+      {
+        "q": "听一听，这个口令让你怎么跳？",
+        "say": "Hop!",
+        "options": [
+          "🦵 单脚蹦跳（像玩跳房子一样单脚跳）！",
+          "🏃 快速向前奔跑！",
+          "🚶 慢慢散步走！",
+          "🛌 躺下睡大觉！"
+        ],
+        "answer": 0,
+        "explain": "译林课本重点区分：hop 是“单脚跳”，jump 是“双脚跳”！",
+        "skill": "EN25"
+      },
+      {
+        "q": "听一听，这个口令让你做什么动作？",
+        "say": "Jump!",
+        "options": [
+          "🦘 双脚用力跳！（Jump!）",
+          "🚶 大步向前走！（Walk!）",
+          "🍳 在厨房做饭！（Cook!）",
+          "🔢 数玻璃弹珠！（Count!）"
+        ],
+        "answer": 0,
+        "explain": "Jump! 是双脚起跳。",
+        "skill": "EN25"
+      },
+      {
+        "q": "听一听，跑完步放松整理队伍时老师喊了哪个词？",
+        "say": "Walk!",
+        "options": [
+          "🚶 走 / 步行！（Walk!）",
+          "🏃 快跑！（Run!）",
+          "🦘 双脚跳！（Jump!）",
+          "🦵 单脚跳！（Hop!）"
+        ],
+        "answer": 0,
+        "explain": "Walk! 表示“走、步行”（注意字母 l 不发音，读 /wɔːk/）。",
+        "skill": "EN25"
+      },
+      {
+        "q": "听一听，大家顺利完成所有动作后老师怎么夸奖？",
+        "say": "Well done!",
+        "options": [
+          "👏 做得好 / 干得漂亮！",
+          "🙇 真对不起！",
+          "❄️ 外面真冷！",
+          "🙅 不了，谢谢。"
+        ],
+        "answer": 0,
+        "explain": "Well done! 是表扬任务完成出色的地道夸奖语“干得好！”。",
+        "skill": "EN25"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "机甲准备点火起飞前，领航员小云问你 “Are you ready?”，准备好了怎么回答？",
+        "options": [
+          "Yes!",
+          "No, thanks.",
+          "Ouch!",
+          "It's a ladybird."
+        ],
+        "answer": 0,
+        "explain": "听到 Are you ready?（准备好了吗？），准备好就响亮回答 Yes!（或 I'm ready!）。",
+        "skill": "EN25"
+      },
+      {
+        "q": "英语体育口令里，“jump” 和 “hop” 最关键的区别是什么？",
+        "options": [
+          "jump 是双脚跳，hop 是单脚蹦跳",
+          "jump 是慢走，hop 是快跑",
+          "jump 是唱歌，hop 是画画",
+          "jump 是铅笔，hop 是橡皮"
+        ],
+        "answer": 0,
+        "explain": "双脚起跳叫 jump，抬起一只脚单脚蹦跳（如跳房子 hopscotch）叫 hop！",
+        "skill": "EN25"
+      },
+      {
+        "q": "在走廊和图书馆里不能奔跑（Don't run），应该安静地“走”，用哪个单词？",
+        "options": [
+          "walk",
+          "hop",
+          "cook",
+          "count"
+        ],
+        "answer": 0,
+        "explain": "walk 是“走、步行”。",
+        "skill": "EN25"
+      },
+      {
+        "q": "小伙伴成功跳过了障碍物，你想夸他“干得好！做得真棒！”，可以说？",
+        "options": [
+          "Well done!",
+          "I'm sorry.",
+          "What's this?",
+          "A cherry, please."
+        ],
+        "answer": 0,
+        "explain": "Well done! 与 Great! 一样，都是超棒的赞美鼓励语。",
+        "skill": "EN25"
+      },
+      {
+        "q": "把四个运动口令按“跑 → 双脚跳 → 单脚跳 → 走”排列，正确的是？",
+        "options": [
+          "run → jump → hop → walk",
+          "walk → hop → jump → run",
+          "sing → dance → draw → cook",
+          "red → blue → pink → green"
+        ],
+        "answer": 0,
+        "explain": "run 跑、jump 双脚跳、hop 单脚跳、walk 走。",
+        "skill": "EN25"
+      },
+      {
+        "q": "如果把 Unit 7 的 “I can...” 和本课结合，想说“我会单脚跳和跑步”，怎么说？",
+        "options": [
+          "I can hop and I can run!",
+          "Is this a hop?",
+          "A run, please.",
+          "Look at the trees."
+        ],
+        "answer": 0,
+        "explain": "前后单元融会贯通：I can hop and I can run!（我会单脚跳，也会跑步！）",
+        "skill": "EN25"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1b_u6_booster",
+    "part_name": "脉冲弹跳动力靴",
+    "card": "card_yl1b_u6",
+    "card_name": "活力律动口令卡",
+    "card_text": "Are you ready? Run, jump, hop and walk — 听令即动反应快，收获满满 Well done!"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

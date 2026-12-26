@@ -1,0 +1,217 @@
+{
+  "id": "yl1a-03",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": true,
+  "title": "译林1A Unit 3 · This is Miss Li（介绍老师与家人）",
+  "order": 63,
+  "skills": [
+    "EN15"
+  ],
+  "intro": "同步译林一年级上册 Unit 3：学会用 “This is...” 落落大方地把老师、爸爸妈妈和好朋友介绍给彼此！",
+  "learn": [
+    {
+      "emoji": "👩‍🏫",
+      "title": "Story time（上）· 把李老师介绍给爸爸妈妈",
+      "text": "放学啦，爸爸妈妈来校门口接麦克！麦克礼貌伸手引荐：“Mum, Dad, this is Miss Li.”（妈妈，爸爸，这位是李老师），又向老师介绍：“Miss Li, this is my mum and this is my dad.” 大家微笑问好：“Good afternoon, Miss Li!”",
+      "speak": "Mum, Dad, this is Miss Li. Good afternoon, Miss Li!"
+    },
+    {
+      "emoji": "👫",
+      "title": "Story time（下）· 介绍好伙伴与挥手道别",
+      "text": "接着再把身边的好朋友介绍给家人：“This is Liu Tao. This is Su Hai.” 离开校门时，大家挥挥手礼貌道别：“Goodbye, Miss Li!” “Goodbye!”",
+      "speak": "This is Liu Tao. This is Su Hai. Goodbye, Miss Li! Goodbye!"
+    },
+    {
+      "emoji": "🔤",
+      "title": "Words & Fun time · Miss 与 Mr 称呼大不同",
+      "text": "核心词：“this”（这，这个/这位）、“is”（是）、“Miss Li”（李老师，女老师用 Miss）、“Mr Green”（格林先生/男老师用 Mr）、“mum”（妈妈）、“dad”（爸爸）、“Goodbye!”（再见）。",
+      "speak": "this. is. This is Miss Li. This is Mr Green. mum. dad. Goodbye!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Song time · 唱《This is Mr Green》引荐歌",
+      "text": "跟着四拍节奏边指边唱：“This is Mr Green. Good morning, Mr Green! This is Miss Li. Good afternoon, Miss Li! Goodbye! Goodbye!”",
+      "speak": "This is Mr Green. Good morning, Mr Green! This is Miss Li. Good afternoon, Miss Li!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 开口迁移 · 指着全家福说一说",
+      "text": "注意黄金句型：介绍自己是 “I'm...”，介绍身边的别人要用 “This is...”（这位是……）！今晚拿起全家福照片指一指：“This is my dad. This is my mum!”",
+      "speak": "This is my dad. This is my mum. Goodbye!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语录音，选出正在介绍的人物或正确意思！",
+    "questions": [
+      {
+        "q": "听一听，麦克正在把谁介绍给爸爸妈妈？",
+        "say": "Mum, Dad, this is Miss Li.",
+        "options": [
+          "👩‍🏫 妈妈，爸爸，这位是李老师。",
+          "👨‍🏫 妈妈，爸爸，这位是格林老师。",
+          "👦 妈妈，爸爸，我是刘涛。",
+          "👋 再见，李老师！"
+        ],
+        "answer": 0,
+        "explain": "This is Miss Li 表示“这位是李老师”。",
+        "skill": "EN15"
+      },
+      {
+        "q": "听一听，这次介绍的是哪位男老师？",
+        "say": "This is Mr Green.",
+        "options": [
+          "👨‍🏫 这位是格林先生（男老师）。",
+          "👩‍🏫 这位是李老师（女老师）。",
+          "👩 这位是我的妈妈。",
+          "👧 这位是杨玲。"
+        ],
+        "answer": 0,
+        "explain": "Mr 用于称呼男老师或先生，Mr Green 是格林老师。",
+        "skill": "EN15"
+      },
+      {
+        "q": "听一听，放学离开校门时大家说了什么？",
+        "say": "Goodbye, Miss Li!",
+        "options": [
+          "👋 再见，李老师！",
+          "🌅 早上好，李老师！",
+          "🙇 对不起，李老师。",
+          "🍑 请给我一个桃子。"
+        ],
+        "answer": 0,
+        "explain": "Goodbye!（或 Bye!）是道别时的“再见”。",
+        "skill": "EN15"
+      },
+      {
+        "q": "听一听，录音里正在介绍哪两位家人？",
+        "say": "This is my mum and this is my dad.",
+        "options": [
+          "👪 这是我妈妈，这是我爸爸。",
+          "👫 这是苏海，这是王兵。",
+          "🧸 这是一只泰迪熊和一个盒子。",
+          "🎈 这是一个红气球。"
+        ],
+        "answer": 0,
+        "explain": "mum 是妈妈，dad 是爸爸。",
+        "skill": "EN15"
+      },
+      {
+        "q": "听一听，刘涛在把哪位好朋友介绍给大家？",
+        "say": "This is Su Hai.",
+        "options": [
+          "👧 这位是苏海。",
+          "👧 我是苏海。",
+          "👦 这位是王兵。",
+          "👩‍🏫 这位是李老师。"
+        ],
+        "answer": 0,
+        "explain": "This is Su Hai 是介绍别人“这位是苏海”（I'm Su Hai 才是“我是苏海”）。",
+        "skill": "EN15"
+      },
+      {
+        "q": "听一听，听到这句下午问候，应该怎么回答？",
+        "say": "Good afternoon, Mr Green.",
+        "options": [
+          "Good afternoon!",
+          "Good night!",
+          "Ouch!",
+          "A cherry, please."
+        ],
+        "answer": 0,
+        "explain": "别人说 Good afternoon，我们也礼貌回礼 Good afternoon!",
+        "skill": "EN15"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "想把身边的王兵介绍给妈妈认识，英语应该怎么说？",
+        "options": [
+          "Mum, this is Wang Bing.",
+          "Mum, I'm Wang Bing.",
+          "Goodbye, Wang Bing.",
+          "Is this a box?"
+        ],
+        "answer": 0,
+        "explain": "介绍身边的他人用 “This is + 名字”，不能用 I'm（我是）。",
+        "skill": "EN15"
+      },
+      {
+        "q": "英语里称呼女老师（李老师）和男老师（格林老师）分别用哪个词？",
+        "options": [
+          "女老师用 Miss（Miss Li），男老师用 Mr（Mr Green）",
+          "男老师用 Miss，女老师用 Mr",
+          "都用 Mum",
+          "都用 Dad"
+        ],
+        "answer": 0,
+        "explain": "Miss 用于未婚女性或女老师，Mr 用于男性老师或先生。",
+        "skill": "EN15"
+      },
+      {
+        "q": "放学背好书包和老师挥手告别时，应该说？",
+        "options": [
+          "Goodbye, Miss Li!",
+          "Good morning, Miss Li!",
+          "This is my bag.",
+          "Look at my coat."
+        ],
+        "answer": 0,
+        "explain": "放学道别说 Goodbye, Miss Li!",
+        "skill": "EN15"
+      },
+      {
+        "q": "“我是杨玲”和“这位是杨玲”分别对应哪组句子？",
+        "options": [
+          "我是：I'm Yang Ling. / 这位是：This is Yang Ling.",
+          "我是：This is Yang Ling. / 这位是：I'm Yang Ling.",
+          "两句都是 I'm Yang Ling.",
+          "两句都是 Goodbye, Yang Ling."
+        ],
+        "answer": 0,
+        "explain": "I'm... 介绍自己，This is... 介绍身边的人或物。",
+        "skill": "EN15"
+      },
+      {
+        "q": "妈妈第一次见到李老师，李老师说 “Good afternoon!”，妈妈怎么回应最得体？",
+        "options": [
+          "Good afternoon, Miss Li!",
+          "Good night, Miss Li!",
+          "No, thanks.",
+          "Woof!"
+        ],
+        "answer": 0,
+        "explain": "下午见面互相问好说 Good afternoon, Miss Li!",
+        "skill": "EN15"
+      },
+      {
+        "q": "下面哪一对单词表示“妈妈”和“爸爸”？",
+        "options": [
+          "mum 和 dad",
+          "Miss 和 Mr",
+          "box 和 bag",
+          "sing 和 dance"
+        ],
+        "answer": 0,
+        "explain": "口语中亲切称呼妈妈和爸爸就是 mum 和 dad。",
+        "skill": "EN15"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1a_u3_holo",
+    "part_name": "全息礼仪引荐仪",
+    "card": "card_yl1a_u3",
+    "card_name": "礼貌引荐卡",
+    "card_text": "This is... 伸手微笑引荐师长与伙伴，走到哪颗星球都是受欢迎的小绅士！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

@@ -1,0 +1,267 @@
+{
+  "id": "pro-31",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": true,
+  "title": "译林1A Unit 8 · Put on your coat（穿衣指令与四季衣橱）",
+  "order": 51,
+  "skills": [
+    "EN12"
+  ],
+  "intro": "同步译林一年级上册 Unit 8《Put on your coat》与 20 个常见衣物服饰单词，按 Story time → 衣橱词汇 → Rhyme time 歌谣节奏开口对答！",
+  "learn": [
+    {
+      "emoji": "❄️",
+      "title": "Story time · 下雪啦：Look, Mum! Oh, it's cold.",
+      "text": "窗外飘雪花啦，指着窗外喊 “Look, Mum!”（看，妈妈！）。妈妈说 “Oh, it's cold.”（哦，真冷呀），接连叮嘱 “Put on your coat.”（穿上外套）、“Put on your scarf.”（戴上围巾）、“Put on your beanie and sweater.”（戴上小便帽、穿上毛衣），乖乖回答 “Yes, Mum!”",
+      "speak": "Look, Mum! Oh, it's cold. Put on your coat. Put on your scarf. Put on your beanie and sweater. Yes, Mum!"
+    },
+    {
+      "emoji": "🧥",
+      "title": "Words（上装篇）· Coat / Sweater / Jacket / Shirt / T-shirt / Raincoat",
+      "text": "冷天穿厚大衣外套 “a coat” 和毛衣 “a sweater”；春秋穿拉链夹克衫 “jacket” 或有领衬衫 “shirt”；夏天穿短袖 T 恤衫 “T-shirt”；下雨天穿雨衣 “raincoat”（rain 雨 + coat 外套 = 雨衣）！",
+      "speak": "a coat. a sweater. jacket. shirt. T-shirt. raincoat."
+    },
+    {
+      "emoji": "👖",
+      "title": "Words（下装篇）· Skirt / Dress / Jeans / Pants / Shorts",
+      "text": "裙子分两种：半身短裙子是 “skirt”，一体的连衣裙是 “dress”。裤子三兄弟因为有两条裤腿，末尾都有 s：耐穿的牛仔裤 “jeans”、日常长裤 “pants”、夏天凉快的短裤 “shorts”！",
+      "speak": "skirt. dress. jeans. pants. shorts."
+    },
+    {
+      "emoji": "🧣",
+      "title": "Words（鞋袜帽围）· Beanie / Scarf / Hat / Cap / Socks / Shoes / Boots",
+      "text": "课本冬天保暖小便帽叫 “a beanie”，有圈帽檐叫 “hat”，鸭舌帽叫 “cap”，脖子围上 “a scarf”；脚上先穿袜子 “socks” 再穿鞋 “shoes”：运动穿 “sneakers”，踩雪穿靴子 “boots”，夏天穿凉鞋 “sandals”，回家换拖鞋 “slippers”！",
+      "speak": "a beanie. a scarf. hat. cap. socks. shoes. sneakers. boots. sandals. slippers."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme time & 穿脱迁移 · 拍手读穿衣歌谣 Put on / Take off",
+      "text": "跟着四拍节奏拍手读课本歌谣：“Coat, coat, put on your coat! Scarf, scarf, put on your scarf! Oh, it's cold!” 记住反义好搭档：“Put on...” 是穿上戴上，进暖屋脱下湿雨衣说 “Take off your wet raincoat, please.” — “All right!”",
+      "speak": "Coat, coat, put on your coat! Scarf, scarf, put on your scarf! Take off your wet raincoat, please. All right!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "仔细听英语单词或句子发音，选出正确的衣物或意思！",
+    "questions": [
+      {
+        "q": "听一听，妈妈看窗外下雪后叮嘱你做什么？",
+        "say": "Oh, it's cold. Put on your coat.",
+        "options": [
+          "🧥 哦真冷，穿上你的外套",
+          "🩴 太热了，换上拖鞋",
+          "📖 打开你的英语书",
+          "🍎 吃一个红苹果"
+        ],
+        "answer": 0,
+        "explain": "Oh, it's cold 是“哦，真冷”，Put on your coat 是“穿上你的外套”。",
+        "skill": "EN12"
+      },
+      {
+        "q": "听一听，脖子冷飕飕时妈妈让你戴上什么？",
+        "say": "Put on your scarf, please.",
+        "options": [
+          "🩳 穿上你的短裤",
+          "🧣 请戴上你的围巾",
+          "🧢 摘下你的便帽",
+          "🧦 脱掉你的袜子"
+        ],
+        "answer": 1,
+        "explain": "a scarf 是围巾，Put on your scarf, please 表示“请戴上你的围巾”。",
+        "skill": "EN12"
+      },
+      {
+        "q": "听一听，录音里读的是哪件暖暖的上衣？",
+        "say": "sweater",
+        "options": [
+          "🧶 毛衣（sweater）",
+          "👕 T 恤衫（T-shirt）",
+          "👗 短裙子（skirt）",
+          "👡 凉鞋（sandals）"
+        ],
+        "answer": 0,
+        "explain": "sweater 是暖暖的“毛衣”。",
+        "skill": "EN12"
+      },
+      {
+        "q": "听一听，外面哗哗下雨时出门要穿什么？",
+        "say": "raincoat",
+        "options": [
+          "👔 衬衫（shirt）",
+          "☔ 雨衣（raincoat）",
+          "👗 连衣裙（dress）",
+          "🩴 拖鞋（slippers）"
+        ],
+        "answer": 1,
+        "explain": "rain（雨）+ coat（外套）= raincoat（雨衣）！",
+        "skill": "EN12"
+      },
+      {
+        "q": "听一听，这是哪一种结实耐穿的裤子？",
+        "say": "jeans",
+        "options": [
+          "👖 牛仔裤（jeans）",
+          "🩳 短裤（shorts）",
+          "🧥 夹克衫（jacket）",
+          "👒 有沿帽子（hat）"
+        ],
+        "answer": 0,
+        "explain": "jeans 是蓝色或深色的“牛仔裤”。",
+        "skill": "EN12"
+      },
+      {
+        "q": "听一听，体育课跑步打球最适合穿什么鞋？",
+        "say": "sneakers",
+        "options": [
+          "🩴 拖鞋（slippers）",
+          "👟 网球鞋 / 运动鞋（sneakers）",
+          "👡 凉鞋（sandals）",
+          "🧣 围巾（scarf）"
+        ],
+        "answer": 1,
+        "explain": "sneakers 是轻便防滑的“网球鞋 / 运动鞋”。",
+        "skill": "EN12"
+      },
+      {
+        "q": "听一听，回到家脱掉外面的鞋后换上什么？",
+        "say": "Put on your slippers.",
+        "options": [
+          "🩴 换上你的拖鞋",
+          "🥾 穿上你的靴子",
+          "🧥 穿上你的夹克衫",
+          "🧢 戴上你的便帽"
+        ],
+        "answer": 0,
+        "explain": "slippers 是居家穿的“拖鞋”。",
+        "skill": "EN12"
+      },
+      {
+        "q": "听一听，春秋季节最常穿的拉链上衣是？",
+        "say": "jacket",
+        "options": [
+          "🧥 夹克衫（jacket）",
+          "🧦 袜子（socks）",
+          "🩳 短裤（shorts）",
+          "👗 连衣裙（dress）"
+        ],
+        "answer": 0,
+        "explain": "jacket 是“夹克衫”。",
+        "skill": "EN12"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "课本里看到窗外下雪，妈妈说 “Oh, it's cold!”，接下来最合适叮嘱哪一句？",
+        "options": [
+          "Put on your coat!",
+          "Put on your sandals!",
+          "Open your book!",
+          "I'm hungry!"
+        ],
+        "answer": 0,
+        "explain": "下雪天很冷（cold），应该穿上外套（Put on your coat!），不能穿凉鞋（sandals）。",
+        "skill": "EN12"
+      },
+      {
+        "q": "“短裙子”和“连衣裙”在英语里分别对应哪一组单词？",
+        "options": [
+          "skirt 是短裙子，dress 是连衣裙",
+          "shirt 是短裙子，pants 是连衣裙",
+          "shorts 是短裙子，coat 是连衣裙",
+          "socks 是短裙子，shoes 是连衣裙"
+        ],
+        "answer": 0,
+        "explain": "skirt 是半身短裙子，dress 是一整件连衣裙；shirt 则是衬衫，别看错啦！",
+        "skill": "EN12"
+      },
+      {
+        "q": "“衬衫”和“T 恤衫”对应的英语单词是？",
+        "options": [
+          "shirt 和 T-shirt",
+          "skirt 和 shorts",
+          "shoes 和 socks",
+          "hat 和 cap"
+        ],
+        "answer": 0,
+        "explain": "shirt 是衬衫，T-shirt 是像字母 T 一样的 T 恤衫。",
+        "skill": "EN12"
+      },
+      {
+        "q": "冬天踩雪地或雨天踩水坑，穿哪种鞋最不容易湿脚？",
+        "options": [
+          "boots（靴子）",
+          "slippers（拖鞋）",
+          "sandals（凉鞋）",
+          "socks（光穿袜子）"
+        ],
+        "answer": 0,
+        "explain": "boots 是高帮的“靴子”，防雪又防水！",
+        "skill": "EN12"
+      },
+      {
+        "q": "大夏天去海边玩，穿哪一套最凉快合适？",
+        "options": [
+          "T-shirt, shorts and sandals",
+          "coat, sweater and scarf",
+          "raincoat and winter boots",
+          "thick sweater and jeans"
+        ],
+        "answer": 0,
+        "explain": "夏天最适合穿 T-shirt（T恤衫）、shorts（短裤）和 sandals（凉鞋）！",
+        "skill": "EN12"
+      },
+      {
+        "q": "“有圈帽檐的帽子”和“前面有鸭舌的便帽”分别叫什么？",
+        "options": [
+          "hat 是有沿的帽子，cap 是便帽",
+          "coat 是帽子，scarf 是便帽",
+          "pants 是帽子，jeans 是便帽",
+          "boots 是帽子，shoes 是便帽"
+        ],
+        "answer": 0,
+        "explain": "hat 指一圈有沿的礼帽/太阳帽/毛线帽，cap 指前面带帽舌的棒球便帽。",
+        "skill": "EN12"
+      },
+      {
+        "q": "穿鞋子（shoes）之前，通常要先在脚上穿好什么？",
+        "options": [
+          "socks（袜子）",
+          "scarf（围巾）",
+          "shirt（衬衫）",
+          "skirt（短裙子）"
+        ],
+        "answer": 0,
+        "explain": "socks 是“袜子”，先穿 socks 再穿 shoes！",
+        "skill": "EN12"
+      },
+      {
+        "q": "进到暖和的家里，妈妈想让你“脱下湿雨衣”，英语应该怎么说？",
+        "options": [
+          "Take off your raincoat.",
+          "Put on your raincoat.",
+          "Good night, Mum.",
+          "Raise my hand."
+        ],
+        "answer": 0,
+        "explain": "Put on 是“穿上”，反义短语 Take off 是“脱下”！",
+        "skill": "EN12"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_warm_cloak",
+    "part_name": "极地恒温披风",
+    "card": "card_clothes_en",
+    "card_name": "四季穿衣达人卡",
+    "card_text": "Oh, it's cold! Put on your coat and scarf!"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

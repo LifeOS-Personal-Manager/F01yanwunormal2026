@@ -1,0 +1,217 @@
+{
+  "id": "yl1a-06",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": true,
+  "title": "译林1A Unit 6 · Look at my balloon（缤纷气球与称赞）",
+  "order": 66,
+  "skills": [
+    "EN18"
+  ],
+  "intro": "同步译林一年级上册 Unit 6：在公园选一只喜欢的彩色气球，用 “Look at my...” 展示并用 “It's nice!” 真诚夸赞伙伴！",
+  "learn": [
+    {
+      "emoji": "🎈",
+      "title": "Story time（上）· 挑选心仪的彩色气球",
+      "text": "公园里飘着五颜六色的气球！苏海对气球叔叔礼貌点单：“A pink balloon, please.”（请给我一个粉红色的气球。）叔叔递给她：“OK.” 苏海开心道谢：“Thank you!”",
+      "speak": "A pink balloon, please. OK. Thank you!"
+    },
+    {
+      "emoji": "✨",
+      "title": "Story time（下）· 展示气球与真诚赞美",
+      "text": "苏海举起气球对杨玲说：“Look at my balloon!”（看我的气球！）杨玲笑着夸奖：“It's pink. It's nice!”（它是粉红色的，真好看！）大家纷纷举起红、蓝、绿气球互相欣赏：“It's red / blue / green. It's nice!”",
+      "speak": "Look at my balloon! It's pink. It's nice! It's red. It's blue. It's green."
+    },
+    {
+      "emoji": "🎨",
+      "title": "Words & Fun time · 四种气球颜色与 Look at 短语",
+      "text": "核心词：“balloon”（气球）、“look at”（看……）、“my”（我的）、“it's”（它是，等于 it is）、“nice”（好看的/漂亮的），以及四色：“pink”（粉红）、“red”（红）、“blue”（蓝）、“green”（绿）。",
+      "speak": "balloon. look at. my. it's. nice. pink. red. blue. green."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Song / Rhyme time · 拍手唱《Colourful Balloons》",
+      "text": "跟着四拍旋律边指天空边唱：“A pink balloon, a red balloon, a green balloon, a blue balloon! Look at my balloon! It's nice, it's nice!”",
+      "speak": "A pink balloon, a red balloon, a green balloon, a blue balloon! Look at my balloon! It's nice!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 语法小贴士 · Look 和 Look at 怎么用？",
+      "text": "单独喊“看！”只要一个词 “Look!”；如果后面要接看的具体东西（比如我的气球、我的外套），一定要加小尾巴 at：“Look at my balloon!” “Look at my coat!”",
+      "speak": "Look! Look at my balloon! It's nice!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语录音，选出气球的颜色或夸奖的意思！",
+    "questions": [
+      {
+        "q": "听一听，苏海想要什么颜色的气球？",
+        "say": "A pink balloon, please.",
+        "options": [
+          "🩷 请给我一个粉红色的气球。",
+          "❤️ 请给我一个红色的气球。",
+          "💙 请给我一个蓝色的气球。",
+          "💚 请给我一个绿色的气球。"
+        ],
+        "answer": 0,
+        "explain": "pink 是温柔可爱的“粉红色”，balloon 是“气球”。",
+        "skill": "EN18"
+      },
+      {
+        "q": "听一听，好朋友在请你欣赏她的什么物品？",
+        "say": "Look at my balloon!",
+        "options": [
+          "🎈 看我的气球！",
+          "🎒 看我的书包！",
+          "🧸 看我的泰迪熊！",
+          "🐶 看我的小狗！"
+        ],
+        "answer": 0,
+        "explain": "Look at my balloon! 表示“看我的气球！”。",
+        "skill": "EN18"
+      },
+      {
+        "q": "听一听，杨玲是怎么夸奖这只气球的？",
+        "say": "It's nice!",
+        "options": [
+          "✨ 它真好看 / 真漂亮！",
+          "❄️ 天气真冷呀！",
+          "🙇 真对不起！",
+          "👋 明天见！"
+        ],
+        "answer": 0,
+        "explain": "It's nice! 是超实用的高频赞美句“真好看！”。",
+        "skill": "EN18"
+      },
+      {
+        "q": "听一听，这只气球是什么颜色的？",
+        "say": "It's green.",
+        "options": [
+          "💚 它是绿色的。",
+          "💙 它是蓝色的。",
+          "❤️ 它是红色的。",
+          "🩷 它是粉红色的。"
+        ],
+        "answer": 0,
+        "explain": "green 是草地和树叶的“绿色”。",
+        "skill": "EN18"
+      },
+      {
+        "q": "听一听，这只气球是什么颜色的？",
+        "say": "It's blue.",
+        "options": [
+          "💙 它是蓝色的。",
+          "💚 它是绿色的。",
+          "🩷 它是粉红色的。",
+          "❤️ 它是红色的。"
+        ],
+        "answer": 0,
+        "explain": "blue 是晴朗天空的“蓝色”。",
+        "skill": "EN18"
+      },
+      {
+        "q": "听一听，缩写词 “It's” 等于哪两个单词？",
+        "say": "It's red.",
+        "options": [
+          "It is（它是红色的）",
+          "I am（我是红色的）",
+          "This a（这一个）",
+          "Look at（看红色）"
+        ],
+        "answer": 0,
+        "explain": "It's = It is，表示“它是……”。",
+        "skill": "EN18"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "想让同学看你的新书包，下面哪句英语语法最准确？",
+        "options": [
+          "Look at my bag!",
+          "Look my bag!",
+          "I'm my bag!",
+          "Good night, my bag!"
+        ],
+        "answer": 0,
+        "explain": "Look 后面接具体看的物品时必须加上 at：Look at my bag!",
+        "skill": "EN18"
+      },
+      {
+        "q": "小伙伴开心地举着画给你看：“Look at my balloon!”，最温暖礼貌的回应是？",
+        "options": [
+          "It's nice!",
+          "No, thanks.",
+          "I'm sorry.",
+          "Goodbye!"
+        ],
+        "answer": 0,
+        "explain": "别人展示心爱物品时，用 It's nice!（真漂亮/真好看）真诚赞美最暖心！",
+        "skill": "EN18"
+      },
+      {
+        "q": "想要气球叔叔给你一个蓝色气球，应该怎么点单？",
+        "options": [
+          "A blue balloon, please.",
+          "A pink peach, please.",
+          "Is this a puppy?",
+          "Hello, Miss Li."
+        ],
+        "answer": 0,
+        "explain": "颜色词放在物品前面：a blue balloon（一个蓝色气球），句尾加 please。",
+        "skill": "EN18"
+      },
+      {
+        "q": "“粉红色、红色、蓝色、绿色”对应的英语顺序是？",
+        "options": [
+          "pink · red · blue · green",
+          "red · blue · green · pink",
+          "blue · pink · red · green",
+          "green · red · pink · blue"
+        ],
+        "answer": 0,
+        "explain": "pink 粉红、red 红、blue 蓝、green 绿。",
+        "skill": "EN18"
+      },
+      {
+        "q": "“我的气球”里表示“我的”是哪一个单词？",
+        "options": [
+          "my",
+          "I'm",
+          "it's",
+          "this"
+        ],
+        "answer": 0,
+        "explain": "my 表示“我的”，比如 my balloon（我的气球）、my mum（我的妈妈）。",
+        "skill": "EN18"
+      },
+      {
+        "q": "“I'm” 和 “It's” 意思有什么不同？",
+        "options": [
+          "I'm 是“我是…”，It's 是“它是…”",
+          "I'm 是“它是…”，It's 是“我是…”",
+          "两个都是“再见”",
+          "两个都是“谢谢”"
+        ],
+        "answer": 0,
+        "explain": "I'm = I am（我是），It's = It is（它是），介绍人和介绍物品别混啦！",
+        "skill": "EN18"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1a_u6_prism",
+    "part_name": "虹彩浮空推进球",
+    "card": "card_yl1a_u6",
+    "card_name": "缤纷赞美卡",
+    "card_text": "Look at my balloon! It's nice! 懂得发现色彩之美、真诚夸奖伙伴的孩子最闪亮！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

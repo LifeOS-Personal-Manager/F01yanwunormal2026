@@ -10,31 +10,31 @@
   "skills": [
     "EN7"
   ],
-  "intro": "清点玩具机库：ball, car, robot, train, kite, bike, plane, card, bag！",
+  "intro": "拓展联动译林1A U4 & 1B U8：清点玩具机库与交通工具，用 “Is this a...?” 和 “What's in your box?” 玩寻宝对答！",
   "learn": [
     {
       "emoji": "🤖",
-      "title": "robot / card / teddy bear",
-      "text": "robot 机器人，card 卡牌，teddy bear 泰迪熊。Let's play cards!",
-      "speak": "robot, card, teddy bear"
+      "title": "机库明星玩具：robot / card / teddy bear / ball / kite",
+      "text": "机器人 “robot”、卡牌 “card”、泰迪熊 “teddy bear”、皮球 “ball”、风筝 “kite”！展示心爱玩具：“Look at my robot! Cool!”",
+      "speak": "robot. card. teddy bear. ball. kite. Look at my robot! Cool!"
     },
     {
       "emoji": "🚗",
-      "title": "car / train / bike / plane / boat",
-      "text": "car 小汽车，train 火车，bike 自行车，plane 飞机，boat 小船。",
-      "speak": "car, train, bike, plane, boat"
-    },
-    {
-      "emoji": "⚽",
-      "title": "ball / kite / book",
-      "text": "ball 球，kite 风筝，book 书。I have a red kite!",
-      "speak": "ball, kite, book"
+      "title": "海陆空交通舰队：car / train / bike / plane / boat",
+      "text": "地上跑的小汽车 “car”、呜呜开的长火车 “train”、脚踏自行车 “bike”；天上飞的飞机 “plane”；水里划的小船 “boat”！",
+      "speak": "car. train. bike. plane. boat."
     },
     {
       "emoji": "🎒",
-      "title": "bag / hat / shoes",
-      "text": "bag 书包，hat 帽子，shoes 鞋子。",
-      "speak": "bag, hat, shoes"
+      "title": "上学随身包：bag / book / hat / shoes",
+      "text": "背起书包 “bag”，装进书本 “book”，戴好帽子 “hat”，穿好鞋子 “shoes”！联动译林句型：“What's in your bag? A book and a card!”",
+      "speak": "bag. book. hat. shoes. What's in your bag? A book and a card!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme & 开口迁移 · 玩具盒寻宝歌《Toy Box》",
+      "text": "拍手念玩具童谣：“A car, a train, a flying plane! A ball, a kite, a robot bright! What's in your box? Let's play cards!”",
+      "speak": "A car, a train, a flying plane! A ball, a kite! Let's play cards!"
     }
   ],
   "practice": {
@@ -69,7 +69,7 @@
     "skill": "EN7"
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "“机器人”用英语怎么说？",
@@ -120,15 +120,27 @@
         "skill": "EN7"
       },
       {
-        "q": "“鞋子”用英语怎么说？",
+        "q": "“train”（火车）和 “plane”（飞机）分别在哪里运行？",
         "options": [
-          "shoes",
-          "hat",
-          "kite",
-          "ball"
+          "train 在铁轨上跑，plane 在天空中飞",
+          "train 在水里游，plane 在泥里钻",
+          "两个都是帽子",
+          "两个都是鞋子"
         ],
         "answer": 0,
-        "explain": "shoes 是鞋子。",
+        "explain": "train 是火车，plane 是飞机，读音还很押韵哦！",
+        "skill": "EN7"
+      },
+      {
+        "q": "联动译林 1B Unit 4 & Unit 8：春天去草地上放飞的五彩玩具是？",
+        "options": [
+          "kite（风筝）",
+          "boat（小船）",
+          "bed（床）",
+          "rubber（橡皮）"
+        ],
+        "answer": 0,
+        "explain": "Look at the kites. They're colourful! 春天放飞的是风筝 kite。",
         "skill": "EN7"
       }
     ]
@@ -139,5 +151,7 @@
     "card": "card_en_toys",
     "card_name": "玩具达人卡",
     "card_text": "Robot, train, plane, card——最爱玩具全会说！"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

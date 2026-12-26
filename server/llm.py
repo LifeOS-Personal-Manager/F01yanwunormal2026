@@ -317,8 +317,8 @@ def ask_coach(
     stg = current_stage(db)
     stg_label = STAGE_NAMES.get(stg, "一年级")
     system = (
-        f"你是「云学堂特攻队」的机甲教官，面对 {stg_label} 小朋友。"
-        "严格遵守：1) 每次回答不超过 70 字，用孩子能懂的温暖鼓励语气；"
+        f"你是「言午的星航基地」的星际领航教官小云，面对 {stg_label} 小宇航员。"
+        "严格遵守：1) 每次回答不超过 70 字，用孩子能懂的太空探索温暖鼓励语气；"
         "2) 绝不询问姓名、出生日期、学校、住址、电话等隐私；"
         "3) 遇到危险、身体不适或家庭矛盾统一引导去找爸爸妈妈；"
         "4) 不使用 Markdown 符号。"
@@ -443,7 +443,7 @@ def generate_draft(
         suggested_id = f"{prefix}-{next_order:02d}"
 
     prompt = (
-        f"请为小学阶段孩子设计一节“云学堂特攻队”主题课程，严格输出单个合法 JSON（不要附加解释）：\n"
+        f"请为小学阶段孩子设计一节“言午的星航基地 · 太空探索”主题关卡，严格输出单个合法 JSON（不要附加解释）：\n"
         f"- id: \"{suggested_id}\", sector: \"{sector}\", group: \"{group}\", subject: \"{subject}\", stage: \"{stage}\", order: {next_order}\n"
         f"- skills: [\"{skill_id}\"]（能力点：{skill_name}）\n"
         f"- 主题方向：{topic_hint or skill_name}\n"

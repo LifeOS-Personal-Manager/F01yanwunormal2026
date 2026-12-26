@@ -1,0 +1,214 @@
+{
+  "id": "en-s3-01",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [
+    "EN28"
+  ],
+  "sync_open": false,
+  "en_stage": 3,
+  "en_role": "backbone",
+  "track_chain": "en_s3",
+  "title": "第三阶·自然拼读①：短元音 a / e 与 CVC 拼读滑块",
+  "order": 82,
+  "skills": [
+    "EN34"
+  ],
+  "intro": "见证魔法时刻！像搭三块乐高积木一样（辅音-元音-辅音 CVC），亲手拼读出 cat, bag, dad, red, bed, ten！",
+  "learn": [
+    {
+      "emoji": "🧩",
+      "title": "什么是 CVC 三音拼读列车？",
+      "text": "辅音（C）当车头和车尾，元音（V：a, e, i, o, u）坐正中间！读的时候像滑滑梯一样把三个音顺滑连起来：c + a + t → “cat”！不用死背字母表，看见就能直接拼出来！",
+      "speak": "cat. bag. dad."
+    },
+    {
+      "emoji": "🐱",
+      "title": "大嘴巴短元音 a 词族：-at / -ag / -ad / -ap",
+      "text": "下巴放下张大两指宽发短音 a：换个车头就变新词！① -at 家族：“cat”（猫）、“hat”（帽子）；② -ag 家族：“bag”（书包）；③ -ad / -ap 家族：“dad”（爸爸）、“cap”（棒球帽）！",
+      "speak": "cat. hat. bag. dad. cap."
+    },
+    {
+      "emoji": "🛏️",
+      "title": "微笑一指短元音 e 词族：-ed / -en / -eg",
+      "text": "嘴巴收小到一指宽微笑发短音 e：① -ed 家族：“red”（红色）、“bed”（小床）；② -en 家族：“ten”（数字10）、“pen”（钢笔）、“hen”（母鸡）；③ -eg 家族：“leg”（腿）！",
+      "speak": "red. bed. ten. pen. leg."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Phonics Chant · 拍手读《A fat cat on a red bed》",
+      "text": "对比大嘴 a 和小嘴 e，打着四拍读拼读押韵句：“A cat in a hat, a bag on my dad! Ten red pens on a big red bed!” 全是你自己能拼出来的词！",
+      "speak": "A cat in a hat, a bag on my dad! Ten red pens on a big red bed!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词发音，辨别它中间藏的是大嘴短元音 a 还是微笑短元音 e！",
+    "questions": [
+      {
+        "q": "听一听，c-a-t 和 h-a-t 同属哪个短元音词族？",
+        "say": "cat. hat.",
+        "options": [
+          "-at 词族（短元音 a）",
+          "-ed 词族（短元音 e）",
+          "-en 词族",
+          "-eg 词族"
+        ],
+        "answer": 0,
+        "explain": "cat 和 hat 结尾都是 -at，中间是大开口短元音 a。",
+        "skill": "EN34"
+      },
+      {
+        "q": "听一听，录音读的是 bag（大嘴 a）还是 beg（小嘴 e）？",
+        "say": "bag",
+        "options": [
+          "🎒 bag（书包，中间是 a）",
+          "beg（中间是 e）",
+          "bed（床）",
+          "ten（十）"
+        ],
+        "answer": 0,
+        "explain": "bag 中间张大嘴巴发短元音 a。",
+        "skill": "EN34"
+      },
+      {
+        "q": "听一听，r-e-d 和 b-e-d 中间是哪个短元音字母？",
+        "say": "red. bed.",
+        "options": [
+          "e（-ed 词族：红色、小床）",
+          "a（-ad 词族）",
+          "o",
+          "u"
+        ],
+        "answer": 0,
+        "explain": "red 和 bed 属于 -ed 押韵词族，中间都是 e！",
+        "skill": "EN34"
+      },
+      {
+        "q": "听一听，t-e-n 和 p-e-n 拼出了哪两个词？",
+        "say": "ten. pen.",
+        "options": [
+          "🔟 ten（十）和 🖊️ pen（钢笔）",
+          "cat 和 cap",
+          "dad 和 bag",
+          "dog 和 box"
+        ],
+        "answer": 0,
+        "explain": "ten 和 pen 同属 -en 词族！",
+        "skill": "EN34"
+      },
+      {
+        "q": "听一听，给 -ap 加上车头 c，拼出来的是哪顶帽子？",
+        "say": "cap",
+        "options": [
+          "🧢 cap（棒球便帽）",
+          "🛏️ bed（小床）",
+          "🦵 leg（腿）",
+          "🔟 ten（十）"
+        ],
+        "answer": 0,
+        "explain": "c + ap → cap（鸭舌便帽）！",
+        "skill": "EN34"
+      },
+      {
+        "q": "听一听，拼读歌谣里猫咪戴着什么？",
+        "say": "A cat in a hat!",
+        "options": [
+          "🐱👒 一只戴帽子的猫（cat / hat）",
+          "🐶📦 一只在盒子里的狗",
+          "🐷🛏️ 一只在床上的小猪",
+          "🦆🌞 一只在太阳下的鸭子"
+        ],
+        "answer": 0,
+        "explain": "cat 与 hat 完美押韵！",
+        "skill": "EN34"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "运用 CVC 拼读规律，看到没学过的新词 “mat”（垫子），换掉 cat 的首字母 c 变成 m，应该怎么拼？",
+        "options": [
+          "m + at → mat（和 cat, hat 完全押韵！）",
+          "读成 moon",
+          "读成 ten",
+          "没学过就绝对读不出来"
+        ],
+        "answer": 0,
+        "explain": "这就是自然拼读的威力！认识 -at 词族，cat → hat → mat → sat 见词就能拼！",
+        "skill": "EN34"
+      },
+      {
+        "q": "单词 “bad” 和 “bed” 只差中间一个元音字母，嘴型怎么区分？",
+        "options": [
+          "bad（a）上下张大两指宽，bed（e）嘴角微裂一指宽",
+          "bad 闭紧嘴，bed 嘟圆嘴",
+          "两个词读音100%一样",
+          "都不发元音"
+        ],
+        "answer": 0,
+        "explain": "两指宽大嘴 a（bag/dad/bad）vs 一指宽小嘴 e（bed/red/pen）！",
+        "skill": "EN34"
+      },
+      {
+        "q": "哪一组单词是真正押韵的“-en 词族”三兄弟？",
+        "options": [
+          "ten（十）· pen（钢笔）· hen（母鸡）",
+          "cat · dog · pig",
+          "bag · red · ten",
+          "coat · scarf · book"
+        ],
+        "answer": 0,
+        "explain": "ten, pen, hen 结尾都是 -en，读起来叮当押韵！",
+        "skill": "EN34"
+      },
+      {
+        "q": "看拼写猜读音：d - a - d 三个音滑在一起是哪位亲人？",
+        "options": [
+          "👨 dad（爸爸）",
+          "👩 mum（妈妈）",
+          "🛏️ bed（小床）",
+          "🔴 red（红色）"
+        ],
+        "answer": 0,
+        "explain": "d + a + d → dad！",
+        "skill": "EN34"
+      },
+      {
+        "q": "把 “red” 的首字母 r 换成 b，就变成了哪件家具？",
+        "options": [
+          "🛏️ bed（床）",
+          "🎒 bag（书包）",
+          "🧢 cap（便帽）",
+          "🦵 leg（腿）"
+        ],
+        "answer": 0,
+        "explain": "r-ed → b-ed（bed 小床）！",
+        "skill": "EN34"
+      },
+      {
+        "q": "下面四个单词里，哪一个中间是短元音 e？",
+        "options": [
+          "leg（腿）",
+          "bag（包）",
+          "cat（猫）",
+          "cap（帽）"
+        ],
+        "answer": 0,
+        "explain": "l-e-g 中间是短元音 e，其余三个都是短元音 a。",
+        "skill": "EN34"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s3_01",
+    "part_name": "三音滑轨拼读耦合器",
+    "card": "card_en_s3_01",
+    "card_name": "CVC拼读觉醒卡(a/e)",
+    "card_text": "c-a-t → cat, r-e-d → red！三块字母积木一滑就成词，从此告别死记硬背！"
+  }
+}

@@ -10,31 +10,31 @@
   "skills": [
     "EN6"
   ],
-  "intro": "用英语介绍最爱的家人、朋友和老师：mom, dad, grandma, grandpa, friend, teacher！",
+  "intro": "拓展联动译林1A U3《This is Miss Li》：认识全家福与校园称呼，用 “This is my...” 温暖介绍每一位家人和师友！",
   "learn": [
     {
       "emoji": "👨‍👩‍👦",
-      "title": "mom / dad / baby",
-      "text": "mom 妈妈，dad 爸爸，baby 宝宝。Good morning, Mom!",
-      "speak": "mom, dad, baby"
+      "title": "温暖小家：mum (mom) / dad / baby",
+      "text": "妈妈可以叫 “mum”（英式，译林课本常用）或 “mom”（美式），爸爸是 “dad”，小宝宝是 “baby”！指着照片介绍：“This is my mum. This is my dad!”",
+      "speak": "mum. mom. dad. baby. This is my mum. This is my dad!"
     },
     {
       "emoji": "👵",
-      "title": "grandma / grandpa",
-      "text": "grandma 奶奶/外婆，grandpa 爷爷/外公。",
-      "speak": "grandma, grandpa"
+      "title": "慈祥长辈：grandma / grandpa",
+      "text": "奶奶和外婆都叫 “grandma”，爷爷和外公都叫 “grandpa”。过节见到爷爷奶奶大声问好：“Good morning, Grandma and Grandpa!”",
+      "speak": "grandma. grandpa. Good morning, Grandma and Grandpa!"
     },
     {
       "emoji": "👧",
-      "title": "brother / sister",
-      "text": "brother 哥哥/弟弟，sister 姐姐/妹妹。",
-      "speak": "brother, sister"
+      "title": "兄弟姐妹与校园师友：brother / sister / friend / teacher",
+      "text": "哥哥弟弟是 “brother”，姐姐妹妹是 “sister”，好朋友是 “friend”，老师是 “teacher”（比如 Miss Li 和 Mr Green）！",
+      "speak": "brother. sister. friend. teacher. This is my friend!"
     },
     {
-      "emoji": "🧑‍🏫",
-      "title": "friend / teacher",
-      "text": "friend 朋友，teacher 老师。I love my family!",
-      "speak": "friend, teacher"
+      "emoji": "🎵",
+      "title": "Song & 开口迁移 · 拍手唱《Family Finger Song》",
+      "text": "伸出五根手指依次唱：“Dad and Mum, brother and sister, and cute little baby! Grandma, Grandpa, I love my family!”",
+      "speak": "Dad and Mum, brother and sister! Grandma, Grandpa, I love my family!"
     }
   ],
   "practice": {
@@ -92,11 +92,37 @@
         "answer": 3,
         "explain": "friend 是朋友。",
         "skill": "EN6"
+      },
+      {
+        "q": "听一听，小朋友正在把谁介绍给老师认识？",
+        "say": "Miss Li, this is my grandpa.",
+        "options": [
+          "👴 李老师，这位是我的爷爷/外公",
+          "👵 李老师，这位是我的奶奶/外婆",
+          "👦 李老师，这位是我的哥哥",
+          "👶 李老师，这是小宝宝"
+        ],
+        "answer": 0,
+        "explain": "grandpa 是爷爷或外公，联动译林 1A Unit 3 的 This is... 引荐句型！",
+        "skill": "EN6"
+      },
+      {
+        "q": "听一听，录音里介绍的是哪位家庭成员？",
+        "say": "This is my sister.",
+        "options": [
+          "👧 这是我的姐姐/妹妹",
+          "👦 这是我的哥哥/弟弟",
+          "👨 这是我的爸爸",
+          "🧑‍🏫 这是我的老师"
+        ],
+        "answer": 0,
+        "explain": "sister 是姐姐或妹妹。",
+        "skill": "EN6"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "“爸爸”用英语怎么说？",
@@ -147,15 +173,27 @@
         "skill": "EN6"
       },
       {
-        "q": "“宝宝”用英语怎么说？",
+        "q": "联动译林 1A Unit 3：译林课本里的 “mum” 和美式口语里的 “mom” 都是指谁？",
         "options": [
-          "baby",
-          "friend",
-          "grandma",
-          "dad"
+          "👩 妈妈",
+          "👨 爸爸",
+          "👴 爷爷",
+          "🧑‍🏫 男老师"
         ],
         "answer": 0,
-        "explain": "baby 是宝宝。",
+        "explain": "mum 和 mom 都是亲切称呼“妈妈”，只是英式和美式拼写差一个字母！",
+        "skill": "EN6"
+      },
+      {
+        "q": "在校门口想把好朋友刘涛介绍给爸爸，怎么说最地道？",
+        "options": [
+          "Dad, this is my friend, Liu Tao!",
+          "Dad, I'm Liu Tao!",
+          "Ouch, Liu Tao!",
+          "No, thanks!"
+        ],
+        "answer": 0,
+        "explain": "This is my friend... 表示“这位是我的好朋友……”。",
         "skill": "EN6"
       }
     ]
@@ -166,5 +204,7 @@
     "card": "card_en_family",
     "card_name": "温暖家庭卡",
     "card_text": "I love my family! 用英语向家人和朋友打招呼吧！"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

@@ -1,9 +1,9 @@
 {
-  "name": "言午的云学堂",
-  "short_name": "云学堂",
+  "name": "言午的星航基地",
+  "short_name": "星航基地",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fffbef",
-  "theme_color": "#fffbef",
+  "background_color": "#0b1630",
+  "theme_color": "#0b1630",
   "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml"}]
 }

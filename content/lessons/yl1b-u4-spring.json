@@ -1,0 +1,219 @@
+{
+  "id": "yl1b-04",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN16"
+  ],
+  "sync_open": true,
+  "title": "译林1B Unit 4 · Spring（春景复数描述与春之歌谣）",
+  "order": 71,
+  "skills": [
+    "EN23"
+  ],
+  "intro": "同步译林一年级下册 Unit 4：春天来啦！观察绿树、鲜花、小鸟和风筝，学会复数句型 “Look at the... They're...” 描绘大自然的勃勃生机！",
+  "learn": [
+    {
+      "emoji": "🌳",
+      "title": "Story time（上）· 春风吹绿大树与美丽花朵",
+      "text": "春天（spring）去公园踏青啦！先看成排的绿树：“Look at the trees. They're green.”（看那些树，它们是绿色的。）再看盛开的花丛：“Look at the flowers. They're beautiful!”（看那些花朵，它们真美丽！）",
+      "speak": "Look at the trees. They're green. Look at the flowers. They're beautiful!"
+    },
+    {
+      "emoji": "🪁",
+      "title": "Story time（下）· 快乐的小鸟与五彩风筝",
+      "text": "抬头看枝头叽叽喳喳的小鸟：“Look at the birds. They're happy!”（看那些小鸟，它们真快乐！）天空还飘着好多风筝：“Look at the kites. They're colourful!”（看那些风筝，它们五颜六色！）",
+      "speak": "Look at the birds. They're happy! Look at the kites. They're colourful!"
+    },
+    {
+      "emoji": "🌸",
+      "title": "Words & Fun time · 春天四大景物与形容词配对",
+      "text": "春景四组黄金搭档：“trees → green”（树→绿色的）、“flowers → beautiful”（花→美丽的）、“birds → happy”（鸟→快乐的）、“kites → colourful”（风筝→五彩缤纷的），以及 “spring”（春天）和 “they're”（它们是 = they are）！",
+      "speak": "spring. trees. green. flowers. beautiful. birds. happy. kites. colourful. they're."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme time · 优美春之诗《Spring》",
+      "text": "跟着春风轻摇身体朗诵：“Green trees, colourful flowers, happy birds in spring! Smile in spring, swing and swing!”（绿树繁花快乐鸟，春天微笑荡秋千！）",
+      "speak": "Green trees, colourful flowers, happy birds in spring! Smile in spring, swing and swing!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 单复数魔法 · It's（单数）vs They're（复数）",
+      "text": "1 个气球用单数：“Look at my balloon. It's pink.”（它是粉色的）；好几棵树、好多朵花是复数（带 s），就要升级成 “They're”（它们是）：“Look at the flowers. They're beautiful!”",
+      "speak": "It's a flower. It's nice. Look at the flowers. They're beautiful!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语春景描绘录音，选出对应的画面与含义！",
+    "questions": [
+      {
+        "q": "听一听，小伙伴们正在看春天的什么景物？",
+        "say": "Look at the trees. They're green.",
+        "options": [
+          "🌳 看那些树，它们是绿色的。",
+          "🌸 看那些花，它们真美丽。",
+          "🐦 看那些小鸟，它们真快乐。",
+          "🪁 看那些风筝，它们五颜六色。"
+        ],
+        "answer": 0,
+        "explain": "trees 是树（复数），They're green 表示“它们是绿色的”。",
+        "skill": "EN23"
+      },
+      {
+        "q": "听一听，花丛里的花朵怎么样？",
+        "say": "Look at the flowers. They're beautiful!",
+        "options": [
+          "🌸 看那些花，它们真美丽！",
+          "🌳 看那些树，它们真高大！",
+          "🥕 我喜欢吃胡萝卜！",
+          "📏 这是我的直尺！"
+        ],
+        "answer": 0,
+        "explain": "flowers 是花朵，beautiful 是“美丽的、漂亮的”。",
+        "skill": "EN23"
+      },
+      {
+        "q": "听一听，树枝上的小鸟心情怎么样？",
+        "say": "Look at the birds. They're happy!",
+        "options": [
+          "🐦 看那些小鸟，它们真快乐！",
+          "🐶 看这只小狗，它在汪汪叫！",
+          "🪁 看那些风筝，它们在天上！",
+          "❄️ 哦，天气真冷呀！"
+        ],
+        "answer": 0,
+        "explain": "birds 是小鸟，happy 是“快乐的、开心的”。",
+        "skill": "EN23"
+      },
+      {
+        "q": "听一听，天空中的风筝是什么样的？",
+        "say": "Look at the kites. They're colourful!",
+        "options": [
+          "🪁 看那些风筝，它们五颜六色！",
+          "🎈 看我的气球，它是粉红色的！",
+          "🔮 看这些玻璃弹珠，让我们数数！",
+          "📚 看我的英语书！"
+        ],
+        "answer": 0,
+        "explain": "kites 是风筝，colourful 是“五彩缤纷的、五颜六色的”。",
+        "skill": "EN23"
+      },
+      {
+        "q": "听一听，录音里读的是哪个季节单词？",
+        "say": "spring",
+        "options": [
+          "🌱 春天（spring）",
+          "🧣 围巾（scarf）",
+          "🎤 唱歌（sing）",
+          "🪵 小木棍（stick）"
+        ],
+        "answer": 0,
+        "explain": "spring 就是万物复苏的“春天”！",
+        "skill": "EN23"
+      },
+      {
+        "q": "听一听，“They're” 是哪两个词的缩写？",
+        "say": "They're beautiful!",
+        "options": [
+          "They are（它们是）",
+          "It is（它是）",
+          "I am（我是）",
+          "Let us（让我们）"
+        ],
+        "answer": 0,
+        "explain": "They're = They are，专门用来描述两个及以上的复数事物“它们是……”。",
+        "skill": "EN23"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "指着花园里盛开的一大片鲜花（the flowers），下面哪句搭配最准确？",
+        "options": [
+          "Look at the flowers. They're beautiful!",
+          "Look at the flowers. I'm beautiful!",
+          "Look at the flowers. Is this a box?",
+          "A flower, No thanks."
+        ],
+        "answer": 0,
+        "explain": "the flowers 是复数（许多花），后面要用 They're（它们是）来描述！",
+        "skill": "EN23"
+      },
+      {
+        "q": "课本《Spring》里四组春景与形容词的最佳配对是？",
+        "options": [
+          "trees→green · flowers→beautiful · birds→happy · kites→colourful",
+          "trees→cold · flowers→sad · birds→box · kites→rubber",
+          "trees→pink · flowers→pencil · birds→ruler · kites→onion",
+          "trees→cook · flowers→dance · birds→carrot · kites→bag"
+        ],
+        "answer": 0,
+        "explain": "绿色的树、美丽的花、快乐的鸟、五彩缤纷的风筝，正好构成春天的画卷！",
+        "skill": "EN23"
+      },
+      {
+        "q": "“1 只风筝”和“许多风筝”分别用 It's 还是 They're？",
+        "options": [
+          "1 只用 It's（它是），许多只用 They're（它们是）",
+          "1 只用 They're，许多只用 It's",
+          "全都用 I'm",
+          "全都用 Let's"
+        ],
+        "answer": 0,
+        "explain": "单数用 It's (= It is)，复数用 They're (= They are)！",
+        "skill": "EN23"
+      },
+      {
+        "q": "“五彩缤纷的、五颜六色的”是哪一个英语单词？",
+        "options": [
+          "colourful",
+          "cold",
+          "count",
+          "cook"
+        ],
+        "answer": 0,
+        "explain": "colour（颜色）+ ful（充满…的）= colourful（五彩缤纷的）！",
+        "skill": "EN23"
+      },
+      {
+        "q": "看到枝头唱歌的小鸟，想说“它们真快乐！”，英语是？",
+        "options": [
+          "They're happy!",
+          "I'm sorry!",
+          "Ouch!",
+          "No, thanks."
+        ],
+        "answer": 0,
+        "explain": "happy 是“快乐的、开心的”，They're happy! 表示“它们真快乐！”。",
+        "skill": "EN23"
+      },
+      {
+        "q": "一年四季中，柳树发芽、百花盛开、放风筝的季节英语叫什么？",
+        "options": [
+          "spring（春天）",
+          "scarf（围巾）",
+          "sweater（毛衣）",
+          "sticker（贴纸）"
+        ],
+        "answer": 0,
+        "explain": "spring 是“春天”。",
+        "skill": "EN23"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1b_u4_wing",
+    "part_name": "春风彩鸢滑翔翼",
+    "card": "card_yl1b_u4",
+    "card_name": "春景观察家卡",
+    "card_text": "Green trees, beautiful flowers, happy birds and colourful kites — 用英语把春天的美说成诗！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

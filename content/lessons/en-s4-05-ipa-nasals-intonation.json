@@ -1,0 +1,212 @@
+{
+  "id": "en-s4-05",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 4,
+  "en_role": "backbone",
+  "track_chain": "en_s4",
+  "title": "第四阶·音标定音⑤：后鼻音 /ŋ/、静默字母与句子连读语调",
+  "order": 92,
+  "skills": [
+    "EN44"
+  ],
+  "intro": "第四阶收官站！认识带长象鼻弯钩的后鼻音 /ŋ/（sing/spring），揪出藏在 lamb/walk 里的静默字母，掌握地道英语连读与升降语调！",
+  "learn": [
+    {
+      "emoji": "🐘",
+      "title": "三大鼻音家族大团圆 · /m/ · /n/ · 长鼻子 /ŋ/（sing / spring / pink）",
+      "text": "英语有三个鼻音：① 闭紧双唇 **`/m/`**（`mum`）；② 舌尖顶上齿龈 **`/n/`**（`ten, green`）；③ 右脚长着像大象长鼻子弯钩的 **`/ŋ/`**——这是字母组合 `ng`（或 k 前的 n）发出的**后鼻音**：嘴巴微张、舌根抬起让鼻腔洪亮共鸣——“sing” `/sɪŋ/`、“morning” `/ˈmɔːnɪŋ/`、“spring” `/sprɪŋ/`、“pink” `/pɪŋk/`、“thank” `/θæŋk/`！",
+      "speak": "mum. green. sing. morning. spring. pink."
+    },
+    {
+      "emoji": "🤫",
+      "title": "音标照妖镜 · 一眼看穿“静默不发音字母”（lamb / climb / walk）",
+      "text": "为什么我们要学看音标？因为英语有些单词里藏着“只写不读的隐身字母”，一看音标就全露馅啦！① **`lamb /læm/`**（小羊羔）和 **`climb /klaɪm/`**（攀爬）：音标末尾是 `/m/`，字母 **`b` 隐身不读**！② **`walk /wɔːk/`**（走）和 **`talk /tɔːk/`**（说话）：音标里根本没有 `/l/`，中间的字母 **`l` 隐身不读**！",
+      "speak": "lamb. climb. walk. talk."
+    },
+    {
+      "emoji": "🔗",
+      "title": "句子像流水一样好听 · 辅音+元音自然连读（Put‿on / Look‿at）",
+      "text": "为什么 Jenny 老师读句子那么丝滑？当**前一个词以辅音结尾，紧接后一个词以元音开头**时，两个词会像牵手一样连起来读！试试译林课本三大连读金句：① `Put‿on`（`t` 和 `on` 连成 `/pʊtɒn/`）；② `Look‿at`（`k` 和 `at` 连成 `/lʊkæt/`）；③ `What's‿in`（`s` 和 `in` 连成 `What's in your bag?`）！",
+      "speak": "Put on your coat. Look at my balloon! What's in your bag?"
+    },
+    {
+      "emoji": "🎶",
+      "title": "英语的音乐旋律 · 升调 ↗ 与降调 ↘ 黄金法则",
+      "text": "记住两条语调铁律：① 用 Yes / No 回答的**一般疑问句用升调 ↗**（句尾声音轻快上扬）：`Is this a teddy? ↗` `Are you ready? ↗`；② 陈述句、祈使指令，以及 What / How many 开头的**特殊疑问句用降调 ↘**（句尾稳稳落下）：`What's this? ↘` `How many marbles? ↘` `It's nice! ↘`",
+      "speak": "Is this a teddy? Are you ready? What's this? How many marbles?"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听后鼻音、静默字母单词与连读语调，选出正确的一项！",
+    "questions": [
+      {
+        "q": "听一听，sing（唱歌）、spring（春天）和 morning（早晨）末尾都是哪个鼻音音标？",
+        "say": "sing. spring. morning.",
+        "options": [
+          "/ŋ/（带长象鼻弯钩的后鼻音，嘴巴微张舌根抬起共鸣）",
+          "/m/（闭紧双唇）",
+          "/p/（双唇爆破）",
+          "/ʃ/（嘘声）"
+        ],
+        "answer": 0,
+        "explain": "`ng` 组合统一发洪亮的后鼻音 `/ŋ/`（注意末尾千万别多读出一个硬邦邦的“格”音哦）！",
+        "skill": "EN44"
+      },
+      {
+        "q": "听一听，小羊羔 “lamb /læm/” 和步行 “walk /wɔːk/” 里分别藏着哪个隐身不发音的字母？",
+        "say": "lamb. walk.",
+        "options": [
+          "lamb 的 b 不发音，walk 的 l 不发音",
+          "lamb 的 l 不发音，walk 的 w 不发音",
+          "所有字母都大声读出来",
+          "两个词都不发音"
+        ],
+        "answer": 0,
+        "explain": "音标 `/læm/` 和 `/wɔːk/` 像 X 光一样照出了静默字母 b 和 l！",
+        "skill": "EN44"
+      },
+      {
+        "q": "听一听，这句课文指令里哪两个词自然连读在了一起？",
+        "say": "Put on your coat.",
+        "options": [
+          "Put‿on（辅音 /t/ + 元音 /ɒ/ 自然牵手连读）",
+          "coat 和礼貌词",
+          "没有一个元音",
+          "把 coat 吞掉不读"
+        ],
+        "answer": 0,
+        "explain": "Put 末尾是辅音 `/t/`，on 开头是元音 `/ɒ/`，连读成 `Put‿on` 超地道！",
+        "skill": "EN44"
+      },
+      {
+        "q": "听一听，这句提问句尾用了上扬的升调 ↗ 还是落下的降调 ↘？",
+        "say": "Is this a teddy?",
+        "options": [
+          "↗ 升调（Yes/No 一般疑问句句尾上扬）",
+          "↘ 降调",
+          "静音",
+          "叹气调"
+        ],
+        "answer": 0,
+        "explain": "一般疑问句 `Is this...? / Are you ready?` 句尾用灵动的升调 ↗！",
+        "skill": "EN44"
+      },
+      {
+        "q": "听一听，What's this? 和 How many marbles? 这类特殊疑问句句尾应该用什么语调？",
+        "say": "What's this? How many marbles?",
+        "options": [
+          "↘ 降调（What / How 开头的特殊疑问句句尾自然下落）",
+          "↗ 一路尖叫上扬",
+          "不读最后一个词",
+          "只读中间词"
+        ],
+        "answer": 0,
+        "explain": "很多小朋友误以为只要有问号都升调——其实 What/How 特殊疑问句标准母语读法是降调 ↘！",
+        "skill": "EN44"
+      },
+      {
+        "q": "听一听，这句展示气球的课本金句里哪两个词连读最自然？",
+        "say": "Look at my balloon!",
+        "options": [
+          "Look‿at（/k/ 与 /æ/ 辅元连读）",
+          "my 和 balloon 连成一个字母",
+          "跳过 Look 不读",
+          "跳过 balloon 不读"
+        ],
+        "answer": 0,
+        "explain": "`Look‿at` 是全册最高频的辅元连读组合！",
+        "skill": "EN44"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "读后鼻音 `/ŋ/` 结尾的词（如 `sing /sɪŋ/`、`spring /sprɪŋ/`、`Good morning`）时，怎样读最纯正？",
+        "options": [
+          "舌根轻抬让鼻腔自然共鸣收尾，不要在后面额外重重爆破出一个“格”字",
+          "把 sing 读成两个重字“星-格”",
+          "闭紧双唇读成 /m/",
+          "咬住下嘴唇"
+        ],
+        "answer": 0,
+        "explain": "在鼻腔共鸣 `/ŋ/` 中自然收住，不硬加“格”，Good morning 和 spring 立刻好听十倍！",
+        "skill": "EN44"
+      },
+      {
+        "q": "借助国际音标这面“声音照妖镜”，下面哪组单词的音标与静默字母完全正确？",
+        "options": [
+          "lamb `/læm/`（静默 b）· climb `/klaɪm/`（静默 b）· walk `/wɔːk/`（静默 l）",
+          "lamb `/læmbə/` · walk `/wɔːlkə/`",
+          "bag `/bæ/`（静默 g）",
+          "cat `/æ/`（静默 c 和 t）"
+        ],
+        "answer": 0,
+        "explain": "一看音标 `/læm/`、`/klaɪm/`、`/wɔːk/`，隐身字母无所遁形！",
+        "skill": "EN44"
+      },
+      {
+        "q": "英语“辅音 + 元音”自然连读现象最常出现在下面哪三个译林课本短语里？",
+        "options": [
+          "Put‿on · Look‿at · What's‿in",
+          "Good · morning · class",
+          "No · thanks · Mum",
+          "Red · blue · green"
+        ],
+        "answer": 0,
+        "explain": "前词辅音收尾 + 后词元音开头 = 丝滑连读（Put‿on, Look‿at, What's‿in, an‿apple）！",
+        "skill": "EN44"
+      },
+      {
+        "q": "关于英语句尾升降调，下面哪条总结 100% 准确？",
+        "options": [
+          "一般疑问句（Is this...? / Are you ready?）用升调 ↗；特殊疑问句（What's this? / How many?）与陈述句用降调 ↘",
+          "凡是带问号的句子一律用升调 ↗",
+          "所有英语句子都没有语调变化",
+          "打招呼必须哭腔"
+        ],
+        "answer": 0,
+        "explain": "分清 Yes/No 问句升调 ↗ 与 What/How 问句降调 ↘，口语旋律地道满分！",
+        "skill": "EN44"
+      },
+      {
+        "q": "看到音标里右腿带长弯钩的 `/ŋ/` 和普通 `/n/`，两个词 “thin `/θɪn/`” 与 “thing `/θɪŋ/`” 差在哪里？",
+        "options": [
+          "/n/ 舌尖顶住上齿龈（前鼻音），/ŋ/ 舌尖放平、舌根抬起（后鼻音）",
+          "两个音标一模一样",
+          "/ŋ/ 要闭紧双唇",
+          "/n/ 要咬下嘴唇"
+        ],
+        "answer": 0,
+        "explain": "前鼻顶舌尖 `/n/`，后鼻抬舌根 `/ŋ/`！",
+        "skill": "EN44"
+      },
+      {
+        "q": "恭喜第四阶「发音与音标定音」通关！接下来第五阶与第六阶我们要把这些标准发音用到哪里？",
+        "options": [
+          "💬 在第五阶语块与译林情景剧场流利对答，并在第六阶与全通识模块（数理/科学/艺术/生活）用英语探索世界！",
+          "锁进抽屉不再开口",
+          "只默写音标符号不说话",
+          "只读单个字母"
+        ],
+        "answer": 0,
+        "explain": "听音→字母→拼读→音标四大基石全部打牢，从此进入整句流利交际与跨学科双语自由探索！",
+        "skill": "EN44"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s4_05",
+    "part_name": "全频母语韵律调音核",
+    "card": "card_en_s4_05",
+    "card_name": "儿童国际音标通关勋章卡",
+    "card_text": "单元音、双元音、弱读 /ə/、清浊辅音、咬舌音、后鼻音与连读语调全线贯通，拥有终身受用的纯正发音标尺！"
+  }
+}

@@ -75,6 +75,14 @@ CREATE TABLE IF NOT EXISTS energy_log (
     reason TEXT NOT NULL,
     at REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS supply_claims (
+    claim_key TEXT PRIMARY KEY,
+    category TEXT NOT NULL,        -- daily / badge / sector
+    title TEXT NOT NULL,
+    energy INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    claimed_at REAL NOT NULL
+);
 CREATE TABLE IF NOT EXISTS screen_time (
     day TEXT PRIMARY KEY,
     seconds INTEGER NOT NULL DEFAULT 0

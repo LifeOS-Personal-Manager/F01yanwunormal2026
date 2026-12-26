@@ -1,0 +1,212 @@
+{
+  "id": "en-s3-05",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 3,
+  "en_role": "backbone",
+  "track_chain": "en_s3",
+  "title": "第三阶·自然拼读⑤：元音双剑客 ee/ea · oo · oa · ar",
+  "order": 86,
+  "skills": [
+    "EN38"
+  ],
+  "intro": "两个元音手拉手走路，排在前面的常大声读字母名！把 tree/green/pea, book/moon, coat/boat, star/car/scarf 一次打通！",
+  "learn": [
+    {
+      "emoji": "🌳",
+      "title": "微笑长音双剑客 ee 与 ea · 齐读字母名 E！",
+      "text": "英语有句趣味口诀：“两个元音一起走，前一个说话后一个静悄悄！” ① **ee**：“tree”（树）、“green”（绿）、“three”（3）、“bee”（蜜蜂）、“teeth”（牙齿）；② **ea** 也常发同样的长音 E：“pea”（豌豆）、“peach”（水蜜桃）、“read”（阅读）！",
+      "speak": "tree. green. three. teeth. pea. peach. read."
+    },
+    {
+      "emoji": "🧥",
+      "title": "圆唇长音双剑客 oa · 读字母名 O：coat / boat",
+      "text": "o 和 a 手拉手，前面的 o 大声读出自己的字母名 O（后面的 a 静悄悄）！回想译林 1A Unit 8 主角词：c + oa + t → “coat”（外套）、“raincoat”（雨衣）、b + oa + t → “boat”（小船）、g + oa + t → “goat”（山羊）！",
+      "speak": "coat. raincoat. boat. goat."
+    },
+    {
+      "emoji": "📚",
+      "title": "大眼睛双胞胎 oo · 短音看书做饭 vs 长音月亮动物园",
+      "text": "两个圆圆的 oo 像一副小眼镜！它有两种常见读法：① 在 k 前面常读短促放松的短音：“book”（书）、“look”（看）、“cook”（做饭）；② 在很多词里把嘴嘟圆拉长读长音：“moon”（月亮）、“zoo”（动物园）、“cool”（太酷了）、“boots”（靴子）！",
+      "speak": "book. look. cook. moon. zoo. cool. boots."
+    },
+    {
+      "emoji": "⭐",
+      "title": "海盗卷舌音 ar & 拍手歌 · star / car / scarf",
+      "text": "元音 a 遇到卷舌小队长 r（R-controlled vowel），变成饱满微卷舌的 “阿儿” 音：“star”（星星）、“car”（小汽车）、“card”（卡牌）、“scarf”（围巾）！拍手唱：“Look at my coat on a green, green boat! Count the stars from the cool moon!”",
+      "speak": "star. car. card. scarf. Look at my coat on a green boat! Count the stars!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词发音，选出它包含的元音组合好搭档！",
+    "questions": [
+      {
+        "q": "听一听，tree（树）、green（绿色）和 pea（豌豆）里都发什么长元音？",
+        "say": "tree. green. pea.",
+        "options": [
+          "长音 E（由 ee 或 ea 组合发出）",
+          "短音 a（如 bag）",
+          "短音 o（如 box）",
+          "咬舌 th"
+        ],
+        "answer": 0,
+        "explain": "ee（tree, green）和 ea（pea, peach, read）都发微笑长音 /iː/！",
+        "skill": "EN38"
+      },
+      {
+        "q": "听一听，coat（外套）和 boat（小船）正中间藏着哪对元音组合？",
+        "say": "coat. boat.",
+        "options": [
+          "oa（读字母本名 O）",
+          "ee",
+          "ar",
+          "ck"
+        ],
+        "answer": 0,
+        "explain": "c-oa-t 和 b-oa-t 中间都是 oa 组合！",
+        "skill": "EN38"
+      },
+      {
+        "q": "听一听，book（书）、look（看）和 cook（做饭）中间是哪对双胞胎字母？",
+        "say": "book. look. cook.",
+        "options": [
+          "oo（在 k 前发短音 /ʊ/）",
+          "aa",
+          "ii",
+          "oa"
+        ],
+        "answer": 0,
+        "explain": "book, look, cook 不仅都有 oo，而且完全押韵！",
+        "skill": "EN38"
+      },
+      {
+        "q": "听一听，moon（月亮）、cool（酷）和 boots（靴子）里的 oo 发长音还是短音？",
+        "say": "moon. cool. boots.",
+        "options": [
+          "嘟圆嘴拉长的长音 /uː/",
+          "大嘴 /æ/",
+          "微笑 /e/",
+          "字母名 I"
+        ],
+        "answer": 0,
+        "explain": "moon, zoo, cool, boots 里的 oo 发饱满的圆唇长音！",
+        "skill": "EN38"
+      },
+      {
+        "q": "听一听，star（星星）、car（汽车）和 scarf（围巾）里都含哪对组合？",
+        "say": "star. car. scarf.",
+        "options": [
+          "ar",
+          "ee",
+          "oa",
+          "oo"
+        ],
+        "answer": 0,
+        "explain": "st-ar, c-ar, sc-ar-f 都包含饱满的 ar 组合！",
+        "skill": "EN38"
+      },
+      {
+        "q": "听一听，译林 1B U3 的豌豆 “peas” 和 1A U5 的桃子 “peach” 共享哪个元音组合？",
+        "say": "peas. peach.",
+        "options": [
+          "ea",
+          "oa",
+          "ar",
+          "oo"
+        ],
+        "answer": 0,
+        "explain": "p-ea-s 和 p-ea-ch 中间都是 ea 组合！",
+        "skill": "EN38"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "运用 “coat / boat” 的 oa 拼读规律，看到山羊的英文 “goat”，应该怎么拼读？",
+        "options": [
+          "g + oa + t → goat（与 coat, boat 完全押韵！）",
+          "读成 get",
+          "读成 green",
+          "读成 star"
+        ],
+        "answer": 0,
+        "explain": "coat（外套）→ boat（小船）→ goat（山羊），oa 词族一串三！",
+        "skill": "EN38"
+      },
+      {
+        "q": "“book, look, cook” 这三个高频词有什么共同规律，能帮我们一秒记住拼写和读音？",
+        "options": [
+          "末尾都是 -ook，双胞胎 oo 在 k 前统一发短促的 /ʊ/ 音",
+          "三个词读音完全不同",
+          "都包含魔法静音 e",
+          "都以 ch 开头"
+        ],
+        "answer": 0,
+        "explain": "看书 Look at my book，做饭 I can cook，三个 -ook 好兄弟一次全记牢！",
+        "skill": "EN38"
+      },
+      {
+        "q": "下面哪一组单词的划线部分发的都是微笑长音 /iː/（即字母 E 的名字）？",
+        "options": [
+          "tr[ee] · gr[ee]n · p[ea] · r[ea]d",
+          "b[a]g · c[a]t · h[a]t · d[a]d",
+          "b[o]x · d[o]g · h[o]p · h[o]t",
+          "st[ar] · c[ar] · sc[ar]f"
+        ],
+        "answer": 0,
+        "explain": "ee 和 ea 是最默契的长音 E 双剑客！",
+        "skill": "EN38"
+      },
+      {
+        "q": "冬天戴的围巾 “scarf” 和星航基地的星星 “star” 里都有哪个组合？",
+        "options": [
+          "ar",
+          "oa",
+          "ee",
+          "th"
+        ],
+        "answer": 0,
+        "explain": "sc-ar-f 与 st-ar 都由 ar 发出浑厚好听的元音！",
+        "skill": "EN38"
+      },
+      {
+        "q": "1 颗牙齿是 “tooth”，满口白牙是 “teeth”（Brush your teeth!），正好对应哪两对双胞胎元音？",
+        "options": [
+          "tooth 含 oo，复数 teeth 变成 ee！",
+          "都含 oa",
+          "都含 ar",
+          "都含 ck"
+        ],
+        "answer": 0,
+        "explain": "同理还有 1 只脚 foot（oo）→ 双脚 feet（ee），自然拼读连不规则复数都能帮着记！",
+        "skill": "EN38"
+      },
+      {
+        "q": "拼一拼 “r - ai - n - c - oa - t”（雨衣），它其实是由哪两个简单词拼成的复合词？",
+        "options": [
+          "rain（雨）+ coat（外套）= raincoat（雨衣）",
+          "red + cat",
+          "run + car",
+          "rice + cake"
+        ],
+        "answer": 0,
+        "explain": "长单词一点也不可怕，拆成 rain + coat 两小段瞬间秒拼！",
+        "skill": "EN38"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s3_05",
+    "part_name": "双元谐波聚能环",
+    "card": "card_en_s3_05",
+    "card_name": "元音双剑客通关卡",
+    "card_text": "ee/ea · oa · oo · ar 四大元音组合尽收囊中，长单词也能切块轻松拼读！"
+  }
+}

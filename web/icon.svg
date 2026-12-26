@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1424"/><path d="M32 8 52 18v18c0 10-9 17-20 20C21 53 12 46 12 36V18z" fill="#12223a" stroke="#38e1ff" stroke-width="3"/><rect x="21" y="24" width="22" height="9" rx="4" fill="#38e1ff"/><circle cx="32" cy="42" r="5" fill="#ff9a3c"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="sbBg" cx="30%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#1c3b75"/>
+      <stop offset="60%" stop-color="#0d1c3d"/>
+      <stop offset="100%" stop-color="#071024"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#sbBg)"/>
+  <circle cx="13" cy="14" r="1.6" fill="#fff" opacity=".85"/>
+  <circle cx="51" cy="13" r="1.8" fill="#ffe082"/>
+  <circle cx="53" cy="48" r="1.4" fill="#8ce7ff"/>
+  <circle cx="28" cy="37" r="15" fill="#1e88e5"/>
+  <path d="M15 33Q28 28 42 34" stroke="#7ce8ff" stroke-width="3" fill="none" opacity=".75"/>
+  <ellipse cx="28" cy="38" rx="23" ry="7.2" transform="rotate(-18 28 38)" fill="none" stroke="#ffd166" stroke-width="3.2"/>
+  <g transform="translate(43 19) rotate(28)">
+    <path d="M0 -11C5 -5 6 3 5 9H-5C-6 3 -5 -5 0 -11Z" fill="#f7fbff" stroke="#102a45" stroke-width="1.6"/>
+    <path d="M-5 4L-9 10H-4Z M5 4L9 10H4Z" fill="#ff7a52"/>
+    <circle cx="0" cy="-1" r="2.5" fill="#38e1ff"/>
+    <path d="M-2.5 9L0 15L2.5 9Z" fill="#ffb74d"/>
+  </g>
+</svg>

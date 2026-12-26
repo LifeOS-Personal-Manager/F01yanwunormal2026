@@ -1,0 +1,212 @@
+{
+  "id": "en-s6-03",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 6,
+  "en_role": "backbone",
+  "track_chain": "en_s6",
+  "title": "第六阶·通识双语绘本③：多彩艺术与自律生活力（Art & Smart Life）",
+  "order": 95,
+  "skills": [
+    "EN47"
+  ],
+  "intro": "六阶大满贯收官篇！打通「音乐美术」与「自理·情商·财商生活力」：用英语做三原色混色实验、深呼吸温和表达、管理三个魔法存钱罐！",
+  "learn": [
+    {
+      "emoji": "🎨",
+      "title": "Story Page 1 · 美术三原色魔法：Colour Mixing Magic!",
+      "text": "联动美术《三原色与混色》：“I can draw and paint! Red, yellow and blue are primary colours. Let's mix them! Red and yellow make orange! Blue and yellow make green! Red and blue make purple! What a colourful picture!”",
+      "speak": "Red and yellow make orange! Blue and yellow make green! Red and blue make purple! What a colourful picture!"
+    },
+    {
+      "emoji": "🎒",
+      "title": "Story Page 2 · 自理与安全好习惯：Ready for School & Road Safety",
+      "text": "联动自理《整理书包》与安全《过马路》：“Every night, I pack my bag: books, a pencil, a ruler, a rubber and my water bottle. On the street, look at the traffic light: Red light, stop! Green light, walk — don't run!”",
+      "speak": "I pack my bag: books, a pencil, a ruler and my water bottle. Red light, stop! Green light, walk!"
+    },
+    {
+      "emoji": "🐷",
+      "title": "Story Page 3 · 情商与三罐财商：Calm Breath & Three Smart Jars",
+      "text": "联动情商与财商课：“When I feel angry, I take a deep breath and say how I feel. With my pocket money, I have three jars: SAVE for my dream book, SPEND on what I need, and SHARE with love!”（`save` 储蓄、`spend` 消费、`share` 分享！）",
+      "speak": "I take a deep breath. I have three jars: save, spend and share!"
+    },
+    {
+      "emoji": "👑",
+      "title": "六阶满贯毕业宣言 · 我是星航双语小舰长！",
+      "text": "从第一阶磨耳词、第二阶 26 字母、第三阶自然拼读、第四阶国际音标、第五阶语块交际到第六阶全通识双语绘本，你已经走通完整的科学语言习得之路！自信录下毕业宣言：“I can listen, read, speak and explore the world in English!”",
+      "speak": "I can listen, read, speak and explore the world in English! Well done!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英文艺术与生活力绘本句子，选出正确的混色结果或生活智慧！",
+    "questions": [
+      {
+        "q": "听一听，美术课把红色（red）和黄色（yellow）颜料调在一起会变成什么颜色？",
+        "say": "Red and yellow make orange!",
+        "options": [
+          "🟠 橙色（orange）",
+          "🟢 绿色（green）",
+          "🟣 紫色（purple）",
+          "⚫ 黑色（black）"
+        ],
+        "answer": 0,
+        "explain": "三原色混色：红 + 黄 = 橙（orange）！",
+        "skill": "EN47"
+      },
+      {
+        "q": "听一听，蓝色（blue）和黄色（yellow）混合会变出春天的哪种颜色？",
+        "say": "Blue and yellow make green!",
+        "options": [
+          "🟢 绿色（green）",
+          "🟠 橙色（orange）",
+          "🩷 粉红色（pink）",
+          "⚪ 白色（white）"
+        ],
+        "answer": 0,
+        "explain": "蓝 + 黄 = 绿（green）！",
+        "skill": "EN47"
+      },
+      {
+        "q": "听一听，过马路看到红绿灯时，这句英文安全口令怎么说？",
+        "say": "Red light, stop! Green light, walk!",
+        "options": [
+          "🚦 红灯停，绿灯安全走！",
+          "🏃 红灯快跑，绿灯睡觉！",
+          "🍒 请给我樱桃和桃子！",
+          "🧥 脱掉你的湿雨衣！"
+        ],
+        "answer": 0,
+        "explain": "Red light, stop! Green light, walk! 交通安全双语口诀朗朗上口！",
+        "skill": "EN47"
+      },
+      {
+        "q": "听一听，财商课“储蓄、消费、分享”三个魔法存钱罐对应的三个 S 开头英文词是？",
+        "say": "Save, spend and share!",
+        "options": [
+          "🐷 Save（储蓄）· Spend（消费）· Share（分享）",
+          "Sing · Swim · Sleep",
+          "Sun · Star · Snow",
+          "Six · Seven · Skirt"
+        ],
+        "answer": 0,
+        "explain": "国际青少年财商最经典的 3S 原则正是 Save（存）、Spend（花）、Share（享）！",
+        "skill": "EN47"
+      },
+      {
+        "q": "听一听，当心里生气着急（feel angry）时，绘本里用什么好办法先冷静下来？",
+        "say": "When I feel angry, I take a deep breath.",
+        "options": [
+          "🌬️ 做一次深呼吸（take a deep breath）",
+          "😭 大哭大闹摔玩具",
+          "🍬 吃十块糖果",
+          "📺 看一整天电视"
+        ],
+        "answer": 0,
+        "explain": "take a deep breath 就是情商课学的“闻花吹蜡烛深呼吸”！",
+        "skill": "EN47"
+      },
+      {
+        "q": "听一听，红色（red）加蓝色（blue）变出了什么颜色？",
+        "say": "Red and blue make purple!",
+        "options": [
+          "🟣 紫色（purple）",
+          "🟡 黄色（yellow）",
+          "🟢 绿色（green）",
+          "⚪ 白色（white）"
+        ],
+        "answer": 0,
+        "explain": "红 + 蓝 = 紫（purple）！",
+        "skill": "EN47"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "美术三原色混色英文公式里，下面哪一组完全正确？",
+        "options": [
+          "Red + Yellow = Orange · Blue + Yellow = Green · Red + Blue = Purple",
+          "Red + Yellow = Black · Blue + Yellow = White",
+          "Green + Orange = Pencil",
+          "Blue + Red = Banana"
+        ],
+        "answer": 0,
+        "explain": "美术通识与英语色彩句型完美合体！",
+        "skill": "EN47"
+      },
+      {
+        "q": "儿童财商“三个魔法存钱罐”在英语里巧好是三个以 S 开头的好词（3S 法则），它们是？",
+        "options": [
+          "Save（储蓄）· Spend（消费）· Share（分享）",
+          "Socks · Shoes · Scarf",
+          "Spring · Summer · Snow",
+          "Sad · Sorry · Shh"
+        ],
+        "answer": 0,
+        "explain": "Save（含 a_e 魔法 e）、Spend（含短音 e）、Share（含 sh 组合），连拼读都学过！",
+        "skill": "EN47"
+      },
+      {
+        "q": "每天晚上自己整理好第二天上学的书包，用英语怎么说“我整理我的书包”？",
+        "options": [
+          "I pack my bag!",
+          "Ouch! I'm sorry!",
+          "What time is it?",
+          "It's a cicada!"
+        ],
+        "answer": 0,
+        "explain": "p-a-ck（短音 a + ck 组合）就是“打包、整理收纳”，I pack my bag!",
+        "skill": "EN47"
+      },
+      {
+        "q": "过斑马线看到绿灯亮起，安全规范提醒我们“稳步走，不要在马路上奔跑”，对应哪句英语？",
+        "options": [
+          "Green light, walk — don't run!",
+          "Red light, jump and hop!",
+          "Close your eyes!",
+          "Put on your slippers!"
+        ],
+        "answer": 0,
+        "explain": "联动译林 1B U6 动作词 walk 与 run：Green light, walk — don't run!",
+        "skill": "EN47"
+      },
+      {
+        "q": "购买物品前先区分“需要”和“想要”，英语里对应的那对高频双胞胎词是？",
+        "options": [
+          "need（需要，含 ee 长音）和 want（想要）",
+          "nose 和 mouth",
+          "book 和 ruler",
+          "pig 和 lamb"
+        ],
+        "answer": 0,
+        "explain": "What I need（我需要的必需品）vs What I want（我一时想要的愿望清单）！",
+        "skill": "EN47"
+      },
+      {
+        "q": "回顾整个通识英语六阶习得之旅，最符合语言科学规律的顺序是？",
+        "options": [
+          "①磨耳辨音词 → ②26字母形与音 → ③自然拼读与视觉词 → ④口型与国际音标 → ⑤语块情境交际 → ⑥全通识双语阅读运用",
+          "一上来直接死背字典和复杂语法术语，不听也不开口",
+          "只背单词中文意思，不学拼读也不学发音",
+          "把英语和其他通识学科完全割裂"
+        ],
+        "answer": 0,
+        "explain": "循序渐进、有节奏、有规律，让英语真正成为探索广阔通识世界的翅膀！",
+        "skill": "EN47"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s6_03",
+    "part_name": "全通识双语领航星冕",
+    "card": "card_en_s6_03",
+    "card_name": "六阶英语科学习得毕业金卡",
+    "card_text": "从第一声 Hello 到用英语探索数理、科学、艺术与生活力——六阶语言跃迁塔全线点亮！"
+  }
+}

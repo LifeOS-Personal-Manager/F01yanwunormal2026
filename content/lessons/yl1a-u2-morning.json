@@ -1,0 +1,217 @@
+{
+  "id": "yl1a-02",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": true,
+  "title": "译林1A Unit 2 · Good morning（全天时段问候）",
+  "order": 62,
+  "skills": [
+    "EN14"
+  ],
+  "intro": "同步译林一年级上册 Unit 2：从清晨日出到夜晚星光，把早、午、晚、睡前四大礼貌问候一口气说地道！",
+  "learn": [
+    {
+      "emoji": "🌅",
+      "title": "Story time（上）· 阳光清晨问早安",
+      "text": "太阳升起啦！早晨起床对爸爸妈妈说 “Good morning, Mum and Dad!”；走进教室，同学们对李老师说 “Good morning, Miss Li.”，李老师亲切回答 “Good morning, class.”（同学们早上好）！",
+      "speak": "Good morning, Mum and Dad! Good morning, Miss Li. Good morning, class."
+    },
+    {
+      "emoji": "🌙",
+      "title": "Story time（下）· 午后、傍晚与睡前晚安",
+      "text": "午饭后见面说 “Good afternoon!”（下午好）；太阳下山华灯初上说 “Good evening!”（晚上好）；盖好小被子准备睡觉时说 “Good night, Mum and Dad!”（晚安），连小狗都摇尾巴回应 “Woof!”",
+      "speak": "Good afternoon! Good evening! Good night, Mum and Dad! Woof!"
+    },
+    {
+      "emoji": "🔤",
+      "title": "Words & Fun time · 四个时段词与太阳转盘",
+      "text": "记住一天四拍：“morning”（早晨/上午）、“afternoon”（下午）、“evening”（傍晚/晚上）、“night”（夜里/睡前）。Fun time 拨动太阳月亮转盘：指针停在正午后喊 “Good afternoon!”，停在月亮枕头喊 “Good night!”",
+      "speak": "morning. afternoon. evening. night. Good morning! Good afternoon! Good evening! Good night!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Song time · 欢唱《Good morning to you》",
+      "text": "跟着课本旋律拍手唱：“Good morning to you! Good morning to you! Good morning, Miss Li. Good morning to you!” 还可以把 morning 换成 afternoon 唱给家人听！",
+      "speak": "Good morning to you! Good morning to you! Good morning, Miss Li. Good morning to you!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 易混妙招 · Evening 和 Night 怎么分？",
+      "text": "小窍门：吃晚饭、散步刚见面时说 “Good evening!”（晚上好）；关灯闭眼上床睡觉告别时才说 “Good night!”（晚安，做个好梦）！",
+      "speak": "Good evening, Dad! Good night, Mum!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语问候录音，选出对应的时间和场景！",
+    "questions": [
+      {
+        "q": "听一听，这是在一天中的什么时候打招呼？",
+        "say": "Good morning, Miss Li.",
+        "options": [
+          "🌅 早晨/上午：早上好，李老师。",
+          "☀️ 下午：下午好，李老师。",
+          "🌆 傍晚：晚上好，李老师。",
+          "🛌 睡前：晚安，李老师。"
+        ],
+        "answer": 0,
+        "explain": "Good morning 用于早晨到中午 12 点前的“早上好”。",
+        "skill": "EN14"
+      },
+      {
+        "q": "听一听，下午两点见到同学应该像录音里这样说什么？",
+        "say": "Good afternoon!",
+        "options": [
+          "☀️ 下午好！（Good afternoon!）",
+          "🌅 早上好！（Good morning!）",
+          "🛌 晚安！（Good night!）",
+          "👋 再见！（Goodbye!）"
+        ],
+        "answer": 0,
+        "explain": "afternoon 是下午，Good afternoon! 是“下午好”。",
+        "skill": "EN14"
+      },
+      {
+        "q": "听一听，傍晚路灯亮起、爸爸下班回家见面时说什么？",
+        "say": "Good evening, Dad!",
+        "options": [
+          "🌆 晚上好，爸爸！",
+          "🛌 晚安去睡觉，爸爸！",
+          "🌅 早上好，爸爸！",
+          "🍎 请给我一个苹果。"
+        ],
+        "answer": 0,
+        "explain": "傍晚与晚上见面打招呼用 Good evening!",
+        "skill": "EN14"
+      },
+      {
+        "q": "听一听，关灯盖好被子准备入睡前说什么？",
+        "say": "Good night, Mum and Dad!",
+        "options": [
+          "🛌 晚安，妈妈爸爸！",
+          "☀️ 下午好，妈妈爸爸！",
+          "🌅 早上好，妈妈爸爸！",
+          "🎈 看我的粉气球！"
+        ],
+        "answer": 0,
+        "explain": "上床睡觉前道“晚安”专用 Good night!",
+        "skill": "EN14"
+      },
+      {
+        "q": "听一听，李老师走进教室对全班同学说了什么？",
+        "say": "Good morning, class.",
+        "options": [
+          "🏫 同学们，早上好。",
+          "🏫 同学们，放学再见。",
+          "🧸 这是一只小狗。",
+          "🎵 我会唱歌和跳舞。"
+        ],
+        "answer": 0,
+        "explain": "class 在这里指“全班同学们”，Good morning, class 是老师对全班问早安。",
+        "skill": "EN14"
+      },
+      {
+        "q": "听一听，录音里读的是哪个时段单词？",
+        "say": "afternoon",
+        "options": [
+          "☀️ 下午（afternoon）",
+          "🌅 早晨（morning）",
+          "🌆 傍晚（evening）",
+          "🌙 夜里（night）"
+        ],
+        "answer": 0,
+        "explain": "after（在…之后）+ noon（正午）= afternoon（下午）！",
+        "skill": "EN14"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "晚上 9 点刷完牙躺进被窝，准备关灯睡觉时应该对妈妈说？",
+        "options": [
+          "Good night, Mum!",
+          "Good evening, Mum!",
+          "Good morning, Mum!",
+          "Good afternoon, Mum!"
+        ],
+        "answer": 0,
+        "explain": "睡前道“晚安”用 Good night!；Good evening 是晚上刚见面时的问候。",
+        "skill": "EN14"
+      },
+      {
+        "q": "下午 3 点在小区遇见格林老师，最合适的英语问候是？",
+        "options": [
+          "Good afternoon!",
+          "Good morning!",
+          "Good night!",
+          "I'm sorry."
+        ],
+        "answer": 0,
+        "explain": "下午时段见面问好说 Good afternoon!",
+        "skill": "EN14"
+      },
+      {
+        "q": "把一天四个时段按“从早到晚”排排队，正确的是哪一组？",
+        "options": [
+          "morning → afternoon → evening → night",
+          "night → morning → evening → afternoon",
+          "afternoon → morning → night → evening",
+          "evening → afternoon → morning → night"
+        ],
+        "answer": 0,
+        "explain": "早晨 morning → 下午 afternoon → 傍晚 evening → 夜里睡前 night。",
+        "skill": "EN14"
+      },
+      {
+        "q": "老师在讲台上说 “Good morning, class.”，全班同学应该齐声回应？",
+        "options": [
+          "Good morning, Miss Li!",
+          "Good night, Miss Li!",
+          "No, thank you.",
+          "It's a puppy."
+        ],
+        "answer": 0,
+        "explain": "老师向全班问早安，同学们礼貌回应 Good morning, Miss Li!",
+        "skill": "EN14"
+      },
+      {
+        "q": "傍晚 6 点和爸爸妈妈去餐厅吃饭，进门见到服务员阿姨问好说？",
+        "options": [
+          "Good evening!",
+          "Good night!",
+          "Good morning!",
+          "Ouch!"
+        ],
+        "answer": 0,
+        "explain": "傍晚见面问好要用 Good evening!（千万别一进餐厅就说 Good night 晚安睡觉啦）。",
+        "skill": "EN14"
+      },
+      {
+        "q": "课本里小狗摇着尾巴发出的英语拟声词是？",
+        "options": [
+          "Woof!",
+          "Baa!",
+          "Quack!",
+          "Shh!"
+        ],
+        "answer": 0,
+        "explain": "小狗汪汪叫在英语里是 Woof!（小羊是 Baa，鸭子是 Quack）。",
+        "skill": "EN14"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1a_u2_sundial",
+    "part_name": "晨曦星轨日晷仪",
+    "card": "card_yl1a_u2",
+    "card_name": "全天问候卡",
+    "card_text": "日出 Good morning，午后 Good afternoon，华灯 Good evening，入梦 Good night！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

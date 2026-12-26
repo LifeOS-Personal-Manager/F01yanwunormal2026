@@ -1,0 +1,219 @@
+{
+  "id": "yl1b-01",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN13"
+  ],
+  "sync_open": true,
+  "title": "译林1B Unit 1 · Let's count!（数玻璃弹珠与数量问答）",
+  "order": 68,
+  "skills": [
+    "EN20"
+  ],
+  "intro": "同步译林一年级下册 Unit 1：亮晶晶的彩色玻璃弹珠撒一桌！学会 “Let's count!” 与 “How many...?” 数数对答及押韵童谣！",
+  "learn": [
+    {
+      "emoji": "🔮",
+      "title": "Story time（上）· 酷炫弹珠：Cool! Let's count!",
+      "text": "杨玲拿出一盒亮晶晶的玻璃弹珠：“Look! Red marbles!”（看！红色的玻璃弹珠！）王兵眼睛一亮：“Cool! Let's count!”（太酷了！让我们数一数吧！）“How many red marbles?” — “One, two, three! Three red marbles!”",
+      "speak": "Look! Red marbles! Cool! Let's count! How many red marbles? One, two, three! Three red marbles!"
+    },
+    {
+      "emoji": "🟡",
+      "title": "Story time（下）· 绿弹珠与黄弹珠有几颗？",
+      "text": "继续分类清点：“How many green marbles?”（有多少颗绿弹珠？）“One, two, three, four! Four green marbles!” 再数黄色的：“How many yellow marbles?” — “Five yellow marbles!”",
+      "speak": "How many green marbles? Four green marbles! How many yellow marbles? Five yellow marbles!"
+    },
+    {
+      "emoji": "🔤",
+      "title": "Words & Fun time · 数字 1–6、弹珠与复数小尾巴 s",
+      "text": "核心词：“let's”（让我们，等于 let us）、“count”（数数）、“how many”（多少个）、“marble”（玻璃弹珠，超过 1 颗要加 s 变成 “marbles”）、“yellow”（黄色）及数字 “one, two, three, four, five, six”！",
+      "speak": "let's. count. how many. marble. marbles. yellow. one, two, three, four, five, six."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme time · 经典押韵童谣《One, two, three》",
+      "text": "注意 three 和 tree 押韵、six 和 sticks 押韵哦！拍手读：“One, two, three. Look! A green tree. Four, five, six. Count the sticks!”（123，看一棵绿树；456，数一数小木棍！）",
+      "speak": "One, two, three. Look! A green tree. Four, five, six. Count the sticks!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 语法小发现 · How many 后面名词加 s",
+      "text": "记住小规律：1 颗弹珠是 “one marble”，2 颗及以上或跟在 “How many...?” 后面询问数量时，都要加上复数小尾巴 s：“How many marbles?” “Six marbles!”",
+      "speak": "One marble. Three marbles. How many marbles? Six marbles!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语数数与提问录音，选出正确的数量或意思！",
+    "questions": [
+      {
+        "q": "听一听，王兵提议大家一起做什么？",
+        "say": "Cool! Let's count!",
+        "options": [
+          "🔢 太酷了！让我们数一数吧！",
+          "💃 太棒了！让我们跳舞吧！",
+          "🧥 太冷了！穿上外套吧！",
+          "🛌 太晚了！去睡觉吧！"
+        ],
+        "answer": 0,
+        "explain": "Cool! 是“太酷了”，Let's count! 是“让我们数一数吧”。",
+        "skill": "EN20"
+      },
+      {
+        "q": "听一听，一共数出了多少颗红弹珠？",
+        "say": "One, two, three! Three red marbles!",
+        "options": [
+          "🔴 3 颗红弹珠",
+          "🟢 4 颗绿弹珠",
+          "🟡 5 颗黄弹珠",
+          "🔵 6 颗蓝弹珠"
+        ],
+        "answer": 0,
+        "explain": "three 是 3，red marbles 是红色玻璃弹珠。",
+        "skill": "EN20"
+      },
+      {
+        "q": "听一听，问句在询问哪种颜色弹珠的数量？",
+        "say": "How many yellow marbles?",
+        "options": [
+          "🟡 有多少颗黄色的弹珠？",
+          "🔴 有多少颗红色的弹珠？",
+          "🟢 有多少颗绿色的弹珠？",
+          "🩷 请给我一个粉气球。"
+        ],
+        "answer": 0,
+        "explain": "How many...? 用来问“有多少个……？”，yellow 是黄色。",
+        "skill": "EN20"
+      },
+      {
+        "q": "听一听，这次数出了几颗绿色弹珠？",
+        "say": "Four green marbles!",
+        "options": [
+          "🟢 4 颗绿弹珠",
+          "🟢 2 颗绿弹珠",
+          "🟢 5 颗绿弹珠",
+          "🟢 6 颗绿弹珠"
+        ],
+        "answer": 0,
+        "explain": "four 是数字 4。",
+        "skill": "EN20"
+      },
+      {
+        "q": "听一听，Rhyme time 歌谣里 “Four, five, six.” 下一句让数什么？",
+        "say": "Four, five, six. Count the sticks!",
+        "options": [
+          "🪵 4、5、6，数一数小木棍！",
+          "🌳 1、2、3，看一棵大绿树！",
+          "🐶 汪汪汪，这是一只小狗！",
+          "🍒 请给我一颗红樱桃！"
+        ],
+        "answer": 0,
+        "explain": "six 与 sticks（小树枝/小木棍）押韵，Count the sticks 是“数一数小木棍”。",
+        "skill": "EN20"
+      },
+      {
+        "q": "听一听，歌谣前半句 “One, two, three.” 看到了一棵什么？",
+        "say": "One, two, three. Look! A green tree.",
+        "options": [
+          "🌳 一棵绿色的树（a green tree）",
+          "🎈 一个绿色的气球（a green balloon）",
+          "🐸 一只绿色的青蛙",
+          "📦 一个大盒子"
+        ],
+        "answer": 0,
+        "explain": "three 与 tree（树）完美押韵！",
+        "skill": "EN20"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "想知道盒子里“有多少颗玻璃弹珠”，英语应该怎么问？",
+        "options": [
+          "How many marbles?",
+          "Is this a marble?",
+          "A marble, please.",
+          "I'm a marble."
+        ],
+        "answer": 0,
+        "explain": "询问可数物品的数量用 “How many + 复数名词(marbles)?”。",
+        "skill": "EN20"
+      },
+      {
+        "q": "英语里 “1 颗弹珠” 和 “5 颗弹珠” 正确的单复数写法是？",
+        "options": [
+          "one marble / five marbles（超过1颗末尾加 s）",
+          "one marbles / five marble",
+          "five a marble",
+          "five marble"
+        ],
+        "answer": 0,
+        "explain": "1 个用单数 one marble，2 个及以上要加复数尾巴 s：five marbles！",
+        "skill": "EN20"
+      },
+      {
+        "q": "课本歌谣里，跟 “three” 押韵、跟 “six” 押韵的词分别是？",
+        "options": [
+          "three 押韵 tree（树），six 押韵 sticks（小木棍）",
+          "three 押韵 box，six 押韵 bag",
+          "three 押韵 coat，six 押韵 scarf",
+          "three 押韵 mum，six 押韵 dad"
+        ],
+        "answer": 0,
+        "explain": "three /θriː/ — tree /triː/，six /sɪks/ — sticks /stɪks/，读起来朗朗上口！",
+        "skill": "EN20"
+      },
+      {
+        "q": "小伙伴拿出一套超酷的机甲贴纸，你想约他“让我们一起数一数吧！”，怎么说？",
+        "options": [
+          "Cool! Let's count!",
+          "Ouch! I'm sorry!",
+          "Good night!",
+          "Put on your scarf!"
+        ],
+        "answer": 0,
+        "explain": "Let's = Let us（让我们……），Let's count! 就是“让我们数一数吧！”。",
+        "skill": "EN20"
+      },
+      {
+        "q": "four + two 等于哪一个英语数字？",
+        "options": [
+          "six（6）",
+          "five（5）",
+          "three（3）",
+          "two（2）"
+        ],
+        "answer": 0,
+        "explain": "4（four）+ 2（two）= 6（six）！",
+        "skill": "EN20"
+      },
+      {
+        "q": "“yellow” 表示什么颜色？",
+        "options": [
+          "🟡 黄色",
+          "🩷 粉红色",
+          "💙 蓝色",
+          "💚 绿色"
+        ],
+        "answer": 0,
+        "explain": "yellow 是明亮的“黄色”。",
+        "skill": "EN20"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1b_u1_counter",
+    "part_name": "量子晶球计数器",
+    "card": "card_yl1b_u1",
+    "card_name": "巧数弹珠卡",
+    "card_text": "Let's count! How many marbles? 眼睛盯准、小手点稳，单复数尾巴 s 绝不漏！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

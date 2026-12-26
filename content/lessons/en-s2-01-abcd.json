@@ -1,0 +1,212 @@
+{
+  "id": "en-s2-01",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 2,
+  "en_role": "backbone",
+  "track_chain": "en_s2",
+  "title": "第二阶·字母形音①：Aa Bb Cc Dd（字母名与首音）",
+  "order": 76,
+  "skills": [
+    "EN28"
+  ],
+  "intro": "用第一阶已听熟的 apple, bag, cat, dog 认识前 4 个字母的大小写，分清“字母名字”与“单词首音”！",
+  "learn": [
+    {
+      "emoji": "🍎",
+      "title": "字母 Aa · 大尖塔 A 与小苹果 a",
+      "text": "大写 A 像高高金字塔，小写 a 像带小辫的圆苹果！它的字母名字读 “A”，在单词开头常张大嘴巴发短音：听熟词 “apple”（苹果）、“ant”（蚂蚁）—— “A, a, apple!”",
+      "speak": "A. apple. ant. A is for apple!"
+    },
+    {
+      "emoji": "🎒",
+      "title": "字母 Bb · 双肚皮 B 与右肚皮 b",
+      "text": "大写 B 两个圆肚皮，小写 b 一竖加右边圆肚皮（千万别和左边肚皮的 d 反了哦）！双唇紧闭爆破发首音：“bag”（书包）、“balloon”（气球）、“book”（书）—— “B, b, bag and balloon!”",
+      "speak": "B. bag. balloon. book. B is for bag!"
+    },
+    {
+      "emoji": "🐱",
+      "title": "字母 Cc · 弯月亮 C 与清脆首音",
+      "text": "大写 C 和小写 c 一模一样，像半弯月亮，只是大小不同！它在大多数词头发出干脆的清音：“cat”（猫咪）、“coat”（外套）、“car”（小汽车）、“carrot”（胡萝卜）！",
+      "speak": "C. cat. coat. car. carrot. C is for cat!"
+    },
+    {
+      "emoji": "🐶",
+      "title": "字母 Dd & 拍手拼读歌 · Aa Bb Cc Dd",
+      "text": "大写 D 像大鼓，小写 d 圆肚皮朝左（b 右 d 左好分辨）！舌尖轻弹上齿龈发首音：“dog”（小狗）、“duck”（鸭子）、“dad”（爸爸）。拍手唱：“A for apple, B for bag, C for cat and D for dad!”",
+      "speak": "D. dog. duck. dad. A for apple, B for bag, C for cat and D for dad!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词或字母发音，选出正确的首字母或大小写配对！",
+    "questions": [
+      {
+        "q": "听一听，apple（苹果）是以哪个字母开头的？",
+        "say": "apple",
+        "options": [
+          "Aa",
+          "Bb",
+          "Cc",
+          "Dd"
+        ],
+        "answer": 0,
+        "explain": "apple 以字母 a 开头，发大开口短音。",
+        "skill": "EN28"
+      },
+      {
+        "q": "听一听，bag（书包）和 balloon（气球）都是哪个字母打头？",
+        "say": "bag. balloon.",
+        "options": [
+          "Bb",
+          "Dd",
+          "Aa",
+          "Cc"
+        ],
+        "answer": 0,
+        "explain": "bag 和 balloon 首字母都是 b。",
+        "skill": "EN28"
+      },
+      {
+        "q": "听一听，cat（猫）和 coat（外套）的开头字母是？",
+        "say": "cat. coat.",
+        "options": [
+          "Cc",
+          "Bb",
+          "Aa",
+          "Dd"
+        ],
+        "answer": 0,
+        "explain": "cat 和 coat 都是字母 c 开头，发清脆的 /k/ 音。",
+        "skill": "EN28"
+      },
+      {
+        "q": "听一听，dog（狗）和 duck（鸭子）的开头字母是？",
+        "say": "dog. duck.",
+        "options": [
+          "Dd",
+          "Bb",
+          "Cc",
+          "Aa"
+        ],
+        "answer": 0,
+        "explain": "dog 和 duck 都是字母 d 开头。",
+        "skill": "EN28"
+      },
+      {
+        "q": "听一听，录音依次读了哪四个字母的名字？",
+        "say": "A, B, C, D",
+        "options": [
+          "A · B · C · D",
+          "D · C · B · A",
+          "B · D · A · C",
+          "A · C · B · D"
+        ],
+        "answer": 0,
+        "explain": "前四个字母按顺序是 A, B, C, D。",
+        "skill": "EN28"
+      },
+      {
+        "q": "听一听，这句字母童谣里 D 代表哪位家人？",
+        "say": "D is for dad!",
+        "options": [
+          "👨 爸爸（dad）",
+          "🍎 苹果（apple）",
+          "🐱 猫咪（cat）",
+          "🎒 书包（bag）"
+        ],
+        "answer": 0,
+        "explain": "dad 首尾都是字母 d！",
+        "skill": "EN28"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "小写字母 “b” 和 “d” 最容易看混，哪句口诀能一秒分清？",
+        "options": [
+          "一竖右边圆肚皮是 b（bag），左边圆肚皮是 d（dog）",
+          "左边肚皮是 b，右边肚皮是 d",
+          "两个完全一样不分左右",
+          "都有两个圆肚皮"
+        ],
+        "answer": 0,
+        "explain": "右手点赞大拇指朝上肚皮在右是 b，左手肚皮在左是 d（b-e-d 正好拼成一张小床 bed）！",
+        "skill": "EN28"
+      },
+      {
+        "q": "哪一个字母的大写和小写形状一模一样，只是高矮大小不同？",
+        "options": [
+          "Cc",
+          "Aa",
+          "Bb",
+          "Dd"
+        ],
+        "answer": 0,
+        "explain": "大写 C 占上两格，小写 c 占中间格，形状都是弯弯半圆。",
+        "skill": "EN28"
+      },
+      {
+        "q": "下面哪组单词全部以字母 B（b）开头？",
+        "options": [
+          "bag · book · balloon · banana",
+          "cat · coat · car · cake",
+          "dog · duck · dad · dance",
+          "apple · ant · arm · all"
+        ],
+        "answer": 0,
+        "explain": "bag, book, balloon, banana 全是字母 b 开头的好朋友！",
+        "skill": "EN28"
+      },
+      {
+        "q": "大小写配对完全正确的一组是？",
+        "options": [
+          "Aa · Bb · Cc · Dd",
+          "Ab · Bd · Ca · Dc",
+          "AA · bb · CC · dd",
+          "Ad · Bc · Cb · Da"
+        ],
+        "answer": 0,
+        "explain": "每个大写字母和它对应的小写字母牵手：Aa, Bb, Cc, Dd。",
+        "skill": "EN28"
+      },
+      {
+        "q": "字母 C 在 cat, coat, carrot 开头时，听起来像什么声音？",
+        "options": [
+          "清脆干促的“克”音（不震喉咙）",
+          "嗡嗡的蜜蜂音",
+          "双唇紧闭的“波”音",
+          "长长的“阿”音"
+        ],
+        "answer": 0,
+        "explain": "硬音 c 在 cat, coat, carrot 里发清辅音 /k/。",
+        "skill": "EN28"
+      },
+      {
+        "q": "按字母表先后顺序，排在 B 和 D 正中间的字母是？",
+        "options": [
+          "Cc",
+          "Aa",
+          "Ee",
+          "Ff"
+        ],
+        "answer": 0,
+        "explain": "A → B → C → D，B 和 D 中间是 C。",
+        "skill": "EN28"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s2_01",
+    "part_name": "星际字母解码棱镜A",
+    "card": "card_en_s2_01",
+    "card_name": "字母先锋卡 Aa–Dd",
+    "card_text": "Aa Bb Cc Dd 形音双通！分清字母名与单词首音，自然拼读的第一块基石稳稳立住！"
+  }
+}

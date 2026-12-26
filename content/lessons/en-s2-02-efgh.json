@@ -1,0 +1,212 @@
+{
+  "id": "en-s2-02",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 2,
+  "en_role": "backbone",
+  "track_chain": "en_s2",
+  "title": "第二阶·字母形音②：Ee Ff Gg Hh（第二个元音与吹气音）",
+  "order": 77,
+  "skills": [
+    "EN29"
+  ],
+  "intro": "认识第 2 个元音宝贝 Ee 与三个有特色的辅音 Ff, Gg, Hh，结合 egg, fish, green, hat 练准首音！",
+  "learn": [
+    {
+      "emoji": "🥚",
+      "title": "字母 Ee · 三横大梳子 E 与微笑短音 e",
+      "text": "大写 E 像三齿木梳，小写 e 一横绕个半圆圈。它是第 2 个元音字母，在词头嘴角微张（一指宽）发短音：“egg”（鸡蛋）、“elephant”（大象）！",
+      "speak": "E. egg. elephant. E is for egg!"
+    },
+    {
+      "emoji": "🐟",
+      "title": "字母 Ff · 拐杖小旗 F 与咬唇吹风音 f",
+      "text": "大写 F 比 E 少最底下一横，小写 f 像老爷爷的弯头拐杖。上牙轻轻碰下嘴唇吹气发声（只出气不震嗓子）：“fish”（小鱼）、“flower”（花朵）、“five”（数字5）！",
+      "speak": "F. fish. flower. five. F is for fish!"
+    },
+    {
+      "emoji": "💚",
+      "title": "字母 Gg · 弯钩小尾巴 g 与舌根音",
+      "text": "大写 G 像 C 加个小横折，小写 g 圆圈底下垂着弯弯鱼钩尾巴（写到四线三格下格哦）！它在词头常发响亮的舌根浊音：“green”（绿色）、“grape”（葡萄）、“good”（好的）！",
+      "speak": "G. green. grape. good. G is for green!"
+    },
+    {
+      "emoji": "👒",
+      "title": "字母 Hh & 拍手歌 · 哈气暖手音 h",
+      "text": "大写 H 像小梯子，小写 h 像一把高背小椅子！张开嘴像冬天哈气暖手一样轻轻呵气：“hat”（帽子）、“hop”（单脚跳）、“happy”（快乐的）、“hello”（你好）。拍手唱：“E for egg, F for fish, G for green and H for hat!”",
+      "speak": "H. hat. hop. happy. hello. E for egg, F for fish, G for green and H for hat!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词发音，辨别它是由 Ee, Ff, Gg, Hh 中哪个字母打头的！",
+    "questions": [
+      {
+        "q": "听一听，egg（鸡蛋）和 elephant（大象）的首字母是？",
+        "say": "egg. elephant.",
+        "options": [
+          "Ee",
+          "Ff",
+          "Gg",
+          "Hh"
+        ],
+        "answer": 0,
+        "explain": "egg 和 elephant 都以元音字母 e 开头。",
+        "skill": "EN29"
+      },
+      {
+        "q": "听一听，上牙轻碰下唇吹气的 fish（鱼）和 flower（花）首字母是？",
+        "say": "fish. flower.",
+        "options": [
+          "Ff",
+          "Hh",
+          "Ee",
+          "Gg"
+        ],
+        "answer": 0,
+        "explain": "fish 和 flower 都以字母 f 开头。",
+        "skill": "EN29"
+      },
+      {
+        "q": "听一听，green（绿色）和 grape（葡萄）的首字母是？",
+        "say": "green. grape.",
+        "options": [
+          "Gg",
+          "Cc",
+          "Ff",
+          "Ee"
+        ],
+        "answer": 0,
+        "explain": "green 和 grape 都以字母 g 开头。",
+        "skill": "EN29"
+      },
+      {
+        "q": "听一听，轻轻呵气的 hat（帽子）和 happy（快乐）首字母是？",
+        "say": "hat. happy.",
+        "options": [
+          "Hh",
+          "Ff",
+          "Gg",
+          "Bb"
+        ],
+        "answer": 0,
+        "explain": "hat 和 happy 都以字母 h 开头，像呵气一样轻柔。",
+        "skill": "EN29"
+      },
+      {
+        "q": "听一听，录音里依次读了哪四个字母？",
+        "say": "E, F, G, H",
+        "options": [
+          "E · F · G · H",
+          "A · B · C · D",
+          "H · G · F · E",
+          "F · E · H · G"
+        ],
+        "answer": 0,
+        "explain": "第 5 到第 8 个字母依次是 E, F, G, H。",
+        "skill": "EN29"
+      },
+      {
+        "q": "听一听，我们每天打招呼的 “Hello!” 首字母是谁？",
+        "say": "Hello!",
+        "options": [
+          "Hh",
+          "Ee",
+          "Ff",
+          "Aa"
+        ],
+        "answer": 0,
+        "explain": "Hello 首字母是大写 H！",
+        "skill": "EN29"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "大写字母 “E” 和 “F” 长得很像，它们差在哪里？",
+        "options": [
+          "E 有上中下三横，F 少了最底下一横只有两横",
+          "F 有三横，E 只有一横",
+          "两个都是圆圈",
+          "两个都有长尾巴"
+        ],
+        "answer": 0,
+        "explain": "E 像三齿梳（三横），去掉最底下一横就是小旗子 F（两横）！",
+        "skill": "EN29"
+      },
+      {
+        "q": "发字母 F（如 fish, five）的首音时，牙齿和嘴唇应该怎么配合？",
+        "options": [
+          "上牙轻轻碰下嘴唇，向外吹气",
+          "上下嘴唇死死闭紧",
+          "舌头卷到喉咙里",
+          "不用嘴唇只哼鼻音"
+        ],
+        "answer": 0,
+        "explain": "上齿轻触下唇吹风 /f/，fish、flower、five 立刻读得超地道！",
+        "skill": "EN29"
+      },
+      {
+        "q": "在 Aa 到 Hh 这 8 个字母里，哪两个是未来拼读每个单词都离不开的“元音字母”？",
+        "options": [
+          "Aa 和 Ee",
+          "Bb 和 Dd",
+          "Ff 和 Hh",
+          "Cc 和 Gg"
+        ],
+        "answer": 0,
+        "explain": "英语共有 A, E, I, O, U 五大元音字母，前八个字母里正是 Aa 和 Ee！",
+        "skill": "EN29"
+      },
+      {
+        "q": "形状像一把“高背小椅子”的小写字母是哪一个？",
+        "options": [
+          "h（如 hat, hop）",
+          "g（如 green）",
+          "e（如 egg）",
+          "c（如 cat）"
+        ],
+        "answer": 0,
+        "explain": "小写 h 一长竖加一弯拱，就像一把侧面看的小椅子！",
+        "skill": "EN29"
+      },
+      {
+        "q": "小写字母 g（如 grape）书写在四线三格时有什么特点？",
+        "options": [
+          "圆肚皮在中格，弯弯的小钩尾巴伸到下格",
+          "整颗字悬在最顶上不碰线",
+          "没有弯钩是一条直线",
+          "和大写 G 一模一样"
+        ],
+        "answer": 0,
+        "explain": "小写 g 是有下伸小尾巴的字母，占中下格。",
+        "skill": "EN29"
+      },
+      {
+        "q": "把前 8 个大写字母按顺序排好，完全正确的一组是？",
+        "options": [
+          "A B C D E F G H",
+          "A B D C E G F H",
+          "E F G H A B C D",
+          "A C B D F E G H"
+        ],
+        "answer": 0,
+        "explain": "A B C D → E F G H，八颗字母星连成线！",
+        "skill": "EN29"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s2_02",
+    "part_name": "清风声学导流翼E-H",
+    "card": "card_en_s2_02",
+    "card_name": "字母新星卡 Ee–Hh",
+    "card_text": "Ee Ff Gg Hh 尽在掌握！咬唇吹风 f、暖手呵气 h，每个发音动作都清晰标准！"
+  }
+}

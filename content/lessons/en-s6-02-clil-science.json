@@ -1,0 +1,212 @@
+{
+  "id": "en-s6-02",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 6,
+  "en_role": "backbone",
+  "track_chain": "en_s6",
+  "title": "第六阶·通识双语绘本②：四季自然与生命科学（Seasons & Nature）",
+  "order": 94,
+  "skills": [
+    "EN46"
+  ],
+  "intro": "把英语主线与「自然&社会（科学）」通识模块打通！用英语读懂一颗小种子的发芽、小水滴的天空旅行与一年四季的变化！",
+  "learn": [
+    {
+      "emoji": "🌱",
+      "title": "Story Page 1 · 小种子发芽记：A Little Seed in Spring",
+      "text": "联动科学《种子发芽与植物结构》：“In spring, I put a little seed in the soil. Drip, drop, here comes the warm rain! Look! Green leaves and a beautiful pink flower grow up in the sun!”（“seed” 种子、“leaves” 树叶、“grow” 生长！）",
+      "speak": "In spring, I put a little seed in the soil. Green leaves and a beautiful pink flower grow up in the sun!"
+    },
+    {
+      "emoji": "💧",
+      "title": "Story Page 2 · 小水滴旅行：Water Cycle in the Sky",
+      "text": "联动科学《水的循环》：“The hot sun shines on the blue sea. Little water drops go up, up into the white cloud! When the cloud is heavy and cold, rain falls down — pitter-patter!”（水遇热升上变成 `cloud` 云，遇冷落下变成 `rain` 雨或 `snow` 雪！）",
+      "speak": "The hot sun shines on the blue sea. Water drops go up into the white cloud! Rain falls down!"
+    },
+    {
+      "emoji": "🍂",
+      "title": "Story Page 3 · 四季之歌：Spring, Summer, Autumn, Winter",
+      "text": "联动科学《四季同一棵树》一次集齐四季英文：“Spring is warm — green trees and colourful kites! Summer is hot — cicadas sing and we put on T-shirts! Autumn is cool — yellow leaves and sweet fruit! Winter is cold — white snow, put on your coat!”",
+      "speak": "Spring is warm. Summer is hot. Autumn is cool. Winter is cold. Put on your coat!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "CLIL 跨科开口输出 · 当小小双语自然讲解员",
+      "text": "看着窗外今天的天气和植物，用英语播报一段自然观察日志吧：“It is sunny and warm today. Look at the green trees and cute birds! Seeds need water and sun to grow!”",
+      "speak": "It is sunny and warm today. Look at the green trees! Seeds need water and sun to grow!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英文自然科学短绘本，选出对应的科学现象或季节特征！",
+    "questions": [
+      {
+        "q": "听一听，小种子（seed）长出绿叶和花朵需要哪两样大自然能量？",
+        "say": "Seeds need water and sun to grow!",
+        "options": [
+          "💧☀️ 水（water）和阳光（sun）",
+          "🧸🪀 泰迪熊和溜溜球",
+          "✏️🧼 铅笔和橡皮",
+          "🧥🧣 外套和围巾"
+        ],
+        "answer": 0,
+        "explain": "植物发芽生长离不开 water（水）和 sun（阳光），grow 是“生长”！",
+        "skill": "EN46"
+      },
+      {
+        "q": "听一听，太阳晒热海水后，小水滴升上天空变成了什么？",
+        "say": "Water drops go up into the white cloud!",
+        "options": [
+          "☁️ 白云（white cloud）",
+          "🪨 石头",
+          "🥕 胡萝卜",
+          "🎒 书包"
+        ],
+        "answer": 0,
+        "explain": "水蒸发上升遇冷聚集成天空中的 cloud（云朵）！",
+        "skill": "EN46"
+      },
+      {
+        "q": "听一听，知了唱歌、穿短袖 T-shirt 的炎热季节是？",
+        "say": "Summer is hot! Cicadas sing!",
+        "options": [
+          "☀️ 夏天（Summer，炎热 hot）",
+          "❄️ 冬天（Winter，寒冷 cold）",
+          "🌱 春天（Spring，温暖 warm）",
+          "🍂 秋天（Autumn，凉爽 cool）"
+        ],
+        "answer": 0,
+        "explain": "Summer 是夏天，hot 是炎热的，cicadas 正是译林 1B U5 学的蝉（知了）！",
+        "skill": "EN46"
+      },
+      {
+        "q": "听一听，树叶变黄、果实香甜、天气凉爽（cool）的是哪个季节？",
+        "say": "Autumn is cool — yellow leaves and sweet fruit!",
+        "options": [
+          "🍂 秋天（Autumn，凉爽 cool）",
+          "🌱 春天（Spring）",
+          "☀️ 夏天（Summer）",
+          "❄️ 冬天（Winter）"
+        ],
+        "answer": 0,
+        "explain": "Autumn（美式也叫 Fall）是凉爽丰收的秋天！",
+        "skill": "EN46"
+      },
+      {
+        "q": "听一听，飘白雪、要穿上厚外套（Put on your coat）的是哪个季节？",
+        "say": "Winter is cold — white snow, put on your coat!",
+        "options": [
+          "❄️ 冬天（Winter，寒冷 cold）",
+          "☀️ 夏天（Summer）",
+          "🌱 春天（Spring）",
+          "🍂 秋天（Autumn）"
+        ],
+        "answer": 0,
+        "explain": "Winter 是冬天，与译林 1A Unit 8 下雪穿外套完美串联！",
+        "skill": "EN46"
+      },
+      {
+        "q": "听一听，录音按顺序读出了一年哪四个季节？",
+        "say": "Spring, summer, autumn, winter!",
+        "options": [
+          "春（spring）→ 夏（summer）→ 秋（autumn）→ 冬（winter）",
+          "早 → 午 → 晚 → 夜",
+          "红 → 黄 → 蓝 → 绿",
+          "东 → 南 → 西 → 北"
+        ],
+        "answer": 0,
+        "explain": "一年四季：spring, summer, autumn, winter！",
+        "skill": "EN46"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "一年四季与四个温度感受词的最佳双语配对是？",
+        "options": [
+          "spring→warm（暖）· summer→hot（热）· autumn→cool（凉）· winter→cold（冷）",
+          "spring→cold · summer→cool · autumn→hot · winter→warm",
+          "四个季节全都用 cold",
+          "四个季节全都用 pencil"
+        ],
+        "answer": 0,
+        "explain": "春暖 warm、夏热 hot、秋凉 cool、冬冷 cold，科学常识与英语词汇一次双丰收！",
+        "skill": "EN46"
+      },
+      {
+        "q": "注意一词多义：在 “Cool! Let's count!” 里 cool 是“太酷了”，在 “Autumn is cool.” 里 cool 是什么意思？",
+        "options": [
+          "🍂 天气凉爽的、凉快的",
+          "滚烫的",
+          "一本英语书",
+          "一只小羊羔"
+        ],
+        "answer": 0,
+        "explain": "地道英语小发现：cool 形容天气是“凉爽的”，口语赞叹是“太酷啦”！",
+        "skill": "EN46"
+      },
+      {
+        "q": "阅读英文科学句：“When the cloud is heavy, ____ falls down.” 空格里填哪个词最符合水循环原理？",
+        "options": [
+          "rain（雨，或 snow 雪）",
+          "teddy（泰迪熊）",
+          "desk（书桌）",
+          "shoes（鞋子）"
+        ],
+        "answer": 0,
+        "explain": "云层里的小水滴变重落下来，就是降雨 rain（冬天冷则是降雪 snow）！",
+        "skill": "EN46"
+      },
+      {
+        "q": "1 片树叶叫 “a leaf”，树上长出许多片树叶（复数）在绘本里变成了哪个词？",
+        "options": [
+          "leaves（f 变 v 加 es，读 /liːvz/！）",
+          "leafk",
+          "loofs",
+          "lambs"
+        ],
+        "answer": 0,
+        "explain": "运用第四阶清浊音知识：单数 leaf `/f/`（清），复数 leaves 变成浊音 `/vz/`！",
+        "skill": "EN46"
+      },
+      {
+        "q": "把译林 1B U4《Spring》、1B U5《What's this?》和科学课结合，春天花园里最可能看到哪组画面？",
+        "options": [
+          "Green trees, beautiful flowers and a cute butterfly!",
+          "White snow, winter coat and boots!",
+          "No trees and cold ice!",
+          "Ouch! A broken ruler!"
+        ],
+        "answer": 0,
+        "explain": "春天绿树繁花、蝴蝶飞舞，三门课知识自然融合成一幅画！",
+        "skill": "EN46"
+      },
+      {
+        "q": "A little seed grows into a big green tree. 这里的 “seed” 是植物生命周期的哪一步？",
+        "options": [
+          "🌱 种子",
+          "🍎 果篮",
+          "🌧️ 乌云",
+          "🕒 闹钟"
+        ],
+        "answer": 0,
+        "explain": "s-ee-d（符合第三阶 ee 长音规则 `/siːd/`）就是“种子”！",
+        "skill": "EN46"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s6_02",
+    "part_name": "双语生态气象观测舱",
+    "card": "card_en_s6_02",
+    "card_name": "CLIL双语科学博物卡",
+    "card_text": "Spring warm, summer hot, autumn cool, winter cold — 用英语读懂水滴循环与生命发芽！"
+  }
+}

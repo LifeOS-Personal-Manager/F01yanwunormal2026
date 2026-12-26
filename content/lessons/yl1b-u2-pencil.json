@@ -1,0 +1,219 @@
+{
+  "id": "yl1b-02",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN14"
+  ],
+  "sync_open": true,
+  "title": "译林1B Unit 2 · This is my pencil（文具认领与道歉礼仪）",
+  "order": 69,
+  "skills": [
+    "EN21"
+  ],
+  "intro": "同步译林一年级下册 Unit 2：铅笔、书本、尺子、橡皮是谁的？学会 “Is this your...?” 文具认领与 “Ouch! I'm sorry.” “That's OK.” 礼貌化解小碰撞！",
+  "learn": [
+    {
+      "emoji": "✏️",
+      "title": "Story time（上）· 帮文具找主人：Is this your pencil?",
+      "text": "地上掉了一支铅笔，刘涛捡起来问：“Is this your pencil, Wang Bing?”（王兵，这是你的铅笔吗？）王兵摇摇头：“No.” 苏海举手认领：“Oh, this is my pencil! Thank you!”（哦，这是我的铅笔！谢谢你！）",
+      "speak": "Is this your pencil? No. Oh, this is my pencil! Thank you!"
+    },
+    {
+      "emoji": "🩹",
+      "title": "Story time（下）· 小磕碰大礼貌：Ouch! I'm sorry. That's OK.",
+      "text": "转身找橡皮时不小心碰到了同桌的手肘：“Ouch!”（哎哟！）立刻诚恳道歉：“I'm sorry.”（对不起。）同桌大度微笑摆手：“That's OK.”（没关系！）接着整理好书桌：“This is my book, my ruler and my rubber.”",
+      "speak": "Ouch! I'm sorry. That's OK. This is my book, my ruler and my rubber."
+    },
+    {
+      "emoji": "📏",
+      "title": "Words & Fun time · 书包四大文具宝贝",
+      "text": "文具四宝：“pencil”（铅笔）、“book”（书）、“ruler”（直尺）、“rubber”（橡皮），物主词 “my”（我的）对 “your”（你的），礼貌对答 “Ouch!”（哎哟）、“I'm sorry.”（对不起）、“That's OK.”（没关系）。",
+      "speak": "pencil. book. ruler. rubber. my. your. Ouch! I'm sorry. That's OK."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme time · 拍手读《A ruler and a rubber》",
+      "text": "边拍文具盒边读：“A pencil, a book, take a look! A ruler, a rubber, for my brother! Is this your pencil? Yes, thank you!”",
+      "speak": "A pencil, a book, take a look! A ruler, a rubber, for my brother! Is this your pencil? Yes, thank you!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 易混辨析 · Ruler 尺子 vs Rubber 橡皮",
+      "text": "这两个词都以 ru 开头，怎么一眼分清？“ruler” 中间有个高高直直的字母 l，像一把直直的尺子📏；“rubber” 中间有两个圆鼓鼓的 bb，用来擦错字，就是橡皮🧼！",
+      "speak": "This is my ruler. This is my rubber."
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语文具与礼貌对话录音，选出正确的文具或回应！",
+    "questions": [
+      {
+        "q": "听一听，刘涛捡起什么文具在问是不是你的？",
+        "say": "Is this your pencil?",
+        "options": [
+          "✏️ 这是你的铅笔吗？",
+          "📏 这是你的尺子吗？",
+          "📚 这是你的书吗？",
+          "🧼 这是你的橡皮吗？"
+        ],
+        "answer": 0,
+        "explain": "your 是“你的”，pencil 是“铅笔”。",
+        "skill": "EN21"
+      },
+      {
+        "q": "听一听，不小心碰到同学时说了哪组礼貌对话？",
+        "say": "Ouch! I'm sorry. That's OK.",
+        "options": [
+          "🩹 哎哟！对不起。—— 没关系。",
+          "🍒 请给我樱桃。—— 好的，谢谢。",
+          "🌅 早上好！—— 早上好！",
+          "💃 我会跳舞！—— 太棒了！"
+        ],
+        "answer": 0,
+        "explain": "Ouch!（哎哟疼）→ I'm sorry.（对不起）→ That's OK.（没关系）。",
+        "skill": "EN21"
+      },
+      {
+        "q": "听一听，录音里介绍的是哪件文具？",
+        "say": "This is my ruler.",
+        "options": [
+          "📏 这是我的尺子（ruler）。",
+          "🧼 这是我的橡皮（rubber）。",
+          "✏️ 这是我的铅笔（pencil）。",
+          "🎒 这是我的书包（bag）。"
+        ],
+        "answer": 0,
+        "explain": "ruler 中间有直直的 l，是“直尺”。",
+        "skill": "EN21"
+      },
+      {
+        "q": "听一听，擦铅笔字要用录音里的哪件文具？",
+        "say": "This is my rubber.",
+        "options": [
+          "🧼 这是我的橡皮（rubber）。",
+          "📏 这是我的尺子（ruler）。",
+          "🤖 这是我的机器人（robot）。",
+          "📚 这是我的书（book）。"
+        ],
+        "answer": 0,
+        "explain": "译林版课本里（英式常用词）橡皮叫 rubber！",
+        "skill": "EN21"
+      },
+      {
+        "q": "听一听，录音里读的是哪件学习用品？",
+        "say": "Is this your book?",
+        "options": [
+          "📚 这是你的书吗？",
+          "📦 这是一个盒子吗？",
+          "🎈 这是你的气球吗？",
+          "🐶 这是一只小狗吗？"
+        ],
+        "answer": 0,
+        "explain": "book 是“书本”。",
+        "skill": "EN21"
+      },
+      {
+        "q": "听一听，同学向你道歉说 “I'm sorry.”，你应该怎么大度回应？",
+        "say": "That's OK.",
+        "options": [
+          "😊 没关系！（That's OK.）",
+          "😭 哎哟！（Ouch!）",
+          "🌙 晚安！（Good night!）",
+          "🔢 让我们数一数！（Let's count!）"
+        ],
+        "answer": 0,
+        "explain": "别人说 I'm sorry，回答 That's OK. 表示“没关系”。",
+        "skill": "EN21"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "在译林版一年级英语课本里，“直尺”和“橡皮”分别对应哪两个单词？",
+        "options": [
+          "ruler 是直尺，rubber 是橡皮",
+          "rubber 是直尺，ruler 是橡皮",
+          "robot 是直尺，red 是橡皮",
+          "pencil 是直尺，book 是橡皮"
+        ],
+        "answer": 0,
+        "explain": "巧记：ru-l-er 中间直直的 l 像直尺；ru-bb-er 双 b 擦擦是橡皮！",
+        "skill": "EN21"
+      },
+      {
+        "q": "下课跑过去不小心撞到了同桌，同桌喊 “Ouch!”，你第一句应该马上说？",
+        "options": [
+          "I'm sorry!",
+          "That's OK!",
+          "It's nice!",
+          "A banana, please."
+        ],
+        "answer": 0,
+        "explain": "撞疼别人要主动道歉说 I'm sorry!（对方原谅你时才说 That's OK!）。",
+        "skill": "EN21"
+      },
+      {
+        "q": "捡到一本英语书想问杨玲“这是你的书吗？”，应该怎么问？",
+        "options": [
+          "Is this your book, Yang Ling?",
+          "This is my book, Yang Ling.",
+          "I'm your book, Yang Ling.",
+          "How many books?"
+        ],
+        "answer": 0,
+        "explain": "询问“这是你的……吗？”用 Is this your...?；确认是自己的才说 This is my...",
+        "skill": "EN21"
+      },
+      {
+        "q": "“我的铅笔”和“你的铅笔”分别用哪个物主词？",
+        "options": [
+          "我的：my pencil / 你的：your pencil",
+          "我的：your pencil / 你的：my pencil",
+          "我的：I'm pencil / 你的：it's pencil",
+          "我的：a pencil / 你的：no pencil"
+        ],
+        "answer": 0,
+        "explain": "my 是“我的”，your 是“你的”。",
+        "skill": "EN21"
+      },
+      {
+        "q": "好朋友帮你捡起掉在地上的橡皮递给你，确认是自己的后怎么说最礼貌？",
+        "options": [
+          "Yes! This is my rubber. Thank you!",
+          "No, thanks.",
+          "Put on your coat.",
+          "Goodbye!"
+        ],
+        "answer": 0,
+        "explain": "先认领 This is my rubber，再向帮忙捡文具的伙伴说 Thank you!",
+        "skill": "EN21"
+      },
+      {
+        "q": "下面哪一个单词不属于“文具盒四宝”？",
+        "options": [
+          "peach（水蜜桃）",
+          "pencil（铅笔）",
+          "ruler（尺子）",
+          "rubber（橡皮）"
+        ],
+        "answer": 0,
+        "explain": "peach 是水果水蜜桃，pencil、ruler、rubber 和 book 才是文具四宝。",
+        "skill": "EN21"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1b_u2_stylus",
+    "part_name": "星航激光绘图笔",
+    "card": "card_yl1b_u2",
+    "card_name": "爱护文具礼仪卡",
+    "card_text": "管好 my pencil, book, ruler, rubber，遇到磕碰一句 I'm sorry 与 That's OK 让教室温暖如春！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

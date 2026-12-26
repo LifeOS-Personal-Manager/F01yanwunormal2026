@@ -1,0 +1,212 @@
+{
+  "id": "en-s3-02",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 3,
+  "en_role": "backbone",
+  "track_chain": "en_s3",
+  "title": "第三阶·自然拼读②：短元音 i / o / u 与五大CVC词族合体",
+  "order": 83,
+  "skills": [
+    "EN35"
+  ],
+  "intro": "集齐短元音 i, o, u 三大词族：亲手拼出译林课本熟词 pig, six, box, hop, dog, run, sun, mum！",
+  "learn": [
+    {
+      "emoji": "🐷",
+      "title": "短促干脆短元音 i 词族：-ig / -ix / -in / -it",
+      "text": "小嘴扁扁短促发 i：① -ig 家族：“pig”（小猪）、“big”（大的）；② -ix 家族：“six”（数字6）；③ -in / -it 家族：“in”（在里面）、“sit”（坐下，Sit down!）！",
+      "speak": "pig. big. six. in. sit."
+    },
+    {
+      "emoji": "📦",
+      "title": "圆圆嘴巴短元音 o 词族：-ox / -op / -og / -ot",
+      "text": "嘴巴张圆发短促的 o：① -ox 家族：“box”（盒子）、“fox”（狐狸）；② -op 家族：“hop”（单脚跳）、“stop”（停）；③ -og / -ot 家族：“dog”（狗）、“hot”（热的）！",
+      "speak": "box. fox. hop. dog. hot."
+    },
+    {
+      "emoji": "☀️",
+      "title": "放松短促短元音 u 词族：-un / -um / -up / -ug",
+      "text": "嘴巴放松半开、肚子轻轻一顶发短促的 “阿” 音 u：① -un 家族：“run”（跑）、“sun”（太阳）、“fun”（有趣）；② -um / -up / -ug：“mum”（妈妈）、“cup”（杯子）、“hug”（拥抱）！",
+      "speak": "run. sun. fun. mum. cup. hug."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Phonics Chant · 五大短元音大巡游《A Big Pig》",
+      "text": "一口气串起 a-e-i-o-u 五大短元音拍手读：“A big pig in a box! Hop, dog, hop in the sun! Run to Mum for a big warm hug!”",
+      "speak": "A big pig in a box! Hop, dog, hop in the sun! Run to Mum for a big warm hug!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听单词发音，听出它正中间坐着 i, o, u 哪一位元音队长！",
+    "questions": [
+      {
+        "q": "听一听，p-i-g（小猪）和 b-i-g（大的）中间是哪个短元音？",
+        "say": "pig. big.",
+        "options": [
+          "i（-ig 词族）",
+          "o（-og 词族）",
+          "u（-ug 词族）",
+          "a（-ag 词族）"
+        ],
+        "answer": 0,
+        "explain": "pig 和 big 都是短元音 i 坐中间！",
+        "skill": "EN35"
+      },
+      {
+        "q": "听一听，b-o-x（盒子）和 h-o-p（单脚跳）中间是哪个圆嘴短元音？",
+        "say": "box. hop.",
+        "options": [
+          "o（短元音 o）",
+          "i",
+          "e",
+          "a"
+        ],
+        "answer": 0,
+        "explain": "box 和 hop 中间都是圆唇短元音 o。",
+        "skill": "EN35"
+      },
+      {
+        "q": "听一听，r-u-n（跑）和 s-u-n（太阳）属于哪个押韵词族？",
+        "say": "run. sun.",
+        "options": [
+          "-un 词族（短元音 u）",
+          "-in 词族（短元音 i）",
+          "-on 词族",
+          "-en 词族"
+        ],
+        "answer": 0,
+        "explain": "run 和 sun 结尾都是 -un，中间是短元音 u！",
+        "skill": "EN35"
+      },
+      {
+        "q": "听一听，录音读的是 hit（i）、hot（o）还是 hut（u）里的“热的”？",
+        "say": "hot",
+        "options": [
+          "🔥 hot（热的，中间是圆嘴 o）",
+          "hit（中间是 i）",
+          "hat（帽子，中间是 a）",
+          "ten（十，中间是 e）"
+        ],
+        "answer": 0,
+        "explain": "h-o-t → hot（炎热的）！",
+        "skill": "EN35"
+      },
+      {
+        "q": "听一听，给妈妈一个温暖的“拥抱”是怎么拼出来的？",
+        "say": "hug",
+        "options": [
+          "🤗 h-u-g → hug（拥抱）",
+          "🐷 p-i-g → pig",
+          "🐶 d-o-g → dog",
+          "🎒 b-a-g → bag"
+        ],
+        "answer": 0,
+        "explain": "bag(a), pig(i), dog(o), hug(u) 只换中间元音就变四个词！",
+        "skill": "EN35"
+      },
+      {
+        "q": "听一听，英语课堂口令 “Sit down!” 的第一个词怎么拼？",
+        "say": "sit",
+        "options": [
+          "s-i-t → sit（坐）",
+          "s-u-n → sun",
+          "s-i-x → six",
+          "b-o-x → box"
+        ],
+        "answer": 0,
+        "explain": "s + i + t → sit（坐下）！",
+        "skill": "EN35"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "超级变词魔术：b_g 中间分别填入 a、i、u，会依次变成哪三个词？",
+        "options": [
+          "bag（书包）· big（大的）· bug（小虫子）",
+          "bed · box · run",
+          "cat · dog · pig",
+          "sun · mum · cup"
+        ],
+        "answer": 0,
+        "explain": "看！辅音框架 b_g 不变，换中间元音就变出 bag, big, bug！",
+        "skill": "EN35"
+      },
+      {
+        "q": "译林 1B Unit 6 学的“单脚跳”和“跑”，按 CVC 拼读分别属于哪两个词族？",
+        "options": [
+          "hop 属于 -op（短元音 o），run 属于 -un（短元音 u）",
+          "hop 属于 -at，run 属于 -ed",
+          "两个都含字母 z",
+          "两个都不能拼读"
+        ],
+        "answer": 0,
+        "explain": "h-o-p → hop，r-u-n → run，课本词汇全都能靠自然拼读秒记！",
+        "skill": "EN35"
+      },
+      {
+        "q": "认识了 “box”（盒子），把首字母 b 换成 f，拼出的新词 “fox” 应该怎么读？",
+        "options": [
+          "f + ox → fox（狐狸，和 box 完全押韵）",
+          "读成 fish",
+          "读成 six",
+          "读成 cake"
+        ],
+        "answer": 0,
+        "explain": "box → fox，同属 -ox 词族，一拼就准！",
+        "skill": "EN35"
+      },
+      {
+        "q": "下面哪组词全部包含短元音 “u”（发短促的 /ʌ/ 音）？",
+        "options": [
+          "sun · run · mum · cup · hug",
+          "pig · six · sit · big",
+          "box · dog · hop · hot",
+          "cat · bag · dad · hat"
+        ],
+        "answer": 0,
+        "explain": "sun, run, mum, cup, hug 中间都是短元音 u！",
+        "skill": "EN35"
+      },
+      {
+        "q": "看到单词 “six”，它是由哪三个音依次滑拼而成的？",
+        "options": [
+          "s - i - x（/s/ + /ɪ/ + /ks/ → six）",
+          "b - o - x",
+          "t - e - n",
+          "r - e - d"
+        ],
+        "answer": 0,
+        "explain": "s + i + x → six！",
+        "skill": "EN35"
+      },
+      {
+        "q": "五大短元音 CVC 全部学完啦！下面 5 个代表词正好按 a-e-i-o-u 顺序排列的是？",
+        "options": [
+          "bag（a）· red（e）· pig（i）· box（o）· sun（u）",
+          "sun · box · pig · red · bag",
+          "pig · bag · sun · red · box",
+          "box · red · sun · bag · pig"
+        ],
+        "answer": 0,
+        "explain": "bag(a) → red(e) → pig(i) → box(o) → sun(u)，五大短元音金字塔建成！",
+        "skill": "EN35"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s3_02",
+    "part_name": "五元短音矩阵推进器",
+    "card": "card_en_s3_02",
+    "card_name": "CVC全词族制霸卡",
+    "card_text": "bag · red · pig · box · sun！五大短元音 CVC 词族全部贯通，上百个基础词见词秒拼！"
+  }
+}

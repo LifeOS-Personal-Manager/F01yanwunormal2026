@@ -1,0 +1,212 @@
+{
+  "id": "en-s4-04",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [],
+  "sync_open": false,
+  "en_stage": 4,
+  "en_role": "backbone",
+  "track_chain": "en_s4",
+  "title": "第四阶·音标定音④：咬舌音 /θ/-/ð/ 与摩擦破擦音校准",
+  "order": 91,
+  "skills": [
+    "EN43"
+  ],
+  "intro": "认识长得最酷的四个音标符号：鸡蛋裂口清咬舌 /θ/、弯钩十字浊咬舌 /ð/、长S嘘声 /ʃ/ 与小火车 /tʃ/，彻底攻克 shirt vs skirt、three vs this！",
+  "learn": [
+    {
+      "emoji": "👅",
+      "title": "咬舌音双子星 · 清音 /θ/（three/thank）vs 浊音 /ð/（this/that）",
+      "text": "这两个酷酷的符号专门记录 `th` 的轻咬舌音：① 圆圈中间一横 **`/θ/`**（像上下牙齿中间伸出小舌尖！）是**清咬舌音**，只吹气：“three” `/θriː/`、“thank” `/θæŋk/`、“mouth” `/maʊθ/`；② 弯腰带小横 **`/ð/`** 是**浊咬舌音**，舌尖轻触齿间并震动声带：“this” `/ðɪs/`、“that” `/ðæt/`、“they” `/ðeɪ/`、“mother”！",
+      "speak": "three. thank. mouth. this. that. they."
+    },
+    {
+      "emoji": "👕",
+      "title": "长高的小蛇 `/ʃ/` vs 平唇 `/s/` · 一秒分清 shirt 与 skirt！",
+      "text": "拉长变高的小蛇符号 **`/ʃ/`** 就是 `sh` 撅起小嘴说的 “Shh!”（嘘）：**`shirt /ʃɜːt/`**（衬衫）、**`shoes /ʃuːz/`**（鞋子）、**`fish /fɪʃ/`**！而普通矮个子 `/s/` 是平唇嘶嘶音：**`skirt /skɜːt/`**（短裙子）！看音标对比 `shirt /ʃɜːt/`（衬衫）vs `skirt /skɜːt/`（短裙），再也不会混淆啦！",
+      "speak": "Shh! shirt. skirt. shoes. fish."
+    },
+    {
+      "emoji": "🍒",
+      "title": "破擦音好兄弟 · 小火车 `/tʃ/`（cherry）vs 跳跃 `/dʒ/`（jump/orange）",
+      "text": "`/t/` 和 `/ʃ/` 贴在一起变成清破擦音 **`/tʃ/`**：**`cherry /ˈtʃeri/`**（樱桃）、**`peach /piːtʃ/`**（水蜜桃）、**`Ouch! /aʊtʃ/`**；它的浊音搭档是 **`/dʒ/`**（震动声带）：**`jump /dʒʌmp/`**（跳）、**`jacket /ˈdʒækɪt/`**（夹克衫）、**`juice /dʒuːs/`**、**`orange /ˈɒrɪndʒ/`**！",
+      "speak": "cherry. peach. Ouch! jump. jacket. juice. orange."
+    },
+    {
+      "emoji": "🚗",
+      "title": "小树苗音组合 · /tr/（tree）vs /dr/（dress/draw/dragonfly）",
+      "text": "译林课本还有一对高频双唇微撅卷舌搭档：**`/tr/`**——“tree”（树）、“train”（火车）；它的浊音搭档 **`/dr/`**——“dress”（连衣裙）、“draw”（画画，`I can draw!`）、“dragonfly”（蜻蜓）！",
+      "speak": "tree. train. dress. draw. dragonfly."
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听易混音单词与音标特征，选出正确的答案！",
+    "questions": [
+      {
+        "q": "听一听，three /θriː/ 和 Thank you /θæŋk juː/ 开头用的是哪个清咬舌音标？",
+        "say": "three. Thank you!",
+        "options": [
+          "/θ/（圆圈加一横，舌尖轻触齿间吹气）",
+          "/s/（平唇不咬舌）",
+          "/ʃ/（撅嘴嘘声）",
+          "/f/（上牙碰下唇）"
+        ],
+        "answer": 0,
+        "explain": "圆圈中间一横 `/θ/` 就像张嘴露出小舌尖，专表清咬舌音！",
+        "skill": "EN43"
+      },
+      {
+        "q": "听一听，this /ðɪs/、that /ðæt/ 和 they /ðeɪ/ 开头用的是哪个浊咬舌音标？",
+        "say": "this. that. they.",
+        "options": [
+          "/ð/（舌尖轻触齿间并震动声带的浊咬舌音）",
+          "/d/（不咬舌的舌尖爆破音）",
+          "/z/（蜜蜂音）",
+          "/tʃ/"
+        ],
+        "answer": 0,
+        "explain": "`/ð/` 是 `/θ/` 的浊音兄弟，this, that, they, the 全靠它！",
+        "skill": "EN43"
+      },
+      {
+        "q": "听一听，录音读的是衬衫 shirt /ʃɜːt/ 还是短裙子 skirt /skɜːt/？",
+        "say": "shirt",
+        "options": [
+          "👔 shirt /ʃɜːt/（衬衫，开头是撅嘴 /ʃ/）",
+          "👗 skirt /skɜːt/（短裙子，开头是 /sk/）",
+          "🩳 shorts（短裤）",
+          "👟 shoes（鞋子）"
+        ],
+        "answer": 0,
+        "explain": "shirt `/ʃɜːt/` 以长 S 符号 `/ʃ/` 开头，没有 `/k/` 音！",
+        "skill": "EN43"
+      },
+      {
+        "q": "听一听，这次录音读的又是哪件衣服？",
+        "say": "skirt",
+        "options": [
+          "👗 skirt /skɜːt/（短裙子，含 /sk/ 辅音连缀）",
+          "👔 shirt /ʃɜːt/（衬衫）",
+          "🧥 coat /kəʊt/（外套）",
+          "🧣 scarf /skɑːf/（围巾）"
+        ],
+        "answer": 0,
+        "explain": "清晰听到 `/s/` 后面紧跟不送气的 `/k/`（浊化听感接近 g），就是短裙 skirt！",
+        "skill": "EN43"
+      },
+      {
+        "q": "听一听，cherry /ˈtʃeri/ 和 peach /piːtʃ/ 里共同的破擦音标是？",
+        "say": "cherry. peach.",
+        "options": [
+          "/tʃ/（清破擦音，对应字母组合 ch）",
+          "/dʒ/（浊破擦音，如 jump）",
+          "/θ/",
+          "/ð/"
+        ],
+        "answer": 0,
+        "explain": "`/tʃ/` 是 cherry 和 peach 的标志音标！",
+        "skill": "EN43"
+      },
+      {
+        "q": "听一听，jump、jacket 和 juice 开头的浊破擦音标是？",
+        "say": "jump. jacket. juice.",
+        "options": [
+          "/dʒ/",
+          "/tʃ/",
+          "/ʃ/",
+          "/s/"
+        ],
+        "answer": 0,
+        "explain": "jump, jacket, juice 开头都是震动声带的 `/dʒ/`！",
+        "skill": "EN43"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 105,
+    "questions": [
+      {
+        "q": "看到国际音标符号 `/θ/` 和 `/ð/`，立刻就能想到这是哪个字母组合发出的什么动作音？",
+        "options": [
+          "th 组合发出的“轻咬舌尖音”（/θ/ 清音吹气如 three，/ð/ 浊音震声带如 this）",
+          "sh 组合发出的嘘声",
+          "oo 组合发出的圆嘴元音",
+          "mm 发出的闭唇鼻音"
+        ],
+        "answer": 0,
+        "explain": "`/θ/`（清）与 `/ð/`（浊）是 th 咬舌双子星，认准形状一眼不忘！",
+        "skill": "EN43"
+      },
+      {
+        "q": "拉长变高的音标符号 `/ʃ/`（比如 `/ʃɜːt/`、`/fɪʃ/`）代表什么声音？",
+        "options": [
+          "sh 组合发出的双唇微撅“嘘（Shh）”音",
+          "普通平唇的 /s/ 音",
+          "双唇紧闭的 /p/ 音",
+          "长元音 /iː/"
+        ],
+        "answer": 0,
+        "explain": "高高瘦瘦的 `/ʃ/` 就是嘘声 Shh!（shirt, shoes, shorts, sheep, fish）！",
+        "skill": "EN43"
+      },
+      {
+        "q": "在 `skirt /skɜːt/`、`spring /sprɪŋ/`、`star /stɑː/`、`stick /stɪk/` 里，s 后面的清爆破音 p/t/k 读起来有什么自然现象？",
+        "options": [
+          "送气变弱（俗称失去爆破/不送气清化，如 star 里的 t 听起来接近不送气的“搭”而非喷气的“他”）",
+          "把 s 直接删掉不读",
+          "在 s 后面硬加一个“衣”字读成“斯-塔”",
+          "后面字母全部静音"
+        ],
+        "answer": 0,
+        "explain": "s 已经把一口气放出了，紧跟的 p/t/k 自然转为不送气音（star, spring, skirt, stick），这样读才地道流利！",
+        "skill": "EN43"
+      },
+      {
+        "q": "下面哪对单词正好展示了清浊破擦音 `/tʃ/` 与 `/dʒ/`？",
+        "options": [
+          "cherry `/ˈtʃeri/`（樱桃）vs jump `/dʒʌmp/`（跳跃）",
+          "bag vs bed",
+          "tree vs three",
+          "book vs boots"
+        ],
+        "answer": 0,
+        "explain": "cherry 开头是清音 `/tʃ/`，jump / jacket / juice 开头是浊音 `/dʒ/`！",
+        "skill": "EN43"
+      },
+      {
+        "q": "译林课本里的连衣裙 “dress”、画画 “draw”、蜻蜓 “dragonfly” 开头共享哪组音标？",
+        "options": [
+          "/dr/",
+          "/θ/",
+          "/ʃ/",
+          "/ŋ/"
+        ],
+        "answer": 0,
+        "explain": "dress, draw, dragonfly 全部以饱满的 `/dr/` 开头！",
+        "skill": "EN43"
+      },
+      {
+        "q": "嘴巴的英文 “mouth `/maʊθ/`” 以哪个音收尾？读完双元音 `/aʊ/` 后舌尖要做什么？",
+        "options": [
+          "以清咬舌音 /θ/ 收尾，舌尖要轻轻伸到上下门牙间吹气",
+          "直接读成 mouse /maʊs/（小老鼠）",
+          "闭紧双唇发 /m/",
+          "不用动舌头"
+        ],
+        "answer": 0,
+        "explain": "超级关键！咬舌收尾是嘴巴 mouth `/maʊθ/`，平唇不咬舌 `/s/` 就变成小老鼠 mouse `/maʊs/` 啦！",
+        "skill": "EN43"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_en_s4_04",
+    "part_name": "超清咬舌声波定向器",
+    "card": "card_en_s4_04",
+    "card_name": "酷炫音标符号破解卡",
+    "card_text": "/θ/ /ð/ /ʃ/ /tʃ/ /dʒ/ 五大特色音标符号全破解！three/tree、mouth/mouse、shirt/skirt 滴水不漏！"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "yl1b-07",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1B",
+  "prereq": [
+    "EN19"
+  ],
+  "sync_open": true,
+  "title": "译林1B Unit 7 · What's that?（农场动物叫声与远近对比）",
+  "order": 74,
+  "skills": [
+    "EN26"
+  ],
+  "intro": "同步译林一年级下册 Unit 7：走进热闹开心农场！分清近处 “What's this?” 与远处 “What's that?”，听叫声认出小猪、小羊羔、鸭子和奶牛！",
+  "learn": [
+    {
+      "emoji": "🐷",
+      "title": "Story time（上）· 农场远处栅栏：Shh! What's that?",
+      "text": "参观农场时，远处草垛后有个粉红身影！刘涛压低声音做手势：“Shh! What's that?”（嘘！那是什么？）农场爷爷笑着揭晓：“It's a pig!”（它是一头小猪！）",
+      "speak": "Shh! What's that? It's a pig!"
+    },
+    {
+      "emoji": "🐑",
+      "title": "Story time（下）· 听声辨动物：Baa! Quack! Moo!",
+      "text": "竖起耳朵听远处草坡：“Baa! What's that?” — “It's a lamb!”（咩咩！它是一只小羊羔！）池塘那边传来 “Quack! Quack! What's that?” — “It's a duck!” 大树下还有黑白花纹的奶牛：“It's a cow!”",
+      "speak": "Baa! What's that? It's a lamb! Quack! Quack! It's a duck! It's a cow!"
+    },
+    {
+      "emoji": "🐄",
+      "title": "Words & Fun time · 农场四动物与英语拟声词",
+      "text": "农场四伙伴：“a pig”（猪，叫声 Oink!）、“a lamb”（小羊羔，注意末尾字母 b 不发音哦，叫声 Baa!）、“a duck”（鸭子，叫声 Quack!）、“a cow”（奶牛，叫声 Moo!），以及安静手势词 “Shh!”（嘘）！",
+      "speak": "a pig. a lamb. Baa! a duck. Quack! a cow. Shh!"
+    },
+    {
+      "emoji": "🎵",
+      "title": "Song / Rhyme time · 农场欢唱《On the Farm》",
+      "text": "跟着拍子模仿动物叫声唱：“What's that? Shh, shh! Oink, oink, it's a pig! Baa, baa, it's a lamb! Quack, quack, it's a duck! Moo, moo, it's a cow!”",
+      "speak": "What's that? Oink, oink, it's a pig! Baa, baa, it's a lamb! Quack, quack, it's a duck!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 核心语法对比 · 近处用 this，远处用 that！",
+      "text": "一招搞定整本书最常考的一对词：就在手边够得着的近处物品问 “What's this?”（这是什么？）；离我们有一段距离、要伸手指着远方看的问 “What's that?”（那是什么？），回答统统都用 “It's a...”！",
+      "speak": "What's this? It's a ladybird. What's that? It's a lamb!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语农场问答与动物叫声，选出正确的动物或意思！",
+    "questions": [
+      {
+        "q": "听一听，刘涛让大家小声别惊动远处的哪只动物？",
+        "say": "Shh! What's that? It's a pig!",
+        "options": [
+          "🐷 嘘！那是什么？它是一头猪！",
+          "🐑 嘘！这是什么？它是一只小羊羔！",
+          "🦆 看！它是一只小鸭子！",
+          "🐄 看！它是一头花奶牛！"
+        ],
+        "answer": 0,
+        "explain": "Shh! 是“嘘（小声点）”，What's that? 问远处“那是什么？”，pig 是猪。",
+        "skill": "EN26"
+      },
+      {
+        "q": "听一听，“Baa!” 咩咩叫的是农场里的谁？",
+        "say": "Baa! What's that? It's a lamb!",
+        "options": [
+          "🐑 它是一只小羊羔（lamb）！",
+          "🦆 它是一只鸭子（duck）！",
+          "🐷 它是一头小猪（pig）！",
+          "🐶 它是一只小狗（puppy）！"
+        ],
+        "answer": 0,
+        "explain": "Baa! 是羊叫声“咩”，lamb 是可爱的小羊羔（注意末尾 b 静默不发音）。",
+        "skill": "EN26"
+      },
+      {
+        "q": "听一听，池塘里 “Quack! Quack!” 嘎嘎叫的是谁？",
+        "say": "Quack! Quack! It's a duck!",
+        "options": [
+          "🦆 它是一只鸭子（duck）！",
+          "🐄 它是一头奶牛（cow）！",
+          "🐑 它是一只小羊羔（lamb）！",
+          "🐞 它是一只瓢虫（ladybird）！"
+        ],
+        "answer": 0,
+        "explain": "Quack! 是鸭子嘎嘎叫，duck 是鸭子。",
+        "skill": "EN26"
+      },
+      {
+        "q": "听一听，草地上产牛奶的黑白花动物是谁？",
+        "say": "What's that? It's a cow!",
+        "options": [
+          "🐄 那是什么？它是一头奶牛（cow）！",
+          "🐷 那是什么？它是一头小猪（pig）！",
+          "🦋 这是什么？它是一只蝴蝶！",
+          "🤖 你好，我是机器人！"
+        ],
+        "answer": 0,
+        "explain": "cow 是奶牛。",
+        "skill": "EN26"
+      },
+      {
+        "q": "听一听，这句提问是在问“近处”还是“远处”的东西？",
+        "say": "What's that?",
+        "options": [
+          "👉 问远处：那是什么？（What's that?）",
+          "👇 问手边近处：这是什么？（What's this?）",
+          "🔢 问数量：有多少个？（How many?）",
+          "🏁 问准备：准备好了吗？（Are you ready?）"
+        ],
+        "answer": 0,
+        "explain": "that 指远处“那个”，What's that? 就是“那是什么？”。",
+        "skill": "EN26"
+      },
+      {
+        "q": "听一听，图书馆或农场怕惊扰小动物时，“嘘，安静”怎么说？",
+        "say": "Shh!",
+        "options": [
+          "🤫 嘘！（Shh!）",
+          "😭 哎哟！（Ouch!）",
+          "👏 太棒了！（Great!）",
+          "😂 哈哈哈！（Ha! Ha!）"
+        ],
+        "answer": 0,
+        "explain": "Shh! 表示“嘘，轻声一点”。",
+        "skill": "EN26"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "手心里停着一只瓢虫（近处），和远处山坡上站着一头奶牛（远处），提问时分别用哪句？",
+        "options": [
+          "近处手心问 What's this?，远处山坡问 What's that?",
+          "近处问 What's that?，远处问 What's this?",
+          "两句都问 How many?",
+          "两句都问 Are you ready?"
+        ],
+        "answer": 0,
+        "explain": "近指 this（这是什么 What's this?），远指 that（那是什么 What's that?）！",
+        "skill": "EN26"
+      },
+      {
+        "q": "别人指着远处的池塘问 “What's that?”，回答时主语应该用哪个词开头？",
+        "options": [
+          "It's a duck.（不管是 What's this 还是 What's that，回答都用 It's...）",
+          "That a duck.",
+          "I'm a duck.",
+          "Yes, please."
+        ],
+        "answer": 0,
+        "explain": "重点考点：无论问 What's this? 还是 What's that?，标准回答都用 “It's a...”！",
+        "skill": "EN26"
+      },
+      {
+        "q": "英语里动物叫声配对完全正确的是哪一组？",
+        "options": [
+          "小狗 Woof! · 小羊羔 Baa! · 鸭子 Quack!",
+          "小狗 Baa! · 小羊羔 Quack! · 鸭子 Woof!",
+          "小狗 Shh! · 小羊羔 Ouch! · 鸭子 OK!",
+          "小狗 Cool! · 小羊羔 Nice! · 鸭子 Sorry!"
+        ],
+        "answer": 0,
+        "explain": "小狗 Woof，小羊 Baa，小鸭子 Quack，声音惟妙惟肖！",
+        "skill": "EN26"
+      },
+      {
+        "q": "单词 “lamb”（小羊羔）发音时有一个小秘密，是哪一个？",
+        "options": [
+          "末尾的字母 b 静默不发音，读作 /læm/",
+          "开头的字母 l 不发音",
+          "它的意思是小猪",
+          "它的意思是台灯"
+        ],
+        "answer": 0,
+        "explain": "lamb 末尾的 b 不发音（注意别和台灯 lamp 看混哦）！",
+        "skill": "EN26"
+      },
+      {
+        "q": "“猪、小羊羔、鸭子、奶牛”对应的四个单词是？",
+        "options": [
+          "pig · lamb · duck · cow",
+          "puppy · ladybird · cicada · bird",
+          "peach · carrot · onion · pea",
+          "pencil · ruler · rubber · book"
+        ],
+        "answer": 0,
+        "explain": "pig 猪、lamb 小羊羔、duck 鸭子、cow 奶牛。",
+        "skill": "EN26"
+      },
+      {
+        "q": "小宝宝刚睡着，你想提醒弟弟“嘘，小声点”，应该做手势说？",
+        "options": [
+          "Shh!",
+          "Ouch!",
+          "Run!",
+          "Ha! Ha!"
+        ],
+        "answer": 0,
+        "explain": "Shh! 是温柔提醒安静的拟声词“嘘！”。",
+        "skill": "EN26"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1b_u7_radar",
+    "part_name": "远距声波生物望远镜",
+    "card": "card_yl1b_u7",
+    "card_name": "远近观察辨音卡",
+    "card_text": "近问 What's this? 远问 What's that? 竖起耳朵听 Baa 与 Quack，农场伙伴全认清！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

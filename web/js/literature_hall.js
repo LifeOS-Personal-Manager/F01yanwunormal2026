@@ -1,12 +1,12 @@
 // 言午文思文学馆（3 大儿童语文素养互动游戏：1.飞花令与古诗对答  2.给你一幅图·看图说话与参考模板  3.简单猜字谜）
 // 纯原生 ES Module + 100% 原创暖色绘本 SVG 插画 + 本机零上传口语录音回放，严格遵守 CSP（零内联事件属性）
 
-import { api } from "./api.js?v=20261217p2lit";
-import { speak, stopSpeak } from "./speech.js?v=20261217p2lit";
-import { playSfx } from "./sfx.js?v=20261217p2lit";
-import { esc } from "./games.js?v=20261217p2lit";
-import { xiaoyunSVG } from "./mecha.js?v=20261217p2lit";
-import { playNativeMedia, onAudioInterrupt, stopAllAudio } from "./audio.js?v=20261217p2lit";
+import { api } from "./api.js?v=20261225sla6";
+import { speak, stopSpeak } from "./speech.js?v=20261225sla6";
+import { playSfx } from "./sfx.js?v=20261225sla6";
+import { esc } from "./games.js?v=20261225sla6";
+import { xiaoyunSVG } from "./mecha.js?v=20261225sla6";
+import { playNativeMedia, onAudioInterrupt, stopAllAudio } from "./audio.js?v=20261225sla6";
 
 const STORE_KEY = "ys_literature_hall_v1";
 const DEF_SAVE = {

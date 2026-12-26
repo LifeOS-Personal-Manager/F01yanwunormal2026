@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from server import tts  # noqa: E402
+from server import learning, tts  # noqa: E402
 from server.content import load_json, load_lessons  # noqa: E402
 
 BATCH1_DEMO_IDS = {"pro-01", "pro-29", "pro-30", "pro-05", "gen-01"}
@@ -45,7 +45,7 @@ def collect_fixed_catalog(content_dir: Path) -> list[dict[str, str]]:
     def push(raw: str, lang_hint: str, group: str, ref: str) -> None:
         if not raw:
             return
-        sanitized = str(raw).replace("{name}", "friend")
+        sanitized = str(raw).replace("{N}", "friend").replace("{name}", "friend")
         try:
             cleaned = tts.clean_text(sanitized)
         except tts.TTSError:
@@ -74,9 +74,12 @@ def collect_fixed_catalog(content_dir: Path) -> list[dict[str, str]]:
     lessons = load_lessons(content_dir)
     for lid, lesson in sorted(lessons.items(), key=lambda kv: (0 if kv[0] in BATCH1_DEMO_IDS else 1, kv[1].sector, kv[1].order)):
         grp = "batch1_demo" if lid in BATCH1_DEMO_IDS else "remaining_lessons"
-        push(f"欢迎来到云学堂！今天我们一起翻开《{lesson.title}》的故事吧。", "zh-CN", grp, f"{lid}#home-welcome")
+        push(f"欢迎来到星航基地！今天我们一起开启《{lesson.title}》的星球探索吧。", "zh-CN", grp, f"{lid}#home-welcome")
         for idx, card in enumerate(lesson.learn):
             push(card.speak or f"{card.title}。{card.text}", "auto", grp, f"{lid}#learn-{idx}")
+            if lesson.subject == "英语启蒙":
+                for qm in re.finditer(r'[“"]([^”"A-Za-z]*[A-Za-z][^”"]*)[”"]', card.text or ""):
+                    push(qm.group(1).strip(), "en-US", grp, f"{lid}#learn-quote-{idx}")
         for idx, q in enumerate(lesson.practice.questions):
             if q.say:
                 push(q.say, "auto", grp, f"{lid}#practice-say-{idx}")
@@ -141,6 +144,12 @@ def collect_fixed_catalog(content_dir: Path) -> list[dict[str, str]]:
         ("Good morning! See you tomorrow!", "en-US", "ui_samples"),
         ("See you tomorrow!", "en-US", "ui_samples"),
         ("Let's play together! Great idea!", "en-US", "ui_samples"),
+        ("Look, Mum! Oh, it's cold. Put on your coat and scarf!", "en-US", "interactive_aids"),
+        ("It's raining! Put on your raincoat, jeans and boots.", "en-US", "interactive_aids"),
+        ("It's sunny and hot! Put on your T-shirt, shorts and sandals.", "en-US", "interactive_aids"),
+        ("Put on your jacket and sneakers! At home, put on your slippers.", "en-US", "interactive_aids"),
+        ("a coat", "en-US", "interactive_aids"),
+        ("a scarf", "en-US", "interactive_aids"),
         ("Good job!", "en-US", "ui_cheers"),
         ("Excellent!", "en-US", "ui_cheers"),
         ("What is this?", "en-US", "ui_cheers"),
@@ -167,7 +176,33 @@ def collect_fixed_catalog(content_dir: Path) -> list[dict[str, str]]:
         ("小齿轮带大齿轮，虽然转得慢，但是爬坡力气放大了三倍！", "zh-CN", "interactive_aids"),
         ("大齿轮带小齿轮，小轮转速翻了三倍，像小旋风一样快！", "zh-CN", "interactive_aids"),
         ("启动双轮表情小车：遇到黄线减速，发现前方水瓶自动急停绕行，稳稳到达红线终点！", "zh-CN", "interactive_aids"),
+        ("经典五四一分配法：每周存五元进储蓄罐，四元放消费罐，一元放分享罐，六周就能攒够三十元心愿绘本！", "zh-CN", "interactive_aids"),
+        ("心愿冲刺法：每周多存一元进储蓄罐，只要五周就能提前抱回三十元的心愿绘本啦！", "zh-CN", "interactive_aids"),
+        ("节日爱心法：每周留两元放进分享罐，给家人准备生日惊喜或捐助爱心图书角，快乐翻倍！", "zh-CN", "interactive_aids"),
+        ("手机扫码不是免费变魔术，扣掉的是爸爸妈妈辛勤工作存进银行卡里的真钱。", "zh-CN", "interactive_aids"),
+        ("先保生活学习必需的需要，把一时冲动的想要放进睡一觉心愿单！", "zh-CN", "interactive_aids"),
+        ("货比三家先算单价和保质期，绝不为了凑满减买一堆用不着的东西！", "zh-CN", "interactive_aids"),
+        ("不赌隐藏款盲盒，凡是网上免费送礼索要家长付款码和验证码的，百分百是骗子！", "zh-CN", "interactive_aids"),
+        ("闻花吸气四秒，吹蜡烛呼气四秒，心静下来再用我句式好好说！", "zh-CN", "interactive_aids"),
+        ("我感到有点着急，因为积木被碰倒了，我希望我们一起拼回来好吗？", "zh-CN", "interactive_aids"),
+        ("换双鞋子想一想，好朋友没考好一定很难受，我温和陪陪他吧！", "zh-CN", "interactive_aids"),
+        ("不说我太笨学不会，改说我暂时还没练熟，每次练习大脑都在长出新连线！", "zh-CN", "interactive_aids"),
+        ("胜不骄败不馁，大方祝贺对手，找出一个下次能改进的小动作！", "zh-CN", "interactive_aids"),
+        ("大怪兽切成三小步，自己先试五分钟，再带着具体卡点去请教！", "zh-CN", "interactive_aids"),
+        ("第一拍：屈膝压低重心，体前双变向啪啪两下快速晃动启动！", "zh-CN", "interactive_aids"),
+        ("第二拍：架起护球手，眼睛抬头观察防守，稳健向前推进运球！", "zh-CN", "interactive_aids"),
+        ("第三拍：遇防守贴近不抱死球，用左手稳定拍球小碎步往后退，拉开突破空间！", "zh-CN", "interactive_aids"),
+        ("第四拍：面对防守向左侧横向侧拉一步，把防守人的重心彻底吸引到左边！", "zh-CN", "interactive_aids"),
+        ("第五拍：趁防守左移瞬间迅速回正体前变向，加速切入空当甩开防守！", "zh-CN", "interactive_aids"),
+        ("第六拍：靠近篮筐收球瞄准篮板小方框稳稳投篮命中！接着点反方向镜像再来一次！", "zh-CN", "interactive_aids"),
+        ("反方向第三拍：换右手稳定拍球小碎步往后退，左右手均衡不偏科！", "zh-CN", "interactive_aids"),
+        ("反方向第四拍：面对防守向右侧横向侧拉，把防守重心吸引到右边！", "zh-CN", "interactive_aids"),
+        ("反方向第五拍：迅速回正变向切入左侧空当过人，稳稳投篮得分！", "zh-CN", "interactive_aids"),
+        ("第六拍：靠近篮筐收球瞄准篮板小方框稳稳投篮命中！正反两个方向全部打通！", "zh-CN", "interactive_aids"),
+        ("切换到反方向镜像连招：双变向启动，右手拍球往后退，右侧侧拉，回正变向过人投篮！", "zh-CN", "interactive_aids"),
+        ("切换到正方向连招：双变向启动，左手拍球往后退，左侧侧拉，回正变向过人投篮！", "zh-CN", "interactive_aids"),
         ("做完啦！今天学得真清楚，去休息一会儿吧。", "zh-CN", "ui_cheers"),
+        ("本站探索完成啦，下次我们继续星际巡航！", "zh-CN", "ui_cheers"),
         ("今天这一课完成啦，下次我们再一起看看！", "zh-CN", "ui_cheers"),
         ("今天就到这里啦，放下屏幕去玩或者休息一会儿吧！", "zh-CN", "ui_cheers"),
         ("全部配对成功！心算又快又准！", "zh-CN", "ui_cheers"),
@@ -177,6 +212,86 @@ def collect_fixed_catalog(content_dir: Path) -> list[dict[str, str]]:
     ]
     for txt, lg, grp in fixed_ui_and_aids:
         push(txt, lg, grp, f"fixed:{grp}")
+
+    # 4. 十章深空远征（LV.1～LV.10）有声星际航海故事日志
+    for ch in learning.ODYSSEY_CHAPTERS:
+        push(str(ch["story"]), "zh-CN", "odyssey_stories", f"odyssey:lv{ch['level']}")
+
+    # 5. 译林版一年级上下册 16 单元五拍伴学台全部可点读词卡与金句
+    yilin_inline_words = (
+        "Hello!", "Hi!", "I'm", "Miss Li", "Liu Tao", "Yang Ling",
+        "Good morning!", "Good afternoon!", "Good evening!", "Good night!", "class", "Woof!",
+        "This is...", "Mr Green", "mum", "dad", "Goodbye!",
+        "a teddy", "a puppy", "a box", "a bag", "Yes!", "No!",
+        "a cherry", "a peach", "a banana", "a grape", "please", "Thank you.",
+        "balloon", "Look at...", "pink", "red", "blue", "green", "It's nice!",
+        "sing", "dance", "draw", "cook", "robot", "Great!",
+        "a coat", "a scarf", "a sweater", "a beanie", "raincoat", "sneakers",
+        "marbles", "Let's count!", "How many...?", "yellow", "a green tree", "sticks",
+        "pencil", "book", "ruler", "rubber", "I'm sorry.", "That's OK.",
+        "carrots", "peas", "peppers", "onions", "Me too!", "No, thanks.",
+        "spring", "trees", "flowers", "beautiful", "birds", "colourful",
+        "a ladybird", "a butterfly", "a dragonfly", "a cicada", "What's this?", "cute",
+        "Are you ready?", "run", "jump", "hop", "walk", "Well done!",
+        "a pig", "a lamb", "a duck", "a cow", "Shh!", "What's that?",
+        "a bottle", "a hankie", "stickers", "a yo-yo", "What's in your bag?",
+    )
+    for yw in yilin_inline_words:
+        push(yw, "en-US", "yilin_flashcards", f"yilin-word:{yw}")
+
+    # 6. 英语科学习得六阶互动教具（26字母四线三格台、自然拼读滑块台、音标对比台）与全通识 39 课 CLIL 双语能量角
+    sla_and_clil_lines = (
+        "A. apple", "B. bag", "C. cat", "D. dog", "E. egg", "F. fish", "G. green", "H. hat",
+        "I. in", "J. jump", "K. kite", "L. ladybird", "M. mum", "N. nose", "O. orange", "P. pig",
+        "Q. Quack!", "R. red", "S. star", "T. tree", "U. umbrella", "V. van", "W. water", "X. box", "Y. yellow", "Z. zoo",
+        "I am", "This is", "They are", "Look at the trees.",
+        "sheep", "ship", "boots", "book", "bed", "coat", "cow", "cake", "banana", "carrot",
+        "big", "goat", "six", "zoo", "three", "shirt", "skirt", "mouth", "mouse", "sing", "spring", "lamb", "walk",
+        "Put on your coat.", "Look at my balloon!",
+        # CLIL 单词与学科金句
+        "star", "ten", "count", "Eight plus two equals ten! Let's count!",
+        "clock", "morning", "night", "What time is it? It's seven o'clock!",
+        "A big pig and a cute dog!",
+        "sun", "moon", "Look at the sun, the moon and the green tree!",
+        "five", "Ten minus two equals eight!",
+        "circle", "square", "triangle", "I see a circle, a square and a triangle!",
+        "flower", "bird", "Look at the bright moon and happy birds!",
+        "money", "How much is it? Ten yuan, please!",
+        "blue", "next", "Red, blue, red, blue — what comes next?",
+        "A, E, I, O, U — every word needs a vowel!",
+        "a cow", "a cat", "two books", "A cow, a cat and two nice books!",
+        "hot", "cold", "Big and small, hot and cold, stand up and sit down!",
+        "up", "four", "Let's count the blocks! Four blocks!",
+        "look", "How many triangles can you see?",
+        "equal", "One big melon equals two pineapples!",
+        "one", "two", "One, two, three, four — every row has four numbers!",
+        "I can make a cat and a rocket with seven shapes!",
+        "eyes", "nine", "Are you ready? Find one to nine — go!",
+        "small", "seven", "Small disk on the big disk — seven steps, well done!",
+        "summer", "autumn", "winter", "Spring is warm and winter is cold!",
+        "Earth", "Eight planets go around the hot sun!",
+        "panda", "Birds live in the green trees and fish swim in water!",
+        "hands", "teeth", "Wash your hands and brush your teeth!",
+        "dragon", "Happy Spring Festival! Look at the bright full moon!",
+        "cloud", "rain", "snow", "Water drops go up into the white cloud and fall as rain!",
+        "bone", "Look at the dinosaur! It is very big!",
+        "seed", "Seeds need water and sun to grow!",
+        "China", "I love China! Look at the Great Wall!",
+        "stop", "Watch out!", "Watch out! It's hot — don't touch!",
+        "swim", "Help!", "Don't swim alone! Call an adult for help!",
+        "safe", "Stay calm and keep your head safe!",
+        "pencil", "bottle", "What's in your bag? Books, a pencil and a bottle!",
+        "happy", "angry", "breath", "When I feel angry, I take a deep breath!",
+        "dance", "music", "I can sing and play sweet music!",
+        "Red and yellow make orange! Blue and yellow make green!",
+        "clap", "fast", "slow", "Clap your hands — one, two, three, four!",
+        "warm", "cool", "colourful", "Look at my picture! It's colourful and nice!",
+        "butterfly", "cut", "draw", "Look! A cute butterfly — left and right are the same!",
+        "song", "drum", "Great!", "Listen to the Chinese music. It's beautiful!",
+        "Let's explore and learn together! Well done!",
+    )
+    for cl in sla_and_clil_lines:
+        push(cl, "en-US", "sla_and_clil", f"clil:{cl[:24]}")
 
     for ch in ("日", "月", "水", "火", "山", "石", "田", "禾", "木", "林", "人", "口", "手", "足", "目", "耳"):
         push(ch, "zh-CN", "interactive_aids", f"hanzi:{ch}")

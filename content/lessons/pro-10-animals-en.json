@@ -10,31 +10,31 @@
   "skills": [
     "EN3"
   ],
-  "intro": "认识动物战队的英语名字：cat, dog, lion, tiger, elephant, panda, dragon！",
+  "intro": "拓展联动译林1A U4 & 1B U7：认识萌宠、森林猛兽与农场动物，用 “What's this / that?” 和叫声猜动物！",
   "learn": [
     {
-      "emoji": "🐱",
-      "title": "cat / dog / mouse",
-      "text": "cat 是猫，dog 是狗，mouse 是老鼠。This is a cat!",
-      "speak": "cat, dog, mouse"
+      "emoji": "🐶",
+      "title": "身边的萌宠：cat / dog / puppy / rabbit",
+      "text": "猫咪是 “cat”，大狗是 “dog”，小幼犬是 “puppy”，长耳兔是 “rabbit”。联动译林句型：“Is this a puppy? Woof! Yes, it's cute!”",
+      "speak": "cat. dog. puppy. rabbit. Is this a puppy? Yes, it's cute!"
     },
     {
       "emoji": "🦁",
-      "title": "lion / tiger / bear",
-      "text": "lion 是狮子，tiger 是老虎，bear 是熊。",
-      "speak": "lion, tiger, bear"
+      "title": "森林猛兽营：lion / tiger / bear / elephant / monkey",
+      "text": "森林之王狮子 “lion”、大老虎 “tiger”、棕熊 “bear”、长鼻子大象 “elephant”（注意前面用 an elephant）、机灵小猴 “monkey”！",
+      "speak": "lion. tiger. bear. elephant. monkey."
     },
     {
-      "emoji": "🐘",
-      "title": "elephant / monkey / rabbit",
-      "text": "elephant 是大象，monkey 是猴子，rabbit 是兔子。",
-      "speak": "elephant, monkey, rabbit"
+      "emoji": "🐼",
+      "title": "国宝与海陆空：panda / bird / fish / duck / dragon",
+      "text": "大熊猫 “panda”、枝头小鸟 “bird”、水里游鱼 “fish”、池塘鸭子 “duck”（Quack!）和神气飞龙 “dragon”！指着远处问：“What's that? It's a panda!”",
+      "speak": "panda. bird. fish. duck. dragon. What's that? It's a panda!"
     },
     {
-      "emoji": "🐉",
-      "title": "panda / bird / fish / dragon",
-      "text": "panda 是熊猫，bird 是小鸟，fish 是鱼，dragon 是龙！",
-      "speak": "panda, bird, fish, dragon"
+      "emoji": "🎵",
+      "title": "Rhyme & 开口迁移 · 动物律动歌《Animal Parade》",
+      "text": "边模仿动作边拍手念：“Cat and dog, bird and fish! Jump like a rabbit, roar like a lion! What's that? It's a cute panda!”",
+      "speak": "Cat and dog, bird and fish! Jump like a rabbit! What's that? It's a cute panda!"
     }
   ],
   "practice": {
@@ -92,11 +92,37 @@
         "answer": 3,
         "explain": "dragon 是龙。",
         "skill": "EN3"
+      },
+      {
+        "q": "听一听，远处黑白相间的可爱国宝是谁？",
+        "say": "What's that? It's a panda!",
+        "options": [
+          "🐼 熊猫（panda）",
+          "🦁 狮子（lion）",
+          "🐵 猴子（monkey）",
+          "🐟 鱼（fish）"
+        ],
+        "answer": 0,
+        "explain": "panda 是国宝大熊猫。",
+        "skill": "EN3"
+      },
+      {
+        "q": "听一听，在树上荡秋千的是哪只小动物？",
+        "say": "monkey",
+        "options": [
+          "🐻 熊",
+          "🐵 猴子",
+          "🐱 猫",
+          "🐘 大象"
+        ],
+        "answer": 1,
+        "explain": "monkey 是机灵的猴子。",
+        "skill": "EN3"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "“狮子”用英语怎么说？",
@@ -147,15 +173,27 @@
         "skill": "EN3"
       },
       {
-        "q": "“猴子”用英语怎么说？",
+        "q": "联动译林 1B Unit 7：远远看见动物园草坪上的大象，想问“那是什么？”，应该问？",
         "options": [
-          "horse",
-          "monkey",
-          "cow",
-          "dog"
+          "What's that?",
+          "A cherry, please.",
+          "I'm sorry.",
+          "Put on your scarf."
         ],
-        "answer": 1,
-        "explain": "monkey 是猴子。",
+        "answer": 0,
+        "explain": "询问远处的动物或物品用 What's that?（那是什么？）。",
+        "skill": "EN3"
+      },
+      {
+        "q": "既会爬竹子、全身又是 black and white（黑白两色）的动物是？",
+        "options": [
+          "panda",
+          "tiger",
+          "monkey",
+          "fish"
+        ],
+        "answer": 0,
+        "explain": "大熊猫 panda 是黑白两色的！",
         "skill": "EN3"
       }
     ]
@@ -166,5 +204,7 @@
     "card": "card_en_animals",
     "card_name": "动物词霸卡",
     "card_text": "Cat, dog, lion, dragon——动物战队全员听懂！"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

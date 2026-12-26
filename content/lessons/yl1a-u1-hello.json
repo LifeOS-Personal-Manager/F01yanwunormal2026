@@ -1,0 +1,217 @@
+{
+  "id": "yl1a-01",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": true,
+  "title": "译林1A Unit 1 · I'm Liu Tao（问候与自我介绍）",
+  "order": 61,
+  "skills": [
+    "EN13"
+  ],
+  "intro": "同步译林一年级上册 Unit 1：按 Story time → Fun time → Song time 节奏，学会热情打招呼并自信介绍自己！",
+  "learn": [
+    {
+      "emoji": "👋",
+      "title": "Story time（上）· 校门口的新朋友",
+      "text": "开学第一天，刘涛和迈克在校门口相遇啦！先微笑挥手说 “Hello!” 或 “Hi!”（你好！），接着大方拍拍胸口自我介绍：“Hello, I'm Liu Tao.”（你好，我是刘涛），迈克热情回应：“Hi, Liu Tao. I'm Mike.”",
+      "speak": "Hello! Hi! Hello, I'm Liu Tao. Hi, Liu Tao. I'm Mike."
+    },
+    {
+      "emoji": "🏫",
+      "title": "Story time（下）· 认识全班小伙伴与李老师",
+      "text": "走进明亮的教室，苏海、王兵和杨玲也来打招呼啦：“Hello, I'm Su Hai.” “Hi! I'm Wang Bing.” “Hello, I'm Yang Ling.” 李老师微笑着走进来，大家齐声问好：“Hello, Miss Li!”",
+      "speak": "Hello, I'm Su Hai. Hi! I'm Wang Bing. Hello, I'm Yang Ling. Hello, Miss Li!"
+    },
+    {
+      "emoji": "🔤",
+      "title": "Words & Fun time · 核心词汇与听音猜伙伴",
+      "text": "本课核心词：“hello”（你好）、“hi”（嗨，你好）、“I'm”（我是，等于 I am）、“Miss Li”（李老师）。Fun time 蒙眼听声游戏：一位同学变声说 “Hello! I'm Wang Bing.”，另一位猜对就击掌说 “Hi, Wang Bing!”",
+      "speak": "hello. hi. I'm. I am. Miss Li."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Song time · 拍手唱《Hello!》问候歌",
+      "text": "跟着四拍节奏拍手唱课本歌曲：“Hello! Hello! Hello, how are you? I'm fine, I'm fine. Thank you, how are you?” 一拍一挥手，越唱越自然！",
+      "speak": "Hello! Hello! Hello, how are you? I'm fine, I'm fine. Thank you, how are you?"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 开口迁移 · 换上你的名字大声说",
+      "text": "记住缩写小魔法：“I'm” 就是 “I am”（我是）。现在轮到星航小舰长开口啦，对着家人或录音麦克风响亮说出：“Hello! I'm Andy.” 或者换上你自己的名字吧！",
+      "speak": "Hello! I'm Andy. Hi, Miss Li!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "仔细听英语录音，选出正确的中文意思或回应！",
+    "questions": [
+      {
+        "q": "听一听，这位新同学在介绍自己是谁？",
+        "say": "Hello, I'm Liu Tao.",
+        "options": [
+          "👋 你好，我是刘涛",
+          "👋 你好，我是王兵",
+          "👩‍🏫 再见，李老师",
+          "🌙 晚安，妈妈"
+        ],
+        "answer": 0,
+        "explain": "I'm 是“我是”，Hello, I'm Liu Tao 表示“你好，我是刘涛”。",
+        "skill": "EN13"
+      },
+      {
+        "q": "听一听，迈克在和谁打招呼并自我介绍？",
+        "say": "Hi, Liu Tao. I'm Mike.",
+        "options": [
+          "嗨，刘涛。我是迈克。",
+          "你好，苏海。我是杨玲。",
+          "早上好，格林先生。",
+          "请给我一颗樱桃。"
+        ],
+        "answer": 0,
+        "explain": "Hi, Liu Tao. I'm Mike. 先称呼对方，再介绍自己“我是迈克”。",
+        "skill": "EN13"
+      },
+      {
+        "q": "听一听，同学们在向哪位老师问好？",
+        "say": "Hello, Miss Li!",
+        "options": [
+          "👩‍🏫 你好，李老师！",
+          "👨‍🏫 你好，格林先生！",
+          "👧 你好，苏海！",
+          "🤖 你好，机器人！"
+        ],
+        "answer": 0,
+        "explain": "Miss Li 是亲切的“李老师”。",
+        "skill": "EN13"
+      },
+      {
+        "q": "听一听，课本 Song time 歌曲里唱了哪句问候？",
+        "say": "Hello, how are you?",
+        "options": [
+          "🎵 你好，你好吗？",
+          "🧸 这是一只泰迪熊吗？",
+          "🎈 看我的气球！",
+          "🧥 穿上你的外套。"
+        ],
+        "answer": 0,
+        "explain": "How are you? 是常用问候“你好吗？”。",
+        "skill": "EN13"
+      },
+      {
+        "q": "听一听，录音里的缩写词相当于哪两个单词？",
+        "say": "I'm",
+        "options": [
+          "I am（我是）",
+          "It is（它是）",
+          "Look at（看……）",
+          "Put on（穿上）"
+        ],
+        "answer": 0,
+        "explain": "I'm 是 I am 的口语缩写，表示“我是”。",
+        "skill": "EN13"
+      },
+      {
+        "q": "听一听，这位女生是谁？",
+        "say": "Hello, I'm Yang Ling.",
+        "options": [
+          "👧 你好，我是杨玲。",
+          "👧 你好，我是苏海。",
+          "👦 你好，我是刘涛。",
+          "👦 你好，我是迈克。"
+        ],
+        "answer": 0,
+        "explain": "Yang Ling 是课本主角之一“杨玲”。",
+        "skill": "EN13"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "新同学对你说 “Hello, I'm Mike.”，你最礼貌的回应是？",
+        "options": [
+          "Hi, Mike. I'm Liu Tao.",
+          "Put on your coat.",
+          "No, thanks.",
+          "It's a balloon."
+        ],
+        "answer": 0,
+        "explain": "对方打招呼并介绍名字时，我们也用 Hi/Hello 问好并说出自己的名字。",
+        "skill": "EN13"
+      },
+      {
+        "q": "英语里 “I'm” 是哪两个词的缩写？",
+        "options": [
+          "I am（我是）",
+          "is a（是一个）",
+          "it is（它是）",
+          "you are（你是）"
+        ],
+        "answer": 0,
+        "explain": "I'm = I am，撇号 ' 把字母 a 藏起来啦！",
+        "skill": "EN13"
+      },
+      {
+        "q": "早上在校门口看见李老师，用 Unit 1 学过的句子怎么打招呼？",
+        "options": [
+          "Hello, Miss Li!",
+          "Hello, Liu Tao!",
+          "I'm Miss Li!",
+          "Is this a box?"
+        ],
+        "answer": 0,
+        "explain": "我是学生，向李老师问好要说 Hello, Miss Li!（千万别说成 I'm Miss Li 哦）。",
+        "skill": "EN13"
+      },
+      {
+        "q": "哪两个词都可以用来热情地说“你好”？",
+        "options": [
+          "Hello 和 Hi",
+          "Yes 和 No",
+          "Red 和 Blue",
+          "Coat 和 Scarf"
+        ],
+        "answer": 0,
+        "explain": "Hello 和 Hi 都是最常用的“你好”问候词。",
+        "skill": "EN13"
+      },
+      {
+        "q": "课本歌曲《Hello!》里，别人唱 “Hello, how are you?”，下一句怎么接唱？",
+        "options": [
+          "I'm fine. Thank you!",
+          "I'm sorry.",
+          "Ouch!",
+          "Look at the trees."
+        ],
+        "answer": 0,
+        "explain": "How are you? 的经典回答是 I'm fine. Thank you!",
+        "skill": "EN13"
+      },
+      {
+        "q": "苏海想向大家介绍她自己，她应该怎么说？",
+        "options": [
+          "Hello, I'm Su Hai.",
+          "Hello, Su Hai!",
+          "This is Miss Li.",
+          "Goodbye, Su Hai."
+        ],
+        "answer": 0,
+        "explain": "介绍自己要在名字前面加上 I'm（我是）：Hello, I'm Su Hai.",
+        "skill": "EN13"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1a_u1_comm",
+    "part_name": "星际呼叫通讯徽章",
+    "card": "card_yl1a_u1",
+    "card_name": "初识问候卡",
+    "card_text": "一句自信响亮的 Hello, I'm...，就是开启友谊星球的第一把钥匙！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}

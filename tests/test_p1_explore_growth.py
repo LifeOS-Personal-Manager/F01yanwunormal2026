@@ -32,16 +32,16 @@ def _all_right(lesson_dict: dict[str, Any]) -> list[dict[str, Any]]:
 # ---------- 1. 五模块与四分组课程归属及异常校验 ----------
 
 def test_five_modules_counts_groups_and_invalid_sector_group_rejected(tmp_path: Path) -> None:
-    """五模块课程数严格为 50 / 18 / 3 / 5 / 0（通识四组 17/13/6/14，科技三组 6/6/6），非法 sector/group 报错并指出文件名。"""
+    """五模块课程数严格为 86 / 18 / 4 / 21 / 0（通识四组 53/13/6/14，科技三组 6/6/6，篮球 3+1，社交生活力四组 5/4/4/8），非法 sector/group 报错并指出文件名。"""
     lessons = load_lessons(ROOT / "content")
-    assert len(lessons) == 76
+    assert len(lessons) == 129
 
     sec_counts = {k: sum(1 for x in lessons.values() if x.sector == k) for k in SECTORS}
     assert sec_counts == {
-        "literacy": 50,
+        "literacy": 86,
         "tech": 18,
-        "hoops": 3,
-        "social": 5,
+        "hoops": 4,
+        "social": 21,
         "family": 0,
     }
 
@@ -60,15 +60,27 @@ def test_five_modules_counts_groups_and_invalid_sector_group_rejected(tmp_path: 
         for g in SECTOR_GROUPS["literacy"]
     }
     assert lit_groups == {
-        "语言表达": 17,
+        "语言表达": 53,
         "自然数理": 13,
         "音乐美术": 6,
         "自然&社会": 14,
     }
 
-    # 精确核对篮球特长 3 节与社会交际 5 节课程 ID
-    assert {x.id for x in lessons.values() if x.sector == "hoops"} == {"q-03", "q-07", "q-11"}
-    assert {x.id for x in lessons.values() if x.sector == "social"} == {"exp-01", "exp-02", "exp-03", "exp-08", "q-05"}
+    # 精确核对篮球特长 4 节（身体素质 3 节 + 球性与技术 1 节）与社会交际·生活力四大主题分组
+    assert {x.id for x in lessons.values() if x.sector == "hoops"} == {"q-03", "q-07", "q-11", "hoops-01"}
+    soc_groups = {
+        g: sum(1 for x in lessons.values() if x.sector == "social" and x.group == g)
+        for g in SECTOR_GROUPS["social"]
+    }
+    assert soc_groups == {
+        "交往与自护": 5,
+        "情商管理": 4,
+        "逆商抗挫": 4,
+        "儿童财商": 8,
+    }
+    assert {x.id for x in lessons.values() if x.sector == "social" and x.group == "交往与自护"} == {
+        "exp-01", "exp-02", "exp-03", "exp-08", "q-05",
+    }
 
     # 异常路径 A：非法 sector 报错并指出文件名
     bad_sec_dir = tmp_path / "bad_sector"

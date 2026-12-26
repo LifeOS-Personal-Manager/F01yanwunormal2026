@@ -10,37 +10,31 @@
   "skills": [
     "EN1"
   ],
-  "intro": "给机甲换涂装！学会用英语说出 6 种颜色。",
+  "intro": "拓展联动译林1A U6 & 1B U4：认识 7 种核心颜色词，用 “Look at my...” “It's...” 给机甲换涂装、唱色彩歌谣！",
   "learn": [
     {
       "emoji": "🔴",
-      "title": "red 红色",
-      "text": "Red, red, 苹果是 red。",
-      "speak": "red"
+      "title": "暖色能量：red / yellow / pink",
+      "text": "红苹果是 “red”，黄香蕉是 “yellow”，粉气球是 “pink”！联动译林课本大声展示：“Look at my balloon! It's red. It's nice!”",
+      "speak": "red. yellow. pink. Look at my balloon! It's red. It's nice!"
     },
     {
       "emoji": "🔵",
-      "title": "blue 蓝色",
-      "text": "Blue, blue, 天空是 blue。",
-      "speak": "blue"
+      "title": "自然清凉色：blue / green",
+      "text": "蓝蓝的天空是 “blue”，春天的树叶是 “green”！指着窗外大树说：“Look at the trees. They're green!”",
+      "speak": "blue. green. Look at the trees. They're green!"
     },
     {
-      "emoji": "🟡",
-      "title": "yellow 黄色",
-      "text": "Yellow, yellow, 香蕉是 yellow。",
-      "speak": "yellow"
+      "emoji": "🐼",
+      "title": "经典黑白配：black / white",
+      "text": "黑夜是 “black”，白雪是 “white”。国宝大熊猫穿的是黑白礼服：“Look! It's black and white. Oh, it's cute!”",
+      "speak": "black. white. Look! It's black and white. Oh, it's cute!"
     },
     {
-      "emoji": "🟢",
-      "title": "green 绿色",
-      "text": "Green, green, 树叶是 green。",
-      "speak": "green"
-    },
-    {
-      "emoji": "⚫",
-      "title": "black 和 white",
-      "text": "Black 黑色，white 白色。熊猫是 black and white！",
-      "speak": "black. white."
+      "emoji": "🎵",
+      "title": "Rhyme & 开口迁移 · 拍手唱《Colour Song》",
+      "text": "跟着四拍节奏指身边的颜色唱：“Red and yellow, pink and green! Blue, black, white, colourful and clean! What colour is it? It's blue!”",
+      "speak": "Red and yellow, pink and green! Blue, black, white! It's blue!"
     }
   ],
   "practice": {
@@ -94,11 +88,35 @@
         "answer": 0,
         "explain": "blue 是蓝色。",
         "skill": "EN1"
+      },
+      {
+        "say": "Look at my balloon! It's pink.",
+        "q": "听一听，这只气球是什么颜色的？",
+        "options": [
+          "🩷 粉红色（pink）",
+          "⚫ 黑色（black）",
+          "⚪ 白色（white）"
+        ],
+        "answer": 0,
+        "explain": "pink 是粉红色，联动译林 1A Unit 6 气球句型！",
+        "skill": "EN1"
+      },
+      {
+        "say": "black and white",
+        "q": "听一听，熊猫身上是哪两种颜色？",
+        "options": [
+          "⚫⚪ 黑色和白色",
+          "🔴🟡 红色和黄色",
+          "🔵🟢 蓝色和绿色"
+        ],
+        "answer": 0,
+        "explain": "black 是黑色，white 是白色。",
+        "skill": "EN1"
       }
     ]
   },
   "battle": {
-    "time_limit": 90,
+    "time_limit": 100,
     "questions": [
       {
         "q": "香蕉是什么颜色？",
@@ -145,14 +163,27 @@
         "skill": "EN1"
       },
       {
-        "q": "red 是什么颜色？",
+        "q": "联动译林课本：指着绿色的春树说 “Look at the trees.”，下一句怎么接？",
         "options": [
-          "🔴 红色",
-          "🟡 黄色",
-          "🔵 蓝色"
+          "They're green!",
+          "I'm sorry.",
+          "No, thanks.",
+          "Good night!"
         ],
         "answer": 0,
-        "explain": "red 是红色。",
+        "explain": "绿色的树用 green，复数 trees 搭配 They're green!",
+        "skill": "EN1"
+      },
+      {
+        "q": "大熊猫和斑马身上最经典的两种颜色英语是？",
+        "options": [
+          "black and white",
+          "red and pink",
+          "blue and yellow",
+          "green and pink"
+        ],
+        "answer": 0,
+        "explain": "black（黑色）and white（白色）！",
         "skill": "EN1"
       }
     ]
@@ -163,5 +194,7 @@
     "card": "c-color-en",
     "card_name": "Color 卡",
     "card_text": "red 红、blue 蓝、yellow 黄、green 绿、black 黑、white 白。"
-  }
+  },
+  "en_stage": 1,
+  "en_role": "backbone"
 }

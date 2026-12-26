@@ -57,10 +57,10 @@ SECTORS: dict[str, dict[str, str]] = {
         "desc": "身体素质 · 球性与技术 · 规则与比赛",
     },
     "social": {
-        "name": "社会交际",
+        "name": "社会交际·生活力",
         "mecha": "守护号",
         "color": "#1f8f5a",
-        "desc": "礼貌合作 · 规则意识 · 自我保护实操",
+        "desc": "交往与自护 · 情商管理 · 逆商抗挫 · 儿童财商",
     },
     "family": {
         "name": "愉快假期·家庭探险",
@@ -70,12 +70,12 @@ SECTORS: dict[str, dict[str, str]] = {
     },
 }
 
-# 各模块合法分组定义（通识素质、科技特长、篮球特长必填组名；社会交际与家庭探险无子分组，允许空串或模块同名）
+# 各模块合法分组定义（通识素质、科技特长、篮球特长、社会交际·生活力必填组名；家庭探险无子分组，允许空串或模块同名）
 SECTOR_GROUPS: dict[str, tuple[str, ...]] = {
     "literacy": ("语言表达", "自然数理", "音乐美术", "自然&社会"),
     "tech": ("结构搭建", "编程思维", "机器人"),
     "hoops": ("身体素质", "球性与技术", "规则与比赛"),
-    "social": ("", "社会交际"),
+    "social": ("交往与自护", "情商管理", "逆商抗挫", "儿童财商"),
     "family": ("", "家庭探险"),
 }
 
@@ -232,6 +232,10 @@ class Lesson(BaseModel):
     subject: str
     stage: Stage
     prereq: list[str] = Field(default_factory=list)
+    sync_open: bool = False
+    en_stage: int = Field(default=0, ge=0, le=6)
+    en_role: Literal["", "backbone", "textbook", "topic"] = ""
+    track_chain: str = ""
     title: str
     order: int
     skills: list[str] = Field(min_length=1)

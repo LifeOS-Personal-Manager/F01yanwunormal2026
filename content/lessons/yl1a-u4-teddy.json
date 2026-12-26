@@ -1,0 +1,217 @@
+{
+  "id": "yl1a-04",
+  "sector": "literacy",
+  "group": "语言表达",
+  "subject": "英语启蒙",
+  "stage": "G1A",
+  "prereq": [],
+  "sync_open": true,
+  "title": "译林1A Unit 4 · Is this a teddy?（物品猜测与一般疑问）",
+  "order": 64,
+  "skills": [
+    "EN16"
+  ],
+  "intro": "同步译林一年级上册 Unit 4：神秘盲盒里露出一对毛茸茸耳朵！学会用升调 “Is this a...?” 提问并用 Yes / No 回答！",
+  "learn": [
+    {
+      "emoji": "📦",
+      "title": "Story time（上）· 神秘纸盒猜一猜",
+      "text": "地板上放着一个大纸盒，麦克指着问：“Is this a box?”（这是一个盒子吗？），苏海点头说：“Yes!” 突然盒子里露出一对棕色绒毛耳朵，大家好奇地问：“Is this a teddy?”（这是一只泰迪熊吗？）",
+      "speak": "Is this a box? Yes! Is this a teddy?"
+    },
+    {
+      "emoji": "🐶",
+      "title": "Story time（下）· 惊喜反转：是一只真小狗！",
+      "text": "“Woof!” 小家伙突然跳出来摇尾巴！大家哈哈大笑：“No! This is a puppy!”（不！这是一只小狗！）接着又指着书包确认：“Is this a bag?” — “Yes! This is a bag.”",
+      "speak": "Woof! No! This is a puppy! Is this a bag? Yes! This is a bag."
+    },
+    {
+      "emoji": "🔤",
+      "title": "Words & Fun time · 四大物品词与摸宝袋游戏",
+      "text": "核心词：“a teddy”（一只泰迪熊）、“a puppy”（一只小幼犬）、“a box”（一个盒子）、“a bag”（一个书包/袋子）、“yes”（是）、“no”（不，不是）。Fun time 蒙眼摸宝袋：摸一摸用升调猜 “Is this a teddy?”",
+      "speak": "a teddy. a puppy. a box. a bag. yes. no."
+    },
+    {
+      "emoji": "🎵",
+      "title": "Rhyme time · 拍手读童谣《A puppy》",
+      "text": "跟着轻快鼓点做动作念歌谣：“Puppy, puppy, turn around. Puppy, puppy, touch the ground! Is this a teddy? No, no, no! This is a puppy, woof, woof, go!”",
+      "speak": "Puppy, puppy, turn around. Puppy, puppy, touch the ground! Is this a teddy? No! This is a puppy!"
+    },
+    {
+      "emoji": "🗣️",
+      "title": "Checkout & 语调小秘密 · Is 往前跳，尾音往上扬↗",
+      "text": "发现句型变形记了吗？“This is a teddy.”（这是一只泰迪熊）把 “Is” 跳到最前面，句尾声音往上扬↗，就变成问句 “Is this a teddy?” 啦！",
+      "speak": "This is a teddy. Is this a teddy? Yes! No!"
+    }
+  ],
+  "practice": {
+    "type": "listen",
+    "prompt": "听英语猜物提问或回答，选出正确的物品与含义！",
+    "questions": [
+      {
+        "q": "听一听，麦克在猜这是什么玩具？",
+        "say": "Is this a teddy?",
+        "options": [
+          "🧸 这是一只泰迪熊吗？",
+          "🐶 这是一只小狗吗？",
+          "📦 这是一个盒子吗？",
+          "🎒 这是一个书包吗？"
+        ],
+        "answer": 0,
+        "explain": "a teddy 是泰迪熊，Is this a teddy? 表示“这是一只泰迪熊吗？”。",
+        "skill": "EN16"
+      },
+      {
+        "q": "听一听，盒子里跳出来的其实是什么？",
+        "say": "No! This is a puppy!",
+        "options": [
+          "🐶 不！这是一只小狗！",
+          "🧸 是的！这是一只泰迪熊！",
+          "📦 这是一个大盒子。",
+          "🎈 这是一个蓝气球。"
+        ],
+        "answer": 0,
+        "explain": "a puppy 是可爱的小狗（幼犬）。",
+        "skill": "EN16"
+      },
+      {
+        "q": "听一听，录音里问的是哪件上学必带物品？",
+        "say": "Is this a bag?",
+        "options": [
+          "🎒 这是一个书包/袋子吗？",
+          "📦 这是一个纸盒吗？",
+          "✏️ 这是一支铅笔吗？",
+          "🧥 这是一件外套吗？"
+        ],
+        "answer": 0,
+        "explain": "a bag 是书包或袋子。",
+        "skill": "EN16"
+      },
+      {
+        "q": "听一听，录音里读的是哪个单词？",
+        "say": "a box",
+        "options": [
+          "📦 一个盒子（a box）",
+          "🎒 一个书包（a bag）",
+          "🐶 一只小狗（a puppy）",
+          "📚 一本书（a book）"
+        ],
+        "answer": 0,
+        "explain": "box 是盒子、箱子。",
+        "skill": "EN16"
+      },
+      {
+        "q": "听一听，童谣里让小狗做什么动作？",
+        "say": "Puppy, puppy, turn around.",
+        "options": [
+          "🐶 小狗小狗，转个圈。",
+          "🐶 小狗小狗，吃香蕉。",
+          "🧸 泰迪泰迪，穿外套。",
+          "👦 刘涛刘涛，早上好。"
+        ],
+        "answer": 0,
+        "explain": "turn around 是“转个圈”，touch the ground 是“摸摸地”。",
+        "skill": "EN16"
+      },
+      {
+        "q": "听一听，如果猜对了，应该用哪个词肯定回答？",
+        "say": "Yes! This is a box.",
+        "options": [
+          "✅ 是的！这是一个盒子。",
+          "❌ 不，这不是盒子。",
+          "🙇 对不起。",
+          "👋 再见！"
+        ],
+        "answer": 0,
+        "explain": "猜对时用 Yes!（是的）来肯定回答。",
+        "skill": "EN16"
+      }
+    ]
+  },
+  "battle": {
+    "time_limit": 100,
+    "questions": [
+      {
+        "q": "指着桌上的书包想问同桌“这是一个书包吗？”，英语怎么问？",
+        "options": [
+          "Is this a bag?",
+          "This is a bag.",
+          "I'm a bag.",
+          "A bag, please."
+        ],
+        "answer": 0,
+        "explain": "提问“这是……吗？”要把 Is 放在最前面：Is this a bag?",
+        "skill": "EN16"
+      },
+      {
+        "q": "课本 Story time 里，大家猜 “Is this a teddy?”，盒子里传来 “Woof!”，真相是？",
+        "options": [
+          "No! This is a puppy!",
+          "Yes! This is a teddy!",
+          "This is Miss Li!",
+          "It's a banana!"
+        ],
+        "answer": 0,
+        "explain": "会“Woof!”汪汪叫的是真小狗 a puppy，不是玩具泰迪熊 teddy！",
+        "skill": "EN16"
+      },
+      {
+        "q": "“一个盒子”和“一个书包”分别对应哪组英语？",
+        "options": [
+          "a box 是盒子，a bag 是书包",
+          "a bag 是盒子，a box 是书包",
+          "a teddy 是盒子，a puppy 是书包",
+          "a coat 是盒子，a scarf 是书包"
+        ],
+        "answer": 0,
+        "explain": "box 结尾是 x（盒子/箱子），bag 结尾是 g（书包/手提袋）。",
+        "skill": "EN16"
+      },
+      {
+        "q": "妈妈指着毛绒玩具熊问 “Is this a teddy?”，它真的是泰迪熊，你回答？",
+        "options": [
+          "Yes!",
+          "No!",
+          "I'm sorry.",
+          "Good night!"
+        ],
+        "answer": 0,
+        "explain": "事实相符时响亮回答 Yes!",
+        "skill": "EN16"
+      },
+      {
+        "q": "朗读一般疑问句 “Is this a puppy?” 时，句尾的语调应该怎么读？",
+        "options": [
+          "↗ 语调往上扬（升调）",
+          "↘ 一路压到最低不抬头",
+          "只读最后一个词",
+          "不发声音"
+        ],
+        "answer": 0,
+        "explain": "Yes/No 一般疑问句句尾要用灵动的升调↗，一听就知道在提问！",
+        "skill": "EN16"
+      },
+      {
+        "q": "哪一个单词专门指“毛茸茸的小幼犬（小狗）”？",
+        "options": [
+          "puppy",
+          "peach",
+          "pink",
+          "pencil"
+        ],
+        "answer": 0,
+        "explain": "puppy 是小幼犬；peach 是桃子，pink 是粉红色，pencil 是铅笔。",
+        "skill": "EN16"
+      }
+    ]
+  },
+  "reward": {
+    "part": "part_yl1a_u4_scanner",
+    "part_name": "萌宠盲盒探测雷达",
+    "card": "card_yl1a_u4",
+    "card_name": "好奇提问卡",
+    "card_text": "Is this a...? 带着好奇心多问多猜，每一次反转都是探索的惊喜！"
+  },
+  "en_stage": 5,
+  "en_role": "textbook"
+}
