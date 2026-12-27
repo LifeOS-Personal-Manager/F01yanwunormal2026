@@ -379,7 +379,7 @@ def build_supply_pods(db: Database, day: str | None = None) -> list[dict[str, An
     day_end_ts = day_start_ts + 86400
     camp_today_row = db.one(
         "SELECT COUNT(*) AS n FROM energy_log WHERE at>=? AND at<? AND ("
-        "reason LIKE '数学思维特训营%' OR reason LIKE '英语卡牌大冒险%' OR reason LIKE '文思文学馆%')",
+        "reason LIKE '数学思维特训营%' OR reason LIKE '英语卡牌大冒险%' OR reason LIKE '文思文学馆%' OR reason LIKE '说文解字讲堂%')",
         (day_start_ts, day_end_ts),
     )
     camp_today = int(camp_today_row["n"] or 0) if camp_today_row else 0

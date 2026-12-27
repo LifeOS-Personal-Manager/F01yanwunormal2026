@@ -1,12 +1,12 @@
 // 言午文思文学馆（3 大儿童语文素养互动游戏：1.飞花令与古诗对答  2.给你一幅图·看图说话与参考模板  3.简单猜字谜）
 // 纯原生 ES Module + 100% 原创暖色绘本 SVG 插画 + 本机零上传口语录音回放，严格遵守 CSP（零内联事件属性）
 
-import { api } from "./api.js?v=20261225sla6";
-import { speak, stopSpeak } from "./speech.js?v=20261225sla6";
-import { playSfx } from "./sfx.js?v=20261225sla6";
-import { esc } from "./games.js?v=20261225sla6";
-import { xiaoyunSVG } from "./mecha.js?v=20261225sla6";
-import { playNativeMedia, onAudioInterrupt, stopAllAudio } from "./audio.js?v=20261225sla6";
+import { api } from "./api.js?v=20261227sw1";
+import { speak, stopSpeak } from "./speech.js?v=20261227sw1";
+import { playSfx } from "./sfx.js?v=20261227sw1";
+import { esc } from "./games.js?v=20261227sw1";
+import { xiaoyunSVG } from "./mecha.js?v=20261227sw1";
+import { playNativeMedia, onAudioInterrupt, stopAllAudio } from "./audio.js?v=20261227sw1";
 
 const STORE_KEY = "ys_literature_hall_v1";
 const DEF_SAVE = {
@@ -560,6 +560,19 @@ export function mountLiteratureHall(
             <p class="muted">专为小朋友准备的简单象形与拆字谜语！带朗读、免扣分小提示、田字格拼音大字卡与拆字公式揭秘。</p>
             <div class="row" style="margin-top:12px">
               <button type="button" class="btn small go" data-open="riddle">🏮 开始轻松猜字谜</button>
+            </div>
+          </div>
+
+          <div class="card lit-game-card" style="--c:#b83322">
+            <div class="row spread">
+              <span class="big">📜</span>
+              <span class="chip">7–10岁 · 16期64字</span>
+            </div>
+            <div class="t" style="margin-top:6px">4. 说文解字 · 字源演化与练字板</div>
+            <p class="muted">分期讲解汉字怎么读、怎么组成的（如“孩=子+亥”）、甲骨到楷书五体怎么演化，配米字格手写描红板！</p>
+            <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">
+              <a class="btn small go" href="#/shuowen?back=%23%2Fliterature-hall">📜 打开说文解字讲堂</a>
+              <a class="btn small milk" href="#/shuowen?char=%E5%AD%A9&back=%23%2Fliterature-hall">👶 看“孩”字起源</a>
             </div>
           </div>
         </div>

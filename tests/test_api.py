@@ -65,7 +65,7 @@ def test_home_has_today_tasks(child) -> None:
     assert d["profile"]["nickname"] == "言午"
     assert len(d["today"]["lessons"]) == 2
     assert {s["key"] for s in d["sectors"]} == {"literacy", "tech", "hoops", "social", "family"}
-    assert sum(s["total"] for s in d["sectors"]) == 129
+    assert sum(s["total"] for s in d["sectors"]) == 137
 
 
 def test_sector_unlock_chain(child) -> None:
@@ -190,13 +190,13 @@ def test_parent_overview_profile_growth(parent) -> None:
     assert parent.post("/api/parent/growth", json={"height_cm": 122.5}).status_code == 200
     assert parent.post("/api/parent/growth", json={}).status_code == 400
     d = parent.get("/api/parent/overview").json()
-    assert d["growth"][0]["height_cm"] == 122.5 and len(d["screen"]) == 7 and len(d["lessons"]) == 129
+    assert d["growth"][0]["height_cm"] == 122.5 and len(d["screen"]) == 7 and len(d["lessons"]) == 137
 
 
 def test_share_link(parent, client) -> None:
     token = parent.post("/api/parent/share").json()["token"]
     d = client.get(f"/api/share/{token}").json()
-    assert d["lessons_total"] == 129 and "nickname" in d
+    assert d["lessons_total"] == 137 and "nickname" in d
     assert client.get("/api/share/invalid-token").status_code == 404
 
 
@@ -206,7 +206,7 @@ def test_frontend_and_headers(client) -> None:
     assert "default-src 'self'" in r.headers["content-security-policy"]
     assert client.get("/static/js/app.js").status_code == 200
     assert client.get("/static/nope.js").status_code == 404
-    assert client.get("/api/health").json()["lessons"] == 129
+    assert client.get("/api/health").json()["lessons"] == 137
 
 
 # ---------- 内容校验（异常路径） ----------
@@ -236,7 +236,7 @@ def test_scenario_dangling_node_rejected(tmp_path: Path) -> None:
 
 def test_all_real_content_loads() -> None:
     lessons = load_lessons(ROOT / "content")
-    assert len(lessons) == 129
+    assert len(lessons) == 137
     assert {x.practice.type for x in lessons.values()} == {"choice", "listen", "match", "sort", "speed", "scenario"}
     skills_data = json.loads((ROOT / "content" / "skills.json").read_text(encoding="utf-8"))
     all_skills = {s["id"] for g in skills_data for s in g["skills"]}
@@ -536,7 +536,7 @@ def test_content_workshop_draft_validate_publish_and_reject(tmp_path: Path) -> N
     assert saved["status"] == "draft" and saved["lesson_id"] == "gen-10"
     assert pclient.get(f"/api/parent/drafts/{saved['id']}").status_code == 200
     pub = pclient.post(f"/api/parent/drafts/{saved['id']}/publish").json()
-    assert pub["ok"] and pub["total_lessons"] == 130
+    assert pub["ok"] and pub["total_lessons"] == 138
     assert (cdir / "lessons" / "gen-10.json").exists()
     assert pclient.get("/api/lessons/gen-10").status_code == 200
     # 已上架草稿不可重复上架或退回
@@ -586,7 +586,7 @@ def test_four_bases_and_parallel_subject_unlock(child) -> None:
     assert by_id["pro-31"]["unlocked"]
     assert by_id["gen-01"]["unlocked"] and not by_id["gen-02"]["unlocked"]
     assert by_id["q-02"]["unlocked"] and not by_id["q-06"]["unlocked"]
-    assert len(lit["lessons"]) == 86
+    assert len(lit["lessons"]) == 94
     # 社会交际·生活力包含交往与自护(5) + 情商管理(4) + 逆商抗挫(4) + 儿童财商(8) = 21
     soc = child.get("/api/sectors/social").json()
     assert soc["subjects"] == ["安全", "自我成长", "情商管理", "逆商抗挫", "儿童财商"] and len(soc["lessons"]) == 21
@@ -688,7 +688,7 @@ def test_bootstrap_gzip_immutable_cache_and_prewarm(client, child) -> None:
     assert b.headers.get("content-encoding") == "gzip"
     payload = b.json()
     assert "home" in payload and set(payload["sectors_map"].keys()) == {"literacy", "tech", "hoops", "social", "family"}
-    assert sum(len(v["lessons"]) for v in payload["sectors_map"].values()) == 129
+    assert sum(len(v["lessons"]) for v in payload["sectors_map"].values()) == 137
     assert all("stars" in s and "max_stars" in s for s in payload["home"]["sectors"])
 
     # 带 ?v= 的静态模块启用 immutable 强缓存，首页与无版本号请求保持 no-store

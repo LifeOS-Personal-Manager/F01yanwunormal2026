@@ -5,16 +5,17 @@
 // 4. 全面去课堂化：课堂→探索舱、第X课→第X站、已毕业→已点亮星标、小云升级为宇航领航员；
 // 5. 家长指挥舱：本机出生年月与学段推算/手动覆盖、五维星区能力雷达、手动点亮星标与重新探索。
 
-import { api, ApiError } from "./api.js?v=20261225sla6";
-import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261225sla6";
-import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261225sla6";
-import { stopAllAudio } from "./audio.js?v=20261225sla6";
-import { runPractice, runBattle, esc } from "./games.js?v=20261225sla6";
-import { playSfx, playPianoNote, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261225sla6";
-import { mountEnglishQuest } from "./english_quest.js?v=20261225sla6";
-import { mountMathGym } from "./math_gym.js?v=20261225sla6";
-import { mountLiteratureHall } from "./literature_hall.js?v=20261225sla6";
-import { mountSoundCheckPanel } from "./sound_check.js?v=20261225sla6";
+import { api, ApiError } from "./api.js?v=20261227sw1";
+import { brandCloudSVG, xiaoyunSVG, xiaoyunStorySceneSVG, mechaSVG } from "./mecha.js?v=20261227sw1";
+import { speak, stopSpeak, setSpeechErrorHandler, prefetchSpeech } from "./speech.js?v=20261227sw1";
+import { stopAllAudio } from "./audio.js?v=20261227sw1";
+import { runPractice, runBattle, esc } from "./games.js?v=20261227sw1";
+import { playSfx, playPianoNote, sfxEnabled, toggleSfx, setSfxErrorHandler } from "./sfx.js?v=20261227sw1";
+import { mountEnglishQuest } from "./english_quest.js?v=20261227sw1";
+import { mountMathGym } from "./math_gym.js?v=20261227sw1";
+import { mountLiteratureHall } from "./literature_hall.js?v=20261227sw1";
+import { mountShuowenStudio } from "./shuowen.js?v=20261227sw1";
+import { mountSoundCheckPanel } from "./sound_check.js?v=20261227sw1";
 import {
   renderLessonVisual,
   bindVisualInteractions,
@@ -27,7 +28,7 @@ import {
   renderSocialRoadmapPanel,
   renderYilinEnglishMapPanel,
   renderEnglishSlaSpineBoard,
-} from "./visuals.js?v=20261225sla6";
+} from "./visuals.js?v=20261227sw1";
 
 const THEME_KEY = "ys_space_theme";
 
@@ -80,7 +81,7 @@ const S = {
   sectorScrollMap: {},
   lessonOrigin: null,
   lastHomeDay: "",
-  cache: { home: null, sectors: {}, lessons: {}, eq: null, lit: null, hangar: null, offline: null },
+  cache: { home: null, sectors: {}, lessons: {}, eq: null, lit: null, shuowen: null, hangar: null, offline: null },
 };
 
 const SECTOR_EMOJI = {
@@ -162,6 +163,7 @@ function resetSessionState() {
   invalidateProgressCache();
   S.cache.eq = null;
   S.cache.lit = null;
+  S.cache.shuowen = null;
   S.role = null;
   S.profile = null;
   S.status = null;
@@ -778,18 +780,23 @@ async function campView() {
 
       <section class="panel camp-card" style="background:#fff7f4;border-top:5px solid #c95f49">
         <div class="row spread">
-          <span class="story-badge">古诗对决 · 看图说话 · 字谜</span>
-          <span class="chip">⚡ 吟诗表达闯关</span>
+          <span class="story-badge">说文解字 · 古诗对决 · 看图字谜</span>
+          <span class="chip">⚡ 识字练笔闯关</span>
         </div>
-        <h2 style="margin:8px 0 4px">📖 文思文学馆</h2>
-        <p class="muted" style="margin-bottom:12px">8 大令字飞花令与古诗上下句对答、6 幅绘本看图说话（附填空参考模板与范文朗读）、26 道趣味简单猜字谜。</p>
+        <h2 style="margin:8px 0 4px">📖 文思文学馆 & 说文解字</h2>
+        <p class="muted" style="margin-bottom:12px">新增 7–10 岁四阶 16 期《说文解字》字源演化与米字格描红练字板（含“孩”字拆解）、8 大令字飞花令、6 幅看图说话与 26 道猜字谜。</p>
         <div class="chips-wrap" style="margin-bottom:14px">
+          <a class="chip-btn on" href="#/shuowen?back=%23%2Fcamp">📜 说文解字·16期练字板</a>
+          <a class="chip-btn" href="#/shuowen?char=%E5%AD%A9&back=%23%2Fcamp">👶 “孩”字起源拆解</a>
           <a class="chip-btn" href="#/literature-hall/feihua">🌸 飞花令对决</a>
           <a class="chip-btn" href="#/literature-hall/couplet">🎭 古诗对答</a>
           <a class="chip-btn" href="#/literature-hall/picture">🖼️ 给你一幅图</a>
           <a class="chip-btn" href="#/literature-hall/riddle">🏮 猜字谜</a>
         </div>
-        <a class="btn go camp-cta" href="#/literature-hall">进入文思文学馆　→</a>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <a class="btn go camp-cta" href="#/shuowen?back=%23%2Fcamp">进入说文解字练字馆　→</a>
+          <a class="btn milk camp-cta" href="#/literature-hall">进入文思文学馆　→</a>
+        </div>
       </section>
     </div>
   `, "#/camp");
@@ -808,7 +815,7 @@ async function exploreView() {
 
   const enCurStage = d.english_sla?.current_stage || 1;
   const literacyGroups = [
-    ["语言表达", "📖 语言表达（语文 6 站 · 英语六阶 47 站）"],
+    ["语言表达", "📖 语言表达（语文 14 站［含说文解字］ · 英语六阶 47 站）"],
     ["自然数理", "🔢 自然数理（数学·思维 13 站 · 🌐双语联动）"],
     ["音乐美术", "🎨 音乐美术（音乐·美术 6 站 · 🌐双语联动）"],
     ["自然&社会", "🌳 自然&社会（科学·文化·自护 14 站 · 🌐双语联动）"],
@@ -855,9 +862,11 @@ async function exploreView() {
         }).join("")}
       </div>
 
-      <h3 style="margin-top:18px">求知如渴·通识素质星区 · 英语六阶主逻辑统领 & 四大通识双语协同（当前英语第 ${enCurStage} 阶）</h3>
+      <h3 style="margin-top:18px">求知如渴·通识素质星区 · 语文《说文解字》字源练字 & 英语六阶主航道（当前英语第 ${enCurStage} 阶）</h3>
       <div class="chips-wrap">
-        <a class="chip-btn on" href="#/sector/literacy?group=${encodeURIComponent("语言表达")}&sub=${encodeURIComponent("英语启蒙")}">🧭 英语通识·六阶科学习得主航道（磨耳→字母→拼读→音标→语块→双语阅读 47 站）</a>
+        <a class="chip-btn on" href="#/sector/literacy?group=${encodeURIComponent("语言表达")}&sub=${encodeURIComponent("语文")}">📜 语文·说文解字（7–10岁字源演化与米字格练字 · 第1–16期）</a>
+        <a class="chip-btn" href="#/shuowen?char=${encodeURIComponent("孩")}">👶 第5期直达：“孩”字怎么组成的 & 描红练字</a>
+        <a class="chip-btn" href="#/sector/literacy?group=${encodeURIComponent("语言表达")}&sub=${encodeURIComponent("英语启蒙")}">🧭 英语通识·六阶科学习得主航道（47 站）</a>
         ${literacyGroups.map(([grp, label]) =>
           `<a class="chip-btn" href="#/sector/literacy?group=${encodeURIComponent(grp)}">${esc(label)}</a>`
         ).join("")}
@@ -901,7 +910,7 @@ async function exploreView() {
 }
 
 // ---------- 模块目录（支持四分组切换、“即将开放”空状态、学段标签与毕业勋章） ----------
-async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
+async function sectorView(key, initSub = "", initGroup = "", initGuide = "", extraQuery = {}) {
   let d = S.cache.sectors[key];
   if (!d) {
     d = await api(`/api/sectors/${key}`);
@@ -910,6 +919,9 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
       key = d.sector.key;
       S.cache.sectors[key] = d;
     }
+  }
+  if (key === "literacy" && !S.cache.shuowen) {
+    try { S.cache.shuowen = await api("/api/shuowen"); } catch { /* 锁屏或离线时降级 */ }
   }
   const s = d.sector;
   const isParent = S.role === "parent";
@@ -990,6 +1002,7 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
   let yilinGuideTab = initGuide === "1b" || initGuide === "rhythm" ? initGuide : (stageCode === "G1B" ? "1b" : "1a");
   let yilinGuideOpen = Boolean(initGuide === "1a" || initGuide === "1b" || initGuide === "rhythm");
   let enViewMode = (initGuide === "1a" || initGuide === "1b") ? "textbook" : "sla";
+  let cnViewMode = initGuide === "lessons" ? "lessons" : "shuowen";
 
   const currentSectorHash = () => {
     const params = new URLSearchParams();
@@ -1035,17 +1048,25 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
       }
 
       const isEnFocus = key === "literacy" && secTab === "语言表达" && activeSubFilter === "英语启蒙";
+      const isCnFocus = key === "literacy" && secTab === "语言表达" && activeSubFilter === "语文";
       const subFilterHtml = (useGroups && activeTab !== "ALL" && subOptions.length > 1)
         ? `<div class="row spread" style="margin:8px 0 6px;gap:8px;flex-wrap:wrap">
             <div class="chips-wrap">
               <button type="button" class="chip-btn ${activeSubFilter === "ALL" ? "on" : ""}" data-sub-inner="ALL">本组全部（${rawList.length}）</button>
-              ${subOptions.map((sb) => `<button type="button" class="chip-btn ${activeSubFilter === sb ? "on" : ""}" data-sub-inner="${esc(sb)}">${sb === "英语启蒙" ? "🧭 英语通识·六阶主航道" : esc(sb)}（${rawList.filter((x) => x.subject === sb).length}）</button>`).join("")}
+              ${subOptions.map((sb) => `<button type="button" class="chip-btn ${activeSubFilter === sb ? "on" : ""}" data-sub-inner="${esc(sb)}">${sb === "英语启蒙" ? "🧭 英语通识·六阶主航道" : sb === "语文" ? "📜 语文·说文解字与识字" : esc(sb)}（${rawList.filter((x) => x.subject === sb).length}）</button>`).join("")}
             </div>
             ${isEnFocus ? `<div class="chips-wrap">
               <button type="button" class="chip-btn ${enViewMode === "sla" ? "on" : ""}" data-en-view="sla">🧭 按六阶科学习得主逻辑（推荐）</button>
               <button type="button" class="chip-btn ${enViewMode === "textbook" ? "on" : ""}" data-en-view="textbook">📘 按译林 1A·1B 课本目录</button>
               <button type="button" class="chip-btn ${enViewMode === "flat" ? "on" : ""}" data-en-view="flat">📋 平铺目录</button>
-            </div>` : (key === "literacy" && secTab === "语言表达" ? `<button type="button" class="btn small go" data-jump-en-sla style="min-height:34px;padding:4px 12px">🧭 进入英语六阶习得主航道 ›</button>` : "")}
+            </div>` : isCnFocus ? `<div class="chips-wrap">
+              <button type="button" class="chip-btn ${cnViewMode === "shuowen" ? "on" : ""}" data-cn-view="shuowen">📜 说文解字·16期练字讲堂 + 探索站（推荐）</button>
+              <button type="button" class="chip-btn ${cnViewMode === "lessons" ? "on" : ""}" data-cn-view="lessons">🛸 仅看语文探索站目录（${list.length} 站）</button>
+              <a class="chip-btn" href="#/shuowen?char=${encodeURIComponent("孩")}">⛶ 全屏打开练字板</a>
+            </div>` : (key === "literacy" && secTab === "语言表达" ? `<div class="chips-wrap">
+              <button type="button" class="btn small orange" data-jump-cn-shuowen style="min-height:34px;padding:4px 12px">📜 进入语文·说文解字练字讲堂 ›</button>
+              <button type="button" class="btn small go" data-jump-en-sla style="min-height:34px;padding:4px 12px">🧭 进入英语六阶习得主航道 ›</button>
+            </div>` : "")}
           </div>`
         : "";
 
@@ -1108,7 +1129,26 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
           </div>` : ""}`;
 
       if (isEnFocus && enViewMode === "sla" && d.english_sla) {
+        if (isCnFocus && cnViewMode === "shuowen" && S.cache.shuowen) {
         return `<section class="panel">
+          <div class="row spread">
+            <h3 style="margin:0">${esc(secTab)} · 语文与说文解字（已闯 ${list.filter((l) => l.stars > 0 || l.graduated).length} / ${list.length} 站）</h3>
+            <span class="chip">★ ${list.reduce((a, x) => a + x.stars, 0)} / ${list.length * 3}</span>
+          </div>
+          ${subFilterHtml}
+        </section>
+        <div data-embedded-shuowen style="margin-bottom:14px"></div>
+        <section class="panel">
+          <div class="row spread" style="margin-bottom:8px">
+            <h3 style="margin:0">🛸 语文 · 说文解字四阶闯关站 & 拼音古诗词句探索站（共 ${list.length} 站）</h3>
+            <span class="muted" style="font-size:13px">边讲字源练字，边闯关集齐说文解字机甲零件 🔩</span>
+          </div>
+          ${spotlightHtml}
+          ${cardsHtml}
+        </section>`;
+      }
+
+      return `<section class="panel">
           <div class="row spread">
             <h3 style="margin:0">${esc(secTab)} · 英语通识（已闯 ${list.filter((l) => l.stars > 0 || l.graduated).length} / ${list.length} 站）</h3>
             <span class="chip">★ ${list.reduce((a, x) => a + x.stars, 0)} / ${list.length * 3}</span>
@@ -1120,7 +1160,26 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
       }
 
       if (isEnFocus && enViewMode === "textbook") {
+        if (isCnFocus && cnViewMode === "shuowen" && S.cache.shuowen) {
         return `<section class="panel">
+          <div class="row spread">
+            <h3 style="margin:0">${esc(secTab)} · 语文与说文解字（已闯 ${list.filter((l) => l.stars > 0 || l.graduated).length} / ${list.length} 站）</h3>
+            <span class="chip">★ ${list.reduce((a, x) => a + x.stars, 0)} / ${list.length * 3}</span>
+          </div>
+          ${subFilterHtml}
+        </section>
+        <div data-embedded-shuowen style="margin-bottom:14px"></div>
+        <section class="panel">
+          <div class="row spread" style="margin-bottom:8px">
+            <h3 style="margin:0">🛸 语文 · 说文解字四阶闯关站 & 拼音古诗词句探索站（共 ${list.length} 站）</h3>
+            <span class="muted" style="font-size:13px">边讲字源练字，边闯关集齐说文解字机甲零件 🔩</span>
+          </div>
+          ${spotlightHtml}
+          ${cardsHtml}
+        </section>`;
+      }
+
+      return `<section class="panel">
           <div class="row spread">
             <h3 style="margin:0">${esc(secTab)} · 辅助视图：译林 1A·1B 课本单元同步速查</h3>
             <span class="chip">共 16 单元直达</span>
@@ -1128,6 +1187,25 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
           ${subFilterHtml}
         </section>
         ${renderYilinEnglishMapPanel(yilinGuideTab, true, originQuery)}`;
+      }
+
+      if (isCnFocus && cnViewMode === "shuowen" && S.cache.shuowen) {
+        return `<section class="panel">
+          <div class="row spread">
+            <h3 style="margin:0">${esc(secTab)} · 语文与说文解字（已闯 ${list.filter((l) => l.stars > 0 || l.graduated).length} / ${list.length} 站）</h3>
+            <span class="chip">★ ${list.reduce((a, x) => a + x.stars, 0)} / ${list.length * 3}</span>
+          </div>
+          ${subFilterHtml}
+        </section>
+        <div data-embedded-shuowen style="margin-bottom:14px"></div>
+        <section class="panel">
+          <div class="row spread" style="margin-bottom:8px">
+            <h3 style="margin:0">🛸 语文 · 说文解字四阶闯关站 & 拼音古诗词句探索站（共 ${list.length} 站）</h3>
+            <span class="muted" style="font-size:13px">边讲字源练字，边闯关集齐说文解字机甲零件 🔩</span>
+          </div>
+          ${spotlightHtml}
+          ${cardsHtml}
+        </section>`;
       }
 
       return `<section class="panel">
@@ -1229,6 +1307,7 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
       b.onclick = () => {
         activeSubFilter = b.dataset.subInner;
         if (activeSubFilter === "英语启蒙") enViewMode = "sla";
+        if (activeSubFilter === "语文") cnViewMode = "shuowen";
         showFullCatalog = false;
         const newHash = currentSectorHash();
         if (location.hash !== newHash) history.replaceState(null, "", newHash);
@@ -1242,6 +1321,25 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
         paint(window.scrollY);
       };
     });
+
+    $app.querySelectorAll("[data-cn-view]").forEach((b) => {
+      b.onclick = () => {
+        cnViewMode = b.dataset.cnView;
+        paint(window.scrollY);
+      };
+    });
+
+    const jumpCnBtn = $app.querySelector("[data-jump-cn-shuowen]");
+    if (jumpCnBtn) {
+      jumpCnBtn.onclick = () => {
+        activeSubFilter = "语文";
+        cnViewMode = "shuowen";
+        showFullCatalog = false;
+        const newHash = currentSectorHash();
+        if (location.hash !== newHash) history.replaceState(null, "", newHash);
+        paint(0);
+      };
+    }
 
     const jumpEnBtn = $app.querySelector("[data-jump-en-sla]");
     if (jumpEnBtn) {
@@ -1267,6 +1365,24 @@ async function sectorView(key, initSub = "", initGroup = "", initGuide = "") {
         S.lessonOrigin = { hash: h, scrollY: window.scrollY, lessonId: a.dataset.lessonLink };
       });
     });
+
+    const swEmbedRoot = $app.querySelector("[data-embedded-shuowen]");
+    if (swEmbedRoot && S.cache.shuowen) {
+      S.cleanup = mountShuowenStudio(swEmbedRoot, S.cache.shuowen, {
+        embedded: true,
+        preview: isParent,
+        initialIssue: extraQuery.issue || "",
+        initialChar: extraQuery.char || "",
+        initialStage: extraQuery.stage || "ALL",
+        onReward: (r) => {
+          if (!isParent && r.status) {
+            S.status = r.status;
+            invalidateProgressCache();
+          }
+        },
+        onToast: (msg) => toast(msg, 2800),
+      });
+    }
   };
 
   const targetHash = currentSectorHash();
@@ -2105,6 +2221,10 @@ async function mathGymView(mode = "hub") {
 }
 
 async function literatureHallView(mode = "hub") {
+  if (mode === "shuowen") {
+    await shuowenView({ back: "#/literature-hall" });
+    return;
+  }
   let data = S.cache.lit;
   if (!data) {
     data = await api("/api/literature-hall");
@@ -2122,6 +2242,38 @@ async function literatureHallView(mode = "hub") {
       }
     },
     onToast: (msg) => toast(msg, 2600),
+  });
+}
+
+async function shuowenView(query = {}) {
+  let data = S.cache.shuowen;
+  if (!data) {
+    data = await api("/api/shuowen");
+    S.cache.shuowen = data;
+  }
+  const isParent = S.role === "parent";
+  const backHref = query.back || `#/sector/literacy?group=${encodeURIComponent("语言表达")}&sub=${encodeURIComponent("语文")}`;
+  const backLabel = query.back === "#/camp"
+    ? "回训练营"
+    : query.back === "#/literature-hall"
+      ? "回文思文学馆"
+      : "回语文板块";
+  render(`<div data-sw-root></div>`, null, { shell: "classroom" });
+  S.cleanup = mountShuowenStudio($app.querySelector("[data-sw-root]"), data, {
+    embedded: false,
+    preview: isParent,
+    initialIssue: query.issue || "",
+    initialChar: query.char || "",
+    initialStage: query.stage || "ALL",
+    backHref,
+    backLabel,
+    onReward: (r) => {
+      if (!isParent && r.status) {
+        S.status = r.status;
+        invalidateProgressCache();
+      }
+    },
+    onToast: (msg) => toast(msg, 2800),
   });
 }
 
@@ -2289,6 +2441,8 @@ async function parentView(initTab = "") {
             <h3>快速预览示范课与训练营（只读零污染）</h3>
             <p class="muted" style="margin-bottom:10px">在家长模式下体验课程或训练营不会写入孩子成绩，也不会改动本机最佳纪录。</p>
             <div class="chips-wrap">
+              <a class="chip-btn" href="#/shuowen?char=%E5%AD%A9&back=%23%2Fparent">📜 语文：说文解字练字板</a>
+              <a class="chip-btn" href="#/lesson/cn-sw-03?from=%23%2Fparent">👶 语文：“孩”字起源探索站</a>
               <a class="chip-btn" href="#/lesson/hoops-01?from=%23%2Fparent">🏀 篮球：双变向连招微课</a>
               <a class="chip-btn" href="#/lesson/soc-fq-04?from=%23%2Fparent">🐷 财商：三个存钱罐微课</a>
               <a class="chip-btn" href="#/lesson/pro-01?from=%23%2Fparent">⭐ 数学：凑十法微课</a>
@@ -2987,12 +3141,13 @@ async function route() {
         await route();
         return;
       }
-      await sectorView(secKey, q.sub || "", q.group || "", q.guide || "");
+      await sectorView(secKey, q.sub || "", q.group || "", q.guide || "", q);
     }
     else if ((m = pathPart.match(/^#\/lesson\/([\w-]+)$/))) await lessonView(m[1], q.from || "");
     else if ((m = pathPart.match(/^#\/english-quest(?:\/(\w+))?$/))) await englishQuestView(m[1] || "hub", q);
     else if ((m = pathPart.match(/^#\/math-gym(?:\/(\w+))?$/))) await mathGymView(m[1] || "hub");
     else if ((m = pathPart.match(/^#\/literature-hall(?:\/(\w+))?$/))) await literatureHallView(m[1] || "hub");
+    else if (pathPart === "#/shuowen") await shuowenView(q);
     else if (pathPart === "#/review") await reviewView();
     else if (pathPart === "#/coach") await coachView();
     else if (pathPart === "#/hangar") await hangarView();

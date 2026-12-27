@@ -52,13 +52,13 @@ def test_six_stage_english_sla_architecture_and_clil_coverage() -> None:
     assert sum(1 for x in en_lessons if x.en_role == "textbook") == 16
     assert sum(1 for x in en_lessons if x.en_role == "backbone") == 31
 
-    # 核对前端 CLIL_LITERACY_MAP 覆盖全部 39 节非英语通识课
+    # 核对前端 CLIL_LITERACY_MAP 覆盖全部 47 节非英语通识课（含 8 站说文解字）
     non_en_literacy_ids = {
         x.id for x in lessons.values() if x.sector == "literacy" and x.subject != "英语启蒙"
     }
-    assert len(non_en_literacy_ids) == 39
+    assert len(non_en_literacy_ids) == 47
     vis_src = (ROOT / "web" / "js" / "visuals.js").read_text(encoding="utf-8")
-    clil_keys = set(re.findall(r'"((?:pro|gen|exp|q)-\d+)":\s*\{\s*words:', vis_src))
+    clil_keys = set(re.findall(r'"((?:pro|gen|exp|q|cn-sw)-\d+)":\s*\{\s*words:', vis_src))
     assert non_en_literacy_ids.issubset(clil_keys)
     assert "alphabetFourLineWidget" in vis_src
     assert "phonicsBlenderWidget" in vis_src

@@ -32,7 +32,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from server import learning, tts  # noqa: E402
-from server.content import load_json, load_lessons  # noqa: E402
+from server.content import load_json, load_lessons, load_shuowen  # noqa: E402
 
 BATCH1_DEMO_IDS = {"pro-01", "pro-29", "pro-30", "pro-05", "gen-01"}
 
@@ -288,10 +288,49 @@ def collect_fixed_catalog(content_dir: Path) -> list[dict[str, str]]:
         "warm", "cool", "colourful", "Look at my picture! It's colourful and nice!",
         "butterfly", "cut", "draw", "Look! A cute butterfly — left and right are the same!",
         "song", "drum", "Great!", "Listen to the Chinese music. It's beautiful!",
+        "Look! A cute bird is singing in the bamboo!",
+        "child", "home", "A happy child in a warm and safe home!",
+        "Look at the green trees! Listen to the birds!",
+        "clear", "sunny", "think", "It's a sunny day! Let's think and be honest!",
+        "Spring is warm! Let's walk far along the road!",
+        "learn", "fly", "Learn and practice every day like a little bird!",
+        "pen", "I love China! Read good books and be brave!",
         "Let's explore and learn together! Well done!",
     )
     for cl in sla_and_clil_lines:
         push(cl, "en-US", "sla_and_clil", f"clil:{cl[:24]}")
+
+    # 7. 语文《说文解字》四阶 16 期 64 字读音组词、字源故事、五体演变与笔顺要诀全量语音
+    sw_catalog = load_shuowen(content_dir)
+    for iss in sw_catalog.issues:
+        for c in iss.chars:
+            push(c.char, "zh-CN", "shuowen_chars", f"sw-char:{c.char}")
+            for w in c.words:
+                push(w, "zh-CN", "shuowen_words", f"sw-word:{w}")
+            push(
+                f"{c.char}，拼音 {c.pinyin}，{c.structure}，共{c.stroke_count}画。组词：{'、'.join(c.words)}。{c.sentence}",
+                "zh-CN",
+                "shuowen_read",
+                f"sw-read:{c.char}",
+            )
+            push(
+                f"{c.char}字是怎么来的呢？{c.origin_story}",
+                "zh-CN",
+                "shuowen_origin",
+                f"sw-origin:{c.char}",
+            )
+            push(
+                f"{c.char}字共{c.stroke_count}画，笔顺依次是：{'、'.join(c.strokes)}。练字秘诀：{c.write_tips[0]}。",
+                "zh-CN",
+                "shuowen_strokes",
+                f"sw-strokes:{c.char}",
+            )
+            push(
+                f"{c.char}字的演化过程：商代甲骨文，{c.evolution.oracle}；周代金文，{c.evolution.bronze}；秦代小篆，{c.evolution.seal}；汉代隶书，{c.evolution.clerical}；一直变到今天我们写的规范楷书。",
+                "zh-CN",
+                "shuowen_evo",
+                f"sw-evo:{c.char}",
+            )
 
     for ch in ("日", "月", "水", "火", "山", "石", "田", "禾", "木", "林", "人", "口", "手", "足", "目", "耳"):
         push(ch, "zh-CN", "interactive_aids", f"hanzi:{ch}")

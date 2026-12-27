@@ -2235,3 +2235,428 @@ html[data-space-theme="cabin"] .overlay {
   .dual-gauges { grid-template-columns: 1fr; }
   .odyssey-track { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ================= 语文 · 说文解字（7–10岁字源演化与米字格描红讲堂） ================= */
+.sw-embed-hero {
+  background: linear-gradient(135deg, #fff9f2 0%, #fef3e6 100%);
+  border: 1.5px solid #ebcba7;
+  border-top: 5px solid #c94a38;
+}
+.sw-stage-banner {
+  padding: 11px 15px;
+  border-radius: 16px;
+  background: #fdf9f1;
+  border: 1.5px solid #e6d3b3;
+  border-left: 5px solid var(--swc, #c94a38);
+}
+.sw-issue-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
+}
+.sw-issue-pill {
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 15px;
+  border: 1.5px solid #d9e2ec;
+  background: #ffffff;
+  color: #143656;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform .12s, border-color .14s, background .14s;
+}
+.sw-issue-pill:hover {
+  border-color: #c94a38;
+  background: #fff9f6;
+  transform: translateY(-1px);
+}
+.sw-issue-pill.on {
+  background: linear-gradient(145deg, #fff3ed 0%, #ffe6d8 100%);
+  border: 2px solid #c94a38;
+  box-shadow: 0 4px 12px rgba(201, 74, 56, 0.14);
+}
+.sw-issue-pill.done {
+  border-color: #2c9f6b;
+}
+.sw-issue-no {
+  font-size: 12px;
+  font-weight: 900;
+  color: #a33322;
+  background: #fdebe7;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.sw-issue-meta {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #52667a;
+}
+.sw-issue-chars {
+  font-family: 'KaiTi', 'STKaiti', '楷体', serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #13293d;
+  letter-spacing: 0.5px;
+}
+.sw-issue-sub {
+  font-size: 12px;
+  color: #5c7084;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sw-char-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.sw-char-tab {
+  padding: 10px 8px;
+  border-radius: 18px;
+  border: 1.5px solid #d5e1ee;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform .12s, border-color .14s;
+}
+.sw-char-tab:hover { border-color: #c94a38; transform: translateY(-1px); }
+.sw-char-tab.on {
+  background: linear-gradient(160deg, #fffaf4 0%, #ffeadb 100%);
+  border: 2.5px solid #c94a38;
+  box-shadow: 0 6px 14px rgba(201, 74, 56, 0.14);
+}
+.sw-tab-py { font-size: 13px; font-weight: 800; color: #8c3b2b; }
+.sw-tab-hanzi {
+  font-family: 'KaiTi', 'STKaiti', '楷体', serif;
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #152536;
+}
+.sw-tab-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #4f667d;
+  background: #f2f6fb;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.sw-workbench {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.sw-card-block {
+  background: #fffdfa;
+  border: 1.5px solid #e6d8c3;
+  border-radius: 20px;
+  padding: 14px 16px;
+}
+.sw-section-label {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #8c2a1c;
+  background: #fdece8;
+  border: 1px solid #f5c6bc;
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.sw-read-hero {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sw-big-mzg-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.sw-big-pinyin {
+  font-size: 20px;
+  font-weight: 900;
+  color: #b83322;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+.sw-big-mzg {
+  width: 122px;
+  height: 122px;
+  display: block;
+}
+.sw-seal-stamp {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff;
+  background: #c93b2b;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.sw-sentence-bar {
+  background: #f5f9ff;
+  border: 1px solid #d4e4f7;
+  border-radius: 12px;
+  padding: 7px 11px;
+  font-size: 14px;
+  color: #16395c;
+}
+.sw-formula-banner {
+  background: linear-gradient(90deg, #fff4e3 0%, #fffaf0 100%);
+  border: 1.5px solid #ecc68e;
+  border-radius: 13px;
+  padding: 8px 12px;
+  font-size: 15px;
+  color: #6b2e07;
+  margin-bottom: 10px;
+}
+.sw-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sw-comp-card {
+  background: #ffffff;
+  border: 1.5px solid #e3d6c2;
+  border-radius: 14px;
+  padding: 9px 11px;
+}
+.sw-comp-part {
+  font-family: 'KaiTi', 'STKaiti', '楷体', serif;
+  font-size: 21px;
+  color: #9b2c1c;
+}
+.sw-classic-quote {
+  font-family: var(--font-story, 'KaiTi', serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #7c2d12;
+  background: #fbf2e1;
+  border-left: 4px solid #c9643b;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.sw-story-p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #1d354d;
+  margin: 0 0 8px;
+}
+.sw-family-bar {
+  background: #eef8f3;
+  border: 1px solid #bce3cf;
+  border-radius: 11px;
+  padding: 6px 10px;
+  font-size: 13.5px;
+  color: #115335;
+}
+
+/* 五体演化时间轴 */
+.sw-evo-layout {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.sw-ancient-pod {
+  width: 108px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.sw-ancient-pod .sw-glyph-svg {
+  width: 102px;
+  height: 102px;
+}
+.sw-ancient-pod span {
+  font-size: 12px;
+  font-weight: 800;
+  color: #7c2d12;
+}
+.sw-evo-track {
+  flex: 1;
+  min-width: 240px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.sw-evo-node {
+  padding: 7px 4px;
+  border-radius: 14px;
+  border: 1.5px solid #dfd2be;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  transition: border-color .14s, background .14s;
+}
+.sw-evo-node:hover { border-color: #c94a38; background: #fffaf5; }
+.sw-evo-node.on {
+  background: #fff1e6;
+  border: 2px solid #c94a38;
+}
+.sw-evo-node small { font-size: 10.5px; color: #756553; font-weight: 700; }
+.sw-evo-node b { font-size: 11.5px; color: #3d2516; text-align: center; }
+.sw-evo-glyph {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5c2410;
+}
+.sw-evo-mini-svg svg { width: 40px; height: 40px; display: block; }
+.evo-bronze { font-family: 'STZhongsong', 'SimSun', serif; font-size: 31px; font-weight: 900; letter-spacing: -1px; transform: scaleY(1.08); }
+.evo-seal { font-family: 'FangSong', 'STFangsong', serif; font-size: 32px; font-weight: 400; transform: scale(0.88, 1.16); }
+.evo-clerical { font-family: 'LiSu', 'STLiti', '隶书', 'KaiTi', serif; font-size: 33px; font-weight: 700; transform: scale(1.12, 0.88); }
+.evo-regular { font-family: 'KaiTi', 'STKaiti', '楷体', serif; font-size: 35px; font-weight: 800; color: #142a40; }
+.sw-evo-detail {
+  margin-top: 9px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fbf4e6;
+  border: 1px solid #e4cfa9;
+  font-size: 14px;
+  color: #4a2511;
+}
+
+/* 笔顺条与米字格手写描红板 */
+.sw-strokes-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sw-stroke-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #d5e0ec;
+  background: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #173a5e;
+  cursor: pointer;
+}
+.sw-stroke-pill em {
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fdeae5;
+  color: #a82e1e;
+  font-size: 11.5px;
+  font-weight: 900;
+}
+.sw-stroke-pill.on {
+  background: #c94a38;
+  border-color: #c94a38;
+  color: #ffffff;
+}
+.sw-stroke-pill.on em { background: #fff; color: #c94a38; }
+
+.sw-tips-box {
+  background: #f5f9ff;
+  border: 1.5px solid #cde0f5;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  color: #13385c;
+}
+.sw-tips-list {
+  margin: 6px 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  line-height: 1.5;
+}
+.sw-pad-box {
+  background: #fdf6ea;
+  border: 1.5px solid #e4cba3;
+  border-radius: 18px;
+  padding: 12px;
+}
+.sw-canvas-stage {
+  display: flex;
+  justify-content: center;
+}
+.sw-canvas {
+  width: 256px;
+  height: 256px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(124, 45, 18, 0.12);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+/* 探索课精讲页内嵌古今对照微件 */
+.sw-lesson-cards {
+  display: grid;
+  gap: 10px;
+}
+.sw-mini-compare {
+  background: #fffdf9;
+  border: 1.5px solid #ebd7ba;
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+.sw-mzg-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sw-py-top {
+  font-size: 13px;
+  font-weight: 900;
+  color: #b83322;
+}
+.sw-mzg-mini {
+  width: 70px;
+  height: 70px;
+  display: block;
+}
+.sw-mini-formula {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #6b2e07;
+  background: #fdf3e1;
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+
+@media (max-width: 920px) {
+  .sw-workbench { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .sw-char-tabs { grid-template-columns: repeat(2, 1fr); }
+  .sw-evo-track { grid-template-columns: repeat(3, 1fr); }
+}

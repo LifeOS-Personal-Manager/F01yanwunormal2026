@@ -29,6 +29,7 @@ from .content import (
     load_lessons,
     load_literature_hall,
     load_offline_tasks,
+    load_shuowen,
     resolve_legacy_sector,
 )
 from .db import Database
@@ -37,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 MEDIA = ROOT / "media"
 COOKIE = "ys_session"
-VERSION = "4.2.0"
+VERSION = "4.3.0"
 
 
 class State:
@@ -52,6 +53,7 @@ class State:
         self.offline_map = {t.id: t for t in self.offline}
         self.english_quest = load_json(content_dir, "english_quest.json")
         self.literature_hall = load_literature_hall(content_dir)
+        self.shuowen = load_shuowen(content_dir)
         skills_data = load_json(content_dir, "skills.json")
         self.skills: dict[str, str] = {s["id"]: s["name"] for g in skills_data for s in g["skills"]}  # type: ignore[union-attr]
         self.skill_meta: dict[str, dict[str, str]] = {
@@ -196,6 +198,14 @@ class LiteratureRewardIn(BaseModel):
     """文思文学馆 3 大互动游戏通关奖励同步。"""
 
     mode: str = Field(pattern=r"^(feihua|picture|riddle)$")
+    energy: int = Field(ge=1, le=15)
+    label: str = Field(default="", max_length=40)
+
+
+class ShuowenRewardIn(BaseModel):
+    """语文《说文解字》讲堂单字描红练字或分期辨源小测奖励同步。"""
+
+    mode: str = Field(pattern=r"^(char|issue|quiz)$")
     energy: int = Field(ge=1, le=15)
     label: str = Field(default="", max_length=40)
 
@@ -650,6 +660,23 @@ def create_app(data_dir: Path | None = None, content_dir: Path | None = None) ->
         if role == "parent":
             return {"preview": True, "energy_gained": 0, "status": learning.status(st.db)}
         reason = f"文思文学馆 · {body.label or body.mode}"
+        st.db.execute("INSERT INTO energy_log(amount, reason, at) VALUES(?,?,?)", (body.energy, reason, learning.time.time()))
+        return {"preview": False, "energy_gained": body.energy, "status": learning.status(st.db)}
+
+    @app.get("/api/shuowen")
+    def api_shuowen(_: str = Depends(need_open)) -> dict[str, Any]:
+        cur_stg = learning.current_stage(st.db)
+        return {
+            "stage": cur_stg,
+            "stage_name": STAGE_NAMES.get(cur_stg, cur_stg),
+            **st.shuowen.model_dump(),
+        }
+
+    @app.post("/api/shuowen/reward")
+    def api_shuowen_reward(body: ShuowenRewardIn, role: str = Depends(need_login)) -> dict[str, Any]:
+        if role == "parent":
+            return {"preview": True, "energy_gained": 0, "status": learning.status(st.db)}
+        reason = f"说文解字讲堂 · {body.label or body.mode}"
         st.db.execute("INSERT INTO energy_log(amount, reason, at) VALUES(?,?,?)", (body.energy, reason, learning.time.time()))
         return {"preview": False, "energy_gained": body.energy, "status": learning.status(st.db)}
 

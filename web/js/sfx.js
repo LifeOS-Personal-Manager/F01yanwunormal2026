@@ -10,7 +10,7 @@ import {
   registerActiveNode,
   isSpeechActive,
   recordAudioDiagnostic,
-} from "./audio.js?v=20261225sla6";
+} from "./audio.js?v=20261227sw1";
 
 const KEY = "ys_sfx";
 let sfxErrorHandler = null;

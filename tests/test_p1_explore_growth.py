@@ -32,13 +32,13 @@ def _all_right(lesson_dict: dict[str, Any]) -> list[dict[str, Any]]:
 # ---------- 1. 五模块与四分组课程归属及异常校验 ----------
 
 def test_five_modules_counts_groups_and_invalid_sector_group_rejected(tmp_path: Path) -> None:
-    """五模块课程数严格为 86 / 18 / 4 / 21 / 0（通识四组 53/13/6/14，科技三组 6/6/6，篮球 3+1，社交生活力四组 5/4/4/8），非法 sector/group 报错并指出文件名。"""
+    """五模块课程数严格为 94 / 18 / 4 / 21 / 0（通识四组 61/13/6/14，科技三组 6/6/6，篮球 3+1，社交生活力四组 5/4/4/8），非法 sector/group 报错并指出文件名。"""
     lessons = load_lessons(ROOT / "content")
-    assert len(lessons) == 129
+    assert len(lessons) == 137
 
     sec_counts = {k: sum(1 for x in lessons.values() if x.sector == k) for k in SECTORS}
     assert sec_counts == {
-        "literacy": 86,
+        "literacy": 94,
         "tech": 18,
         "hoops": 4,
         "social": 21,
@@ -60,7 +60,7 @@ def test_five_modules_counts_groups_and_invalid_sector_group_rejected(tmp_path: 
         for g in SECTOR_GROUPS["literacy"]
     }
     assert lit_groups == {
-        "语言表达": 53,
+        "语言表达": 61,
         "自然数理": 13,
         "音乐美术": 6,
         "自然&社会": 14,

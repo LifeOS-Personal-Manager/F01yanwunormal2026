@@ -389,6 +389,132 @@ class LiteratureHall(BaseModel):
     riddles: list[CharRiddle] = Field(min_length=20)
 
 
+class ShuowenComponent(BaseModel):
+    """《说文解字》单字构字部件说明。"""
+
+    part: str = Field(min_length=1, max_length=24)
+    role: str = Field(min_length=1, max_length=24)
+    meaning: str = Field(min_length=2, max_length=120)
+
+
+class ShuowenEvolution(BaseModel):
+    """汉字五体（甲骨文→金文→小篆→隶书→楷书）形体演化说明。"""
+
+    oracle: str = Field(min_length=4, max_length=100)
+    bronze: str = Field(min_length=4, max_length=100)
+    seal: str = Field(min_length=4, max_length=100)
+    clerical: str = Field(min_length=4, max_length=100)
+    regular: str = Field(min_length=4, max_length=100)
+
+
+class ShuowenChar(BaseModel):
+    """《说文解字》单字条目：读音、笔顺与间架要诀、六书构成、字源故事与五体演化。"""
+
+    char: str = Field(min_length=1, max_length=1)
+    pinyin: str = Field(min_length=1, max_length=16)
+    radical: str = Field(min_length=1, max_length=24)
+    structure: str = Field(min_length=2, max_length=20)
+    stroke_count: int = Field(ge=1, le=36)
+    strokes: list[str] = Field(min_length=1, max_length=36)
+    method: Literal["象形", "指事", "会意", "形声", "形声兼会意", "会意兼形声", "象形兼会意"]
+    formula: str = Field(min_length=4, max_length=100)
+    components: list[ShuowenComponent] = Field(min_length=1, max_length=5)
+    classic_quote: str = Field(min_length=6, max_length=120)
+    origin_story: str = Field(min_length=20, max_length=260)
+    evolution: ShuowenEvolution
+    write_tips: list[str] = Field(min_length=2, max_length=4)
+    words: list[str] = Field(min_length=2, max_length=6)
+    sentence: str = Field(min_length=6, max_length=100)
+    family_chars: str = Field(min_length=4, max_length=120)
+    glyph_key: str = Field(min_length=1, max_length=32)
+
+    @model_validator(mode="after")
+    def _check_stroke_count(self) -> "ShuowenChar":
+        """笔顺列表长度必须与标注的总笔画数严格一致。"""
+        if len(self.strokes) != self.stroke_count:
+            raise ValueError(
+                f"说文解字汉字「{self.char}」笔画数 {self.stroke_count} 与笔顺列表长度 {len(self.strokes)} 不一致"
+            )
+        return self
+
+
+class ShuowenQuiz(BaseModel):
+    """《说文解字》每期拆字辨源快问快答题目。"""
+
+    q: str = Field(min_length=6, max_length=120)
+    options: list[str] = Field(min_length=3, max_length=4)
+    answer: int
+    explain: str = Field(min_length=4, max_length=140)
+
+    @model_validator(mode="after")
+    def _check_answer(self) -> "ShuowenQuiz":
+        if not 0 <= self.answer < len(self.options):
+            raise ValueError(f"说文解字小测答案下标 {self.answer} 超出选项范围：{self.q}")
+        return self
+
+
+class ShuowenStage(BaseModel):
+    """7–10岁汉字字源与练字四阶梯度定义。"""
+
+    id: Literal["T1", "T2", "T3", "T4"]
+    order: int = Field(ge=1, le=4)
+    name: str
+    age_band: str
+    stage_code: Stage
+    icon: str
+    color: str
+    goal: str
+    calligraphy_rule: str
+
+
+class ShuowenIssue(BaseModel):
+    """《说文解字》单期讲堂（一期4字 + 练字核心技法 + 拆字小测）。"""
+
+    id: str = Field(pattern=r"^sw-\d{2}$")
+    issue_no: int = Field(ge=1, le=60)
+    stage_id: Literal["T1", "T2", "T3", "T4"]
+    age_band: str
+    title: str
+    subtitle: str
+    lesson_id: str = ""
+    calligraphy_focus: str
+    chars: list[ShuowenChar] = Field(min_length=4, max_length=4)
+    quiz: list[ShuowenQuiz] = Field(min_length=2, max_length=4)
+
+
+class ShuowenCatalog(BaseModel):
+    """《说文解字》完整四阶分期字库模型。"""
+
+    version: str = "1.0"
+    title: str
+    stages: list[ShuowenStage] = Field(min_length=4, max_length=4)
+    issues: list[ShuowenIssue] = Field(min_length=12)
+
+    @model_validator(mode="after")
+    def _check_unique_issues_and_chars(self) -> "ShuowenCatalog":
+        """校验分期编号连续唯一、阶梯引用有效且全部单字与古文字键不重复。"""
+        stage_ids = {s.id for s in self.stages}
+        seen_issues: set[str] = set()
+        seen_nos: set[int] = set()
+        seen_chars: set[str] = set()
+        seen_glyphs: set[str] = set()
+        for iss in self.issues:
+            if iss.stage_id not in stage_ids:
+                raise ValueError(f"说文解字期次 {iss.id} 引用了未知阶梯 {iss.stage_id}")
+            if iss.id in seen_issues or iss.issue_no in seen_nos:
+                raise ValueError(f"说文解字期次重复：{iss.id} / #{iss.issue_no}")
+            seen_issues.add(iss.id)
+            seen_nos.add(iss.issue_no)
+            for c in iss.chars:
+                if c.char in seen_chars:
+                    raise ValueError(f"说文解字出现重复汉字：「{c.char}」（{iss.id}）")
+                if c.glyph_key in seen_glyphs:
+                    raise ValueError(f"说文解字出现重复古文字键：{c.glyph_key}（{iss.id}）")
+                seen_chars.add(c.char)
+                seen_glyphs.add(c.glyph_key)
+        return self
+
+
 def load_lessons(content_dir: Path) -> dict[str, Lesson]:
     """加载并校验全部课程，返回 id→Lesson；任一文件出错或冲突时抛 ContentError 并指出文件名。"""
     lessons: dict[str, Lesson] = {}
@@ -443,6 +569,15 @@ def load_literature_hall(content_dir: Path) -> LiteratureHall:
         return LiteratureHall.model_validate(data)
     except ValidationError as e:
         raise ContentError(f"literature_hall.json 格式错误：{e}") from e
+
+
+def load_shuowen(content_dir: Path) -> ShuowenCatalog:
+    """加载并校验语文《说文解字》四阶分期字库（shuowen.json），格式错误时抛 ContentError。"""
+    data = load_json(content_dir, "shuowen.json")
+    try:
+        return ShuowenCatalog.model_validate(data)
+    except ValidationError as e:
+        raise ContentError(f"shuowen.json 格式错误：{e}") from e
 
 
 def question_bank(lesson: Lesson) -> dict[str, Question]:

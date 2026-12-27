@@ -5,9 +5,10 @@
 // 3. 科学 gen-01 提供「同一棵树的四季变化」可交互绘本观察台；
 // 4. 英语启蒙真实课程页内嵌单句示范 + 分短语慢听 + 开口跟读回放卡（麦克风拒绝时自动切换听读自评）。
 
-import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261225sla6";
-import { speak } from "./speech.js?v=20261225sla6";
-import { mountInlineFollowRead } from "./sound_check.js?v=20261225sla6";
+import { playPianoNote, playDrumBeat, playSfx } from "./sfx.js?v=20261227sw1";
+import { speak } from "./speech.js?v=20261227sw1";
+import { mountInlineFollowRead } from "./sound_check.js?v=20261227sw1";
+import { renderShuowenLessonVisual } from "./shuowen.js?v=20261227sw1";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -1316,6 +1317,9 @@ function _renderCoreLessonVisual(lesson, cardIndex = 0) {
   }
 
   if (sub === "语文") {
+    if (lesson.id && lesson.id.startsWith("cn-sw-")) {
+      return renderShuowenLessonVisual(lesson, cardIndex);
+    }
     if (lesson.id === "pro-03" || lesson.id === "pro-19" || /声母|韵母|四声|声调|拼音/.test(fullContextText)) {
       return pinyinTonesWidget();
     }
@@ -2837,6 +2841,46 @@ const CLIL_LITERACY_MAP = {
     words: [["🎶", "song", "乐曲(S)"], ["🥁", "drum", "鼓点(D)"], ["👏", "Great!", "真棒"]],
     phonics: ["s-o-ng → song /sɒŋ/（后鼻音）", "dr-u-m → drum /drʌm/"],
     sent: ["Listen to the Chinese music. It's beautiful!", "听这段中国传统民乐，真优美！"],
+  },
+  "cn-sw-01": {
+    words: [["☀️", "sun", "日(S)"], ["🌙", "moon", "月(M)"], ["💧", "water", "水(W)"], ["🌳", "tree", "木(T)"]],
+    phonics: ["s-u-n → sun /sʌn/", "m-oo-n → moon /muːn/"],
+    sent: ["Look at the sun, the moon and the green tree!", "古人画日月山水，英语也能同频说出它们！"],
+  },
+  "cn-sw-02": {
+    words: [["👁️", "eyes", "目(E)"], ["✋", "hands", "手(H)"], ["🐦", "bird", "鸟(B)"]],
+    phonics: ["h-a-nd → hand /hænd/", "b-ir-d → bird /bɜːd/"],
+    sent: ["Look! A cute bird is singing in the bamboo!", "看！一只可爱的小鸟在翠竹间歌唱！"],
+  },
+  "cn-sw-03": {
+    words: [["👶", "child", "孩(C)"], ["😊", "happy", "欢笑(H)"], ["🏠", "home", "家(H)"]],
+    phonics: ["ch-i-ld → child /tʃaɪld/", "h-o_e-m → home /həʊm/"],
+    sent: ["A happy child in a warm and safe home!", "温暖平安的家园里，住着咯咯欢笑的好孩子！"],
+  },
+  "cn-sw-04": {
+    words: [["🌳", "trees", "林森(T)"], ["👀", "look", "手搭目看(L)"], ["🎵", "sing", "鸟鸣(S)"]],
+    phonics: ["tr-ee-s → trees /triːz/", "l-oo-k → look /lʊk/"],
+    sent: ["Look at the green trees! Listen to the birds!", "手搭凉棚看绿林，侧耳倾听百鸟鸣！"],
+  },
+  "cn-sw-05": {
+    words: [["💧", "clear", "清澈(C)"], ["☀️", "sunny", "晴朗(S)"], ["💭", "think", "思考(T)"]],
+    phonics: ["s-u-nn-y → sunny /ˈsʌni/", "th-i-nk → think /θɪŋk/"],
+    sent: ["It's a sunny day! Let's think and be honest!", "晴朗好天气，勤于思考、真诚守信！"],
+  },
+  "cn-sw-06": {
+    words: [["🚶", "walk", "迈步(W)"], ["🌱", "spring", "春天(S)"], ["☀️", "warm", "温暖(W)"]],
+    phonics: ["w-al-k → walk /wɔːk/（l静默）", "spr-i-ng → spring /sprɪŋ/"],
+    sent: ["Spring is warm! Let's walk far along the road!", "春光温暖，迈开坚定的脚步走向远方！"],
+  },
+  "cn-sw-07": {
+    words: [["📚", "learn", "学习(L)"], ["🕊️", "fly", "振翅习飞(F)"], ["🎶", "music", "礼乐(M)"]],
+    phonics: ["fl-y → fly /flaɪ/", "music /ˈmjuːzɪk/"],
+    sent: ["Learn and practice every day like a little bird!", "像迎着朝阳练飞的小鸟一样天天学习与练习！"],
+  },
+  "cn-sw-08": {
+    words: [["📚", "book", "书册(B)"], ["✏️", "pen", "笔墨(P)"], ["🇨🇳", "China", "家国(C)"]],
+    phonics: ["b-oo-k → book /bʊk/", "Ch-i-na → China /ˈtʃaɪnə/"],
+    sent: ["I love China! Read good books and be brave!", "胸怀家国美德，勤读好书、勇敢担当！"],
   },
 };
 
